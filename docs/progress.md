@@ -1612,3 +1612,10 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - **Next:** Jay tries it on the test link. If he likes it, merge `claude/motion-test` into `main` (with his OK). That also brings in `claude/intro-polish`, which was merged into this branch.
 - **Then (Jay: the light should light up everything around the hero and restore colour):** at the catch a warm bloom spreads around the hero with a ring of light, the town's colour washes back and the petals fall again; as the shard is tucked the bloom draws in to his chest with a small flash, and a soft glow stays on him as he walks to the Tower. Code only, no new art.
 - **Next:** Jay plays the preview link; OK for `main`. The Mixamo session (hero v3, approved) is redrawing the hero from these blends, including the tuck.
+
+## Dec 2: full playtest (branch `claude/motion-test`)
+
+- Played a brand-new White belt from the first screen through the tutorial, the home welcome, the first real climb, Chapter 2, the town and one Street Smarts lesson. Report: `docs/reviews/playtest-2026-12-02.md`.
+- **Six must-fix holes before the beta:** the boss's treasure cards play on top of the Chapter 1 ending; Chapter 2's tidy-up stalls (racks and mats count, Sensei only mentions dust); the tutorial stops after Chapter 2 (Chapters 3-6 not built); every kid is "Sam T." (no name screen); the COUNTER button slides off its spot when tapped very fast; the vault's two treasure cards overlap.
+- Also: Street Smarts' right answer is always the first button; nine upgrade ideas inside the launch scope.
+- Nothing in the game changed. **Next:** Jay picks which holes and upgrades to fix first.
