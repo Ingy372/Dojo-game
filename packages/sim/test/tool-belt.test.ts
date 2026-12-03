@@ -1,6 +1,6 @@
 // Tool Belt stage 1, Task 5: pockets, earned tools, Sensei's Pick and old saves with Seals.
 import { describe, expect, it } from 'vitest';
-import { buildTraining, characterSetup, earnedPicks, earnedTools, emptyLoadout, equipTool, loadFeed, newProfile, rewardMoments, seedToolBelt, senseiPick, snapshot, toolPockets, type TrainingState } from '../src';
+import { buildTraining, earnedPicks, earnedTools, emptyLoadout, equipTool, loadFeed, newProfile, rewardMoments, seedToolBelt, senseiPick, snapshot, toolPockets, type TrainingState } from '../src';
 import { testContent } from './load-content';
 import whiteNew from '../../../fixtures/1-white-belt-new.json';
 import white3 from '../../../fixtures/2-white-belt-3-signoffs.json';
@@ -82,7 +82,7 @@ describe('old saves with Seals', () => {
 });
 
 describe("Sensei's Pick with tools", () => {
-  const earned = (tools: number[]) => ({ strikes: [], families: [], kataPowers: [], tools });
+  const earned = (tools: number[]) => ({ strikes: [], families: [], kataPowers: [], tools, defensePowers: [] });
 
   it('more tools than pockets: the newest fill the pockets and the rest are ready', () => {
     const p = newProfile();
@@ -113,23 +113,6 @@ describe("Sensei's Pick with tools", () => {
   });
 });
 
-describe('characterSetup', () => {
-  it('brings the tools in the pockets and no Seal effects', () => {
-    const p = newProfile();
-    p.loadout = { ...emptyLoadout(), seals: ['counter'], tools: [7, 3] };
-    const setup = characterSetup(p, training(green), content.abilities);
-    expect(setup.tools!.map((t) => t.technique)).toEqual([7, 3]);
-    expect(setup.effects).toEqual([]);
-  });
-
-  it('drops tools that are not earned or past the pockets', () => {
-    const p = newProfile();
-    p.loadout = { ...emptyLoadout(), tools: [3, 9, 1, 1] };
-    const setup = characterSetup(p, training(white3), content.abilities);
-    expect(setup.tools!.map((t) => t.technique)).toEqual([3, 1]);
-  });
-});
-
 describe('the New tool card', () => {
   it('follows the sign-off of a technique with a tool, once, and replaces the Seal evolution card', () => {
     const t = training(green);
@@ -154,25 +137,11 @@ describe('the New tool card', () => {
   });
 });
 
-describe("Sensei's Pick fills empty pockets", () => {
-  it('a student with tools and nothing in the pockets brings the newest tools, up to the pockets', () => {
-    const t = training(green);
-    const setup = characterSetup(newProfile(), t, content.abilities);
-    const pockets = toolPockets(t);
-    expect(setup.tools!.map((x) => x.technique)).toEqual(range(16 - pockets, 15));
-  });
-
-  it("with Sensei's Pick off, empty pockets stay empty", () => {
-    const p = { ...newProfile(), senseiPick: false };
-    expect(characterSetup(p, training(green), content.abilities).tools).toEqual([]);
-  });
-});
-
 describe("Sensei's Pick saves its picks so the screen shows them", () => {
   it('fills empty pockets and an empty Kata slot with the newest, quietly (no lines)', () => {
     const p = newProfile();
     p.picksKnown = [];
-    const lines = senseiPick(p, { strikes: [], families: [], kataPowers: ['kiai', 'four-corners'], tools: range(1, 15) }, 3, 4, true);
+    const lines = senseiPick(p, { strikes: [], families: [], kataPowers: ['kiai', 'four-corners'], tools: range(1, 15), defensePowers: [] }, 3, 4, true);
     expect(p.loadout!.tools).toEqual([12, 13, 14, 15]);
     expect(p.loadout!.kata).toBe('four-corners');
     expect(lines.filter((l) => l.kind === 'added' || l.kind === 'swapped').map((l) => l.move)).toEqual(['12', '13', '14', '15']);
@@ -182,11 +151,11 @@ describe("Sensei's Pick saves its picks so the screen shows them", () => {
     const p = newProfile();
     p.picksKnown = range(1, 15).map((n) => `tool-${n}`);
     p.loadout = { ...emptyLoadout(), tools: [3], kata: 'kiai' };
-    senseiPick(p, { strikes: [], families: [], kataPowers: ['kiai', 'four-corners'], tools: range(1, 15) }, 3, 4, true);
+    senseiPick(p, { strikes: [], families: [], kataPowers: ['kiai', 'four-corners'], tools: range(1, 15), defensePowers: [] }, 3, 4, true);
     expect(p.loadout.tools).toEqual([3]);
     expect(p.loadout.kata).toBe('kiai');
     const off = { ...newProfile(), senseiPick: false, picksKnown: [] as string[] };
-    senseiPick(off, { strikes: [], families: [], kataPowers: ['kiai'], tools: [1, 2] }, 1, 3, true);
+    senseiPick(off, { strikes: [], families: [], kataPowers: ['kiai'], tools: [1, 2], defensePowers: [] }, 1, 3, true);
     expect(off.loadout).toBeNull();
   });
 });

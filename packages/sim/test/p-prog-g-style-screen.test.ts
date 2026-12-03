@@ -120,12 +120,12 @@ describe('PB-05 Fighting Style screen', () => {
     expect(swapped.session.loadout?.tools).not.toContain(Number(tools[0]));
   });
 
-  it('a tool put in a pocket goes into the fight, in at most 3 taps', () => {
+  it('a tool can still be put in a pocket in at most 3 taps, but no longer goes into the fight (Three Powers)', () => {
     const t = belts.orange;
     const got = equip(t, null, 'seal', 0, '4');
     expect(got.taps).toBeLessThanOrEqual(3);
     const p = { ...newProfile(), senseiPick: false, loadout: got.session.loadout };
-    expect(characterSetup(p, t, content.abilities).tools?.map((x) => x.technique)).toEqual([4]);
+    expect(characterSetup(p, t, content.abilities).tools ?? []).toEqual([]);
   });
 
   it('take out empties the pocket', () => {

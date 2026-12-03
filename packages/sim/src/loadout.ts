@@ -10,6 +10,7 @@ import { earnedTools } from './tools';
 import { emptyLoadout, type Loadout, type Profile } from './profile';
 import { unlockedFamilies } from './sealFamilies';
 import { earnedKataSignatures } from './kataPowers';
+import { earnedDefensePowers } from './defensePowers';
 import { earnedStrikes, resolveStrikeId } from './strikes';
 import type { TrainingState } from './training';
 
@@ -32,6 +33,8 @@ export interface LoadoutEarned {
   kataPowers: readonly string[];
   /** Tool Belt: technique numbers with an earned tool, oldest first. */
   tools: readonly number[];
+  /** Three Powers: self-defense power ids at level 1 or more, oldest belt first. */
+  defensePowers: readonly string[];
 }
 
 /**
@@ -41,7 +44,7 @@ export interface LoadoutEarned {
  */
 export function earnedPicks(training: TrainingState, abilities: AbilityContent): LoadoutEarned {
   const strikes = earnedStrikes(training, abilities.strikeDefs);
-  return { strikes, families: unlockedFamilies(training, abilities.families), kataPowers: earnedKataSignatures(training, abilities.kataSignatures), tools: earnedTools(training, abilities.tools) };
+  return { strikes, families: unlockedFamilies(training, abilities.families), kataPowers: earnedKataSignatures(training, abilities.kataSignatures), tools: earnedTools(training, abilities.tools), defensePowers: earnedDefensePowers(training, abilities.defensePowers) };
 }
 
 /**
@@ -50,7 +53,7 @@ export function earnedPicks(training: TrainingState, abilities: AbilityContent):
  * past `slots` are dropped from the end. Never an error. Stance and Virtue are left to
  * `normalizeLoadout`.
  */
-export function normalizeSlots(loadout: Loadout, earned: LoadoutEarned, slots: number, pockets: number = TOOL_BELT.maxPockets): Pick<Loadout, 'strike' | 'kata' | 'seals' | 'tools'> {
+export function normalizeSlots(loadout: Loadout, earned: LoadoutEarned, slots: number, pockets: number = TOOL_BELT.maxPockets): Pick<Loadout, 'strike' | 'kata' | 'seals' | 'tools' | 'defense'> {
   const seals = loadout.seals.filter((f, i, all) => earned.families.includes(f) && all.indexOf(f) === i).slice(0, slots);
   // Tool Belt: tools not earned or repeated are dropped, then any past the pockets from the end.
   const tools = (loadout.tools ?? []).filter((n, i, all) => earned.tools.includes(n) && all.indexOf(n) === i).slice(0, pockets);
@@ -58,6 +61,7 @@ export function normalizeSlots(loadout: Loadout, earned: LoadoutEarned, slots: n
     tools,
     strike: loadout.strike !== null && earned.strikes.includes(loadout.strike) ? loadout.strike : null,
     kata: loadout.kata !== null && earned.kataPowers.includes(loadout.kata) ? loadout.kata : null,
+    defense: loadout.defense != null && (earned.defensePowers ?? []).includes(loadout.defense) ? loadout.defense : null,
     seals,
   };
 }
@@ -170,7 +174,9 @@ export function senseiPick(profile: Profile, earned: LoadoutEarned, tier: number
     const base = profile.loadout ?? emptyLoadout();
     const tools = base.tools.length === 0 ? earned.tools.slice(-pockets) : base.tools;
     const kata = base.kata ?? earned.kataPowers[earned.kataPowers.length - 1] ?? null;
-    if (tools !== base.tools || kata !== base.kata) profile.loadout = { ...base, tools: [...tools], kata };
+    // Three Powers: an empty self-defense button gets the newest earned power.
+    const defense = base.defense ?? earned.defensePowers[earned.defensePowers.length - 1] ?? null;
+    if (tools !== base.tools || kata !== base.kata || defense !== base.defense) profile.loadout = { ...base, tools: [...tools], kata, defense };
   }
   return lines;
 }
@@ -266,5 +272,18 @@ export function seedToolBelt(profile: Profile, earned: readonly number[], pocket
   if (tools.length > 0 || profile.loadout) profile.loadout = { ...base, tools: [...head, ...newest] };
   if (profile.picksKnown !== null) profile.picksKnown = [...profile.picksKnown, ...earned.map((n) => `tool-${n}`).filter((k) => !profile.picksKnown!.includes(k))];
   profile.toolBeltSeeded = true;
+  return true;
+}
+
+/**
+ * Three Powers: the one-time fill of the self-defense slot for a save from before it (guarded by
+ * `defenseSeeded`). An empty slot gets the newest earned power, whether Sensei's Pick is on or off
+ * (spec: old saves get the newest earned power). A power already chosen is kept. Returns true if it ran.
+ */
+export function seedDefenseSlot(profile: Profile, earned: readonly string[]): boolean {
+  if (profile.defenseSeeded) return false;
+  const newest = earned[earned.length - 1];
+  if (newest !== undefined && !profile.loadout?.defense) profile.loadout = { ...(profile.loadout ?? emptyLoadout()), defense: newest };
+  profile.defenseSeeded = true;
   return true;
 }

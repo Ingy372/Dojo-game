@@ -7,7 +7,8 @@ import type { Effect } from './effects';
 import type { FeedBelt } from './feed';
 import { playerStats, type Loadout, type Profile } from './profile';
 import { earnedPicks, normalizeSlots, sealSlots, type LoadoutEarned } from './loadout';
-import { earnedTools, toolPockets, toolSetups } from './tools';
+import { toolPockets } from './tools';
+import { defenseLevel, defenseSetup, earnedDefensePowers } from './defensePowers';
 import { earnedKataSignatures, resolveKataSignatureId } from './kataPowers';
 import { equippedStrikeSetup, resolveStrikeId } from './strikes';
 import type { RunSummary } from './run';
@@ -145,6 +146,9 @@ export function characterSetup(profile: Profile, training: TrainingState, abilit
   const earnedMoves = earnedKataSignatures(training, abilities.kataSignatures);
   const moveId = loadout?.kata ?? (profile.senseiPick ? earnedMoves[earnedMoves.length - 1] ?? null : null);
   const move = abilities.kataSignatures.find((m) => m.id === moveId);
+  const earnedDefense = earnedDefensePowers(training, abilities.defensePowers);
+  const defenseId = loadout?.defense ?? (profile.senseiPick ? earnedDefense[earnedDefense.length - 1] ?? null : null);
+  const defenseDef = abilities.defensePowers.find((d) => d.id === defenseId);
   // R-BAL-12: real training adds whole-number stats on top of gear and level.
   const trained = trainingStats(training);
   return {
@@ -156,8 +160,10 @@ export function characterSetup(profile: Profile, training: TrainingState, abilit
     ...training.pinnedStats,
     effects: [...gear.effects],
     kataMove: move ? kataMoveSetup(move) : null,
-    // Sensei's Pick on and every pocket empty: the newest earned tools, up to the pockets.
-    tools: toolSetups(abilities.tools, loadout?.tools?.length ? loadout.tools : profile.senseiPick ? earnedTools(training, abilities.tools).slice(-toolPockets(training)) : []),
+    // Three Powers: the Tool Belt no longer fires in fights (it is removed later).
+    tools: [],
+    // Three Powers: the chosen self-defense power, or with Sensei's Pick on the newest earned one, at its level.
+    defense: defenseDef ? defenseSetup(defenseDef, defenseLevel(training, defenseDef)) : null,
     // PB-03: the Strike is the one in the Strike slot (Spin Kick when empty). The old always-on Strike upgrades are retired.
     strike: equippedStrikeSetup(abilities.strikeDefs, loadout?.strike ?? null),
     ...loadoutAbilities(profile.loadout, training, abilities, profile.grandfatheredStances),

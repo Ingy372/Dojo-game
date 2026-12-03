@@ -5,7 +5,7 @@ import { emptyLoadout, loadProfile, newProfile, senseiPick, type LoadoutEarned }
 import { testContent } from './load-content';
 import { pickLineText } from '../../../apps/client/src/ui/fightingStyle';
 
-const earned = (strikes: string[], tools: number[]): LoadoutEarned => ({ strikes, families: [], kataPowers: [], tools });
+const earned = (strikes: string[], tools: number[]): LoadoutEarned => ({ strikes, families: [], kataPowers: [], tools, defensePowers: [] });
 const known = (strikes: string[], tools: number[]) => {
   const p = newProfile();
   senseiPick(p, earned(strikes, tools), 1, 2);
@@ -73,7 +73,7 @@ describe("OV-B1 Sensei's Pick", () => {
 
   it('new Seal families are no longer picked', () => {
     const p = known([], []);
-    expect(senseiPick(p, { strikes: [], families: ['escape'], kataPowers: [], tools: [] }, 1, 2)).toEqual([]);
+    expect(senseiPick(p, { strikes: [], families: ['escape'], kataPowers: [], tools: [], defensePowers: [] }, 1, 2)).toEqual([]);
   });
 
   it('survives a save and load', () => {

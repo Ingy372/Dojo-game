@@ -191,7 +191,7 @@ describe('PB-03 filling the Strike slot for saves PB-02 already seeded', () => {
   it('puts the newest earned Strike in the slot once, and running it again changes nothing', () => {
     const p = loadProfile(pb02Save());
     expect(seedStrikeSlot(p, content.abilities, earnedOf(green))).toBe(true);
-    expect(p.loadout).toEqual({ stance: 'cat-stance', virtue: null, strike: 'butterfly-flow', kata: null, seals: ['escape', 'counter'], tools: [] });
+    expect(p.loadout).toEqual({ stance: 'cat-stance', virtue: null, strike: 'butterfly-flow', kata: null, seals: ['escape', 'counter'], tools: [], defense: null });
     const once = copy(p);
     expect(seedStrikeSlot(p, content.abilities, earnedOf(green))).toBe(false);
     expect(p).toEqual(once);
