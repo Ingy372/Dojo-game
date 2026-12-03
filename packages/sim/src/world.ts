@@ -471,6 +471,16 @@ export interface KataSignatureSetup {
   strength: number;
   knockTiles: number;
   staggerTicks: number;
+  /** Three Powers: 'burst' (default) or 'rush'. */
+  shape?: 'burst' | 'rush';
+  /** rush: how far the hero charges (tiles). */
+  rushTiles?: number;
+  /** rush: how wide the path is (tiles). */
+  rushWidth?: number;
+  /** Hits per enemy (default 1). */
+  hits?: number;
+  /** The hero cannot be hit for this long (default 0). */
+  safeTicks?: number;
 }
 
 /** PB-03: a Strike as a fight uses it (a StrikeDef without the words). */
@@ -2249,9 +2259,20 @@ function useKataMove(world: WorldState, p: PlayerState, room: Room): void {
   p.guardTicks = 0;
   p.path = null;
   world.events.push({ kind: 'kataMove', playerId: p.id, id: k.id });
+  if (k.safeTicks) p.safeTicks = Math.max(p.safeTicks, k.safeTicks);
+  const hits = k.hits ?? 1;
+  // Three Powers, Kick Rush: the hero charges along its facing (walls stop it); the path is what gets hit.
+  let inReach = (e: EnemyState): boolean => bodyGap(p.pos, R, e.pos, e.def.radius) <= k.radius;
+  if (k.shape === 'rush') {
+    const from = { ...p.pos };
+    slideHero(room, p, p.facing, k.rushTiles ?? 0);
+    const to = { ...p.pos };
+    const half = (k.rushWidth ?? 0) / 2;
+    inReach = (e) => distanceToSegment(e.pos, from, to) - e.def.radius <= half;
+  }
   for (const e of world.enemies) {
-    if (!isEnemyPresent(e) || bodyGap(p.pos, R, e.pos, e.def.radius) > k.radius) continue;
-    landHit(world, p, e, 'strike', k.strength, 0);
+    if (!isEnemyPresent(e) || !inReach(e)) continue;
+    for (let i = 0; i < hits && e.mode !== 'defeated'; i++) landHit(world, p, e, 'strike', k.strength, 0);
     if (e.mode === 'defeated') continue;
     if (!e.def.boss && k.knockTiles > 0) {
       const away = directionTo(p.pos, e.pos);
@@ -2329,4 +2350,13 @@ function slideHero(room: Room, p: PlayerState, dir: Vec2, tiles: number): void {
     p.pos = next;
     moved += dd;
   }
+}
+
+/** Three Powers: how far a point is from the line segment a to b (tiles). */
+function distanceToSegment(pt: Vec2, a: Vec2, b: Vec2): number {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len2 = dx * dx + dy * dy;
+  const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((pt.x - a.x) * dx + (pt.y - a.y) * dy) / len2));
+  return Math.hypot(pt.x - (a.x + dx * t), pt.y - (a.y + dy * t));
 }

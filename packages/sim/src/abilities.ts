@@ -141,6 +141,18 @@ export interface KataSignatureDef {
   /** How long each enemy is stunned (capped by COMBAT.counter.holdCapTicks). */
   staggerTicks: number;
   anim: string;
+  /** Three Powers: 'burst' (default) hits around the hero; 'rush' charges the hero forward and hits along the path. */
+  shape?: 'burst' | 'rush';
+  /** rush: how far the hero charges (tiles). */
+  rushTiles?: number;
+  /** rush: how wide the path is (tiles). */
+  rushWidth?: number;
+  /** Hits per enemy (default 1). */
+  hits?: number;
+  /** The hero cannot be hit for this long (default 0). */
+  safeTicks?: number;
+  /** Old ids that now mean this move (a save's kata pick). */
+  legacyIds?: string[];
 }
 
 /** Three Powers: what a self-defense power always does. */
@@ -488,7 +500,27 @@ export function loadKataSignatures(data: unknown): KataSignatureDef[] {
     };
     const cooldownTicks = n('cooldownTicks');
     if (!Number.isInteger(cooldownTicks) || cooldownTicks < 20) fail(`${w}.cooldownTicks must be a whole number of 20 (one second) or more`);
-    return { id, kata, requirement: str(m.requirement, `${w}.requirement`), name: str(m.name, `${w}.name`), text: str(m.text, `${w}.text`), cooldownTicks, radius: n('radius'), strength: n('strength'), knockTiles: n('knockTiles'), staggerTicks: Math.round(n('staggerTicks')), anim: str(m.anim, `${w}.anim`) };
+    const def: KataSignatureDef = { id, kata, requirement: str(m.requirement, `${w}.requirement`), name: str(m.name, `${w}.name`), text: str(m.text, `${w}.text`), cooldownTicks, radius: n('radius'), strength: n('strength'), knockTiles: n('knockTiles'), staggerTicks: Math.round(n('staggerTicks')), anim: str(m.anim, `${w}.anim`) };
+    // Three Powers: optional fields; missing ones keep today's burst.
+    if (m.shape !== undefined) {
+      if (m.shape !== 'burst' && m.shape !== 'rush') fail(`${w}.shape must be burst or rush`);
+      def.shape = m.shape as 'burst' | 'rush';
+    }
+    if (def.shape === 'rush') {
+      def.rushTiles = n('rushTiles');
+      def.rushWidth = n('rushWidth');
+    }
+    if (m.hits !== undefined) {
+      const hits = n('hits');
+      if (!Number.isInteger(hits) || hits < 1) fail(`${w}.hits must be a whole number of 1 or more`);
+      def.hits = hits;
+    }
+    if (m.safeTicks !== undefined) def.safeTicks = Math.round(n('safeTicks'));
+    if (m.legacyIds !== undefined) {
+      if (!Array.isArray(m.legacyIds) || !m.legacyIds.every((x) => typeof x === 'string' && x !== '')) fail(`${w}.legacyIds must be a list of ids`);
+      def.legacyIds = [...(m.legacyIds as string[])];
+    }
+    return def;
   });
 }
 

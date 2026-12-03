@@ -1,7 +1,7 @@
 // Levels and experience (core-design sections 10 and 13), and the character that real
 // training plus play produces: stats, Stances, Strike upgrades, Technique Seals and a Virtue.
 
-import type { AbilityContent } from './abilities';
+import type { AbilityContent, KataSignatureDef } from './abilities';
 import { BLESSING, PROGRESSION, TICKS_PER_SECOND, VIRTUE_RANK_BONUS } from './config';
 import type { Effect } from './effects';
 import type { FeedBelt } from './feed';
@@ -12,7 +12,7 @@ import { earnedKataSignatures, resolveKataSignatureId } from './kataPowers';
 import { equippedStrikeSetup, resolveStrikeId } from './strikes';
 import type { RunSummary } from './run';
 import { trainingStats, unlockedStances, virtueTitle, type TrainingState, type VirtueInfo } from './training';
-import type { PlayerSetup, VirtueSetup } from './world';
+import type { KataSignatureSetup, PlayerSetup, VirtueSetup } from './world';
 
 /** Total experience for one belt tier's levels, from the school's typical time in rank. */
 export function tierXp(belt: FeedBelt): number {
@@ -122,6 +122,18 @@ export interface CharacterSetup extends PlayerSetup {
   effects: Effect[];
 }
 
+/** A kata move as a fight uses it: its numbers without the words. Three Powers' optional fields come along only when set. */
+function kataMoveSetup(move: KataSignatureDef): KataSignatureSetup {
+  const { id, cooldownTicks, radius, strength, knockTiles, staggerTicks, shape, rushTiles, rushWidth, hits, safeTicks } = move;
+  const out: KataSignatureSetup = { id, cooldownTicks, radius, strength, knockTiles, staggerTicks };
+  if (shape !== undefined) out.shape = shape;
+  if (rushTiles !== undefined) out.rushTiles = rushTiles;
+  if (rushWidth !== undefined) out.rushWidth = rushWidth;
+  if (hits !== undefined) out.hits = hits;
+  if (safeTicks !== undefined) out.safeTicks = safeTicks;
+  return out;
+}
+
 /** The character for a fight: level and gear stats, earned abilities, and the Virtue. */
 export function characterSetup(profile: Profile, training: TrainingState, abilities: AbilityContent): CharacterSetup {
   const gear = playerStats(profile);
@@ -143,7 +155,7 @@ export function characterSetup(profile: Profile, training: TrainingState, abilit
     // B-TUNE-GUIDED: a testing fixture's pinned stats replace the worked-out ones.
     ...training.pinnedStats,
     effects: [...gear.effects],
-    kataMove: move ? { id: move.id, cooldownTicks: move.cooldownTicks, radius: move.radius, strength: move.strength, knockTiles: move.knockTiles, staggerTicks: move.staggerTicks } : null,
+    kataMove: move ? kataMoveSetup(move) : null,
     // Sensei's Pick on and every pocket empty: the newest earned tools, up to the pockets.
     tools: toolSetups(abilities.tools, loadout?.tools?.length ? loadout.tools : profile.senseiPick ? earnedTools(training, abilities.tools).slice(-toolPockets(training)) : []),
     // PB-03: the Strike is the one in the Strike slot (Spin Kick when empty). The old always-on Strike upgrades are retired.
