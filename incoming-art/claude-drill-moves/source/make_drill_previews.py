@@ -151,9 +151,9 @@ sheet.convert("RGB").save(os.path.join(A.out, "all-final-poses.png"))
 def side_pair(hanim, hf, panim, pf, slide=0.0, hero_dx=0.0):
     off = int(round((DIST - slide) * PPT))
     c = Image.new("RGBA", (FW + int(DIST * PPT), FH), BG)
-    if panim:
+    if panim in ANIMS:
         c.alpha_composite(compose(MATE, panim, "W", pf), (off, 0))
-    if hanim:
+    if hanim in ANIMS:
         c.alpha_composite(compose(HERO, hanim, "E", hf), (int(hero_dx * PPT), 0))
     return crop(c)
 
