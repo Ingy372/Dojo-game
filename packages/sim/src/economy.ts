@@ -4,7 +4,7 @@
 // times each day and a little after that, so learning something new always pays better than grinding.
 // Nothing is ever taken away and nothing has a deadline or streak (kids rules). Numbers live in config (EARN).
 
-import { EARN } from './config';
+import { EARN, SENSEI_CALLS } from './config';
 import type { DrillDef } from './drills';
 import type { Profile } from './profile';
 import type { TrainingState } from './training';
@@ -17,10 +17,12 @@ export interface CoinDay {
   scenarios: Record<string, number>;
   /** Paid self-defense and kick-combo runs today, per drill id (Dec 3). */
   drills: Record<string, number>;
+  /** Paid Sensei Calls rounds today (Dec 3). */
+  calls: number;
 }
 
 export function newCoinDay(day = ''): CoinDay {
-  return { day, runs: 0, kata: {}, scenarios: {}, drills: {} };
+  return { day, runs: 0, kata: {}, scenarios: {}, drills: {}, calls: 0 };
 }
 
 export function readCoinDay(v: unknown): CoinDay {
@@ -37,6 +39,7 @@ export function readCoinDay(v: unknown): CoinDay {
     kata: counts(d?.kata),
     scenarios: counts(d?.scenarios),
     drills: counts(d?.drills),
+    calls: typeof d?.calls === 'number' && d.calls >= 0 ? Math.floor(d.calls) : 0,
   };
 }
 
@@ -108,6 +111,16 @@ export function drillCoins(profile: Profile, drill: DrillDef, wrong: number, hin
   const coins = clean ? (kick ? EARN.kickClean : EARN.drillClean) : kick ? EARN.kickWithMistakes : EARN.drillWithMistakes;
   profile.coins += coins;
   return { coins, firstClean: false };
+}
+
+/** Coins for a Sensei Calls round: per clean technique, plus a bonus for a perfect round; the first few rounds a day. */
+export function senseiCallsCoins(profile: Profile, cleanCount: number, day = ''): number {
+  const d = today(profile, day);
+  if (d.calls >= SENSEI_CALLS.paidRoundsPerDay) return 0;
+  d.calls++;
+  const coins = cleanCount * SENSEI_CALLS.coinsPerClean + (cleanCount >= SENSEI_CALLS.perRound ? SENSEI_CALLS.perfectBonus : 0);
+  profile.coins += coins;
+  return coins;
 }
 
 // ---------------------------------------------------------------- Street Smarts

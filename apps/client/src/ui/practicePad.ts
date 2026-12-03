@@ -53,6 +53,8 @@ export interface ResultLine {
 
 export abstract class PracticePad {
   protected readonly layer: Phaser.GameObjects.Container;
+  /** The step buttons (inside `layer`), so a pad can swap them (Sensei Calls). */
+  protected readonly moveLayer: Phaser.GameObjects.Container;
   protected readonly hud: Phaser.GameObjects.Container;
   protected readonly close: Phaser.GameObjects.Container;
   protected readonly title: Phaser.GameObjects.Text;
@@ -84,6 +86,8 @@ export abstract class PracticePad {
     protected readonly watch: boolean,
   ) {
     this.layer = scene.add.container(0, 0).setDepth(100).setAlpha(0);
+    this.moveLayer = scene.add.container(0, 0);
+    this.layer.add(this.moveLayer);
     this.hud = scene.add.container(0, 0).setDepth(100);
     this.title = text(scene, MARGIN, MARGIN - 6, titleText, 20, '#ffd166');
     this.stepText = text(scene, MARGIN, MARGIN + 20, '', 14);
@@ -259,8 +263,14 @@ export abstract class PracticePad {
     const box = s.add.container(x, y, parts);
     const zone = s.add.zone(x, y, w + 8, h + 8).setInteractive();
     zone.on(Phaser.Input.Events.GAMEOBJECT_POINTER_DOWN, () => this.tapMove(m.id));
-    this.layer.add([box, zone]);
+    this.moveLayer.add([box, zone]);
     this.buttons.push({ key: m.id, box, glow, x, y, hw: w / 2, hh: h / 2, round: false });
+  }
+
+  /** Removes the step buttons (not the arrows), ready for a new set. */
+  protected clearMoves(): void {
+    this.moveLayer.removeAll(true);
+    for (let i = this.buttons.length - 1; i >= 0; i--) if (!this.buttons[i].round) this.buttons.splice(i, 1);
   }
 
   private bindKeys(): void {
@@ -271,9 +281,13 @@ export abstract class PracticePad {
       this.keyCleanup.push(() => k.off('down', fn));
     };
     this.extraKeys(on);
-    this.moves.forEach((m, i) => {
-      if (i < NUMBER_KEYS.length) on(NUMBER_KEYS[i], () => this.tapMove(m.id));
-    });
+    // Read the button at press time: Sensei Calls swaps the buttons between calls.
+    NUMBER_KEYS.forEach((k, i) =>
+      on(k, () => {
+        const m = this.moves[i];
+        if (m) this.tapMove(m.id);
+      }),
+    );
     on('ESC', () => this.quitFn());
     if (!this.watch) on('H', () => this.useHint());
   }

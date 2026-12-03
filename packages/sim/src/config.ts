@@ -390,6 +390,13 @@ export const EARN = {
 } as const;
 
 /**
+ * Sensei Calls (Dec 3, Action Zone practice; Claude's draft amounts): five calls a round, coins per clean technique
+ * plus a bonus for a perfect round, and the buttons of each call are its own plus a few from other techniques. Only
+ * the first few rounds a day pay, so calls never beat a Tower run.
+ */
+export const SENSEI_CALLS = { perRound: 5, coinsPerClean: 8, perfectBonus: 40, extraDecoys: 3, paidRoundsPerDay: 3 } as const;
+
+/**
  * Town social rules (Jay, Nov 23): preset phrases and parties. Ticks are 20 per second.
  */
 export const SOCIAL = {

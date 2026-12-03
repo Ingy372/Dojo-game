@@ -9,7 +9,11 @@ import {
   matBowHere,
   modsFrom,
   newMatGate,
+  callableDrills,
   drillButtons,
+  newCallRound,
+  recordCallRound,
+  type CallRound,
   drillCleanKey,
   drillCoins,
   kataCoins,
@@ -48,6 +52,7 @@ import { ActionButtons } from '../input/ActionButtons';
 import { closeX, openBoardReader } from '../ui/boardReader';
 import { KataMenu, KataPad } from '../ui/kataPractice';
 import { DrillMenu, DrillPad, PracticeMenu, type PracticeKind } from '../ui/drillPractice';
+import { CallPad } from '../ui/senseiCalls';
 import type { PracticePad } from '../ui/practicePad';
 import PRACTICE_WORDS from '../../../../content/dojo/practice-words.json';
 import { PrayerMenu } from '../ui/prayerMenu';
@@ -622,6 +627,7 @@ export class InsideScene extends WalkScene {
     if (practiceKatas(KATAS, training.belts.map((b) => b.id), training.belt.id, KATA_MOVES).length) kinds.push('kata');
     if (this.drillsFor('defense', training).length) kinds.push('defense');
     if (this.drillsFor('kick', training).length) kinds.push('kick');
+    if (this.callPool(training).length >= 2) kinds.push('calls');
     return kinds;
   }
 
@@ -647,6 +653,7 @@ export class InsideScene extends WalkScene {
           const training = currentTraining();
           if (k === 'kata') this.openKataMenu(practiceKatas(KATAS, training.belts.map((b) => b.id), training.belt.id, KATA_MOVES), training);
           else if (k === 'defense' || k === 'kick') this.openDrillMenu(k);
+          else this.startCalls();
         },
         back,
       ),
@@ -681,25 +688,66 @@ export class InsideScene extends WalkScene {
     );
   }
 
+  /** The techniques Sensei may call. */
+  private callPool(training = currentTraining()): DrillDef[] {
+    return callableDrills(DRILLS, training.belts.map((b) => b.id), training.belt.id, DRILL_MOVES, this.drillsTesting());
+  }
+
+  /** Sensei Calls: the hero bows in like a drill, then Sensei calls five numbers. */
+  private startCalls(): void {
+    const pool = this.callPool();
+    // The seed only picks which numbers are called; the rules stay deterministic for a given seed.
+    const round = newCallRound(pool, Math.floor(Math.random() * 2 ** 31));
+    if (!round) {
+      this.stopKata();
+      return;
+    }
+    const look = loadLook();
+    if (!addDrillMoves(this, this.hero, look)) {
+      loadArt(this, drillPacks(look));
+      this.load.once(Phaser.Loader.Events.COMPLETE, () => {
+        addDrillMoves(this, this.hero, look);
+        this.startCalls();
+      });
+      this.load.start();
+      return;
+    }
+    const pad: CallPad = new CallPad(this, round, pool, DRILL_MOVES, {
+      beat: (beat, move, index) => this.drillBeat(beat, move, index),
+      called: () => {
+        this.heroAction = null;
+      },
+      done: (r) => this.finishCalls(r),
+      quit: () => this.stopKata(),
+    });
+    this.beginDrillPad(pad);
+  }
+
+  private finishCalls(round: CallRound): void {
+    const pad = this.kataPad as CallPad | null;
+    if (!pad) return;
+    const profile = loadSave();
+    const res = recordCallRound(profile, round, localDay());
+    writeSave(profile);
+    this.bowOutKata(() => {
+      sfx.kataDone();
+      pad.showRoundResult({
+        ...res,
+        bestCount: profile.senseiCallsBest,
+        again: () => {
+          this.stopKata();
+          this.startCalls();
+        },
+        done: () => this.stopKata(),
+      });
+    });
+  }
+
   /** The way the hero faces for a drill (side on, so kicks and strikes read clearly). */
   private static readonly DRILL_FACE: KataFacing = 'R';
 
-  /** Like kata: the hero steps to the logo's middle and bows in; then turns side on in a fighting stance and the pad shows. */
+  /** A self-defense technique or kick combo on the drill pad (Watch first plays it). */
   private startDrill(drill: DrillDef, watch = false): void {
-    const k = INSIDE.kataSpot!;
-    const me = this.world.players.p1;
-    this.mode = 'kata';
-    this.paused = true;
-    this.controls.reset();
-    me.path = null;
-    me.facing = { ...KATA_VEC.F };
-    this.kataReady = false;
-    this.kataPendingStep = null;
-    this.kataAfterTurn = null;
-    this.kataQueued = [];
-    this.readyAnim = 'idle';
-    this.hero.setMirrored(false);
-    this.kataTarget = { ...k.center };
     const pad: DrillPad = new DrillPad(this, drill, drillButtons(drill, DRILL_MOVES), {
       beat: (beat, move, index) => this.drillBeat(beat, move, index),
       done: (wrong) => this.finishDrill(drill, wrong),
@@ -715,6 +763,25 @@ export class InsideScene extends WalkScene {
           }),
         ),
     }, watch);
+    this.beginDrillPad(pad);
+  }
+
+  /** Like kata: the hero steps to the logo's middle and bows in; then turns side on in a fighting stance and the pad shows. */
+  private beginDrillPad(pad: DrillPad): void {
+    const k = INSIDE.kataSpot!;
+    const me = this.world.players.p1;
+    this.mode = 'kata';
+    this.paused = true;
+    this.controls.reset();
+    me.path = null;
+    me.facing = { ...KATA_VEC.F };
+    this.kataReady = false;
+    this.kataPendingStep = null;
+    this.kataAfterTurn = null;
+    this.kataQueued = [];
+    this.readyAnim = 'idle';
+    this.hero.setMirrored(false);
+    this.kataTarget = { ...k.center };
     this.kataPad = pad;
     this.lookAt = { x: k.center.x + (view(this).width / 2 - pad.freeCenterX) / (TILE * this.zoom), y: k.center.y };
     this.time.delayedCall(450, () => {

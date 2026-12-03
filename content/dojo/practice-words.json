@@ -31,5 +31,16 @@
   "realOn": "Real ON",
   "realOff": "Real OFF",
   "realLocked": "Do it clean once to unlock Make it real",
-  "partnerBow": "Thank you, partner!"
+  "partnerBow": "Thank you, partner!",
+  "sensei": "Sensei",
+  "callNumber": "Number {n}!",
+  "callOf": "Call {i} of {total}",
+  "cleanSoFar": "Clean: {n}",
+  "callsHintNote": "A hint: not clean.",
+  "roundDone": "Round complete!",
+  "roundClean": "{n} of {total} clean",
+  "roundPerfect": "Perfect round! Every one clean!",
+  "roundBest": "Best round yet!",
+  "bestRound": "Best round: {n} of {total}",
+  "callsReady": "Listen for the number. Ready?"
 }
