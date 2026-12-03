@@ -2,6 +2,7 @@
 // Sizes follow core-design section 9: the promotion ceremony is the biggest moment in
 // the game, then a stripe, then a sign-off; Sensei's Seal and the Blessing are small.
 
+import { addCelebrationLight, popIn, type CelebrationTier } from '../fx/celebrate';
 import Phaser from 'phaser';
 import type { BeltInfo, RealPay, RequirementStatus, RewardMoment, TrainingState, VerseScroll } from '@dojo/sim';
 import { EARN, gainText, litGateLock, signOffCardText, signOffGain, signOffLines, signOffsMixed, signOffsRow, signOffsTitle, stripeGain, promotionFaith } from '@dojo/sim';
@@ -159,6 +160,14 @@ export class Celebrations {
     }
     this.readyAt = this.scene.time.now + wait;
     const { width, height } = this.size();
+    // VISUAL POLISH (Dec 3): light behind the card and a small pop as it arrives. A real promotion gets the most,
+    // other real achievements a warm glow and sparkles, game-only cards a soft glow. Faith scrolls stay calm.
+    if (step.kind !== 'verse' && step.kind !== 'creed') {
+      const real = step.kind === 'coins' || (step.kind === 'moment' && step.moment.kind !== 'evolved' && step.moment.kind !== 'newTool');
+      const tier: CelebrationTier = step.kind === 'bow' || step.kind === 'gate' || step.kind === 'summary' ? 'top' : real ? 'real' : 'game';
+      addCelebrationLight(this.scene, this.layer, width, height, tier, reducedMotion());
+      popIn(this.scene, this.layer, width, height, reducedMotion());
+    }
     const hint = this.text(width / 2, height - 22, 'Tap to continue', 14, '#b9ad99').setOrigin(0.5).setAlpha(0);
     this.scene.tweens.add({ targets: hint, alpha: 1, delay: wait, duration: 300 });
   }
