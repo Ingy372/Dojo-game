@@ -89,7 +89,7 @@ Power like a Strike's):
 | Power | Level 1 | Level 5 | Recharge |
 | --- | --- | --- | --- |
 | Lightning Slip | slip 1.5 tiles, safe for 8 ticks, 2 punches at 0.5 | 6 punches at 0.5 | 240 ticks |
-| Iron Grip | hold 20 ticks, final strike 1.5 | hold 40 ticks, final strike 3.5 | 320 ticks |
+| Iron Grip | hold 12 ticks, final strike 1.5 | hold 24 ticks (the hold cap), final strike 3.5 | 320 ticks |
 | Thunder Throw | hit 2.0, down 30 ticks, shake radius 1.0 at half strength | hit 4.0, shake radius 2.0 | 360 ticks |
 
 Levels 2 to 4 step evenly between. Holds and downs respect the existing hold cap
