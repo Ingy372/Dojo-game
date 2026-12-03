@@ -89,7 +89,8 @@ export class KataMenu {
     this.layer.add(s.add.rectangle(0, 0, width, height, 0x0a0810, 0.82).setOrigin(0).setInteractive());
     const n = this.katas.length;
     const cw = Math.min(width - 2 * MARGIN, 620);
-    const cols = n > 2 && cw > 440 ? 2 : 1;
+    // Dec 3: with the Make it real switch, up to four katas get one wide column so their names stay readable.
+    const cols = n > 2 && cw > 440 && !(this.real && n <= 4) ? 2 : 1;
     const rows = Math.ceil(n / cols);
     const HEAD = 86;
     const FOOT = 70;

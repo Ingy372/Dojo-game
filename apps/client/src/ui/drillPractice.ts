@@ -154,15 +154,17 @@ export class DrillMenu {
     shown.forEach((d, i) => {
       const steps = d.beats.length === 1 ? WORDS.oneStep : fill(WORDS.steps, { n: d.beats.length });
       const c = this.clean(d);
-      const info = [steps, c > 0 ? fill(WORDS.cleanRuns, { n: c }) : WORDS.notTried].join('  ·  ');
       const r = this.real?.(d);
+      // Short, so it stays readable beside the switch; the star shows a clean run.
+      const info = r ? steps : [steps, c > 0 ? fill(WORDS.cleanShort, { n: c }) : WORDS.notTried].join('  ·  ');
       practiceRow(s, this.layer, {
         x: x0 + 18 + (i % cols) * (bw + GAP),
         y: y0 + HEAD + TABS + Math.floor(i / cols) * (rh + GAP),
         w: bw,
         h: rh,
         belt: this.belts.get(d.belt),
-        name: d.name,
+        // The title already says which kind: "#3", "Combo 1".
+        name: fill(d.kind === 'kick' ? WORDS.kickShort : WORDS.defenseShort, { n: d.number }),
         info,
         // The tick: once it has a clean run.
         star: c > 0,

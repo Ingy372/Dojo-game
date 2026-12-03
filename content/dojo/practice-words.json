@@ -42,5 +42,8 @@
   "roundPerfect": "Perfect round! Every one clean!",
   "roundBest": "Best round yet!",
   "bestRound": "Best round: {n} of {total}",
-  "callsReady": "Listen for the number. Ready?"
+  "callsReady": "Listen for the number. Ready?",
+  "defenseShort": "#{n}",
+  "kickShort": "Combo {n}",
+  "cleanShort": "{n} clean"
 }

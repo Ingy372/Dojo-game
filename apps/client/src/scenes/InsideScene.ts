@@ -10,6 +10,9 @@ import {
   modsFrom,
   newMatGate,
   callableDrills,
+  drillPartnerCues,
+  kataPartnerCues,
+  realUnlocked,
   drillButtons,
   newCallRound,
   recordCallRound,
@@ -53,6 +56,8 @@ import { closeX, openBoardReader } from '../ui/boardReader';
 import { KataMenu, KataPad } from '../ui/kataPractice';
 import { DrillMenu, DrillPad, PracticeMenu, type PracticeKind } from '../ui/drillPractice';
 import { CallPad } from '../ui/senseiCalls';
+import { PracticePartner } from '../ui/practicePartner';
+import type { RowReal } from '../ui/kataPractice';
 import type { PracticePad } from '../ui/practicePad';
 import PRACTICE_WORDS from '../../../../content/dojo/practice-words.json';
 import { PrayerMenu } from '../ui/prayerMenu';
@@ -147,6 +152,8 @@ export class InsideScene extends WalkScene {
   private kataPad: PracticePad | null = null;
   /** Drill practice (Dec 3): the stance the hero holds between steps (null: kata's Open Leg Stance). */
   private readyAnim: string | null = null;
+  /** Make it real (Dec 3): the training partners for the practice being played, or null in the air. */
+  private partner: PracticePartner | null = null;
   private kataTarget: Vec2 | null = null;
   private kataReady = false;
   /** A front kick's step forward still to hand over to the hero's position when the next move starts (tiles). */
@@ -685,6 +692,81 @@ export class InsideScene extends WalkScene {
         this.paused = false;
         this.mode = 'walk';
       },
+      // Make it real is for self-defense (and kata), not kick combos.
+      kind === 'defense' ? (d) => this.realRow(drillCleanKey(d)) : undefined,
+    );
+  }
+
+  // ---------- Make it real (Dec 3) ----------
+
+  private static readonly REAL_KEY = 'dojo.practiceReal';
+
+  /** The items whose Make it real switch is on (kept on this phone, like the Time Trial switch). */
+  private realOnKeys(): Set<string> {
+    try {
+      const v = JSON.parse(localStorage.getItem(InsideScene.REAL_KEY) ?? '[]') as unknown;
+      return new Set(Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  /** Make it real is shown for this item: switched on, and unlocked by a clean run. */
+  private realOn(key: string): boolean {
+    return this.realOnKeys().has(key) && realUnlocked(loadSave(), key);
+  }
+
+  /** A row's Make it real switch: locked (with a short line) until the item's first clean run. */
+  private realRow(key: string): RowReal {
+    const unlocked = realUnlocked(loadSave(), key);
+    return {
+      on: unlocked && this.realOnKeys().has(key),
+      unlocked,
+      toggle: () => {
+        if (!unlocked) {
+          this.toast(PRACTICE_WORDS.realLocked);
+          return;
+        }
+        const keys = this.realOnKeys();
+        if (keys.has(key)) keys.delete(key);
+        else keys.add(key);
+        try {
+          localStorage.setItem(InsideScene.REAL_KEY, JSON.stringify([...keys]));
+        } catch {
+          // Private windows: the switch just isn't remembered.
+        }
+      },
+    };
+  }
+
+  /** A short line in the middle of the screen, over any menu. */
+  private toast(line: string): void {
+    const { width, height } = view(this);
+    const t = this.add
+      .text(width / 2, height - 30, line, { fontFamily: FONT, fontStyle: 'bold', fontSize: '15px', color: '#fff6e0', stroke: '#14121c', strokeThickness: 5, align: 'center' })
+      .setOrigin(0.5)
+      .setResolution(crisp())
+      .setDepth(130);
+    this.tweens.add({ targets: t, y: t.y - 10, alpha: { from: 1, to: 0 }, delay: 1500, duration: 400, onComplete: () => t.destroy() });
+  }
+
+  /** Training partners for a practice, drawn into the room. */
+  private makePartner(cues: ReturnType<typeof kataPartnerCues>, drill: DrillDef | null): PracticePartner {
+    const training = currentTraining();
+    return new PracticePartner(
+      {
+        scene: this,
+        layer: this.standLayer,
+        tile: TILE,
+        heroPos: () => this.world.players.p1.pos,
+        drillFace: InsideScene.DRILL_FACE,
+        look: loadLook(),
+        // Partners wear the first belt's colour: plain students, whatever the hero's rank.
+        belt: training.belts[0] ? { ...training.belts[0], tier: 1 } : training.belt,
+      },
+      cues,
+      drill !== null,
+      (i) => !!drill?.beats[i]?.mirror,
     );
   }
 
@@ -748,6 +830,7 @@ export class InsideScene extends WalkScene {
 
   /** A self-defense technique or kick combo on the drill pad (Watch first plays it). */
   private startDrill(drill: DrillDef, watch = false): void {
+    const real = drill.kind === 'defense' && this.realOn(drillCleanKey(drill));
     const pad: DrillPad = new DrillPad(this, drill, drillButtons(drill, DRILL_MOVES), {
       beat: (beat, move, index) => this.drillBeat(beat, move, index),
       done: (wrong) => this.finishDrill(drill, wrong),
@@ -763,11 +846,11 @@ export class InsideScene extends WalkScene {
           }),
         ),
     }, watch);
-    this.beginDrillPad(pad);
+    this.beginDrillPad(pad, real ? this.makePartner(drillPartnerCues(drill), drill) : null);
   }
 
   /** Like kata: the hero steps to the logo's middle and bows in; then turns side on in a fighting stance and the pad shows. */
-  private beginDrillPad(pad: DrillPad): void {
+  private beginDrillPad(pad: DrillPad, partner: PracticePartner | null = null): void {
     const k = INSIDE.kataSpot!;
     const me = this.world.players.p1;
     this.mode = 'kata';
@@ -783,6 +866,7 @@ export class InsideScene extends WalkScene {
     this.hero.setMirrored(false);
     this.kataTarget = { ...k.center };
     this.kataPad = pad;
+    this.partner = partner;
     this.lookAt = { x: k.center.x + (view(this).width / 2 - pad.freeCenterX) / (TILE * this.zoom), y: k.center.y };
     this.time.delayedCall(450, () => {
       if (this.kataPad !== pad) return;
@@ -798,6 +882,8 @@ export class InsideScene extends WalkScene {
           this.hero.face(me.facing.x, me.facing.y);
           this.kataReady = true;
           pad.start();
+          // Once the hero has settled in the middle, the partner steps in.
+          this.time.delayedCall(300, () => this.kataPad === pad && this.partner?.begin());
         },
         this.hero,
       );
@@ -823,6 +909,7 @@ export class InsideScene extends WalkScene {
     }
     this.sparks({ x: me.pos.x + v.x * 0.6, y: me.pos.y + v.y * 0.6 }, 5, 0xffffff);
     if (index % 2 === 1 && !reducedMotion()) this.cameras.main.shake(60, 0.0015);
+    this.partner?.beat(index);
   }
 
   /** Coins, the clean-run count, then the bow out and the result card. */
@@ -862,6 +949,7 @@ export class InsideScene extends WalkScene {
         this.paused = false;
         this.mode = 'walk';
       },
+      (k) => this.realRow(`kata:${k.id}`),
     );
   }
 
@@ -960,7 +1048,10 @@ export class InsideScene extends WalkScene {
           this.heroDo(beat.pivot);
         }
       },
-      beat: (beat, move, index) => beatFn(beat, move, index),
+      beat: (beat, move, index) => {
+        beatFn(beat, move, index);
+        this.partner?.beat(index);
+      },
       done: (wrong, ms) => this.finishKata(kata, timeTrial, wrong, ms),
       quit: () => this.stopKata(),
       // Jay, Nov 24: Watch first ends with the bow out and "Your turn!" (Try it plays the same kata).
@@ -975,6 +1066,8 @@ export class InsideScene extends WalkScene {
       ),
     }, watch);
     this.kataPad = pad;
+    // Dec 3: Make it real brings training partners, worked out from the kata's beats.
+    this.partner = this.realOn(`kata:${kata.id}`) ? this.makePartner(kataPartnerCues(kata, KATA_MOVES), null) : null;
     // The camera puts the logo's middle in the open space between the arrow pad and the technique buttons.
     this.lookAt = { x: k.center.x + (view(this).width / 2 - pad.freeCenterX) / (TILE * this.zoom), y: k.center.y };
     // Bow in once the hero stands in the middle.
@@ -991,6 +1084,7 @@ export class InsideScene extends WalkScene {
           this.kataReady = true;
           this.say('Open Leg Stance');
           pad.start();
+          this.partner?.begin();
         },
         this.hero,
       );
@@ -1124,6 +1218,8 @@ export class InsideScene extends WalkScene {
   private stopKata(): void {
     this.kataPad?.destroy();
     this.kataPad = null;
+    this.partner?.destroy();
+    this.partner = null;
     this.readyAnim = null;
     this.kataSettleStep();
     this.hero.setMirrored(false);
