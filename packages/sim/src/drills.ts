@@ -3,7 +3,7 @@
 // data (content/drills), the step buttons are data (content/dojo/drill-moves.json). Just practice: no power,
 // no Experience, no items, nothing about real rank.
 
-import type { KataMoveDef } from './kataPractice';
+import { KATA_HINT_AFTER, type KataMoveDef } from './kataPractice';
 
 export type DrillKind = 'kick' | 'defense';
 
@@ -95,4 +95,55 @@ export function drillReady(d: DrillDef, moves: readonly DrillMoveDef[]): boolean
 export function drillButtons(d: DrillDef, moves: readonly DrillMoveDef[]): DrillMoveDef[] {
   const want = new Set([...d.beats.map((b) => b.move), ...d.decoys]);
   return moves.filter((m) => want.has(m.id));
+}
+
+// ---------------------------------------------------------------- playing a drill
+
+/** A drill being played. Works exactly like a kata run (kataPractice.ts), without the arrows. */
+export interface DrillRun {
+  beats: DrillBeat[];
+  /** The step being played. Equals beats.length once the drill is done. */
+  index: number;
+  /** Wrong taps in the whole drill. */
+  wrong: number;
+  /** Wrong taps on this step (the right button glows from KATA_HINT_AFTER). */
+  missesHere: number;
+  /** The Hint button was used on this step. */
+  hintHere: boolean;
+  /** The Hint button was used anywhere in this run: it pays like a run with mistakes and is not a clean run. */
+  hinted: boolean;
+}
+
+export function newDrillRun(d: DrillDef): DrillRun {
+  return { beats: d.beats.map((b) => ({ ...b })), index: 0, wrong: 0, missesHere: 0, hintHere: false, hinted: false };
+}
+
+export const drillDone = (r: DrillRun): boolean => r.index >= r.beats.length;
+
+/** The student taps a step button. The right one plays the step and moves on; a wrong one counts. */
+export function tapDrillMove(r: DrillRun, move: string): 'ok' | 'wrong' | 'done' {
+  if (drillDone(r)) return 'done';
+  if (r.beats[r.index].move !== move) {
+    r.wrong++;
+    r.missesHere++;
+    return 'wrong';
+  }
+  r.index++;
+  r.missesHere = 0;
+  r.hintHere = false;
+  return 'ok';
+}
+
+/** The button that glows: after KATA_HINT_AFTER misses on a step, or after the Hint button. */
+export function drillHint(r: DrillRun): { move: string } | null {
+  if (drillDone(r) || (r.missesHere < KATA_HINT_AFTER && !r.hintHere)) return null;
+  return { move: r.beats[r.index].move };
+}
+
+/** "Show me the next step": lights it and marks the run hinted. Null once the drill is done. */
+export function askDrillHint(r: DrillRun): { move: string } | null {
+  if (drillDone(r)) return null;
+  r.hintHere = true;
+  r.hinted = true;
+  return drillHint(r);
 }
