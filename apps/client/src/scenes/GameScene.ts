@@ -142,7 +142,8 @@ import { LESSONS, noteLessonSeen, takeLesson } from '../game/lessons';
 import { bankRun, saveRunInProgress } from '../game/runSave';
 import { FONT, GRADE_COLOR, RARITY_COLOR, rarityName, clock, crisp, css, view, DPR, hiDpi } from '../ui/theme';
 import { ActionButtons } from '../input/ActionButtons';
-import { buttonSetup } from '../game/powerButtons';
+import { buttonSetup, powerStyle } from '../game/powerButtons';
+import { playPowerFx } from '../fx/powerFx';
 import { TouchControls } from '../input/TouchControls';
 import { twistBanner, twistIcon } from '../ui/twist';
 import type { HomeSceneData } from './HomeScene';
@@ -2096,15 +2097,27 @@ export class GameScene extends Phaser.Scene {
         case 'virtueEnd':
           break;
         case 'kataMove': {
-          // Tool Belt: the KATA button's signature move.
+          // The KATA button's power. Three Powers: its own code-drawn effect in its belt colour (powerFx.ts),
+          // under enemy warnings; no full-screen flash, so a warning is never covered.
           const p = this.world.players[ev.playerId];
           const move = CONTENT.abilities.kataSignatures.find((m) => m.id === ev.id);
           sfx.greatCounter();
           this.heroDo(move?.anim === 'strike' ? 'strike' : 'counter');
           this.impact(FEEL.perfect);
-          this.flashScreen(0xc9a8ff, 0.4, 240);
-          this.ring(p.pos, 0xc9a8ff, move?.radius ?? 2);
+          this.playPower(ev.id, p.pos, { level: 1, from: this.prevPos, facing: p.facing, radius: move?.radius });
           if (move) this.popWord(move.name, '#e8d8ff', RATING.name);
+          break;
+        }
+        case 'defensePower': {
+          // Three Powers: the self-defense button's power (Lightning Slip, Iron Grip, Thunder Throw).
+          const p = this.world.players[ev.playerId];
+          const def = CONTENT.abilities.defensePowers.find((d) => d.id === ev.id);
+          const target = ev.enemyId ? this.world.enemies.find((e) => e.id === ev.enemyId)?.pos : undefined;
+          sfx.greatCounter();
+          this.heroDo(def?.anim === 'jab' ? 'jab' : 'counter');
+          if (target) this.impact(FEEL.perfect);
+          this.playPower(ev.id, p.pos, { level: ev.level, target, from: this.prevPos, facing: p.facing, radius: p.defense?.radius });
+          if (def) this.popWord(def.name, '#d8fbfb', RATING.name);
           break;
         }
         case 'virtueRefused': {
@@ -3883,6 +3896,13 @@ export class GameScene extends Phaser.Scene {
   /** K28: the one shake rule (hits and named-monster wind-ups): Brown rank and up or Challenge, 65%, never with Reduced motion. */
   private shakeScale(kind: 'hurt' | 'windup' | 'block'): number {
     return hurtShakeScale({ kind, beltTier: currentTraining().belt.tier, difficulty: this.world.difficulty, reducedMotion: reducedMotion() });
+  }
+
+  /** Three Powers: a power's effect in its belt colour and practice look, drawn under enemy warnings (FX_DEPTH). */
+  private playPower(id: string, at: Vec2, o: { level: number; target?: Vec2; from?: Vec2; facing?: Vec2; radius?: number }): void {
+    const style = powerStyle(this.training, loadSave(), id);
+    if (!style) return;
+    playPowerFx(this, id, at, { ...o, color: style.color, look: style.look, place: { tile: TILE, depth: FX_DEPTH, add: (g) => this.addWorld(g) } });
   }
 
   /** LP-B4b: shop effects draw in the world, under enemy warnings, bars and numbers. */
