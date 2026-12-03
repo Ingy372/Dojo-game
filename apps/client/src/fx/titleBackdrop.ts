@@ -15,12 +15,12 @@ export interface TitleBackdrop {
   destroy(): void;
 }
 
-const SKY_KEY = 'title-sky';
-const GLOW_KEY = 'title-glow';
+const SKY_TEX = 'title-sky';
+const GLOW_TEX = 'title-glow';
 
 function ensureTextures(scene: Phaser.Scene): void {
-  if (!scene.textures.exists(SKY_KEY)) {
-    const tex = scene.textures.createCanvas(SKY_KEY, 4, 256)!;
+  if (!scene.textures.exists(SKY_TEX)) {
+    const tex = scene.textures.createCanvas(SKY_TEX, 4, 256)!;
     const ctx = tex.getContext();
     const g = ctx.createLinearGradient(0, 0, 0, 256);
     g.addColorStop(0, '#1d2157');
@@ -32,8 +32,8 @@ function ensureTextures(scene: Phaser.Scene): void {
     ctx.fillRect(0, 0, 4, 256);
     tex.refresh();
   }
-  if (!scene.textures.exists(GLOW_KEY)) {
-    const tex = scene.textures.createCanvas(GLOW_KEY, 128, 128)!;
+  if (!scene.textures.exists(GLOW_TEX)) {
+    const tex = scene.textures.createCanvas(GLOW_TEX, 128, 128)!;
     const ctx = tex.getContext();
     const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
     g.addColorStop(0, 'rgba(255,255,255,1)');
@@ -98,11 +98,11 @@ export function addTitleBackdrop(scene: Phaser.Scene, width: number, height: num
   const towerX = width * 0.76;
   const towerH = height * 0.58;
 
-  own(scene.add.image(0, 0, SKY_KEY).setOrigin(0).setDisplaySize(width, height), -50);
+  own(scene.add.image(0, 0, SKY_TEX).setOrigin(0).setDisplaySize(width, height), -50);
 
   // A few stars still out at the top of the dawn sky.
   for (let i = 0; i < 22; i++) {
-    const s = own(scene.add.image(Math.random() * width, Math.random() * height * 0.32, GLOW_KEY).setDisplaySize(5, 5).setAlpha(0.7).setBlendMode(ADD), -49);
+    const s = own(scene.add.image(Math.random() * width, Math.random() * height * 0.32, GLOW_TEX).setDisplaySize(5, 5).setAlpha(0.7).setBlendMode(ADD), -49);
     if (!still) scene.tweens.add({ targets: s, alpha: 0.15, duration: 900 + Math.random() * 1600, yoyo: true, repeat: -1, delay: Math.random() * 1500 });
   }
 
@@ -110,7 +110,7 @@ export function addTitleBackdrop(scene: Phaser.Scene, width: number, height: num
   for (let i = 0; i < 4; i++) {
     const y = height * (0.2 + i * 0.11);
     const w = width * (0.3 + (i % 2) * 0.16);
-    const c = own(scene.add.image(((i * 0.31 + 0.1) % 1) * width, y, GLOW_KEY).setDisplaySize(w, height * 0.09).setTint(0xffd9c2).setAlpha(0.28), -48);
+    const c = own(scene.add.image(((i * 0.31 + 0.1) % 1) * width, y, GLOW_TEX).setDisplaySize(w, height * 0.09).setTint(0xffd9c2).setAlpha(0.28), -48);
     if (!still) scene.tweens.add({ targets: c, x: c.x + width * 0.16 * (i % 2 ? -1 : 1), duration: 26000 + i * 5000, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
   }
 
@@ -128,8 +128,8 @@ export function addTitleBackdrop(scene: Phaser.Scene, width: number, height: num
     rays.fillStyle(0xfff1b8, i % 2 ? 0.05 : 0.03);
     rays.slice(0, 0, height * 0.6, a, a + 0.16).fillPath();
   }
-  const halo = own(scene.add.image(towerX, lightY, GLOW_KEY).setDisplaySize(height * 0.7, height * 0.7).setTint(0xffe9a0).setAlpha(0.75).setBlendMode(ADD), -35);
-  const core = own(scene.add.image(towerX, lightY, GLOW_KEY).setDisplaySize(height * 0.16, height * 0.16).setBlendMode(ADD), -29);
+  const halo = own(scene.add.image(towerX, lightY, GLOW_TEX).setDisplaySize(height * 0.7, height * 0.7).setTint(0xffe9a0).setAlpha(0.75).setBlendMode(ADD), -35);
+  const core = own(scene.add.image(towerX, lightY, GLOW_TEX).setDisplaySize(height * 0.16, height * 0.16).setBlendMode(ADD), -29);
   if (!still) {
     scene.tweens.add({ targets: rays, angle: 360, duration: 60000, repeat: -1 });
     scene.tweens.add({ targets: halo, scale: halo.scale * 1.12, alpha: 0.95, duration: 2200, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
@@ -145,12 +145,12 @@ export function addTitleBackdrop(scene: Phaser.Scene, width: number, height: num
     true,
   );
   // Warm light spilling on the ground from the Tower.
-  own(scene.add.image(towerX, groundY + 4, GLOW_KEY).setDisplaySize(towerH * 0.9, height * 0.09).setTint(0xffd9a0).setAlpha(0.35).setBlendMode(ADD), -19);
+  own(scene.add.image(towerX, groundY + 4, GLOW_TEX).setDisplaySize(towerH * 0.9, height * 0.09).setTint(0xffd9a0).setAlpha(0.35).setBlendMode(ADD), -19);
 
   if (!still) {
     // Specks of light rising around the Tower.
     for (let i = 0; i < 16; i++) {
-      const s = own(scene.add.image(0, 0, GLOW_KEY).setTint(i % 3 ? 0xffe6a0 : 0xcfe9ff).setBlendMode(ADD).setAlpha(0), -28);
+      const s = own(scene.add.image(0, 0, GLOW_TEX).setTint(i % 3 ? 0xffe6a0 : 0xcfe9ff).setBlendMode(ADD).setAlpha(0), -28);
       const rise = () => {
         if (!s.active) return;
         s.setPosition(towerX + (Math.random() - 0.5) * towerH * 0.9, groundY - Math.random() * towerH * 0.8);

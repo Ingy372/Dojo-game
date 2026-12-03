@@ -136,3 +136,51 @@ re-render from its Blender files.
   sharp frames wrong; pick one set of art for `main` rather than shipping both.
 - Checked: 1,825 tests and type checks pass; town and Tower floor compared at 2532 x 1170 in the browser
   (`docs/visual-polish/sharpness/in-game-*.jpg`, today above, sharp below). Not checked on a phone.
+
+## Stage 2: effects built (Dec 3, Jay: "all these fixes are fine"; relayed "keep going" while he was away)
+
+After pictures are in `docs/visual-polish/after/`. Everything is code only (no new art, no download size), and
+reduced motion switches the moving parts off. Local commits only: the pushed branch still ends at the sharp test.
+
+| Plan item | What was built | Where |
+| --- | --- | --- |
+| 1 Motion on for everyone | The Nov 26-27 motion work is now the default. `?motion=old` shows the old movement. | `fx/motionTest.ts` |
+| 2 Fight impact | Glowing star sparks and a flash where a hit lands, a slash of light across the enemy, a burst of light streaks on a Perfect Counter, a beaten Shade's light flying to the hero. At most 90 pieces alive, reused. | `fx/impact.ts`, four small hooks in `GameScene.ts` |
+| 3 Living town | Trees, bamboo and banners sway; bushes and flowers rustle and drop a leaf as the hero passes; pond rings and glints; cloud shadows; sakura petals; birds that hop and fly off when the hero comes close; butterflies; footstep dust. | `fx/townLife.ts`, `TownScene.ts` |
+| 4 Title screen | Dawn sky, hills, the Tower with its light, petals, rising specks, the player's own hero. | `fx/titleBackdrop.ts`, `TitleScene.ts` |
+| 5 Celebration ladder | Every reward card pops in with light behind it. Promotion: most glow, most sparkles, edge twinkles. Other real achievements and the Class Chest: warm glow and sparkles. Game-only cards: a soft glow. Faith scrolls unchanged. | `fx/celebrate.ts`, `ui/Celebrations.ts`, `DojoScene.ts` (card) |
+| 6 Home Dojo warmth | Sunbeams (cool moonlight from 7 pm), pools of light, dust motes, soft shade in corners, a floor twinkle while spotless. | `fx/dojoWarmth.ts`, `DojoScene.ts` |
+| 7 Screen changes | An iris that closes and opens with the fades every screen already does. Opens by itself if nothing follows a fade. | `fx/wipe.ts`, `main.ts` |
+| 8 Light and time of day | Town: soft gold 6-9 am, sunset orange 5-7 pm. Test link `?light=morning`, `sunset` or `day`. | `TownScene.ts` |
+
+Small choices made without Jay (easy to change):
+
+- The title screen is a dawn scene with the Tower on the right and the words on the left; the white belt bar under
+  the title is kept.
+- Birds are small brown sparrows drawn from simple shapes. Four by day, none at night.
+- Sunset and morning strengths were softened after the first try looked too heavy; the softer numbers were not
+  re-checked on screen (the preview pane was hidden).
+- The Class Chest card counts as a real achievement (coming to class), so it gets the warm version.
+
+Not built, and why:
+
+- **Menus sliding or popping in** (second half of item 7): there are many separate menus; only the reward cards pop.
+- **A gentle dark edge in the Tower** (part of item 8): it needs a screen layer under the fight buttons in
+  `GameScene.ts`, which the fight-powers session is editing.
+- **9 Action Zone inside**: the Action Zone practice sessions are rebuilding that screen now; adding effects there
+  would collide with their work.
+- **Group B (10-12, new art)**: needs Jay's art approval.
+
+Corrections to what the stage 1 plan promised:
+
+- "Warning circles always draw on top of every new effect" is not literally true: the warning circles are painted
+  on the floor, under the characters, as they always were. The new hit effects are small, see-through and gone in
+  under half a second, and none of them is drawn at a warning's place for longer than that.
+- "A low-detail mode that switches on by itself" exists only in the town (it sheds clouds, butterflies and half
+  the ripples and petals after about 3 slow seconds). The fight effects are capped instead (90 pieces).
+
+Not checked: frame rate on a real phone (the preview pane runs at about 15 frames a second whatever is drawn, so
+it cannot measure this), and how the effects look at phone size in the hand.
+
+Checks: type checks and the web build pass; 1,825 tests pass (one long balance test timed out once while
+other sessions were running, and passes on its own).
