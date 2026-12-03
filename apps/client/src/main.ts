@@ -17,6 +17,7 @@ import { sfx } from './audio/Sfx';
 import { DEVICE_DPR, DPR, hiDpi, setScreenSize } from './ui/theme';
 import { finishPendingWipe, testFlags } from './game/beta';
 import { setSharpArt } from './art/art';
+import { WipeScene } from './fx/wipe';
 import { seedLoadout } from './game/student';
 
 // B-SAFE: a grown-up's wipe finishes here, before anything reads the save.
@@ -54,15 +55,19 @@ const game = new Phaser.Game({
     mouse: true,
     touch: true,
   },
-  scene: [TitleScene, CreateScene, DojoScene, HomeScene, GameScene, StreetSmartsScene, InsideScene, OutsideScene, TownScene, StreetHouseScene],
+  scene: [TitleScene, CreateScene, DojoScene, HomeScene, GameScene, StreetSmartsScene, InsideScene, OutsideScene, TownScene, StreetHouseScene, WipeScene],
 });
 
 // Nov 17 (desktop): a right click never opens the browser's menu over the game.
 game.events.once(Phaser.Core.Events.READY, () => game.input.mouse?.disableContextMenu());
 
+// VISUAL POLISH (Dec 3): the iris wipe sits on top of every screen (fx/wipe.ts). It never takes taps.
+game.events.once(Phaser.Core.Events.READY, () => game.scene.start('Wipe'));
+
 // Music (M7-P8): each screen that opens picks its track from content/settings/audio.json.
 game.events.once(Phaser.Core.Events.READY, () => {
-  for (const s of game.scene.scenes) s.events.on(Phaser.Scenes.Events.CREATE, () => music.setScene(s.scene.key));
+  // (The iris wipe is not a screen: it must not change the music.)
+  for (const s of game.scene.scenes) if (s.scene.key !== 'Wipe') s.events.on(Phaser.Scenes.Events.CREATE, () => music.setScene(s.scene.key));
 });
 
 // Keep the canvas matched to the screen when the phone turns or the window changes.
