@@ -25,6 +25,7 @@ export * from './training';
 export * from './progression';
 export * from './loadout';
 export * from './sealFamilies';
+export * from './defensePowers';
 export * from './strikes';
 export * from './kataPowers';
 export * from './tools';
