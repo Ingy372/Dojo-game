@@ -1,0 +1,239 @@
+import Phaser from 'phaser';
+
+/**
+ * VISUAL POLISH (Jay, Dec 3, plan item 2): hits that feel like hits. All drawn in code (no download size):
+ *  - sparks: glowing four-point stars and a quick flash where the hit lands (instead of plain dots);
+ *  - slash: a bright crescent across the enemy, on the line from the hero's hand;
+ *  - burst: the Perfect Counter's burst of light streaks;
+ *  - motes: a beaten Shade's light flying to the hero (the story: the Shades hold pieces of the light).
+ *
+ * Everything is small, see-through (drawn as added light) and gone in well under half a second, so the red
+ * warning circles and wind-ups always stay readable. Pieces are made once and reused, and no more than MAX are
+ * ever alive, so a crowded fight on a mid-range phone costs the same as a quiet one. The fight scene does not
+ * call this at all when reduced motion is on.
+ */
+const STAR = 'fx-star';
+const GLOW = 'fx-glow';
+const ARC = 'fx-arc';
+const STREAK = 'fx-streak';
+const MAX = 90;
+const DEPTH = 10;
+
+function makeTextures(scene: Phaser.Scene): void {
+  if (scene.textures.exists(STAR)) return;
+  const canvas = (key: string, w: number, h: number, draw: (ctx: CanvasRenderingContext2D) => void) => {
+    const tex = scene.textures.createCanvas(key, w, h)!;
+    draw(tex.getContext());
+    tex.refresh();
+  };
+  canvas(STAR, 48, 48, (ctx) => {
+    // A four-point star with a soft glow behind it.
+    const g = ctx.createRadialGradient(24, 24, 0, 24, 24, 24);
+    g.addColorStop(0, 'rgba(255,255,255,0.9)');
+    g.addColorStop(0.35, 'rgba(255,255,255,0.25)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 48, 48);
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    const pts = [
+      [24, 1], [28, 20], [47, 24], [28, 28], [24, 47], [20, 28], [1, 24], [20, 20],
+    ];
+    pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.closePath();
+    ctx.fill();
+  });
+  canvas(GLOW, 96, 96, (ctx) => {
+    const g = ctx.createRadialGradient(48, 48, 0, 48, 48, 48);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.3, 'rgba(255,255,255,0.5)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 96, 96);
+  });
+  canvas(ARC, 128, 128, (ctx) => {
+    // A crescent: thick in the middle, fading to points, opening to the left (the blow travels to the right).
+    ctx.translate(64, 64);
+    for (let i = 0; i < 26; i++) {
+      const t = i / 25;
+      const a = -1.15 + t * 2.3;
+      const w = Math.sin(t * Math.PI);
+      ctx.strokeStyle = `rgba(255,255,255,${0.15 + w * 0.85})`;
+      ctx.lineWidth = 2 + w * 13;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(-22, 0, 68, a - 0.06, a + 0.06);
+      ctx.stroke();
+    }
+  });
+  canvas(STREAK, 64, 8, (ctx) => {
+    const g = ctx.createLinearGradient(0, 0, 64, 0);
+    g.addColorStop(0, 'rgba(255,255,255,0)');
+    g.addColorStop(0.7, 'rgba(255,255,255,0.9)');
+    g.addColorStop(1, 'rgba(255,255,255,1)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(32, 4, 32, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+export class ImpactFx {
+  alive = true;
+  private readonly pool: Phaser.GameObjects.Image[] = [];
+  private busy = 0;
+
+  constructor(
+    private readonly scene: Phaser.Scene,
+    private readonly tile: number,
+    /** Registers a new piece with the scene (the fight scene keeps world art off its HUD camera). */
+    private readonly adopt: (img: Phaser.GameObjects.Image) => void,
+  ) {
+    makeTextures(scene);
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.alive = false;
+      this.pool.length = 0;
+    });
+  }
+
+  private take(key: string): Phaser.GameObjects.Image | null {
+    if (!this.alive || this.busy >= MAX) return null;
+    let img = this.pool.pop();
+    if (img && !img.active) img = undefined;
+    if (!img) {
+      img = this.scene.add.image(0, 0, key);
+      this.adopt(img);
+    }
+    this.busy++;
+    return img.setTexture(key).setBlendMode(Phaser.BlendModes.ADD).setDepth(DEPTH).setAngle(0).setScale(1).setAlpha(1).setOrigin(0.5).setVisible(true);
+  }
+
+  private give = (img: Phaser.GameObjects.Image): void => {
+    this.busy--;
+    if (!this.alive || !img.active) return;
+    img.setVisible(false);
+    this.pool.push(img);
+  };
+
+  /** Star sparks flying out from a hit, with a quick flash at the spot. Positions are in tiles. */
+  sparks(x: number, y: number, count: number, colour: number): void {
+    const T = this.tile;
+    const px = x * T;
+    const py = y * T;
+    const flash = this.take(GLOW);
+    if (flash) {
+      const big = count >= 10;
+      flash.setPosition(px, py).setTint(colour).setScale((big ? 1.0 : 0.6) * (T / 96)).setAlpha(0.9);
+      this.scene.tweens.add({ targets: flash, scale: flash.scale * 2.2, alpha: 0, duration: big ? 200 : 140, ease: 'Cubic.Out', onComplete: () => this.give(flash) });
+    }
+    for (let i = 0; i < count; i++) {
+      const s = this.take(STAR);
+      if (!s) return;
+      const a = Math.random() * Math.PI * 2;
+      const dist = T * (0.45 + Math.random() * 0.85);
+      const size = (0.22 + Math.random() * 0.3) * (T / 48);
+      s.setPosition(px, py).setTint(colour).setScale(size).setAngle(Math.random() * 90);
+      this.scene.tweens.add({
+        targets: s,
+        x: px + Math.cos(a) * dist,
+        y: py + Math.sin(a) * dist * 0.8,
+        angle: s.angle + 120,
+        scale: size * 0.2,
+        alpha: 0.2,
+        duration: 240 + Math.random() * 180,
+        ease: 'Cubic.Out',
+        onComplete: () => this.give(s),
+      });
+    }
+  }
+
+  /** A crescent of light across the target, on the line from the attacker. `heavy` = STRIKE and other big moves. */
+  slash(fromX: number, fromY: number, x: number, y: number, heavy: boolean, colour: number): void {
+    const arc = this.take(ARC);
+    if (!arc) return;
+    const T = this.tile;
+    const angle = Math.atan2(y - fromY, x - fromX);
+    const size = (heavy ? 1.25 : 0.8) * (T / 128) * 1.6;
+    arc.setPosition(x * T - Math.cos(angle) * T * 0.2, (y - 0.35) * T - Math.sin(angle) * T * 0.2).setRotation(angle + (Math.random() - 0.5) * 0.5).setTint(colour).setScale(size * 0.6, size).setAlpha(0.95);
+    this.scene.tweens.add({ targets: arc, scaleX: size * 1.15, scaleY: size * 1.05, alpha: 0, duration: heavy ? 190 : 130, ease: 'Cubic.Out', onComplete: () => this.give(arc) });
+  }
+
+  /** The Perfect Counter: streaks of light shooting out from the hero, and a bright flash. */
+  burst(x: number, y: number, colour: number): void {
+    const T = this.tile;
+    const px = x * T;
+    const py = (y - 0.35) * T;
+    const flash = this.take(GLOW);
+    if (flash) {
+      flash.setPosition(px, py).setTint(0xffffff).setScale(1.2 * (T / 96));
+      this.scene.tweens.add({ targets: flash, scale: flash.scale * 3, alpha: 0, duration: 260, ease: 'Cubic.Out', onComplete: () => this.give(flash) });
+    }
+    const n = 12;
+    for (let i = 0; i < n; i++) {
+      const s = this.take(STREAK);
+      if (!s) return;
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.2;
+      const len = (0.7 + Math.random() * 0.5) * (T / 64);
+      s.setOrigin(0, 0.5).setPosition(px + Math.cos(a) * T * 0.3, py + Math.sin(a) * T * 0.3).setRotation(a).setTint(i % 2 ? colour : 0xffffff).setScale(len * 0.4, 1.4);
+      this.scene.tweens.add({ targets: s, x: px + Math.cos(a) * T * 1.5, y: py + Math.sin(a) * T * 1.5, scaleX: len * 1.6, alpha: 0, duration: 260 + Math.random() * 90, ease: 'Cubic.Out', onComplete: () => this.give(s) });
+    }
+  }
+
+  /**
+   * A beaten Shade's light: a few motes pop out, hang for a blink, then fly to the hero. `hero` is asked each frame,
+   * so the motes follow a hero who keeps moving. `arrive` runs once, when the first mote lands.
+   */
+  motes(x: number, y: number, count: number, hero: () => { x: number; y: number } | null, arrive?: () => void): void {
+    const T = this.tile;
+    let landed = false;
+    for (let i = 0; i < count; i++) {
+      const m = this.take(GLOW);
+      if (!m) return;
+      const a = Math.random() * Math.PI * 2;
+      const size = (0.16 + Math.random() * 0.12) * (T / 96) * 2;
+      const sx = x * T;
+      const sy = (y - 0.3) * T;
+      const ox = sx + Math.cos(a) * T * (0.4 + Math.random() * 0.5);
+      const oy = sy + Math.sin(a) * T * (0.3 + Math.random() * 0.4);
+      m.setPosition(sx, sy).setTint(i % 3 ? 0xffe9a0 : 0xffffff).setScale(size).setAlpha(0.95);
+      const fly = { t: 0 };
+      this.scene.tweens.add({
+        targets: m,
+        x: ox,
+        y: oy,
+        duration: 180,
+        ease: 'Cubic.Out',
+        onComplete: () => {
+          this.scene.tweens.add({
+            targets: fly,
+            t: 1,
+            delay: 60 + i * 35,
+            duration: 330,
+            ease: 'Quad.In',
+            onUpdate: () => {
+              const h = hero();
+              if (!h || !m.active) return;
+              m.setPosition(ox + (h.x * T - ox) * fly.t, oy + ((h.y - 0.45) * T - oy) * fly.t);
+            },
+            onComplete: () => {
+              this.give(m);
+              if (!landed) {
+                landed = true;
+                arrive?.();
+              }
+            },
+          });
+        },
+      });
+    }
+  }
+
+  /** A soft pulse on the hero as the light arrives. */
+  pulse(x: number, y: number, colour: number): void {
+    const g = this.take(GLOW);
+    if (!g) return;
+    const T = this.tile;
+    g.setPosition(x * T, (y - 0.45) * T).setTint(colour).setScale(0.5 * (T / 96)).setAlpha(0.7);
+    this.scene.tweens.add({ targets: g, scale: g.scale * 2.6, alpha: 0, duration: 260, ease: 'Sine.Out', onComplete: () => this.give(g) });
+  }
+}

@@ -126,6 +126,7 @@ import { CONTENT } from '../game/content';
 import { homeDojo, setBowDue } from '../game/dojo';
 import { NAMED_PACK, NamedView } from '../game/named';
 import { reducedMotion } from '../game/motion';
+import { ImpactFx } from '../fx/impact';
 import { RATING, overlaps, ratingWordTop } from '../ui/ratingWord';
 import { THROWN_LOOK, getUpAngle, thrownPose } from '../ui/thrownPose';
 import { drawPatternTell } from '../game/patternTells';
@@ -1893,6 +1894,19 @@ export class GameScene extends Phaser.Scene {
             if (heavy && !reducedMotion()) this.dustPuff(e.pos.x, e.pos.y, 6);
           }
           this.sparks(e.pos, heavy ? 12 : 5, heavy ? COLORS.gold : 0xffffff);
+          // VISUAL POLISH (Dec 3): a slash of light across the enemy; a beaten Shade's light flies to the hero.
+          if (!reducedMotion()) {
+            const by = this.world.players[ev.playerId];
+            if (by) this.fx().slash(by.pos.x, by.pos.y, e.pos.x, e.pos.y, heavy, heavy ? COLORS.gold : 0xffffff);
+            if (ev.defeated && by) {
+              const pid = ev.playerId;
+              const where = () => this.world?.players[pid]?.pos ?? null;
+              this.fx().motes(e.pos.x, e.pos.y, e.def.boss ? 14 : 5, where, () => {
+                const h = where();
+                if (h) this.fx().pulse(h.x, h.y, 0xffe9a0);
+              });
+            }
+          }
           if (ev.playerId === this.me && this.shopFx.hit) playFx(this, this.shopFx.hit, e.pos.x * TILE, e.pos.y * TILE, this.fxPlace());
           this.floatText(e.pos, `${ev.damage}`, heavy ? RATING.color : '#ffffff', heavy ? 30 : 22);
           // The character punches (the automatic jab only when standing, so walking stays smooth).
@@ -1936,6 +1950,7 @@ export class GameScene extends Phaser.Scene {
           this.impact(FEEL.perfect);
           this.flashScreen(0xffffff, 0.55, 220);
           this.ring(p.pos, COLORS.gold, 2.2);
+          if (!reducedMotion()) this.fx().burst(p.pos.x, p.pos.y, COLORS.gold); // VISUAL POLISH (Dec 3)
           this.popWord('GREAT!', RATING.color, RATING.great);
           if (ev.playerId === this.me && !this.world.guide) this.lesson('firstPerfectUnaided');
           break;
@@ -3972,7 +3987,16 @@ export class GameScene extends Phaser.Scene {
     return key;
   }
 
+  /** VISUAL POLISH (Dec 3): the hit effects drawn by fx/impact.ts (made on first use, once per room visit). */
+  private impactFx: ImpactFx | null = null;
+  private fx(): ImpactFx {
+    if (!this.impactFx?.alive) this.impactFx = new ImpactFx(this, TILE, (img) => this.addWorld(img));
+    return this.impactFx;
+  }
+
   private sparks(at: Vec2, count: number, color: number): void {
+    // VISUAL POLISH (Dec 3): glowing star sparks. Reduced motion keeps the plain dots below.
+    if (!reducedMotion()) return this.fx().sparks(at.x, at.y, count, color);
     for (let i = 0; i < count; i++) {
       const a = Math.random() * Math.PI * 2;
       const dist = TILE * (0.5 + Math.random() * 0.7);
