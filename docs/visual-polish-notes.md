@@ -78,3 +78,30 @@ Checked in code, not yet proven with a re-render:
   about 160 pixels per tile, which means re-rendering.
 - Proposed first step before any effects: a small sharpness sample (hero, one monster, one piece of town, one
   Tower floor) at full sharpness, shown side by side on Jay's phone, with the real file sizes measured.
+
+### Sharpness sample (Dec 3, Jay: "Yes, sample first")
+
+Pictures in `docs/visual-polish/sharpness/` (built by `compose.py` there; the renders themselves are not in the
+repo). Each scene is drawn twice at a real phone's pixels (2532 x 1170): `-today` shrinks every piece to the size
+the game stores now and stretches it like the phone does; `-sharp` stores every piece at 160 pixels per tile.
+`-split` is left half today, right half sharp; `-closeup` is today above, sharp below. These are stills, not
+the running game.
+
+What was rendered: the whole town (ground and 80 pieces) and the Tower kit at 160 px per tile (twice the old
+renders), and a hero idle. Rendering is quick: the whole town took under 3 minutes on this PC. The hero and the
+White belt monsters were already rendered at 160; only the import shrinks them.
+
+Measured file sizes, same pieces, WebP:
+
+| Art | Today | Sharp, exact pixels | Sharp, near-exact (quality 90) |
+| --- | --- | --- | --- |
+| Tower kit | 207 KB | 546 KB (2.6x) | 373 KB (1.8x) |
+| Hero idle, 2 directions | 131 KB | 190 KB (1.4x) | 157 KB (1.2x) |
+| Brute, all animations | 5.2 MB | 5.0 MB (1.0x) | 4.0 MB (0.8x) |
+| Town, all pieces | 1.4 MB | 14.9 MB (10.5x) | 1.7 MB (1.2x) |
+
+So sharp art costs little download if big scenery uses the near-exact format. Not yet tested: phone memory. Sharp
+pictures use about 11x the memory of today's scenery once loaded (the town ground alone would be about 180 MB if
+loaded whole), so big grounds must be cut into pieces loaded near the hero, or stored a step below full sharpness.
+The older bot-made art (other belts' monsters, Home Dojo, decorations) was only ever rendered at 80; it needs a
+re-render from its Blender files.
