@@ -53,8 +53,20 @@ class Packer:
         self.images: list[Image.Image] = []
         self.frames: list[list[int]] = []  # [page, x, y, w, h, offX, offY, srcW, srcH]
         self.by_hash: dict[str, int] = {}
+        # Sharp packs (Dec 3): store pictures up to `mul` times larger than the pack's normal size.
+        self.mul = 1.0
 
-    def add(self, im: Image.Image, trim: bool = True) -> int:
+    def add_scaled(self, im: Image.Image, scale: float) -> int:
+        """Adds a source picture that the pack normally stores at `scale`. A sharp pack stores it up to `mul`
+        times larger (never larger than the source) and notes the frame's own "res": picture pixels per pack pixel.
+        The game draws such a frame at 1/res, so sizes, anchors and trims stay in the pack's normal pixels."""
+        pic = min(1.0, scale * self.mul)
+        res = pic / scale
+        if res <= 1.001:
+            return self.add(shrink(im, scale))
+        return self.add(shrink(im, pic), res=res)
+
+    def add(self, im: Image.Image, trim: bool = True, res: float = 1.0) -> int:
         """Returns the frame id, or -1 for an empty frame. trim=False keeps the full canvas (9-slice art)."""
         bbox = im.getchannel('A').point(lambda a: 255 if a > 2 else 0).getbbox()
         if not bbox:
@@ -68,7 +80,12 @@ class Packer:
         fid = len(self.frames)
         self.by_hash[key] = fid
         self.images.append(crop)
-        self.frames.append([0, 0, 0, crop.width, crop.height, bbox[0], bbox[1], im.width, im.height])
+        if res != 1.0:
+            # w and h stay in picture pixels (where the frame is on the page); the trim and full size are in pack pixels.
+            self.frames.append([0, 0, 0, crop.width, crop.height, round(bbox[0] / res, 3), round(bbox[1] / res, 3),
+                                round(im.width / res, 3), round(im.height / res, 3), round(res, 4)])
+        else:
+            self.frames.append([0, 0, 0, crop.width, crop.height, bbox[0], bbox[1], im.width, im.height])
         return fid
 
     def pack(self) -> list[Image.Image]:
@@ -162,7 +179,7 @@ def load_character(packer: Packer, json_path: str, scale: float, skip_layers: li
                     continue
                 for c in range(a['frames']):
                     fr = im.crop((c * fw, r * fh, (c + 1) * fw, (r + 1) * fh))
-                    row.append(packer.add(shrink(fr, scale)))
+                    row.append(packer.add_scaled(fr, scale))
                 ids.append(row)
             if all(i < 0 for row in ids for i in row):
                 continue  # this layer is empty in this animation (e.g. the broom outside sweep)
@@ -185,7 +202,18 @@ def load_character(packer: Packer, json_path: str, scale: float, skip_layers: li
 
 
 def load_static(packer: Packer, json_path: str, scale: float, only: list[str] | None, inline: dict | None = None,
-                only_layers: list[str] | None = None, skip: list[str] | None = None) -> dict:
+                only_layers: list[str] | None = None, skip: list[str] | None = None,
+                hires: tuple[str, float] | None = None, mul_for: dict | None = None) -> dict:
+    # Sharp packs: `hires` = (a static.json of the same sprites rendered k times larger, k). Sprites found there are
+    # read from it (stored at scale / k, so they come out the same size); the rest come from the normal file.
+    # `mul_for` = {sprite id prefix: mul} for pieces that must stay smaller than the pack's mul (a huge ground).
+    if hires:
+        hd = json.load(open(hires[0]))['sprites']
+        normal = load_static(packer, json_path, scale, [n for n in json.load(open(json_path))['sprites'] if n not in hd and (not only or n in only)] or ['-'],
+                             None, only_layers, skip, None, mul_for)
+        sharp = load_static(packer, hires[0], scale / hires[1], only, None, only_layers, skip, None, mul_for)
+        return {'kind': 'static', 'sprites': {**normal['sprites'], **sharp['sprites']}}
+    pack_mul = packer.mul
     # A source may list its sprites inline (B-T3-TUNE-2b: the lid icon came as plain PNGs, no static.json);
     # then "json" is the folder the files are in.
     d = {'sprites': inline} if inline else json.load(open(json_path))
@@ -197,6 +225,7 @@ def load_static(packer: Packer, json_path: str, scale: float, only: list[str] | 
         # A source may leave some sprites out ("except"), e.g. the old chest once the v2 chest replaces it.
         if skip and name in skip:
             continue
+        packer.mul = next((m for pre, m in (mul_for or {}).items() if name.startswith(pre)), pack_mul)
         frames = s.get('frames', 1)
         # Some packs (M7-N1 named-monster) give "frameSize" instead of "size", and no "layers" list
         # (then every file is a layer, in order). A layer whose sheet has a different frame size
@@ -212,7 +241,7 @@ def load_static(packer: Packer, json_path: str, scale: float, only: list[str] | 
             lw, lh = (fw, fh) if im.size[0] == fw * frames and im.size[1] == fh else (im.size[0] // frames, im.size[1])
             if (lw, lh) != (fw, fh):
                 layer_sizes[layer] = [round(lw * scale), round(lh * scale)]
-            layers[layer] = [packer.add(shrink(im.crop((c * lw, 0, (c + 1) * lw, lh)), scale)) for c in range(frames)]
+            layers[layer] = [packer.add_scaled(im.crop((c * lw, 0, (c + 1) * lw, lh)), scale) for c in range(frames)]
         sw, sh = round(fw * scale), round(fh * scale)
         info = {k: v for k, v in s.items() if k not in ('files', 'layers', 'size', 'frameSize', 'frameWidth', 'anchorNote', 'groundRect')}
         anchor = s.get('anchorPx', [fw / 2, fh / 2])
@@ -227,6 +256,7 @@ def load_static(packer: Packer, json_path: str, scale: float, only: list[str] | 
             info['layerSizes'] = layer_sizes
         info.pop('anchorPx', None)
         sprites[name] = info
+    packer.mul = pack_mul
     return {'kind': 'static', 'sprites': sprites}
 
 
@@ -264,12 +294,24 @@ def main() -> None:
     STANCE_IDS.update(cfg.get('stanceIds', {}))
     out_dir = rel(cfg['outDir'])
     os.makedirs(out_dir, exist_ok=True)
-    only = sys.argv[1:]
+    # --sharp (Dec 3): builds the sharp copy of every pack that has a "sharp" block, into <outDir>/sharp/.
+    # Same ids, sizes and anchors as the normal pack; only the pictures are larger (each frame carries its "res").
+    sharp_mode = '--sharp' in sys.argv
+    only = [a for a in sys.argv[1:] if a != '--sharp']
+    if sharp_mode:
+        out_dir = os.path.join(out_dir, 'sharp')
+        os.makedirs(out_dir, exist_ok=True)
     for pack_name, pack in cfg['packs'].items():
         if only and pack_name not in only:
             continue
+        sharp = pack.get('sharp') if sharp_mode else None
+        if sharp_mode and not sharp:
+            continue
         scale = pack.get('scale', cfg['scale'])
         packer = Packer()
+        if sharp:
+            packer.mul = sharp['mul']
+            pack = {**pack, **({'webpQuality': sharp['webpQuality']} if sharp.get('webpQuality') else {})}
         entries = {}
         for src in pack['sources']:
             path = rel(src['json'])
@@ -281,7 +323,9 @@ def main() -> None:
             elif src['type'] == 'ui':
                 entries[src['id']] = load_ui(packer, path, src.get('only'), [rel(p) for p in src.get('mergeSprites', [])])
             else:
-                entries[src['id']] = load_static(packer, path, scale, src.get('only'), src.get('sprites'), src.get('onlyLayers'), src.get('except'))
+                hi = (sharp or {}).get('hires', {}).get(src['id'])
+                entries[src['id']] = load_static(packer, path, scale, src.get('only'), src.get('sprites'), src.get('onlyLayers'), src.get('except'),
+                                                 (rel(hi['json']), hi['k']) if hi else None, (sharp or {}).get('mulFor'))
         pages = packer.pack()
         names = []
         for old in os.listdir(out_dir):
@@ -304,8 +348,8 @@ def main() -> None:
             'scale': scale,
             # "res" (hero v3, Nov 27): picture pixels per game pixel; the game draws the pack at 1/res.
             **({'res': pack['res']} if pack.get('res') else {}),
-            'pages': names,
-            'frameFormat': '[page, x, y, w, h, trimX, trimY, fullW, fullH]',
+            'pages': [f'sharp/{n}' for n in names] if sharp_mode else names,
+            'frameFormat': '[page, x, y, w, h, trimX, trimY, fullW, fullH]' + (' + [res]: picture pixels per pack pixel; w and h are picture pixels, the rest pack pixels' if sharp_mode else ''),
             'frames': packer.frames,
             'entries': entries,
         }

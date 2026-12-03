@@ -138,6 +138,27 @@ interface PackFile {
   entries: Record<string, { kind: 'character' | 'static'; sprites?: Record<string, StaticSprite> } & Partial<CharacterArt>>;
 }
 
+/**
+ * SHARP TEST (Jay, Dec 3: "things look pixelated even on the phone"). These packs have a sharp copy in
+ * assets/art/sharp/ (made by `import_art.py --sharp`): the same ids, sizes and anchors, larger pictures. On only
+ * with `?sharp=1` in the address, so the same link without it shows today's art for a side-by-side check.
+ */
+const SHARP_PACKS = new Set<PackName>(['town', 'tower-t1', 'player-a', 'player-a-faces', 'player-a-hair-02']);
+
+let sharpOn = false;
+
+/** Called once at start-up (main.ts), before anything loads. */
+export function setSharpArt(on: boolean): void {
+  sharpOn = on;
+}
+
+export function sharpArtOn(): boolean {
+  return sharpOn;
+}
+
+/** The pack's file name under art/ (its sharp copy when the sharp test is on). */
+const packFile = (pack: PackName) => (sharpArtOn() && SHARP_PACKS.has(pack) ? `sharp/${pack}` : pack);
+
 const jsonKey = (pack: PackName) => `art:${pack}`;
 const pageKey = (pack: PackName, page: number) => `art:${pack}:${page}`;
 const registered = new Set<PackName>();
@@ -153,7 +174,7 @@ export function loadArt(scene: Phaser.Scene, packs: PackName[]): void {
       });
       continue;
     }
-    scene.load.json(jsonKey(pack), `art/${pack}.json`);
+    scene.load.json(jsonKey(pack), `art/${packFile(pack)}.json`);
     scene.load.once(`filecomplete-json-${jsonKey(pack)}`, (_key: string, _type: string, data: PackFile) => {
       data.pages.forEach((file, i) => scene.load.image(pageKey(pack, i), `art/${file}`));
     });
@@ -166,9 +187,20 @@ function register(scene: Phaser.Scene, pack: PackName): PackFile | null {
   if (!data) return null;
   if (registered.has(pack)) return data;
   if (!data.pages.every((_, i) => scene.textures.exists(pageKey(pack, i)))) return null;
-  data.frames.forEach(([page, x, y, w, h, trimX, trimY, fullW, fullH], id) => {
+  data.frames.forEach((f, id) => {
+    const [page, x, y, w, h, trimX, trimY, fullW, fullH, res = 1] = f;
     const frame = scene.textures.get(pageKey(pack, page)).add(String(id), 0, x, y, w, h);
-    frame?.setTrim(fullW, fullH, trimX, trimY, w, h);
+    if (!frame) return;
+    // A sharp frame (res > 1) is cut from the page at its picture size, then drawn at w / res: the trim and full
+    // size are already in pack pixels. setTrim works out where on the page the frame is (from the picture size);
+    // only after that is the drawn size made smaller, so every screen draws it exactly like the normal pack.
+    frame.setTrim(fullW, fullH, trimX, trimY, w / res, h / res);
+    if (res !== 1) {
+      frame.cutWidth = w / res;
+      frame.cutHeight = h / res;
+      f[3] = w / res;
+      f[4] = h / res;
+    }
   });
   registered.add(pack);
   return data;

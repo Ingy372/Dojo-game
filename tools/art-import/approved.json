@@ -7,6 +7,7 @@
   },
   "packs": {
     "player-a": {
+      "sharp": {"note": "Sharp test (Jay, Dec 3): the hero at 96 px per tile (full render size is 120; kept lower for phone memory).", "mul": 1.3334},
       "note": "Body A: the base layers (body, skin, gi, belt, props). Stance idles (A2, PR #121; Rooted = option A) merged in via mergeAnimations. Hero v2 (Claude, Nov 22, waiting on Jay's OK). The intro's catch-and-tuck (facing the camera only, with the shard prop) merged in too (Jay approved Nov 27).",
       "sources": [
         {
@@ -64,6 +65,7 @@
       "res": 1.5
     },
     "player-a-faces": {
+      "sharp": {"note": "Sharp test (Jay, Dec 3): the hero at 96 px per tile (full render size is 120; kept lower for phone memory).", "mul": 1.3334},
       "note": "All 6 faces (small). Hero v2 (Claude, Nov 22, waiting on Jay's OK).",
       "sources": [
         {
@@ -138,6 +140,7 @@
       "res": 1.5
     },
     "player-a-hair-02": {
+      "sharp": {"note": "Sharp test (Jay, Dec 3): the hero at 96 px per tile (full render size is 120; kept lower for phone memory).", "mul": 1.3334},
       "note": "One hair style (only the chosen one is loaded). Hero v2 (Claude, Nov 22, waiting on Jay's OK).",
       "sources": [
         {
@@ -1046,6 +1049,7 @@
       ]
     },
     "tower-t1": {
+      "sharp": {"note": "Sharp test (Jay, Dec 3): the stone kit at 160 px per tile; the chest and other pieces at their full render size.", "mul": 3.3334, "hires": {"tower": {"json": "incoming-art/tower-rooms/sprites-2x/static.json", "k": 2}}},
       "sources": [
         {
           "id": "chest-v2",
@@ -1528,6 +1532,7 @@
       ]
     },
     "town": {
+      "sharp": {"note": "Sharp test (Jay, Dec 3): pieces at 160 px per tile, the big ground a step lower so each quarter fits a page and phone memory stays sane. Near-exact WebP: exact pixels made the ground 10x bigger.", "mul": 3.3334, "mulFor": {"town-ground": 1.85}, "webpQuality": 92, "hires": {"town": {"json": "incoming-art/claude-town/sprites-2x/static.json", "k": 2}}},
       "note": "The redesigned town (Claude Code, Nov 18 2026, Jay: bigger, martial artsy, sakura, grows with each real belt). Ground in 4 pieces plus every standing piece with its stage. Made by incoming-art/claude-town/source/build_town.py and pack_town.py. DRAFT until Jay OKs it on the preview.",
       "sources": [
         {

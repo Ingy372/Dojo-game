@@ -15,11 +15,14 @@ import { ScreenOrientation } from '@capacitor/screen-orientation';
 import { music } from './audio/Music';
 import { sfx } from './audio/Sfx';
 import { DEVICE_DPR, DPR, hiDpi, setScreenSize } from './ui/theme';
-import { finishPendingWipe } from './game/beta';
+import { finishPendingWipe, testFlags } from './game/beta';
+import { setSharpArt } from './art/art';
 import { seedLoadout } from './game/student';
 
 // B-SAFE: a grown-up's wipe finishes here, before anything reads the save.
 finishPendingWipe();
+// SHARP TEST (Jay, Dec 3): ?sharp=1 loads the sharp copies of the art (never in beta builds).
+setSharpArt(testFlags().get('sharp') === '1');
 seedLoadout();
 
 /** The game area's size in screen points (the #game box fills the safe area). */
