@@ -161,6 +161,21 @@ describe('Thunder Throw', () => {
     }
   });
 
+  it('throws any enemy that is not a boss or an elite, not only brutes and swarmers', () => {
+    expect(dummy.throwable).not.toBe(true);
+    const w = arena(defenseSetup(throwDef, 1), [0.3], dummy, { health: 5000 });
+    press(w);
+    expect(w.enemies[0].mode).toBe('thrown');
+  });
+
+  it('an elite is only hit, never thrown', () => {
+    const w = arena(defenseSetup(throwDef, 5), [0.3], brute, { health: 5000 });
+    w.enemies[0].elite = 'swift';
+    const mode = w.enemies[0].mode;
+    expect(hitsOn(press(w), 'e1')).toBe(1);
+    expect(w.enemies[0].mode).toBe(mode);
+  });
+
   it('a boss is only hit, never thrown', () => {
     const w = arena(defenseSetup(throwDef, 5), [0.3], keeper, { health: 5000 });
     const mode = w.enemies[0].mode;

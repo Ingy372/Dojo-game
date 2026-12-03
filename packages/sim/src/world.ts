@@ -2214,7 +2214,7 @@ function useKataMove(world: WorldState, p: PlayerState, room: Room): void {
  * "catch, then strike" timing is drawn by the client.
  * - slip: the hero slips sideways (left of the line to the target), cannot be hit for `safeTicks`, and lands `hits` punches.
  * - grip: one hit, then the target is held (never a boss or an elite; never past the hold cap).
- * - throw: one hit, then a throwable target is thrown down; enemies within `radius` of where it lands take half a hit.
+ * - throw: one hit, then the target is thrown down (never a boss or an elite); enemies within `radius` of where it lands take half a hit.
  */
 function useDefensePower(world: WorldState, p: PlayerState, room: Room): void {
   const d = p.defense!;
@@ -2242,7 +2242,8 @@ function useDefensePower(world: WorldState, p: PlayerState, room: Room): void {
     return;
   }
   // throw
-  if (target.def.throwable === true && canHold(target)) {
+  // Spec: Thunder Throw throws any enemy down except bosses and elites (not only the 'throwable' ones Outside Reap uses).
+  if (canHold(target)) {
     target.mode = 'thrown';
     target.held = false;
     target.modeTicks = d.holdTicks;
