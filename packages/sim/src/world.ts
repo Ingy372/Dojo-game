@@ -9,6 +9,7 @@ import { comboBonus, damage } from './combat';
 import { BOW, COMBAT, DIFFICULTY, MIN_WINDUP_TICKS, MOVEMENT, SIM_VIEW, TICKS_PER_SECOND, realSecondsToTicks, type Difficulty } from './config';
 import { combineMods, noMods, type PlayerMods } from './effects';
 import type { ToolSetup } from './tools';
+import type { DefenseSetup } from './defensePowers';
 import type { ToolTrigger } from './abilities';
 import { TOOL_BELT } from './config';
 import { namedDef, type NamedRules, type NamedSpawn } from './named';
@@ -64,6 +65,12 @@ export interface PlayerState {
   kataMove: KataSignatureSetup | null;
   /** Tool Belt: ticks before the KATA button can be used again (0 = ready). */
   kataCooldown: number;
+  /** Three Powers: the self-defense power on its button, or null (no button). */
+  defense: DefenseSetup | null;
+  /** Three Powers: ticks before the self-defense button can be used again (0 = ready). */
+  defenseCooldown: number;
+  /** Three Powers: ticks the hero cannot be hit (Lightning Slip, Breaker Punch's guard). */
+  safeTicks: number;
   /** Ticks of guard pose left after pressing Counter (0 = not guarding). */
   guardTicks: number;
   /** Ticks before Counter can be pressed again after a guard that countered nothing. */
@@ -209,6 +216,7 @@ export type AttackMove = 'basic' | 'strike' | 'counter' | 'chain' | 'ripple' | '
 export type CombatEvent =
   /** Tool Belt: the KATA button's signature move (its id). */
   | { kind: 'kataMove'; playerId: PlayerId; id: string }
+  | { kind: 'defensePower'; playerId: PlayerId; id: string; level: number; enemyId: EnemyId | null }
   /** Tool Belt: a tool fired (its technique number). */
   | { kind: 'toolFired'; playerId: PlayerId; technique: number }
   | { kind: 'playerAttack'; playerId: PlayerId; enemyId: EnemyId; move: AttackMove; damage: number; defeated: boolean }
@@ -376,7 +384,7 @@ export type MoveInput =
   | { kind: 'moveTo'; x: number; y: number };
 
 /** What a player asks for on one tick: movement, plus a button press if any. */
-export type PlayerAction = 'strike' | 'counter' | 'dash' | 'stance' | 'virtue' | 'kata';
+export type PlayerAction = 'strike' | 'counter' | 'dash' | 'stance' | 'virtue' | 'kata' | 'defense';
 export type PlayerInput = MoveInput & { action?: PlayerAction };
 
 export interface WorldOptions {
@@ -451,6 +459,8 @@ export interface PlayerSetup {
   tools?: ToolSetup[];
   /** Tool Belt: the kata signature move on the KATA button (missing or null = no button). */
   kataMove?: KataSignatureSetup | null;
+  /** Three Powers: the self-defense power on its button (missing or null = no button). */
+  defense?: DefenseSetup | null;
 }
 
 /** Tool Belt: a kata signature move as a fight uses it (a KataSignatureDef without the words). */
@@ -526,6 +536,9 @@ export function createWorld(room: Room, playerIds: PlayerId[], options: WorldOpt
       lastLandedTick: -1,
       kataMove: options.player?.kataMove ? { ...options.player.kataMove } : null,
       kataCooldown: 0,
+      defense: options.player?.defense ? { ...options.player.defense } : null,
+      defenseCooldown: 0,
+      safeTicks: 0,
       guardTicks: 0,
       counterLockout: 0,
       opening: null,
@@ -906,6 +919,8 @@ function stepPlayer(world: WorldState, p: PlayerState, room: Room, input: Player
   if (p.stanceCooldown > 0) p.stanceCooldown--;
   for (const t of p.tools) if (t.cooldown > 0) t.cooldown--;
   if (p.kataCooldown > 0) p.kataCooldown--;
+  if (p.defenseCooldown > 0) p.defenseCooldown--;
+  if (p.safeTicks > 0) p.safeTicks--;
   if (crowded(world, p)) fireTools(world, p, 'crowded');
   if (p.virtueTicks > 0 && --p.virtueTicks === 0) {
     p.virtueShield = 0;
@@ -935,6 +950,8 @@ function stepPlayer(world: WorldState, p: PlayerState, room: Room, input: Player
     useVirtue(world, p);
   } else if (input.action === 'kata' && p.kataMove && p.kataCooldown === 0 && p.dashTicks === 0) {
     useKataMove(world, p, room);
+  } else if (input.action === 'defense' && p.defense && p.defenseCooldown === 0 && p.dashTicks === 0) {
+    useDefensePower(world, p, room);
   }
 
   if (p.dashTicks > 0) {
@@ -1576,6 +1593,8 @@ function resolveAttack(world: WorldState, room: Room, e: EnemyState): void {
     if (!isActive(p)) continue;
     // Caught if the player's center is inside the area, or within half a body of its edge.
     if (!attackCovers(e, p.pos, R * 0.5)) continue;
+    // Three Powers: while a power keeps the hero safe (Lightning Slip), a swing passes by: no damage, no Block, no Counter.
+    if (p.safeTicks > 0) continue;
 
     const guarding = p.guardTicks > 0;
     // Strong Discipline: while it lasts, every Counter is a Great Counter.
@@ -2244,5 +2263,70 @@ function useKataMove(world: WorldState, p: PlayerState, room: Room): void {
       e.modeTicks = Math.max(e.mode === 'stagger' ? e.modeTicks : 0, Math.min(COMBAT.counter.holdCapTicks, k.staggerTicks));
       e.held = false;
     }
+  }
+}
+
+/**
+ * Three Powers: the self-defense button. It always plays and starts its recharge; the target is the
+ * closest enemy within 1.5 tiles (with none, nothing else happens). The hit lands on the press; the
+ * "catch, then strike" timing is drawn by the client.
+ * - slip: the hero slips sideways (left of the line to the target), cannot be hit for `safeTicks`, and lands `hits` punches.
+ * - grip: one hit, then the target is held (never a boss or an elite; never past the hold cap).
+ * - throw: one hit, then a throwable target is thrown down; enemies within `radius` of where it lands take half a hit.
+ */
+function useDefensePower(world: WorldState, p: PlayerState, room: Room): void {
+  const d = p.defense!;
+  p.defenseCooldown = d.cooldownTicks;
+  p.guardTicks = 0;
+  p.path = null;
+  const target = nearestEnemy(world, p, 1.5);
+  world.events.push({ kind: 'defensePower', playerId: p.id, id: d.id, level: d.level, enemyId: target ? target.id : null });
+  if (d.kind === 'slip') {
+    const line = target ? directionTo(p.pos, target.pos) : p.facing;
+    slideHero(room, p, { x: line.y, y: -line.x }, d.slipTiles);
+    p.safeTicks = Math.max(p.safeTicks, d.safeTicks);
+    if (target) for (let i = 0; i < d.hits && target.mode !== 'defeated'; i++) landHit(world, p, target, 'strike', d.strength, 0);
+    return;
+  }
+  if (!target) return;
+  landHit(world, p, target, 'strike', d.strength, 0);
+  if (target.mode === 'defeated') return;
+  if (d.kind === 'grip') {
+    if (!canHold(target)) return;
+    target.mode = 'stagger';
+    target.held = true;
+    target.modeTicks = Math.min(COMBAT.counter.holdCapTicks, d.holdTicks);
+    world.events.push({ kind: 'held', playerId: p.id, enemyId: target.id });
+    return;
+  }
+  // throw
+  if (target.def.throwable === true && canHold(target)) {
+    target.mode = 'thrown';
+    target.held = false;
+    target.modeTicks = d.holdTicks;
+    const away = directionTo(p.pos, target.pos);
+    target.pos = { x: target.pos.x + away.x * COMBAT.counter.throwTumbleTiles, y: target.pos.y + away.y * COMBAT.counter.throwTumbleTiles };
+    pushOutOfWalls(room, target.pos, target.def.radius);
+    world.events.push({ kind: 'thrown', playerId: p.id, enemyId: target.id });
+  }
+  for (const o of world.enemies) {
+    if (o === target || !isEnemyPresent(o)) continue;
+    if (bodyGap(target.pos, target.def.radius, o.pos, o.def.radius) <= d.radius) landHit(world, p, o, 'strike', d.strength / 2, 0);
+  }
+}
+
+/** Three Powers: moves the hero up to `tiles` along `dir`, a little at a time, stopping at the first wall (never through one). */
+function slideHero(room: Room, p: PlayerState, dir: Vec2, tiles: number): void {
+  const len = Math.hypot(dir.x, dir.y) || 1;
+  const ux = dir.x / len;
+  const uy = dir.y / len;
+  const step = 0.1;
+  let moved = 0;
+  while (moved < tiles - 1e-9) {
+    const dd = Math.min(step, tiles - moved);
+    const next = { x: p.pos.x + ux * dd, y: p.pos.y + uy * dd };
+    if (circleHitsWall(room, next, R)) break;
+    p.pos = next;
+    moved += dd;
   }
 }
