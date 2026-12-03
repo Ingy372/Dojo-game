@@ -65,3 +65,16 @@ For scale: all art today is about 382 MB in the project; one player's own hero i
 
 `.claude/launch.json` in this worktree starts the game on port 5183 (`client-polish`). Test links:
 `?room=town`, `?room=town&night=1`, `?room=dojo`, `?motion=new`.
+
+## Sharpness (Jay, Dec 3: "things look pixelated even on the phone")
+
+Checked in code, not yet proven with a re-render:
+
+- The screen itself is drawn at the phone's full sharpness (text and buttons are crisp).
+- The art is not. A floor tile covers about 173 real pixels on a modern phone (390 points tall, 6.75 rows, 3 pixels
+  per point). The art import shrinks scenery to 48 pixels per tile (`tools/art-import/approved.json`, `scale: 0.6`),
+  so the phone stretches it about 3.6x. The hero (1.5x pack) is stretched about 2.4x.
+- Blender renders scenery at 80 pixels per tile, so skipping the shrink is not enough; full sharpness needs
+  about 160 pixels per tile, which means re-rendering.
+- Proposed first step before any effects: a small sharpness sample (hero, one monster, one piece of town, one
+  Tower floor) at full sharpness, shown side by side on Jay's phone, with the real file sizes measured.
