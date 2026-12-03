@@ -758,8 +758,10 @@ export class GameScene extends Phaser.Scene {
     this.bossWatchFrom = this.time.now + 600;
     if (this.run && this.run.depth === 0 && !this.run.bowed && !this.run.tutorial) this.askForBow();
     else this.introduceRoom();
-    // Tool Belt: the first fight with a KATA button, Sensei says what it is (once).
+    // The first fight with a KATA button, Sensei says what it is (once).
     if (p0.kataMove) this.time.delayedCall(1800, () => this.lesson('firstKataButton'));
+    // Three Powers: the same for the self-defense button (one new lesson per session still holds).
+    if (p0.defense) this.time.delayedCall(1800, () => this.lesson('firstDefenseButton'));
 
     this.layout();
     this.scale.on(Phaser.Scale.Events.RESIZE, this.layout, this);

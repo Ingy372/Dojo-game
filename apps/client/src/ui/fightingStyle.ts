@@ -183,7 +183,7 @@ export function buildStyle(training: TrainingState, abilities: AbilityContent, l
   });
   const strikePick = strikeTray.find((p) => p.id === strikeDef?.id) ?? null;
 
-  // Tool Belt: the signature moves of the signed-off katas, for the KATA button.
+  // The kata powers of the signed-off katas, for the KATA button.
   const earnedKata = earnedKataSignatures(training, abilities.kataSignatures);
   const kataTray: StylePick[] = earnedKata.map((id) => abilities.kataSignatures.find((m) => m.id === id)!)
     .map((m) => ({ id: m.id, slot: 'kata' as const, name: m.name, line: m.text, earned: true }));
