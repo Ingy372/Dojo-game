@@ -126,6 +126,18 @@ describe('Sensei Calls', () => {
     expect(total).toBe(SENSEI_CALLS.paidRoundsPerDay * 80);
   });
 
+  it('a round with nothing clean does not use up a paid round', () => {
+    const p = newProfile();
+    for (let n = 0; n < 3; n++) {
+      const r = newCallRound(white, 200 + n)!;
+      for (let i = 0; i < 5; i++) play(r, true);
+      expect(recordCallRound(p, r, DAY).coins).toBe(0);
+    }
+    const r = newCallRound(white, 300)!;
+    for (let i = 0; i < 5; i++) play(r);
+    expect(recordCallRound(p, r, DAY).coins).toBe(80);
+  });
+
   it('an old save reads a best of 0', () => {
     const old = JSON.parse(JSON.stringify(newProfile())) as Record<string, unknown>;
     delete old.senseiCallsBest;

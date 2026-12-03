@@ -85,6 +85,13 @@ describe('drill coins', () => {
     expect(kicks).toBeLessThan(TOWER_RUN_FLOOR);
   });
 
+  it('runs with mistakes never use up the clean runs a day pays for', () => {
+    const p = newProfile();
+    p.coinOnce.push('drill:defense-3');
+    for (let i = 0; i < 5; i++) drillCoins(p, byId('defense-3'), 2, false, DAY);
+    expect(drillCoins(p, byId('defense-3'), 0, false, DAY).coins).toBe(8);
+  });
+
   it('the day counts survive a save and load, and an old day record reads with no drill counts', () => {
     const p = newProfile();
     drillCoins(p, byId('defense-3'), 0, false, DAY);

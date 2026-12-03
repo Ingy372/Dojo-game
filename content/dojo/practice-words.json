@@ -18,7 +18,7 @@
   "oneStep": "1 step",
   "notTried": "Not tried yet",
   "cleanRuns": "Clean runs: {n}",
-  "drillHintNote": "A hint pays 1 coin.",
+  "drillHintNote": "A hint pays fewer coins.",
   "defenseDone": "Technique complete!",
   "kickDone": "Combo complete!",
   "clean": "No misses. Clean!",
@@ -45,5 +45,8 @@
   "callsReady": "Listen for the number. Ready?",
   "defenseShort": "#{n}",
   "kickShort": "Combo {n}",
-  "cleanShort": "{n} clean"
+  "cleanShort": "{n} clean",
+  "gettingReady": "Getting ready...",
+  "stepOf": "Step {i} of {total}",
+  "watchStepOf": "Watch first: step {i} of {total}"
 }

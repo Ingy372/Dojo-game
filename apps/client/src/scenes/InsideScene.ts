@@ -603,7 +603,7 @@ export class InsideScene extends WalkScene {
       const look = loadLook();
       if (addKataMoves(this, this.hero, look)) this.kataArtReady = true;
       else {
-        this.say('Getting ready...');
+        this.say(PRACTICE_WORDS.gettingReady);
         loadArt(this, kataPacks(look));
         this.load.once(Phaser.Loader.Events.COMPLETE, () => {
           this.kataArtReady = addKataMoves(this, this.hero, look);
@@ -673,7 +673,7 @@ export class InsideScene extends WalkScene {
     // The drill animation pack, when the art exists (else the kata motions stand in). Fetched the first time.
     const look = loadLook();
     if (!addDrillMoves(this, this.hero, look)) {
-      this.say('Getting ready...');
+      this.say(PRACTICE_WORDS.gettingReady);
       loadArt(this, drillPacks(look));
       this.load.once(Phaser.Loader.Events.COMPLETE, () => {
         addDrillMoves(this, this.hero, look);
@@ -881,9 +881,9 @@ export class InsideScene extends WalkScene {
           me.facing = { ...KATA_VEC[InsideScene.DRILL_FACE] };
           this.hero.face(me.facing.x, me.facing.y);
           this.kataReady = true;
+          // The partner steps in as the pad shows.
+          this.partner?.begin();
           pad.start();
-          // Once the hero has settled in the middle, the partner steps in.
-          this.time.delayedCall(300, () => this.kataPad === pad && this.partner?.begin());
         },
         this.hero,
       );
@@ -1050,7 +1050,7 @@ export class InsideScene extends WalkScene {
       },
       beat: (beat, move, index) => {
         beatFn(beat, move, index);
-        this.partner?.beat(index);
+        this.partner?.beat(index, beat.dir);
       },
       done: (wrong, ms) => this.finishKata(kata, timeTrial, wrong, ms),
       quit: () => this.stopKata(),

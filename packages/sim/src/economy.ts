@@ -91,7 +91,8 @@ export function kataCoins(profile: Profile, kataId: string, wrong: number, hinte
 /**
  * Coins for a finished drill (Dec 3): kata's pattern with smaller amounts (one-time first clean, then clean, then with
  * mistakes or a hint). The first clean amount is always paid; otherwise each drill pays only its first
- * EARN.drillPaidPerDay runs a day, so repeating one short technique all day never out-earns a Tower run.
+ * EARN.drillPaidPerDay clean runs a day (and as many runs with mistakes), so repeating one short technique all day
+ * never out-earns a Tower run.
  */
 export function drillCoins(profile: Profile, drill: DrillDef, wrong: number, hinted = false, day = ''): KataPay {
   const kick = drill.kind === 'kick';
@@ -105,8 +106,10 @@ export function drillCoins(profile: Profile, drill: DrillDef, wrong: number, hin
     profile.coins += coins;
     return { coins, firstClean: true };
   }
-  const n = d.drills[drill.id] ?? 0;
-  d.drills[drill.id] = n + 1;
+  // Clean runs and runs with mistakes have their own counts, so a few messy tries never use up the clean pay.
+  const k = clean ? drill.id : `${drill.id}~mistakes`;
+  const n = d.drills[k] ?? 0;
+  d.drills[k] = n + 1;
   if (n >= EARN.drillPaidPerDay) return { coins: 0, firstClean: false };
   const coins = clean ? (kick ? EARN.kickClean : EARN.drillClean) : kick ? EARN.kickWithMistakes : EARN.drillWithMistakes;
   profile.coins += coins;
@@ -116,7 +119,8 @@ export function drillCoins(profile: Profile, drill: DrillDef, wrong: number, hin
 /** Coins for a Sensei Calls round: per clean technique, plus a bonus for a perfect round; the first few rounds a day. */
 export function senseiCallsCoins(profile: Profile, cleanCount: number, day = ''): number {
   const d = today(profile, day);
-  if (d.calls >= SENSEI_CALLS.paidRoundsPerDay) return 0;
+  // A round with nothing clean pays nothing and doesn't use up one of the day's paid rounds.
+  if (cleanCount <= 0 || d.calls >= SENSEI_CALLS.paidRoundsPerDay) return 0;
   d.calls++;
   const coins = cleanCount * SENSEI_CALLS.coinsPerClean + (cleanCount >= SENSEI_CALLS.perRound ? SENSEI_CALLS.perfectBonus : 0);
   profile.coins += coins;

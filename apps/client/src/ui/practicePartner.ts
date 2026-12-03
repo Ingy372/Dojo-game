@@ -62,6 +62,8 @@ export class PracticePartner {
   private readonly out = new Map<Facing, Partner>();
   private count = 0;
   private timers: Phaser.Time.TimerEvent[] = [];
+  /** Partner moves still waiting (leaving, stepping in, starting the attack): run at once if the next tap comes first. */
+  private pending: Array<{ timer: Phaser.Time.TimerEvent; fn: () => void }> = [];
   private dead = false;
 
   constructor(
@@ -78,10 +80,14 @@ export class PracticePartner {
     this.appearAt(0);
   }
 
-  /** Beat `i` was played: hits land, partners leave, and the next beat's partner steps in. */
-  beat(i: number): void {
+  /**
+   * Beat `i` was played (facing `dir` in a kata): hits land, partners leave, and the next beat's partner steps in. A
+   * quick tap first finishes whatever the partners were still about to do, so they never fall out of step.
+   */
+  beat(i: number, dir?: Facing): void {
     if (this.dead) return;
-    for (const c of this.cues) if (c.at === i && c.kind === 'hit') this.hit(c.react);
+    this.flush();
+    for (const c of this.cues) if (c.at === i && c.kind === 'hit') this.hit(c.react, dir);
     const leaves = this.cues.filter((c) => c.at === i && c.kind === 'leave').length;
     this.later(this.drill ? 650 : 420, () => {
       for (let n = 0; n < leaves; n++) this.leave();
@@ -99,6 +105,8 @@ export class PracticePartner {
     this.dead = true;
     this.timers.forEach((t) => t.remove());
     this.timers = [];
+    this.pending.forEach((p) => p.timer.remove());
+    this.pending = [];
     for (const p of this.out.values()) p.sprite.destroy();
     this.out.clear();
     for (const sp of this.leftovers) sp.destroy();
@@ -107,7 +115,26 @@ export class PracticePartner {
 
   private later(ms: number, fn: () => void): void {
     if (ms <= 0) return fn();
-    this.timers.push(this.stage.scene.time.delayedCall(ms, () => !this.dead && fn()));
+    const entry = {
+      timer: this.stage.scene.time.delayedCall(ms, () => {
+        this.pending = this.pending.filter((p) => p !== entry);
+        if (!this.dead) fn();
+      }),
+      fn,
+    };
+    this.pending.push(entry);
+  }
+
+  /** Runs every waiting partner move now, in order (moves they start may wait again; those run too). */
+  private flush(): void {
+    for (let guard = 0; this.pending.length && guard < 20; guard++) {
+      const now = this.pending;
+      this.pending = [];
+      for (const p of now) {
+        p.timer.remove();
+        p.fn();
+      }
+    }
   }
 
   private place(dir: Facing): { x: number; y: number; face: { x: number; y: number } } {
@@ -144,8 +171,8 @@ export class PracticePartner {
   }
 
   /** The hero's step lands on the partner nearest in front (a kata hits the attacker the hero faces). */
-  private hit(react: 'flinch' | 'stagger' | 'fall' | undefined): void {
-    const p = [...this.out.values()].pop();
+  private hit(react: 'flinch' | 'stagger' | 'fall' | undefined, dir?: Facing): void {
+    const p = (dir && this.out.get(dir)) || [...this.out.values()].pop();
     if (!p || reducedMotion()) return;
     const s = this.stage.scene;
     const c = p.sprite.container;

@@ -8,7 +8,6 @@ import Phaser from 'phaser';
 import { askDrillHint, drillDone, drillHint, newDrillRun, tapDrillMove, type DrillBeat, type DrillDef, type DrillMoveDef, type DrillRun } from '@dojo/sim';
 import { sfx } from '../audio/Sfx';
 import { speak } from '../audio/voice';
-import VOICE from '../../../../content/dojo/kata-voice.json';
 import WORDS from '../../../../content/dojo/practice-words.json';
 import { reducedMotion } from '../game/motion';
 import { hex, type BeltColors } from './belt';
@@ -363,8 +362,8 @@ export class DrillPad extends PracticePad {
   protected refresh(): void {
     const r = this.run;
     const n = r.beats.length;
-    this.stepText.setText(this.watch ? `${VOICE.watchTitle}: step ${this.demoIndex + 1} of ${n}` : `Step ${Math.min(r.index + 1, n)} of ${n}`);
-    this.missText.setText(`Misses: ${r.wrong}`);
+    this.stepText.setText(this.watch ? fill(WORDS.watchStepOf, { i: this.demoIndex + 1, total: n }) : fill(WORDS.stepOf, { i: Math.min(r.index + 1, n), total: n }));
+    this.missText.setText(fill(WORDS.misses, { n: r.wrong }));
     const hint = drillHint(r);
     this.applyGlow(this.demoKey ?? (hint ? hint.move : null));
   }
