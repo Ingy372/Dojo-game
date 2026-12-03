@@ -6,6 +6,8 @@ declare const __BUILD_TIME__: string;
 import { loadArt } from '../art/art';
 import { hasLook, loadLook, playerPacks } from '../game/look';
 import { addTitleBackdrop, type TitleBackdrop } from '../fx/titleBackdrop';
+import { addTitleAlive, loadTitleAlive, releaseTitleAlive } from '../fx/titleAlive';
+import { artAlive } from '../fx/artAlive';
 import { makeStandingCharacter } from '../art/player';
 import { sfx } from '../audio/Sfx';
 import { reducedMotion } from '../game/motion';
@@ -24,6 +26,8 @@ export class TitleScene extends Phaser.Scene {
   /** Visual polish (Dec 3): the living picture behind the words, and the player's own hero looking on. */
   private backdrop: TitleBackdrop | null = null;
   private hero: Phaser.GameObjects.Container | null = null;
+  /** The rendered title settles in only the first time it is laid out, not after a resize. */
+  private settled = false;
 
   constructor() {
     super('Title');
@@ -39,10 +43,13 @@ export class TitleScene extends Phaser.Scene {
       .setResolution(crisp());
     this.load.once(Phaser.Loader.Events.COMPLETE, () => note.destroy());
     loadArt(this, playerPacks());
+    // Art alive (Dec 3): the rendered, moving title scene, test link ?art=alive only until Jay approves it.
+    if (artAlive()) loadTitleAlive(this);
   }
 
   create(): void {
     hiDpi(this.cameras.main);
+    this.settled = false;
     const crisp = window.devicePixelRatio || 1;
 
     this.title = this.add
@@ -130,6 +137,7 @@ export class TitleScene extends Phaser.Scene {
       this.backdrop?.destroy();
       this.backdrop = null;
       this.hero = null;
+      if (artAlive()) releaseTitleAlive(this);
     });
   }
 
@@ -154,7 +162,8 @@ export class TitleScene extends Phaser.Scene {
     // The picture is rebuilt to fit the screen; the words sit in its clear sky, left of the Tower.
     this.backdrop?.destroy();
     this.hero?.destroy();
-    this.backdrop = addTitleBackdrop(this, width, height, reducedMotion());
+    this.backdrop = artAlive() ? addTitleAlive(this, width, height, reducedMotion(), !this.settled) : addTitleBackdrop(this, width, height, reducedMotion());
+    this.settled = true;
     this.hero = null;
     if (hasLook()) {
       const t = currentTraining();

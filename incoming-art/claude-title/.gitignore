@@ -1,0 +1,2 @@
+# Full-size layer renders are rebuilt in under a minute by source/build_title.py; only the packed WebPs ship.
+renders/*.png

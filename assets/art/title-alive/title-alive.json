@@ -1,0 +1,116 @@
+{
+ "size": [
+  2880,
+  1331
+ ],
+ "light": [
+  0.6959,
+  0.1036
+ ],
+ "door": [
+  0.7156,
+  0.743
+ ],
+ "top": [
+  0.6955,
+  0.065
+ ],
+ "treeL": [
+  0.0356,
+  0.8806
+ ],
+ "treeR": [
+  1.0274,
+  0.8588
+ ],
+ "hero": [
+  0.6228,
+  0.9544
+ ],
+ "layers": {
+  "far": {
+   "file": "title-alive/far.webp",
+   "x": 5,
+   "y": 211,
+   "w": 2875,
+   "h": 500
+  },
+  "cloud0": {
+   "file": "title-alive/cloud0.webp",
+   "x": 778,
+   "y": 335,
+   "w": 324,
+   "h": 91
+  },
+  "cloud1": {
+   "file": "title-alive/cloud1.webp",
+   "x": 1458,
+   "y": 228,
+   "w": 380,
+   "h": 108
+  },
+  "cloud2": {
+   "file": "title-alive/cloud2.webp",
+   "x": 2080,
+   "y": 393,
+   "w": 287,
+   "h": 80
+  },
+  "mid": {
+   "file": "title-alive/mid.webp",
+   "x": 0,
+   "y": 630,
+   "w": 2880,
+   "h": 701
+  },
+  "mid-glow": {
+   "file": "title-alive/mid-glow.webp",
+   "x": 489,
+   "y": 898,
+   "w": 2221,
+   "h": 52
+  },
+  "tower": {
+   "file": "title-alive/tower.webp",
+   "x": 1808,
+   "y": 82,
+   "w": 434,
+   "h": 921
+  },
+  "tower-glow": {
+   "file": "title-alive/tower-glow.webp",
+   "x": 1935,
+   "y": 109,
+   "w": 282,
+   "h": 838
+  },
+  "near": {
+   "file": "title-alive/near.webp",
+   "x": 0,
+   "y": 997,
+   "w": 2880,
+   "h": 334
+  },
+  "near-glow": {
+   "file": "title-alive/near-glow.webp",
+   "x": 1268,
+   "y": 1041,
+   "w": 942,
+   "h": 49
+  },
+  "treeL": {
+   "file": "title-alive/treeL.webp",
+   "x": 0,
+   "y": 566,
+   "w": 486,
+   "h": 621
+  },
+  "treeR": {
+   "file": "title-alive/treeR.webp",
+   "x": 2547,
+   "y": 460,
+   "w": 333,
+   "h": 470
+  }
+ }
+}
