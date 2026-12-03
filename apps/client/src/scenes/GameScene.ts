@@ -142,6 +142,7 @@ import { LESSONS, noteLessonSeen, takeLesson } from '../game/lessons';
 import { bankRun, saveRunInProgress } from '../game/runSave';
 import { FONT, GRADE_COLOR, RARITY_COLOR, rarityName, clock, crisp, css, view, DPR, hiDpi } from '../ui/theme';
 import { ActionButtons } from '../input/ActionButtons';
+import { buttonSetup } from '../game/powerButtons';
 import { TouchControls } from '../input/TouchControls';
 import { twistBanner, twistIcon } from '../ui/twist';
 import type { HomeSceneData } from './HomeScene';
@@ -732,7 +733,7 @@ export class GameScene extends Phaser.Scene {
     for (const e of this.world.enemies) this.makeEnemy(e);
 
     const p0 = this.world.players[this.me];
-    this.buttons = new ActionButtons(this, () => sfx.unlock(), { virtue: !!p0.virtue, kata: !!p0.kataMove }, () => this.virtueReadyLine());
+    this.buttons = new ActionButtons(this, () => sfx.unlock(), buttonSetup(p0, loadSave()), () => this.virtueReadyLine());
     this.controls = new TouchControls(
       this,
       cam,
@@ -1741,7 +1742,7 @@ export class GameScene extends Phaser.Scene {
     if (!this.run) {
       // Q-PREMIUM-2 L10: the practice room says what it is and what to try (top centre, clear of the bars and ◀ Home).
       this.practiceLabel = this.add
-        .text(0, 12, 'Practice room\nTry STRIKE, COUNTER and DASH.', { ...small, fontSize: '14px', align: 'center', fontStyle: 'bold', color: '#ffd166' })
+        .text(0, 12, 'Practice room\nTry your kick, COUNTER and DASH.', { ...small, fontSize: '14px', align: 'center', fontStyle: 'bold', color: '#ffd166' })
         .setOrigin(0.5, 0)
         .setResolution(crisp());
       this.cameras.main.ignore(this.practiceLabel);

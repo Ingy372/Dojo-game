@@ -74,10 +74,10 @@
       "order": 6,
       "trigger": "Strike button fills and pulses",
       "screens": [
-        "Your STRIKE button is glowing.",
+        "Your kick button is glowing.",
         "Tap it for a big, strong hit."
       ],
-      "practice": "STRIKE the practice bag.",
+      "practice": "Kick the practice bag.",
       "success": "What a hit!",
       "retry": "Nice work. Let's keep practicing.",
       "earliestSession": 1,

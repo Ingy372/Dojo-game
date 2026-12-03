@@ -1,10 +1,11 @@
 import { reducedMotion } from '../game/motion';
 import Phaser from 'phaser';
-import { COMBAT, strikeCost, type PlayerAction, type PlayerState } from '@dojo/sim';
+import { COMBAT, strikeCost, type PlayerAction, type PlayerState, type PowerLook } from '@dojo/sim';
 import { crisp, view, DPR } from '../ui/theme';
 import { hasTouch } from './TouchControls';
 import { ACTION_COLORS as AC, ACTION_LABEL, GREEN } from '../ui/tokens';
 import { virtueFill, virtueLook } from './virtueState';
+import { powerLabel } from './powerLabel';
 
 /** Q-PREM-COLOR: button faces are solid so white labels keep their contrast over any floor (were 0.9, letting the floor tint through). */
 const FACE_ALPHA = 1;
@@ -14,7 +15,19 @@ const STRIKE_RADIUS = 38;
 const DASH_RADIUS = 32;
 const VIRTUE_RADIUS = 30;
 const KATA_RADIUS = 32;
+const DEFENSE_RADIUS = 32;
 const MARGIN = 26;
+
+/** Three Powers: what the power buttons show. Names are the equipped powers' (never "Kata" or "Strike"). */
+export interface ButtonSetup {
+  virtue: boolean;
+  /** The kata power on the KATA button, or missing for no button. */
+  kata?: { name: string; look: PowerLook };
+  /** The self-defense power, or missing for no button. Level 1 to 5 shows as pips. */
+  defense?: { name: string; level: number; look: PowerLook };
+  /** The equipped kick power's name (Spin Kick when none). */
+  strikeName?: string;
+}
 
 interface Button {
   action: PlayerAction;
@@ -48,9 +61,12 @@ export class ActionButtons {
   private readonly virtue: Button | null = null;
   /** Ring around Virtue showing Focus filling toward full. */
   private readonly virtueRing: Phaser.GameObjects.Graphics | null = null;
-  /** Tool Belt: the KATA button (once a kata is signed off), and its recharge ring. */
+  /** The KATA button (once a kata is signed off), and its recharge ring. */
   private readonly kata: Button | null = null;
   private readonly kataRing: Phaser.GameObjects.Graphics | null = null;
+  /** Three Powers: the self-defense button (once a self-defense move is signed off), and its recharge ring. */
+  private readonly defense: Button | null = null;
+  private readonly defenseRing: Phaser.GameObjects.Graphics | null = null;
   /** Virtue is ready (Focus full and not already active), so it grows in once when it turns ready. */
   private virtueReady = false;
 
@@ -58,14 +74,14 @@ export class ActionButtons {
     private readonly scene: Phaser.Scene,
     /** Called on every button touch (used to switch on sound). */
     private readonly onTouch: () => void,
-    has: { virtue: boolean; kata?: boolean } = { virtue: false },
+    has: ButtonSetup = { virtue: false },
     /** Called each time Virtue turns ready (Focus just became full). */
     private readonly onVirtueReady: () => void = () => {},
   ) {
     this.counter = this.makeButton('counter', 'COUNTER', COUNTER_RADIUS, AC.counter.ready);
     this.counterRing = scene.add.graphics();
     this.counter.container.add(this.counterRing);
-    this.strike = this.makeButton('strike', 'STRIKE', STRIKE_RADIUS, AC.strike.ready);
+    this.strike = this.makeButton('strike', powerLabel(has.strikeName ?? 'Spin Kick'), STRIKE_RADIUS, AC.strike.ready);
     this.strikeRing = scene.add.graphics();
     this.strike.container.add(this.strikeRing);
     this.dash = this.makeButton('dash', 'DASH', DASH_RADIUS, GREEN);
@@ -79,13 +95,21 @@ export class ActionButtons {
       this.virtue.container.add(this.virtueRing);
     }
     if (has.kata) {
-      this.kata = this.makeButton('kata', 'KATA', KATA_RADIUS, AC.kata.ready);
+      this.kata = this.makeButton('kata', powerLabel(has.kata.name), KATA_RADIUS, AC.kata.ready);
       this.kataRing = scene.add.graphics();
       this.kata.container.add(this.kataRing);
+      if (has.kata.look === 'mastered') this.kata.container.add(this.star(KATA_RADIUS));
+    }
+    if (has.defense) {
+      this.defense = this.makeButton('defense', powerLabel(has.defense.name), DEFENSE_RADIUS, AC.defense.ready);
+      this.defenseRing = scene.add.graphics();
+      this.defense.container.add(this.defenseRing);
+      this.defense.container.add(this.pips(DEFENSE_RADIUS, has.defense.level));
+      if (has.defense.look === 'mastered') this.defense.container.add(this.star(DEFENSE_RADIUS));
     }
     this.layout();
     scene.input.on(Phaser.Input.Events.POINTER_DOWN, this.onDown, this);
-    // Nov 17 (desktop): keys for the buttons. Space or K = Counter, J = Strike, L or Shift = Dash, E = Virtue, I = Kata.
+    // Nov 17 (desktop): keys for the buttons. Space or K = Counter, J = Strike, L or Shift = Dash, E = Virtue, I = Kata, U = Self-defense.
     const kb = scene.input.keyboard;
     if (kb) {
       const bind = (codes: string[], b: () => Button | null) =>
@@ -95,11 +119,12 @@ export class ActionButtons {
       bind(['L', 'SHIFT'], () => this.dash);
       bind(['E'], () => this.virtue);
       bind(['I'], () => this.kata);
+      bind(['U'], () => this.defense);
       scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => kb.removeAllKeys(false));
     }
     if (!hasTouch()) {
       // On a computer, each button shows its key underneath.
-      const hint: [Button | null, string][] = [[this.counter, 'Space'], [this.strike, 'J'], [this.dash, 'L'], [this.virtue, 'E'], [this.kata, 'I']];
+      const hint: [Button | null, string][] = [[this.counter, 'Space'], [this.strike, 'J'], [this.dash, 'L'], [this.virtue, 'E'], [this.kata, 'I'], [this.defense, 'U']];
       for (const [b, k] of hint) {
         if (!b) continue;
         const t = scene.add
@@ -137,8 +162,11 @@ export class ActionButtons {
     this.strike.container.setPosition(cx - COUNTER_RADIUS - STRIKE_RADIUS - 22, cy - 34);
     this.dash.container.setPosition(cx + 6, cy - COUNTER_RADIUS - DASH_RADIUS - 24);
     this.virtue?.container.setPosition(cx - COUNTER_RADIUS - STRIKE_RADIUS - 30, cy - 34 - STRIKE_RADIUS - VIRTUE_RADIUS - 18);
-    // Tool Belt: KATA sits left of STRIKE, a little lower, in reach of the thumb.
-    this.kata?.container.setPosition(cx - COUNTER_RADIUS - STRIKE_RADIUS * 2 - KATA_RADIUS - 40, cy + 2);
+    // KATA sits left of STRIKE, a little lower, in reach of the thumb.
+    const kataX = cx - COUNTER_RADIUS - STRIKE_RADIUS * 2 - KATA_RADIUS - 40;
+    this.kata?.container.setPosition(kataX, cy + 2);
+    // Three Powers: the self-defense button sits above KATA, up and left of STRIKE (clear of every button by 8+ px).
+    this.defense?.container.setPosition(kataX + 8, cy + 2 - KATA_RADIUS - DEFENSE_RADIUS - 26);
   }
 
   /** The button pressed since the last tick, if any (sent once). */
@@ -282,6 +310,52 @@ export class ActionButtons {
         this.kataRing.strokePath();
       }
     }
+
+    if (this.defense && this.defenseRing && p.defense) {
+      const ready = alive && p.defenseCooldown === 0;
+      this.defense.face.setFillStyle(ready ? AC.defense.ready : AC.defense.dim, FACE_ALPHA);
+      this.defense.face.setStrokeStyle(4, 0xffffff, ready ? 0.8 : 0.35);
+      labelColor(this.defense, ready ? ACTION_LABEL.light : ACTION_LABEL.dim);
+      this.defenseRing.clear();
+      if (p.defenseCooldown > 0) {
+        const done = 1 - p.defenseCooldown / p.defense.cooldownTicks;
+        this.defenseRing.lineStyle(4, 0x8fe3e3, 0.85);
+        this.defenseRing.beginPath();
+        this.defenseRing.arc(0, 0, DEFENSE_RADIUS + 4, -Math.PI / 2, -Math.PI / 2 + done * Math.PI * 2);
+        this.defenseRing.strokePath();
+      }
+    }
+  }
+
+  /** Three Powers: five small pips over a button for its power's level (1 to 5); the first `level` are lit. */
+  private pips(radius: number, level: number): Phaser.GameObjects.Graphics {
+    const g = this.scene.add.graphics();
+    const r = 3;
+    const gap = 9;
+    for (let i = 0; i < 5; i++) {
+      const x = (i - 2) * gap;
+      const y = -radius - 10;
+      const lit = i < level;
+      g.fillStyle(0x14121c, 0.75).fillCircle(x, y, r + 1.5);
+      g.fillStyle(lit ? 0xffd166 : 0x5a5466, 1).fillCircle(x, y, r);
+    }
+    return g;
+  }
+
+  /** Three Powers: a small gold star on a power button whose look is Mastered (practice in Action Zone). */
+  private star(radius: number): Phaser.GameObjects.Graphics {
+    const g = this.scene.add.graphics();
+    const cx = radius * 0.72;
+    const cy = -radius * 0.72;
+    const pts: Phaser.Math.Vector2[] = [];
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + (i * Math.PI) / 5;
+      const rr = i % 2 === 0 ? 8 : 3.5;
+      pts.push(new Phaser.Math.Vector2(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr));
+    }
+    g.fillStyle(0xffd166, 1).fillPoints(pts, true);
+    g.lineStyle(1.5, 0x14121c, 0.9).strokePoints(pts, true, true);
+    return g;
   }
 
   /**
@@ -332,9 +406,12 @@ export class ActionButtons {
     const gloss = this.scene.add.ellipse(0, -radius * 0.42, radius * 1.45, radius * 0.85, 0xffffff, 0.22);
     const spark = this.scene.add.ellipse(-radius * 0.38, -radius * 0.52, radius * 0.32, radius * 0.18, 0xffffff, 0.5).setAngle(-25);
     const label = this.scene.add
-      .text(0, 0, text, { fontFamily: 'system-ui, sans-serif', fontStyle: 'bold', fontSize: `${Math.max(12, Math.round(radius * 0.36))}px`, color: '#ffffff', stroke: '#14121c', strokeThickness: 2 })
+      .text(0, 0, text, { fontFamily: 'system-ui, sans-serif', fontStyle: 'bold', fontSize: `${Math.max(12, Math.round(radius * 0.36))}px`, color: '#ffffff', stroke: '#14121c', strokeThickness: 2, align: 'center' })
       .setOrigin(0.5)
       .setResolution(crisp());
+    // Three Powers: a power's name (two lines) shrinks until it fits inside the face, never under 9 px.
+    let size = Math.max(12, Math.round(radius * 0.36));
+    while (size > 9 && (label.width > radius * 1.7 || label.height > radius * 1.5)) label.setFontSize(--size);
     const container = this.scene.add.container(0, 0, [shadow, rim, face, gloss, spark, label]);
     return { action, radius, container, face, label };
   }
@@ -350,7 +427,7 @@ export class ActionButtons {
   }
 
   private all(): Button[] {
-    return [this.counter, this.strike, this.dash, this.virtue, this.kata].filter((b): b is Button => b !== null);
+    return [this.counter, this.strike, this.dash, this.virtue, this.kata, this.defense].filter((b): b is Button => b !== null);
   }
 
   private hit(b: Button, x: number, y: number): boolean {
