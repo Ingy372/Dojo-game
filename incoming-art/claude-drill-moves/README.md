@@ -96,4 +96,33 @@ which packs them the same way into a scratch folder).
 
 ## Calls Claude made, and questions for Jay
 
-QUESTIONS
+Jay's notes were silent or open on these, so Claude made the standard martial-arts version. Each is quick to change.
+
+**Kicks**
+1. **Kick drills use the right (rear) leg every time and land back in the guard**, so the game can repeat them. Should
+   combos alternate legs instead?
+2. **Spin kick** is drawn as a straight-leg spinning outside crescent. Did you mean a spinning hook or back kick?
+3. **Butterfly kick** is drawn as a tornado kick (jump-spin, round kick in the air). Is that what Action Zone calls the
+   butterfly kick, or do you want the flat-body butterfly twist?
+4. **Spins turn to the right, a full turn**, and end facing the partner again.
+
+**Self-defense**
+5. **#1's block** is drawn as an outside block (inside to outside), with the rear fist kept at the chin.
+6. **Parry** uses the rear (right) open hand.
+7. **Side step** goes to the left (off the attacking line), about a third of a tile.
+8. **Back fist** in #3 and #5 is the right hand.
+9. "Step across the center line" is not a separate move; the side step covers it. Does it need its own picture?
+10. **Elbow strikes** are drawn at chest height with a strong hip turn, because on the big-headed game body a
+    face-height elbow hides behind the head.
+11. **Arm wrap** wraps the partner's arm from the outside, over and under.
+12. **Knifehand block** is an open-hand outside block with the other hand at the chest.
+13. **Osotogari** ends with the partner falling back into a soft breakfall (no slam); the hero stays standing.
+14. **Rib punch** after the throw is from one knee beside the partner. **Stomp** goes to the ribs, as you wrote, and stops
+    just above them (no contact shown).
+15. **Jump to a fighting stance** is a small hop back into the guard.
+
+**Partner**
+16. The partner is the same model in a blue gi with a yellow belt in the previews (the game can choose any look).
+    It stands 0.9 tiles away (closer and the big heads touch).
+17. The weapon is a **blue padded foam stick** with a black grip.
+18. Partner attacks are slow, have a clear wind-up, and stop short of the hero. Is the speed right for 6 to 9 year olds?
