@@ -72,6 +72,12 @@ describe('drill data', () => {
     expect(kicks.map((d) => d.belt)).toEqual(['white', 'yellow', 'orange']);
   });
 
+  it('every kick combo starts with a right front kick, then a left one (Jay, Dec 3)', () => {
+    for (const k of kicks) {
+      expect(k.beats.slice(0, 2), k.id).toEqual([{ move: 'front-kick' }, { move: 'front-kick', mirror: true }]);
+    }
+  });
+
   it('#2 is #1 to the other side', () => {
     expect(byId('defense-2').beats.map((b) => b.move)).toEqual(byId('defense-1').beats.map((b) => b.move));
     expect(byId('defense-2').beats.every((b) => b.mirror)).toBe(true);

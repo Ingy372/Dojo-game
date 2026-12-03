@@ -42,10 +42,10 @@ buttons from similar techniques, so a short technique still tests memory.
 
 | Drill | Belt | Steps the student taps, in order | Decoy buttons |
 | --- | --- | --- | --- |
-| Kick Combo 1 | White | Front Kick, Front Kick, Inside Kick, Outside Kick, Spin Kick | Round Kick, Side Kick |
+| Kick Combo 1 | White | Front Kick (right leg), Front Kick (left leg), Inside Kick, Outside Kick, Spin Kick | Round Kick, Side Kick |
 | Kick Combo 2 | Yellow | Combo 1, then Jumping Spin Kick x3 | Round Kick, Side Kick |
 | Kick Combo 3 | Orange | Combo 2, then Round Kick, Butterfly Kick | Side Kick |
-| #1 | White | Parry, **Outside Block (flagged)**, Step to the Side, Double Punch | Back Fist, Inside Block |
+| #1 | White | Parry, Outside Block, Step to the Side, Double Punch | Back Fist, Inside Block |
 | #2 | White | The same as #1, to the other side | Back Fist, Inside Block |
 | #3 | White | Inside Block, Spin, Back Fist | Spin Elbow, Outside Block |
 | #4 | White | Outside Block, Double Punch Low, Punch High | Double Punch, Inside Block |
@@ -62,9 +62,9 @@ buttons from similar techniques, so a short technique still tests memory.
 | #15 | Orange | Step to the Side, Parry, Outside Block, Double Punch | Inside Block, Back Fist |
 
 Questions in the lists:
-- **#1 and #2 (flagged):** your notes say "parry, block, step to the side, double punch" without naming the block.
-  I drafted it as an **Outside Block**. Which block is it?
-- **Kick Combo 1:** are the two front kicks on the same leg, or one each leg? Both are drawn the same for now.
+- **#1 and #2:** the block is an Outside Block (Jay, Dec 3).
+- **Kick Combos:** the first front kick is the right leg, the second the left (Jay, Dec 3). It's the same Front Kick
+  button tapped twice; the hero kicks with the other leg the second time.
 - **#8 and #9** are one tap each (block and strike at the same moment). The two decoys keep them from being too easy.
 
 ### How partners react (Make it real)
@@ -90,8 +90,9 @@ bow. #13 and #14 use a padded training stick. All in `content/drills/self-defens
 
 ## Calls I made (you can change any of them)
 
-1. **Coins** (the design's numbers): self-defense 60 for the first clean run, then 8 a clean run, 1 with mistakes or a
-   hint; kick combos 120 / 15 / 2; Sensei Calls 8 per clean technique plus 40 for a perfect round. Kata stays 250 / 30 / 3.
+1. **Coins** (Jay left these to me, Dec 3): set so a minute of drills pays about the same as a minute of kata. Self-defense
+   60 for the first clean run, then 8 a clean run, 1 with mistakes or a hint; kick combos 120 / 10 / 1 (were 15 / 2);
+   Sensei Calls 5 per clean technique plus 15 for a perfect round (were 8 and 40). Kata stays 250 / 30 / 3.
 2. **A daily limit so short drills never beat a Tower run:** each technique or combo pays its first 3 clean runs a day
    (and up to 3 runs with mistakes, counted separately, so messy tries never use up the clean pay). The one-time
    first-clean amount is always paid. Sensei Calls pays its first 3 rounds a day that had at least one clean
@@ -119,9 +120,30 @@ Small things left for later: Sensei Calls' glow rule is written twice in the cod
 "keep the attacker" option, the code that picks which attacker leaves needs a look; a drill is hidden or shown by the
 `standIn` flag alone, so don't switch a flag off before its animation pack is listed (see below).
 
-For you to judge: an orange belt could collect roughly 700 coins a day by doing every drill 3 times plus 3 Sensei
-Calls rounds (kata already pays 30 a clean run with no limit). Is that OK? Should partners also appear during Watch?
-And do the comic fly-off and the throw look friendly on your phone?
+Still for you to judge: should partners also appear during Watch? Do the comic fly-off and the throw look friendly on
+your phone?
+
+## How long until 2 outfits and a pet?
+
+A white or yellow belt saving for two 1,500-coin outfits and a 2,000-coin pet (5,000 coins), playing every day and
+going to class twice a week:
+
+| Plays a day | About how long |
+| --- | --- |
+| 15 minutes | about 2 weeks |
+| 30 minutes | about 8 days |
+| 1 hour | about 4 days |
+
+New students get there a few days sooner, because each kata, technique and combo pays a big amount the first time it's
+done clean.
+
+How I worked it out: a Tower run takes about 6 minutes and pays about 100 coins with gear sold; practice (kata and
+drills) pays about 27 coins a minute when it's done clean; two classes a week pay 300. The 1-hour player hits the daily
+drill limits and the Tower's half pay after 6 runs, so doubling the time doesn't quite halve the wait.
+
+Drills pay about the same per minute as kata, so they don't change these times: they give kids more to practise, not
+more coins. If outfits come too fast (the economy notes aimed for about 2 weeks per outfit), the place to change it is
+the shop prices or the Tower's pay, not the drills.
 
 ## What still waits on animations (the art session, branch `claude/az-practice-art-df04af`)
 

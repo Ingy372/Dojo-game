@@ -368,16 +368,17 @@ export const EARN = {
   kataClean: 30,
   kataWithMistakes: 3,
   /**
-   * Self-defense and kick-combo practice (Dec 3, Action Zone practice; Claude's draft amounts): kata's pattern with
-   * smaller amounts for shorter drills. Unlike kata, each drill pays only its first few runs a day (then nothing but
+   * Self-defense and kick-combo practice (Dec 3, Action Zone practice; amounts left to Claude by Jay, Dec 3): kata's
+   * pattern with smaller amounts for shorter drills, set so a minute of drills pays about what a minute of kata does
+   * (about 25-30 coins), a little above a Tower run (about 17 a minute). Unlike kata, each drill pays only its first few runs a day (then nothing but
    * the one-time first clean amount), so tapping a short technique over and over never beats a Tower run.
    */
   drillFirstClean: 60,
   drillClean: 8,
   drillWithMistakes: 1,
   kickFirstClean: 120,
-  kickClean: 15,
-  kickWithMistakes: 2,
+  kickClean: 10,
+  kickWithMistakes: 1,
   drillPaidPerDay: 3,
   /** Street Smarts: the first finish, each star (a better choice found), and replays (the first few a day). */
   scenarioFirst: 100,
@@ -390,11 +391,11 @@ export const EARN = {
 } as const;
 
 /**
- * Sensei Calls (Dec 3, Action Zone practice; Claude's draft amounts): five calls a round, coins per clean technique
- * plus a bonus for a perfect round, and the buttons of each call are its own plus a few from other techniques. Only
+ * Sensei Calls (Dec 3, Action Zone practice; amounts left to Claude by Jay, Dec 3): five calls a round (about a
+ * minute), coins per clean technique plus a bonus for a perfect round (at most 40, about kata's rate), and the buttons of each call are its own plus a few from other techniques. Only
  * the first few rounds a day pay, so calls never beat a Tower run.
  */
-export const SENSEI_CALLS = { perRound: 5, coinsPerClean: 8, perfectBonus: 40, extraDecoys: 3, paidRoundsPerDay: 3 } as const;
+export const SENSEI_CALLS = { perRound: 5, coinsPerClean: 5, perfectBonus: 15, extraDecoys: 3, paidRoundsPerDay: 3 } as const;
 
 /**
  * Town social rules (Jay, Nov 23): preset phrases and parties. Ticks are 20 per second.

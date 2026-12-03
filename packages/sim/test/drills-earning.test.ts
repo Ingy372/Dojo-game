@@ -55,11 +55,11 @@ describe('drill coins', () => {
     expect(p.coins).toBe(69);
   });
 
-  it('kick combos: first clean 120, then 15, with mistakes 2', () => {
+  it('kick combos: first clean 120, then 10, with mistakes 1', () => {
     const p = newProfile();
     expect(drillCoins(p, byId('kick-1'), 0, false, DAY).coins).toBe(120);
-    expect(drillCoins(p, byId('kick-1'), 0, false, DAY).coins).toBe(15);
-    expect(drillCoins(p, byId('kick-1'), 1, false, DAY).coins).toBe(2);
+    expect(drillCoins(p, byId('kick-1'), 0, false, DAY).coins).toBe(10);
+    expect(drillCoins(p, byId('kick-1'), 1, false, DAY).coins).toBe(1);
   });
 
   it('the first clean bonus is paid once per drill, keyed by the drill id', () => {

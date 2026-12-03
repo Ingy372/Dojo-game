@@ -88,18 +88,18 @@ describe('Sensei Calls', () => {
     expect(tapCall(r, 'parry')).toBe('done');
   });
 
-  it('a perfect round pays 5 x 8 + 40; three clean pay 24; the best is kept', () => {
+  it('a perfect round pays 5 x 5 + 15; three clean pay 15; the best is kept', () => {
     const p = newProfile();
     const perfect = newCallRound(white, 9)!;
     for (let i = 0; i < 5; i++) play(perfect);
-    expect(recordCallRound(p, perfect, DAY)).toMatchObject({ coins: 5 * 8 + 40, best: true });
+    expect(recordCallRound(p, perfect, DAY)).toMatchObject({ coins: 5 * 5 + 15, best: true });
     const three = newCallRound(white, 10)!;
     play(three);
     play(three);
     play(three);
     play(three, true);
     play(three, true);
-    expect(recordCallRound(p, three, DAY)).toMatchObject({ coins: 24, best: false });
+    expect(recordCallRound(p, three, DAY)).toMatchObject({ coins: 15, best: false });
     expect(p.senseiCallsBest).toBe(5);
     expect(loadProfile(JSON.parse(JSON.stringify(p))).senseiCallsBest).toBe(5);
   });
@@ -123,7 +123,7 @@ describe('Sensei Calls', () => {
       for (let i = 0; i < 5; i++) play(r);
       total += recordCallRound(p, r, DAY).coins;
     }
-    expect(total).toBe(SENSEI_CALLS.paidRoundsPerDay * 80);
+    expect(total).toBe(SENSEI_CALLS.paidRoundsPerDay * 40);
   });
 
   it('a round with nothing clean does not use up a paid round', () => {
@@ -135,7 +135,7 @@ describe('Sensei Calls', () => {
     }
     const r = newCallRound(white, 300)!;
     for (let i = 0; i < 5; i++) play(r);
-    expect(recordCallRound(p, r, DAY).coins).toBe(80);
+    expect(recordCallRound(p, r, DAY).coins).toBe(40);
   });
 
   it('an old save reads a best of 0', () => {
