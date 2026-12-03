@@ -184,6 +184,11 @@ const MOTION_TEST = motionTestOn();
 
 /** Pixels per tile in the world (before camera zoom). */
 const TILE = 48;
+/** Tutorial falling stones: how long the drop takes at the end of the warning, and how high it starts (tiles). */
+const STONE_FALL_MS = 400;
+const STONE_FALL_TILES = 6;
+/** The light and words for an Everyday item's reveal: a warm white, never the Legendary gold (Jay, Dec 3). */
+const EVERYDAY_SHINE = 0xfff1d6;
 /** B-T3: how long an enemy whose art has no defeat animation takes to fade out (ms; a visual choice, not balance). */
 const NO_DEFEAT_FADE_MS = 600;
 /** TUT-B4: how long a tutorial success line shows alone before the next tip. */
@@ -557,7 +562,7 @@ export class GameScene extends Phaser.Scene {
   private bowAsked = false;
   /** TUT-B3: the big dummy has been let in (the STRIKE step), the falling stones' look, and the stumble stars. */
   private strikeWave = false;
-  private stoneWarn: { spots: Vec2[]; ticks: number; safe: Vec2 | null } | null = null;
+  private stoneWarn: { spots: Vec2[]; ticks: number; safe: Vec2 | null; lastFill: number; lastFillAt: number } | null = null;
   private fallingStones: Phaser.GameObjects.Image[][] = [];
   private stumbleStars: { images: Phaser.GameObjects.Image[]; until: number } | null = null;
   /** Sensei's Lessons (M7-P5): this run's tag for the one-lesson-per-room limit, and warnings still filling. */
@@ -2229,7 +2234,7 @@ export class GameScene extends Phaser.Scene {
           break;
         case 'stoneWarn': {
           // TUT-B3: red circles fill where the stones will land; with help on, an arrow points at a safe spot.
-          this.stoneWarn = { spots: ev.spots, ticks: ev.ticks, safe: ev.safeSpot };
+          this.stoneWarn = { spots: ev.spots, ticks: ev.ticks, safe: ev.safeSpot, lastFill: -1, lastFillAt: 0 };
           this.fallingStones = ev.spots.map((s) => this.tutorialStatic('stone', s.x * TILE, s.y * TILE, 9));
           if (ev.safeSpot) this.senseiSay([TUTORIAL['tutorial-stones'].help!]);
           break;
@@ -2239,7 +2244,15 @@ export class GameScene extends Phaser.Scene {
           this.fallingStones.flat().forEach((img) => img.destroy());
           this.fallingStones = [];
           this.stoneWarn = null;
-          for (const s of ev.spots) this.playTutorialOnce('stone-land', s.x * TILE, s.y * TILE, depthAt(s.y * TILE));
+          for (const s of ev.spots) {
+            this.playTutorialOnce('stone-land', s.x * TILE, s.y * TILE, depthAt(s.y * TILE));
+            // Jay, Dec 3: a ring of dust where each stone lands.
+            this.slamDust(s.x, s.y, 0.9);
+          }
+          {
+            const scale = this.shakeScale('block');
+            if (scale > 0 && !reducedMotion()) this.cameras.main.shake(130, 0.005 * scale);
+          }
           break;
         case 'stumble': {
           if (ev.playerId !== this.me) break;
@@ -2696,11 +2709,22 @@ export class GameScene extends Phaser.Scene {
       g.lineStyle(3, COLORS.danger, 0.9).strokeCircle(s.x * TILE, s.y * TILE, area);
       g.fillStyle(COLORS.danger, 0.4).fillCircle(s.x * TILE, s.y * TILE, area * progress);
     }
-    // The stone drops in over the last 0.4 s.
-    const fall = Math.min(1, (st.fillLeft * TICK_MS) / 400);
+    // The stone drops in over the last 0.4 s (Jay, Dec 3: smooth, not boxy). The rules only move on
+    // 20 times a second, so the time left is counted down between their ticks with the real clock
+    // (never more than one tick, so a pause doesn't run it ahead).
+    if (st.fillLeft !== w.lastFill) {
+      w.lastFill = st.fillLeft;
+      w.lastFillAt = now;
+    }
+    const leftMs = Math.max(0, st.fillLeft * TICK_MS - Math.min(TICK_MS, now - w.lastFillAt));
+    const t = Phaser.Math.Clamp(1 - leftMs / STONE_FALL_MS, 0, 1);
+    // Starts slow and speeds up, like a real fall.
+    const height = (1 - t * t) * STONE_FALL_TILES;
     this.fallingStones.forEach((images, i) => {
       const s = w.spots[i];
-      images.forEach((img) => img.setPosition(s.x * TILE, (s.y - fall * 6) * TILE).setVisible(fall < 1));
+      images.forEach((img) => img.setPosition(s.x * TILE, (s.y - height) * TILE).setVisible(t > 0));
+      // Its shadow grows and darkens on the floor as it comes down.
+      if (t > 0) g.fillStyle(0x000000, 0.12 + 0.3 * t).fillEllipse(s.x * TILE, s.y * TILE, area * (0.5 + 0.7 * t), area * (0.22 + 0.3 * t));
     });
     if (w.safe) {
       const x = w.safe.x * TILE;
@@ -3691,8 +3715,9 @@ export class GameScene extends Phaser.Scene {
   private showChestReveal(item: GearItem, at: Vec2): void {
     const { name, rarity } = item;
     const rank = rarityRank(rarity);
-    // A plain prize still shines: gold light and "NEW GEAR!" instead of a grey "Everyday".
-    const color = rank === 0 ? COLORS.gold : RARITY_COLOR[rarity];
+    // A plain prize still shines: warm white light and "NEW GEAR!" instead of a grey "Everyday".
+    // Jay, Dec 3: never gold, which is the Legendary colour and made Everyday items look Legendary.
+    const color = rank === 0 ? EVERYDAY_SHINE : RARITY_COLOR[rarity];
     const still = reducedMotion();
     sfx.loot(rank);
     this.menuOpen = true;
@@ -3745,7 +3770,7 @@ export class GameScene extends Phaser.Scene {
     // Confetti: rarity color, gold and white bits burst out, then drift down.
     if (!still) {
       const bits = 22 + rank * 8;
-      const palette = [color, COLORS.gold, 0xffffff];
+      const palette = [color, rank === 0 ? color : COLORS.gold, 0xffffff];
       for (let i = 0; i < bits; i++) {
         const piece = this.add.rectangle(cx, cy, 6 + (i % 3) * 2, 10 + (i % 2) * 4, palette[i % 3]).setAngle(i * 37);
         layer.add(piece);

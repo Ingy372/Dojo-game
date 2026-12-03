@@ -173,12 +173,16 @@ describe('tutorial floor (M7-P2)', () => {
     expect(run.insights).toEqual([gifts[0].kind === 'insightGift' && gifts[0].id]);
   });
 
-  it('always gives Uncommon or better from the chest', () => {
+  it('gives the set chest rarities, never a Rare or better, and nothing from enemies (Jay, Dec 3)', () => {
+    const want = [...TUTORIAL_FLOOR.chestItems.treasure, ...TUTORIAL_FLOOR.chestItems.boss].sort();
     for (let seed = 1; seed <= 300; seed++) {
       const { runEvents } = play(tutorial(seed));
-      const chest = runEvents.filter((e) => e.kind === 'loot' && e.source === 'chest');
-      expect(chest.length).toBeGreaterThan(0);
-      for (const e of chest) if (e.kind === 'loot') expect(rarityRank(e.item.rarity)).toBeGreaterThanOrEqual(rarityRank(TUTORIAL_FLOOR.chestMinRarity));
+      const loot = runEvents.filter((e) => e.kind === 'loot');
+      expect(loot.every((e) => e.kind === 'loot' && e.source === 'chest')).toBe(true);
+      const items = loot.map((e) => (e.kind === 'loot' ? e.item : null)!);
+      expect(items.map((i) => i.rarity).sort()).toEqual(want);
+      expect(items.every((i) => rarityRank(i.rarity) < rarityRank('rare'))).toBe(true);
+      expect(new Set(items.map((i) => i.base)).size).toBe(items.length);
     }
   });
 

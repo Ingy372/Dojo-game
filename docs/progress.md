@@ -1619,3 +1619,9 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - **Six must-fix holes before the beta:** the boss's treasure cards play on top of the Chapter 1 ending; Chapter 2's tidy-up stalls (racks and mats count, Sensei only mentions dust); the tutorial stops after Chapter 2 (Chapters 3-6 not built); every kid is "Sam T." (no name screen); the COUNTER button slides off its spot when tapped very fast; the vault's two treasure cards overlap.
 - Also: Street Smarts' right answer is always the first button; nine upgrade ideas inside the launch scope.
 - Nothing in the game changed. **Next:** Jay picks which holes and upgrades to fix first.
+
+## Dec 3: smooth stones and tutorial loot (branch `claude/motion-test`)
+
+- Falling stones on the Tower Path now drop smoothly with a growing shadow and a dust landing. Tutorial chests give 3 set items (Everyday, Special, Special; no Rares). Everyday reveals are warm white, not gold. All tests pass.
+- **Drop check on real climbs (400 simulated White belt climbs, Standard):** a strong player finds about 14 items a climb (about 4.5 from enemies, 4 from S grades, 1 from bells, 4.5 from chests) and a Rare or Epic in 9 climbs of 10. A struggling kid finds about 1.4 items and a Rare about every 5 climbs. Rares feel common for good players; waiting on Jay's call before changing anything.
+- Jay is re-planning the tutorial's flow in another session.

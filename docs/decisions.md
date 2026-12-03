@@ -2342,3 +2342,9 @@ Jay: explain every system through the tutorial so nothing is hidden, with a stor
 - **Uniform detail:** darker cuffs at the sleeve ends and trouser hems, and a clearer crossed collar. The belt tails sway a little (clamped so crouched moves stay calm).
 - **Sharpness: 1.5x, not 2x.** The hero is rendered at 192 x 240 (was 128 x 160) and drawn at 1/1.5 (`"res": 1.5` on the hero packs in `tools/art-import/approved.json`, read by `characterArt` / `LayeredSprite`). This matches the Brute's sharpness on screen (about 1.6 picture pixels per game pixel). 2x looked almost the same but made the hero's files about 2.75 times bigger, against 1.8 times at 1.5x. The hero's art was already 157 MB of the 252 MB total.
 - Built on the intro session's blends, so the `tuck` animation and the `prop-shard` layer are kept.
+
+## Dec 3: falling stones and tutorial loot (Jay)
+
+- **Falling stones fall smoothly** ("the rocks falling feels boxy"): the drop is counted between the rules' ticks with the screen's clock, starts slow and speeds up, a shadow grows under it, and dust and a small shake mark the landing. The warning circle and timing are unchanged.
+- **Tutorial chests hold set rarities, never random ones:** the vault gives 1 Everyday + 1 Special, the boss chest 1 Special; no two are the same piece. Enemies and grades drop nothing in the tutorial. So the first Rare is found in the real Tower (`TUTORIAL_FLOOR.chestItems` in `packages/sim/src/run.ts`).
+- **Everyday items never shine gold** (gold is the Legendary colour, so they looked Legendary): their reveal uses a warm white.

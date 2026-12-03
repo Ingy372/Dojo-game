@@ -154,7 +154,7 @@ export interface RunOptions {
 /**
  * The tutorial floor (M7-P2, TUT-P1): always these rooms in this order, all marked "tutorial".
  * Health never drops below 1, the Insight is picked for the player after the last fight before
- * the chest, the chest is Uncommon or better and the boss is an easy one.
+ * the chest, the chests hold set rarities (no Rare or Epic) and the boss is an easy one.
  */
 export const TUTORIAL_FLOOR = {
   rooms: [
@@ -167,7 +167,15 @@ export const TUTORIAL_FLOOR = {
   /** The guided Counter starts in this room (its Brute), never before. */
   guideFrom: 'tutorial-hall',
   minHealth: 1,
-  chestMinRarity: 'uncommon' as Rarity,
+  /**
+   * Jay, Dec 3: the tutorial's chests hold these rarities, never random ones, so the first Rare
+   * is found in the real Tower. Enemies and grades drop nothing in the tutorial, and no two
+   * items are the same piece.
+   */
+  chestItems: {
+    treasure: ['common', 'uncommon'] as Rarity[],
+    boss: ['uncommon'] as Rarity[],
+  },
   /** The boss has this share of its health and calls in no helpers. */
   bossHealth: 0.35,
 };
@@ -307,7 +315,7 @@ export function updateRun(content: Content, run: RunState, world: WorldState): R
         if (ev.defeated) {
           const e = world.enemies.find((x) => x.id === ev.enemyId);
           const share = e ? content.loot.enemyDropChance[e.def.id] ?? 0 : 0;
-          if (e && chance(run.rng, share)) out.push(drop(content, run, 'common', e.pos, 'enemy'));
+          if (e && !run.tutorial && chance(run.rng, share)) out.push(drop(content, run, 'common', e.pos, 'enemy'));
           // Elite reward: a chance of one extra Home Dojo decoration (never gear; Focus is given in the world).
           if (e && !run.defeated.includes(e.def.id)) run.defeated.push(e.def.id);
           if (e?.named) out.push({ kind: 'namedDefeated', id: e.named, at: { ...e.pos } });
@@ -326,7 +334,7 @@ export function updateRun(content: Content, run: RunState, world: WorldState): R
         run.results.push(result);
         if (result.grade) {
           out.push({ kind: 'graded', result });
-          if (result.grade === 'S') {
+          if (result.grade === 'S' && !run.tutorial) {
             const p = world.players.p1;
             for (let i = 0; i < GRADES.sGradeBonusItems; i++) out.push(drop(content, run, 'common', p.pos, 'grade'));
           }
@@ -350,12 +358,18 @@ export function updateRun(content: Content, run: RunState, world: WorldState): R
         break;
       }
       case 'chestOpened': {
+        if (run.tutorial) {
+          const at = room.chest ?? world.players.p1.pos;
+          for (const rarity of TUTORIAL_FLOOR.chestItems[room.kind === 'boss' ? 'boss' : 'treasure']) out.push(tutorialDrop(content, run, rarity, at));
+          const deco = dropDecoration(content, run, content.dojo.dropChance[room.kind] ?? 0, at);
+          if (deco) out.push(deco);
+          break;
+        }
         const table = content.loot.chests[room.kind === 'boss' ? 'boss' : room.kind === 'challenge' ? 'challenge' : 'treasure'];
         const result = run.results[run.results.length - 1];
         const inTime = result?.inTime === true;
         const count = inTime && table.inTimeItems ? table.inTimeItems : table.items;
         let min = inTime && table.inTimeMinRarity ? table.inTimeMinRarity : table.minRarity;
-        if (run.tutorial && rarityRank(min) < rarityRank(TUTORIAL_FLOOR.chestMinRarity)) min = TUTORIAL_FLOOR.chestMinRarity;
         const at = room.chest ?? world.players.p1.pos;
         for (let i = 0; i < count; i++) out.push(drop(content, run, min, at, 'chest'));
         const deco = dropDecoration(content, run, content.dojo.dropChance[room.kind] ?? 0, at);
@@ -679,6 +693,16 @@ function drop(content: Content, run: RunState, min: Rarity, at: Vec2, source: 'e
   const item = makeItem(run.rng, content.loot, rarity, `r${run.nextUid++}`);
   run.loot.push(item);
   return { kind: 'loot', item, at: { x: at.x, y: at.y }, source };
+}
+
+/** Jay, Dec 3: a tutorial chest item of a set rarity, never a piece already found this run. */
+function tutorialDrop(content: Content, run: RunState, rarity: Rarity, at: Vec2): RunEvent {
+  const found = new Set(run.loot.map((x) => x.base));
+  const fresh = content.loot.bases.filter((b) => !found.has(b.id));
+  const tables = fresh.length > 0 ? { ...content.loot, bases: fresh } : content.loot;
+  const item = makeItem(run.rng, tables, rarity, `r${run.nextUid++}`);
+  run.loot.push(item);
+  return { kind: 'loot', item, at: { x: at.x, y: at.y }, source: 'chest' };
 }
 
 /** Most copies of one surprise piece a player can be given (S7, Manager call). */
