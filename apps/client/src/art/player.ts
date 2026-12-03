@@ -2,7 +2,7 @@
 
 import Phaser from 'phaser';
 import { MOVEMENT, type BeltInfo } from '@dojo/sim';
-import { DEFAULT_LOOK, FACES, HAIRS, bigLookPack, stagePack, stageSkinPack, kataPacks, lookPacks, skinLayers, type PlayerLook } from '../game/look';
+import { DEFAULT_LOOK, FACES, HAIRS, bigLookPack, drillPacks, stagePack, stageSkinPack, kataPacks, lookPacks, skinLayers, type PlayerLook } from '../game/look';
 import { drawBelt, makeCharacter } from '../ui/belt';
 import { type CharacterArt, addAnimations, characterArt, characterTop, combineArt } from './art';
 import { LayeredSprite } from './LayeredSprite';
@@ -102,6 +102,19 @@ export function addKataMoves(scene: Phaser.Scene, sprite: LayeredSprite, look: P
   addAnimations(sprite.art, parts);
   // Skins have no kata art: kata practice is done in the plain gi, so the hair under a hood shows again.
   if (look.wear?.hidesHair) sprite.setLayer(look.hair, true);
+  return true;
+}
+
+/**
+ * Dec 3: adds the drill moves (from `drillPacks`) to the hero, like addKataMoves. False if a pack isn't loaded yet.
+ * With no drill packs (the art isn't imported yet) there is nothing to add: drills play their stand-in kata motions.
+ */
+export function addDrillMoves(scene: Phaser.Scene, sprite: LayeredSprite, look: PlayerLook): boolean {
+  const packs = drillPacks(look);
+  if (packs.length === 0) return true;
+  const parts = packs.map((pack) => characterArt(scene, pack, 'player'));
+  if (!parts.every((p): p is CharacterArt => !!p)) return false;
+  addAnimations(sprite.art, parts);
   return true;
 }
 
