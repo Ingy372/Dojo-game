@@ -53,3 +53,19 @@ no screen adds more than about 30 MB.
 - No new libraries. Blender is already installed; renders use the existing scripts and toon kit.
 - Reduce motion: every moving part stops, the picture stays.
 - New art is shown to Jay before it goes into the game for real.
+
+## Piece 1 result (Dec 3): title screen and Tower, test link `?art=alive`
+
+| Before | After |
+| --- | --- |
+| <img src="title-before.jpg" width="360"> | <img src="title-after.jpg" width="360"> |
+| <img src="tower-old-in-town.jpg" width="360"> | <img src="tower-new.jpg" width="180"> |
+
+- **The Tower** is now one shared Blender model (`incoming-art/tools/tower_model.py`), so the town and intro can
+  use the same one next (step 2).
+- **What moves:** the layers drift apart slowly (real depth), and settle in when the title opens; the Tower's light
+  breathes with slow rays and a beam into the sky; windows, lanterns and village windows glow on their own clocks;
+  the two sakura trees sway; petals blow past, near and far; specks of light rise; birds cross now and then.
+- **Cost:** 0.2 MB download, about 23 MB phone memory while the title shows, freed when it closes.
+- Reduce motion: the same picture, standing still. Without the test link the old title shows, unchanged.
+- Checked in the browser at 844 x 390. Not yet checked on a real phone (frame rate, how it feels in the hand).
