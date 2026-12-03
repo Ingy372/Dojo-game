@@ -9,8 +9,6 @@ import drops from '../../../../content/loot/drops.json';
 import abilities from '../../../../content/abilities/abilities.json';
 import sealFamilies from '../../../../content/abilities/seal-families.json';
 import strikes from '../../../../content/abilities/strikes.json';
-import kataPowers from '../../../../content/abilities/kata-powers.json';
-import tools from '../../../../content/abilities/tools.json';
 import kataSignatures from '../../../../content/abilities/kata-signatures.json';
 import defensePowers from '../../../../content/abilities/self-defense-powers.json';
 import dojoRoom from '../../../../content/dojo/home-dojo.json';
@@ -26,7 +24,7 @@ const enemies = import.meta.glob('../../../../content/enemies/*.json', { eager: 
 
 const sorted = (files: Record<string, unknown>) => Object.keys(files).sort().map((k) => files[k]);
 
-export const CONTENT = loadContent({ rooms: sorted(rooms), enemies: sorted(enemies), insights, gear, drops, abilities, sealFamilies, strikes, kataPowers, tools, kataSignatures, defensePowers, dojoRoom, decorations, twists, elites, named, guardianScale, floorSets });
+export const CONTENT = loadContent({ rooms: sorted(rooms), enemies: sorted(enemies), insights, gear, drops, abilities, sealFamilies, strikes, kataSignatures, defensePowers, dojoRoom, decorations, twists, elites, named, guardianScale, floorSets });
 
 const katas = import.meta.glob('../../../../content/katas/*.json', { eager: true, import: 'default' });
 

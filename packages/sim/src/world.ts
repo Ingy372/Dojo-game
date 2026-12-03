@@ -7,11 +7,8 @@ import type { StanceDef, VirtueKind } from './abilities';
 import { circleHitsWall, pushOutOfWalls } from './collision';
 import { comboBonus, damage } from './combat';
 import { BOW, COMBAT, DIFFICULTY, MIN_WINDUP_TICKS, MOVEMENT, SIM_VIEW, TICKS_PER_SECOND, realSecondsToTicks, type Difficulty } from './config';
-import { combineMods, noMods, type PlayerMods } from './effects';
-import type { ToolSetup } from './tools';
+import { noMods, type PlayerMods } from './effects';
 import type { DefenseSetup } from './defensePowers';
-import type { ToolTrigger } from './abilities';
-import { TOOL_BELT } from './config';
 import { namedDef, type NamedRules, type NamedSpawn } from './named';
 import { eliteDef, eliteWindup, type EliteKind, type EliteRules, type EliteSpawn } from './elite';
 import { challengeDef, type ChallengeAt, type EnemyAttackDef, type EnemyDef } from './enemy';
@@ -57,13 +54,9 @@ export interface PlayerState {
   pendingStrikeHits: PendingStrikeHit[];
   /** The tick Counter was last pressed, or -1. */
   counterPressedTick: number;
-  /** Tool Belt: the equipped tools and the ticks each still waits (0 = ready). */
-  tools: { setup: ToolSetup; cooldown: number }[];
-  /** Tool Belt: the tick this player last landed a hit, or -1 (the 'crowded' trigger only counts while fighting). */
-  lastLandedTick: number;
-  /** Tool Belt: the signature move on the KATA button, or null. */
+  /** The kata power on the KATA button, or null. */
   kataMove: KataSignatureSetup | null;
-  /** Tool Belt: ticks before the KATA button can be used again (0 = ready). */
+  /** Ticks before the KATA button can be used again (0 = ready). */
   kataCooldown: number;
   /** Three Powers: the self-defense power on its button, or null (no button). */
   defense: DefenseSetup | null;
@@ -214,11 +207,9 @@ export interface EnemyState {
 export type AttackMove = 'basic' | 'strike' | 'counter' | 'chain' | 'ripple' | 'reflect';
 
 export type CombatEvent =
-  /** Tool Belt: the KATA button's signature move (its id). */
+  /** The KATA button's kata power (its id). */
   | { kind: 'kataMove'; playerId: PlayerId; id: string }
   | { kind: 'defensePower'; playerId: PlayerId; id: string; level: number; enemyId: EnemyId | null }
-  /** Tool Belt: a tool fired (its technique number). */
-  | { kind: 'toolFired'; playerId: PlayerId; technique: number }
   | { kind: 'playerAttack'; playerId: PlayerId; enemyId: EnemyId; move: AttackMove; damage: number; defeated: boolean }
   /** An elite was defeated: its Focus reward (S1 #3), already added. */
   | { kind: 'eliteFocus'; playerId: PlayerId; enemyId: EnemyId; focus: number }
@@ -455,15 +446,13 @@ export interface PlayerSetup {
   virtue?: VirtueSetup | null;
   /** PB-03: the equipped Strike. Missing = Spin Kick (today's Strike, from COMBAT.strike). */
   strike?: StrikeSetup;
-  /** Tool Belt: the equipped tools (missing or empty = none). */
-  tools?: ToolSetup[];
-  /** Tool Belt: the kata signature move on the KATA button (missing or null = no button). */
+  /** The kata power on the KATA button (missing or null = no button). */
   kataMove?: KataSignatureSetup | null;
   /** Three Powers: the self-defense power on its button (missing or null = no button). */
   defense?: DefenseSetup | null;
 }
 
-/** Tool Belt: a kata signature move as a fight uses it (a KataSignatureDef without the words). */
+/** A kata power as a fight uses it (a KataSignatureDef without the words). */
 export interface KataSignatureSetup {
   id: string;
   cooldownTicks: number;
@@ -542,8 +531,6 @@ export function createWorld(room: Room, playerIds: PlayerId[], options: WorldOpt
       strike: options.player?.strike ? cloneStrike(options.player.strike) : defaultStrike(),
       pendingStrikeHits: [],
       counterPressedTick: -1,
-      tools: (options.player?.tools ?? []).map((setup) => ({ setup, cooldown: 0 })),
-      lastLandedTick: -1,
       kataMove: options.player?.kataMove ? { ...options.player.kataMove } : null,
       kataCooldown: 0,
       defense: options.player?.defense ? { ...options.player.defense } : null,
@@ -927,11 +914,9 @@ function stepPlayer(world: WorldState, p: PlayerState, room: Room, input: Player
   if (p.counterLockout > 0) p.counterLockout--;
   if (p.dashCooldown > 0) p.dashCooldown--;
   if (p.stanceCooldown > 0) p.stanceCooldown--;
-  for (const t of p.tools) if (t.cooldown > 0) t.cooldown--;
   if (p.kataCooldown > 0) p.kataCooldown--;
   if (p.defenseCooldown > 0) p.defenseCooldown--;
   if (p.safeTicks > 0) p.safeTicks--;
-  if (crowded(world, p)) fireTools(world, p, 'crowded');
   if (p.virtueTicks > 0 && --p.virtueTicks === 0) {
     p.virtueShield = 0;
     world.events.push({ kind: 'virtueEnd', playerId: p.id });
@@ -944,14 +929,13 @@ function stepPlayer(world: WorldState, p: PlayerState, room: Room, input: Player
 
   if (input.action === 'dash' && p.guardTicks === 0 && p.dashTicks === 0 && p.dashCooldown === 0) {
     startDash(world, p, input);
-    fireTools(world, p, 'dash');
   } else if (input.action === 'counter' && p.guardTicks === 0 && p.dashTicks === 0 && p.counterLockout === 0) {
     p.counterPressedTick = world.tick;
     p.guardTicks = Math.max(COMBAT.counter.guardTicks, counterWindowTicks(world, p) + COMBAT.counter.blockTicksAfterWindow);
     p.path = null;
     world.events.push({ kind: 'counterPressed', playerId: p.id });
   } else if (input.action === 'strike' && p.guardTicks === 0 && p.dashTicks === 0 && p.strikeRecovery === 0) {
-    withTools(world, p, 'strike', () => tryStrike(world, p, room));
+    tryStrike(world, p, room);
   } else if (input.action === 'stance' && p.stances.length > 1 && p.stanceCooldown === 0) {
     p.stance = (p.stance + 1) % p.stances.length;
     p.stanceCooldown = COMBAT.stanceSwitchTicks;
@@ -1195,7 +1179,6 @@ function landHit(
 
 /** Damage lands on an enemy. */
 function hurtEnemy(world: WorldState, p: PlayerState, e: EnemyState, move: AttackMove, dmg: number): void {
-  p.lastLandedTick = world.tick;
   // Guarding aura: a protected enemy takes less from every kind of player damage. Applied last,
   // after all bonuses, rounded, at least 1.
   if (e.guardedBy && world.elites) dmg = Math.max(1, Math.round(dmg * world.elites.guarding.damageScale));
@@ -1611,8 +1594,7 @@ function resolveAttack(world: WorldState, room: Room, e: EnemyState): void {
     const disciplined = p.virtue?.kind === 'discipline' && p.virtueTicks > 0;
     if (guarding && a.counterable !== false && (disciplined || world.tick - p.counterPressedTick < counterWindowTicks(world, p))) {
       // Perfect Counter: no damage, enemy staggered, counter hit for 2x Power, Focus by chain (+25, +30, +35, +40).
-      // Tool Belt: tools on 'greatCounter' fire, and their effects join this counter.
-      withTools(world, p, 'greatCounter', () => {
+      {
         p.guardTicks = 0;
         p.counterChain++;
         world.progress.perfects++;
@@ -1675,11 +1657,10 @@ function resolveAttack(world: WorldState, room: Room, e: EnemyState): void {
             }
           }
         }
-      });
+      }
     } else if (a.counterable !== false && (guarding || (p.attackCooldown > 0 && mashGuardOn(p, world.difficulty)))) {
       // Block: half damage (never against a dash-only attack: dash out instead), no stagger. The combo is kept.
-      // Tool Belt: tools on 'block' fire, and their effects join this Block.
-      withTools(world, p, 'block', () => {
+      {
         // B-MASHER-b Mash guard: a hit that lands during the player's own basic-attack swing (attackCooldown)
         // counts as the same Block, for everyone. B-MASHER-2 (E3): only until the room's 3rd Perfect Counter.
         p.guardTicks = 0;
@@ -1703,7 +1684,7 @@ function resolveAttack(world: WorldState, room: Room, e: EnemyState): void {
             e.held = false;
           }
         }
-      });
+      }
     } else if (e.def.push) {
       // C430: a no-damage push. No damage, so the combo stays and it is not a Counter miss; the player slides away.
       pushPlayer(world, room, p, e, e.def.push.distanceTiles);
@@ -1716,8 +1697,6 @@ function resolveAttack(world: WorldState, room: Room, e: EnemyState): void {
       // L-PREMIUM-b: a Counter window with no answer at all (no recent Counter press, no Dash) is a miss.
       if (a.counterable !== false && !counterPressedLately(world, p) && p.dashTicks === 0) noteCounterMiss(world, p);
       hurt(world, p, dmg);
-      // Tool Belt: a comeback tool answers the hit (not when the hit put the player down).
-      if (p.downTicks === 0) fireTools(world, p, 'hit');
     }
   }
 }
@@ -2191,65 +2170,7 @@ export function canThrow(p: { mods: { counterThrowTicks: number } }, e: EnemySta
 }
 
 /**
- * Tool Belt: fires every ready tool with this trigger, in technique order: each starts its cooldown and
- * sends a toolFired event. An areaHit tool hits every enemy within its radius right away (and, with a
- * disarm, kicks their weapons aside); a disarm with no areaHit, away from a counter, kicks the weapon of
- * the closest enemy within 1.5 tiles. Returns the fired tools' mods added up (noMods if none fired), for
- * the action that fired them.
- */
-function fireTools(world: WorldState, p: PlayerState, trigger: ToolTrigger): PlayerMods {
-  const ready = p.tools.filter((t) => t.setup.trigger === trigger && t.cooldown === 0).sort((a, b) => a.setup.technique - b.setup.technique);
-  let m = noMods();
-  for (const t of ready) {
-    t.cooldown = t.setup.cooldownTicks;
-    world.events.push({ kind: 'toolFired', playerId: p.id, technique: t.setup.technique });
-    m = combineMods(m, t.setup.mods);
-  }
-  if (ready.length === 0) return m;
-  if (m.areaHitStrength > 0) {
-    for (const o of world.enemies) {
-      if (!isEnemyPresent(o) || bodyGap(p.pos, R, o.pos, o.def.radius) > m.areaHitRadius) continue;
-      landHit(world, p, o, 'ripple', m.areaHitStrength, 0);
-      if (m.disarm > 0 && trigger !== 'greatCounter') disarmEnemy(o, m);
-    }
-  } else if (m.disarm > 0 && trigger !== 'greatCounter') {
-    const near = nearestEnemy(world, p, 1.5);
-    if (near) disarmEnemy(near, m);
-  }
-  return m;
-}
-
-function disarmEnemy(e: EnemyState, m: PlayerMods): void {
-  e.disarmed = Math.max(e.disarmed, m.disarm);
-  e.disarmLeft = Math.max(e.disarmLeft ?? 0, 1, m.disarmAttacks);
-}
-
-/** Tool Belt: runs an action with the fired tools' effects added to the player's own for just that action. */
-function withTools(world: WorldState, p: PlayerState, trigger: ToolTrigger, action: () => void): void {
-  if (p.tools.length === 0) {
-    action();
-    return;
-  }
-  const extra = fireTools(world, p, trigger);
-  const own = p.mods;
-  p.mods = combineMods(own, extra);
-  try {
-    action();
-  } finally {
-    p.mods = own;
-  }
-}
-
-/** Tool Belt: enough enemies close while the player is fighting (landed a hit lately). */
-function crowded(world: WorldState, p: PlayerState): boolean {
-  if (!p.tools.some((t) => t.setup.trigger === 'crowded' && t.cooldown === 0)) return false;
-  if (p.lastLandedTick < 0 || world.tick - p.lastLandedTick > TOOL_BELT.crowdedRecentHitTicks) return false;
-  const close = world.enemies.filter((e) => isEnemyPresent(e) && bodyGap(p.pos, R, e.pos, e.def.radius) <= TOOL_BELT.crowdedRadius).length;
-  return close >= TOOL_BELT.crowdedCount;
-}
-
-/**
- * Tool Belt: the KATA button. Every present enemy within the move's radius takes a hit, is pushed
+ * The KATA button. Every present enemy within the move's radius takes a hit, is pushed
  * away (bosses stay put; walls stop it) and is stunned (never longer than the hold cap). The move
  * plays and its cooldown starts even when nothing is close.
  */

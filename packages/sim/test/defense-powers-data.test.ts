@@ -69,6 +69,6 @@ describe('self-defense-powers.json', () => {
   });
 
   it('threads the file through loadAbilities', () => {
-    expect(loadAbilities(abilities, undefined, undefined, undefined, undefined, undefined, defensePowers).defensePowers).toHaveLength(3);
+    expect(loadAbilities(abilities, undefined, undefined, undefined, defensePowers).defensePowers).toHaveLength(3);
   });
 });

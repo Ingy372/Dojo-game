@@ -7,7 +7,6 @@ import type { Effect } from './effects';
 import type { FeedBelt } from './feed';
 import { playerStats, type Loadout, type Profile } from './profile';
 import { earnedPicks, normalizeSlots, sealSlots, type LoadoutEarned } from './loadout';
-import { toolPockets } from './tools';
 import { defenseLevel, defenseSetup, earnedDefensePowers } from './defensePowers';
 import { earnedKataSignatures, resolveKataSignatureId } from './kataPowers';
 import { equippedStrikeSetup, resolveStrikeId } from './strikes';
@@ -139,9 +138,9 @@ function kataMoveSetup(move: KataSignatureDef): KataSignatureSetup {
 export function characterSetup(profile: Profile, training: TrainingState, abilities: AbilityContent): CharacterSetup {
   const gear = playerStats(profile);
   const level = effectiveLevel(profile, training);
-  // Tool Belt: Seals no longer apply; the tools in the pockets fire in fights instead.
+  // Seals no longer apply (hidden from players); the three power buttons replace them.
   const loadout = normalizeLoadout(profile.loadout, training, abilities, profile.grandfatheredStances);
-  // Tool Belt: the Kata slot holds a signature move for the KATA button (no passive effects any more).
+  // The Kata slot holds a kata power for the KATA button (no passive effects any more).
   // Nothing chosen: with Sensei's Pick on, the newest earned move.
   const earnedMoves = earnedKataSignatures(training, abilities.kataSignatures);
   const moveId = loadout?.kata ?? (profile.senseiPick ? earnedMoves[earnedMoves.length - 1] ?? null : null);
@@ -160,8 +159,6 @@ export function characterSetup(profile: Profile, training: TrainingState, abilit
     ...training.pinnedStats,
     effects: [...gear.effects],
     kataMove: move ? kataMoveSetup(move) : null,
-    // Three Powers: the Tool Belt no longer fires in fights (it is removed later).
-    tools: [],
     // Three Powers: the chosen self-defense power, or with Sensei's Pick on the newest earned one, at its level.
     defense: defenseDef ? defenseSetup(defenseDef, defenseLevel(training, defenseDef)) : null,
     // PB-03: the Strike is the one in the Strike slot (Spin Kick when empty). The old always-on Strike upgrades are retired.
@@ -182,7 +179,7 @@ export function normalizeLoadout(loadout: Loadout | null, training: TrainingStat
   // PB-03: an old Strike id means the Strike with the same kick combo number (`resolveStrikeId`).
   // PB-04: a kata id (saved before kata powers existed) means that kata's power.
   const resolved = { ...loadout, strike: resolveStrikeId(abilities.strikeDefs, loadout.strike), kata: resolveKataSignatureId(abilities.kataSignatures, loadout.kata) };
-  return { stance: ok ? loadout.stance : null, virtue: loadout.virtue, ...normalizeSlots(resolved, earned, sealSlots(training.tier), toolPockets(training)) };
+  return { stance: ok ? loadout.stance : null, virtue: loadout.virtue, ...normalizeSlots(resolved, earned, sealSlots(training.tier)) };
 }
 
 /**

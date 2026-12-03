@@ -203,8 +203,14 @@ function decide(world: WorldState, room: Room, run: RunState, style: Style, skil
     const t = pick(rng, alive);
     return { ...approach(p, t), action: nextFloat(rng) < 0.5 ? 'counter' : 'strike' };
   }
-  // Tool Belt: the KATA button, once ready, when enemies are close (a kid or masher presses it for one; a smart player waits for two).
-  const kataNear = p.kataMove ? alive.filter((e) => distance(p.pos, e.pos) - e.def.radius - 0.42 <= p.kataMove!.radius).length : 0;
+  // The KATA button, once ready, when enemies are close (a kid or masher presses it for one; a smart player waits for two).
+  // Three Powers: Kick Rush charges forward, so an enemy within its charge counts as close.
+  const kataReach = p.kataMove ? (p.kataMove.shape === 'rush' ? p.kataMove.rushTiles ?? 0 : p.kataMove.radius) : 0;
+  const kataNear = p.kataMove ? alive.filter((e) => distance(p.pos, e.pos) - e.def.radius - 0.42 <= kataReach).length : 0;
+  // Three Powers: the self-defense button, once ready, when an enemy is within 1.5 tiles (kid and masher always;
+  // a smart player only when that enemy is winding up).
+  const defenseNear = p.defense && p.defenseCooldown === 0 ? alive.filter((e) => distance(p.pos, e.pos) - e.def.radius - 0.42 <= 1.5) : [];
+  if ((style === 'masher' || style === 'kid') && defenseNear.length > 0) return { ...approach(p, nearest(p.pos, goals.length ? goals : alive)!), action: 'defense' };
   if ((style === 'masher' || style === 'kid') && p.kataMove && p.kataCooldown === 0 && kataNear >= 1) return { ...approach(p, nearest(p.pos, goals.length ? goals : alive)!), action: 'kata' };
   if (style === 'masher' || style === 'kid') {
     const t = nearest(p.pos, goals.length ? goals : alive)!;
@@ -281,7 +287,9 @@ function decide(world: WorldState, room: Room, run: RunState, style: Style, skil
     }
   }
 
-  // Tool Belt: KATA when two or more enemies are close and nothing more urgent is planned.
+  // Three Powers: the self-defense power answers a wind-up close by, when nothing more urgent is planned.
+  if (!action && p.guardTicks === 0 && defenseNear.some((e) => e.mode === 'windup')) action = 'defense';
+  // KATA when two or more enemies are close and nothing more urgent is planned.
   if (!action && p.kataMove && p.kataCooldown === 0 && p.guardTicks === 0 && kataNear >= 2) action = 'kata';
 
   // 2. Strike when it helps.

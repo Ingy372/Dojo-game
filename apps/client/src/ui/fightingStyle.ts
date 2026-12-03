@@ -1,9 +1,9 @@
 // P-MENU2-e / PB-05: the Fighting Style model (no Phaser, so Vitest can check it).
-// Five slot kinds: Stance, Virtue, Strike, Kata, and one card per Seal slot.
+// Five slot kinds: Stance, Virtue, Strike, Kata and (Three Powers) Self-defense.
 // Tap a card, then tap a pick. Wording comes from content/abilities/fighting-style.json.
 // Rank names come from the live seal families (J27), not the older draft labels.
 
-import { TOOL_BELT, defaultStrikeDef, earnedKataSignatures, earnedStrikes, earnedTools, emptyLoadout, equipStrike, equipTool, normalizeLoadout, removeTool, resolveKataSignatureId, swapTool, toolPockets, unlockedStances, virtueTitle, type AbilityContent, type Loadout, type PickLine, type ToolDef, type TrainingState } from '@dojo/sim';
+import { defaultStrikeDef, defenseLevel, earnedDefensePowers, earnedKataSignatures, earnedStrikes, emptyLoadout, equipStrike, normalizeLoadout, resolveKataSignatureId, unlockedStances, virtueTitle, type AbilityContent, type Loadout, type PickLine, type TrainingState } from '@dojo/sim';
 import words from '../../../../content/abilities/fighting-style.json';
 import helpFile from '../../../../content/abilities/fighting-style-help.json';
 import { MIN_TAP, S1, S2, TYPE, pageDots } from './tokens';
@@ -12,17 +12,13 @@ export const STYLE_WORDS = words;
 
 /** OV-B1: the kid line for one Sensei's Pick result, with real move names. */
 export function pickLineText(l: PickLine, abilities: AbilityContent): string {
-  const toolName = (id: string) => {
-    const t = abilities.tools.find((x) => String(x.technique) === id);
-    return t ? `#${t.technique} ${t.name}` : undefined;
-  };
-  const name = (id: string) => (l.slot === 'strike' ? abilities.strikeDefs.find((s) => s.id === id)?.name : l.slot === 'tool' ? toolName(id) : abilities.families.find((f) => f.id === id)?.name) ?? id;
+  const name = (id: string) => (l.slot === 'strike' ? abilities.strikeDefs.find((s) => s.id === id)?.name : abilities.families.find((f) => f.id === id)?.name) ?? id;
   const t = words.senseiPick;
   const line = l.kind === 'added' ? t.added : l.kind === 'swapped' ? t.swapped : t.ready;
   return line.replace('{move}', name(l.move)).replace('{old}', l.out ? name(l.out) : '');
 }
 
-export type StyleSlot = 'stance' | 'virtue' | 'strike' | 'kata' | 'seal';
+export type StyleSlot = 'stance' | 'virtue' | 'strike' | 'kata' | 'defense';
 
 export interface StylePick {
   id: string;
@@ -35,8 +31,8 @@ export interface StylePick {
   requirementId?: string;
   /** Lock: show "Coming later" and do not equip. */
   comingLater?: boolean;
-  /** L8-B3: an earned Seal family's stage (1 to 4). */
-  stage?: number;
+  /** Three Powers: a self-defense power's level (1 to 5), shown as pips. */
+  level?: number;
 }
 
 export interface AlwaysItem {
@@ -46,11 +42,11 @@ export interface AlwaysItem {
 
 export interface StyleCard {
   slot: StyleSlot;
-  /** Seal cards: which slot (0-based). 0 for the other kinds. */
+  /** Always 0 (one card per slot kind). */
   index: number;
   label: string;
   pick: StylePick | null;
-  /** A Seal slot this belt does not have yet. The text is the belt name ("Orange Belt"). */
+  /** A slot with nothing earned yet: the line to show (the self-defense card before the first sign-off). */
   locked: string | null;
   /** A soft dot until this card's tray is opened. */
   newDot: boolean;
@@ -85,14 +81,14 @@ export interface StyleView {
   /** Tip ids already shown this visit. A help line that yields to one of these waits. */
   helpBlocked?: readonly string[];
   helpUsed?: boolean;
-  /** Which help triggers are true right now ('open', 'seal', 'swap', 'kata', 'kata-soon', 'kata-pick'). */
+  /** Which help triggers are true right now ('open', 'defense', 'kata', 'kata-soon', 'kata-pick'). */
   triggers?: readonly string[];
 }
 
 export interface StyleSession {
   loadout: Loadout | null;
   open: { slot: StyleSlot; index: number } | null;
-  /** The family waiting for "Swap with which one?". */
+  /** Kept for the screen's state shape; always null now (no pockets to swap). */
   swap: string | null;
   /** The pick the student last tapped, so the line can show before it equips. */
   focus: string | null;
@@ -101,8 +97,7 @@ export interface StyleSession {
 export type StyleTap =
   | { kind: 'card'; slot: StyleSlot; index: number }
   | { kind: 'pick'; id: string }
-  | { kind: 'cancel' }
-  | { kind: 'take-out' };
+  | { kind: 'cancel' };
 
 export interface StyleTapResult {
   session: StyleSession;
@@ -121,8 +116,7 @@ const notYetLine = (id: string): string => (words.notYetLines as Record<string, 
 
 const HELP_TRIGGER: Record<string, string> = {
   'help-slots': 'open',
-  'help-seals': 'seal',
-  'help-swap': 'swap',
+  'help-defense': 'defense',
   'help-kata-class': 'kata',
   'help-kata-soon': 'kata-soon',
   'help-kata-pick': 'kata-pick',
@@ -195,34 +189,21 @@ export function buildStyle(training: TrainingState, abilities: AbilityContent, l
     .map((m) => ({ id: m.id, slot: 'kata' as const, name: m.name, line: m.text, earned: true }));
   const kataPick = kataTray.find((p) => p.id === normalized?.kata) ?? null;
 
-  // Tool Belt (Nov 24): the 'seal' cards are now the Tool Belt's pockets and its tray holds tools (id = the
-  // technique number as text). Earned tools first, then the ones still to learn in class.
-  const earnedToolList = earnedTools(training, abilities.tools);
-  const toolPick = (t: ToolDef, earned: boolean): StylePick => ({
-    id: String(t.technique), slot: 'seal', name: `#${t.technique} ${t.name}`, earned,
-    line: earned ? `${t.text} ${words.fires[t.trigger]} ${words.inClass.replace('{reminder}', t.reminder)}` : words.notYet,
-  });
-  const sealTray: StylePick[] = [
-    ...abilities.tools.filter((t) => earnedToolList.includes(t.technique)).map((t) => toolPick(t, true)),
-    ...abilities.tools.filter((t) => !earnedToolList.includes(t.technique)).map((t) => toolPick(t, false)),
-  ];
-  const equippedSeals = (normalized?.tools ?? []).filter((n) => earnedToolList.includes(n)).map(String);
-  const slots = toolPockets(training);
+  // Three Powers: one self-defense card; its tray lists the earned powers (oldest belt first) with their level.
+  const earnedDefense = earnedDefensePowers(training, abilities.defensePowers);
+  const defenseTray: StylePick[] = earnedDefense.map((id) => abilities.defensePowers.find((d) => d.id === id)!)
+    .map((d) => ({ id: d.id, slot: 'defense' as const, name: d.name, line: d.text, earned: true, level: defenseLevel(training, d) }));
+  // The same pick a fight uses: the chosen power, or with nothing chosen the newest (Sensei's Pick fills it on the screen).
+  const defensePick = defenseTray.find((p) => p.id === normalized?.defense) ?? null;
   const seen = view.seen;
-  const sealFresh = dot(seen, sealTray);
   const cards: StyleCard[] = [
     { slot: 'stance', index: 0, label: words.slots.stance, pick: stance, locked: null, newDot: dot(seen, earnedStances) },
     { slot: 'virtue', index: 0, label: words.slots.virtue, pick: virtue, locked: null, newDot: dot(seen, earnedVirtues) },
     { slot: 'strike', index: 0, label: words.slots.strike, pick: strikePick, locked: null, newDot: dot(seen, strikeTray) },
     // A kata id seen before PB-04 counts as its power seen.
     { slot: 'kata', index: 0, label: words.slots.kata, pick: kataPick, locked: null, newDot: dot(seen && seen.map((id) => resolveKataSignatureId(abilities.kataSignatures, id) ?? id), kataTray) },
+    { slot: 'defense', index: 0, label: words.slots.defense, pick: defensePick, locked: defenseTray.length === 0 ? words.defenseLearn : null, newDot: dot(seen, defenseTray) },
   ];
-  for (let i = 0; i < slots; i++) {
-    const id = equippedSeals[i] ?? null;
-    cards.push({ slot: 'seal', index: i, label: words.slots.seal, pick: id ? sealTray.find((p) => p.id === id) ?? null : null, locked: null, newDot: i === 0 && sealFresh });
-  }
-  // Tool Belt: one more pocket waits for the next kata.
-  if (slots < TOOL_BELT.maxPockets) cards.push({ slot: 'seal', index: slots, label: words.slots.seal, pick: null, locked: words.morePockets, newDot: false });
 
   const help = !view.helpUsed && view.triggers?.length
     ? styleHelp(view.helpSeen ?? [], view.helpBlocked ?? [], view.triggers)
@@ -230,18 +211,18 @@ export function buildStyle(training: TrainingState, abilities: AbilityContent, l
 
   return {
     current: { stance, virtue },
-    trays: { stance: [...earnedStances, ...lockedStances], virtue: [...earnedVirtues, ...lockedVirtues], strike: strikeTray, kata: kataTray, seal: sealTray },
+    trays: { stance: [...earnedStances, ...lockedStances], virtue: [...earnedVirtues, ...lockedVirtues], strike: strikeTray, kata: kataTray, defense: defenseTray },
     always, cards, note: view.showNote ? words.slotNote : null, help,
   };
 }
 
-/** The loadout after tapping `pick` with `slot` chosen. Not-yet picks and the wrong slot change nothing. Stance and Virtue only; Strike, Kata and Seal go through `applyStyleTap`. */
+/** The loadout after tapping `pick` with `slot` chosen. Not-yet picks and the wrong slot change nothing. Stance and Virtue only; Strike, Kata and Self-defense go through `applyStyleTap`. */
 export function equipPick(loadout: Loadout | null, slot: StyleSlot, pick: StylePick): Loadout | null {
   if (slot !== 'stance' && slot !== 'virtue') return loadout;
   if (!pick.earned || pick.slot !== slot) return loadout;
   // B-POLISH-2: re-tapping the equipped pick changes nothing (same object: no re-save, no pop).
   if ((slot === 'stance' ? loadout?.stance : loadout?.virtue) === pick.id) return loadout;
-  // PB-01: the Strike, kata and Seal slots are carried through untouched.
+  // PB-01: the Strike, kata and self-defense slots are carried through untouched.
   const base: Loadout = { ...emptyLoadout(), ...loadout };
   return slot === 'stance' ? { ...base, stance: pick.id } : { ...base, virtue: pick.id };
 }
@@ -394,31 +375,14 @@ function kataTriggers(model: StyleModel): string[] {
   return t;
 }
 
-/**
- * One tap on the Fighting Style screen. A card opens its tray. A pick equips into the open slot.
- * A third Seal when the slots are full sets `swap` and changes nothing until a Seal card is tapped.
- */
+/** One tap on the Fighting Style screen. A card opens its tray. A pick equips into the open slot. */
 export function applyStyleTap(session: StyleSession, tap: StyleTap, training: TrainingState, abilities: AbilityContent, grandfathered: readonly string[] = []): StyleTapResult {
   const model = buildStyle(training, abilities, session.loadout, grandfathered);
   if (tap.kind === 'cancel') return { session: { ...session, swap: null, focus: null }, save: false, sheet: null, triggers: [], seenIds: [] };
-  if (tap.kind === 'take-out') {
-    if (session.open?.slot !== 'seal') return same(session);
-    const id = session.loadout?.tools?.[session.open.index];
-    if (id === undefined) return same(session);
-    const next = removeTool({ ...emptyLoadout(), ...session.loadout }, id);
-    return { session: { ...session, loadout: next, swap: null, focus: null }, save: true, sheet: null, triggers: [], seenIds: [] };
-  }
   if (tap.kind === 'card') {
     const card = model.cards.find((c) => c.slot === tap.slot && c.index === tap.index);
     if (!card) return same(session);
-    if (session.swap && tap.slot === 'seal' && card.pick && !card.locked) {
-      const base: Loadout = { ...emptyLoadout(), ...session.loadout };
-      // swapTool returns the same object when the swap is not valid.
-      const next = swapTool(base, Number(card.pick.id), Number(session.swap), earnedTools(training, abilities.tools));
-      const swapped = next !== base;
-      return { session: { loadout: swapped ? next : session.loadout, open: { slot: 'seal', index: tap.index }, swap: null, focus: null }, save: swapped, sheet: null, triggers: [], seenIds: [] };
-    }
-    const triggers = card.locked ? [] : tap.slot === 'seal' ? ['seal'] : tap.slot === 'kata' ? kataTriggers(model) : [];
+    const triggers = card.locked ? [] : tap.slot === 'defense' ? ['defense'] : tap.slot === 'kata' ? kataTriggers(model) : [];
     const seenIds = card.locked ? [] : model.trays[tap.slot].filter((p) => p.earned).map((p) => p.id);
     return { session: { ...session, swap: null, focus: null, open: { slot: tap.slot, index: tap.index } }, save: false, sheet: null, triggers, seenIds };
   }
@@ -438,14 +402,8 @@ export function applyStyleTap(session: StyleSession, tap: StyleTap, training: Tr
     if (r.result !== 'equipped') return { session: focus, save: false, sheet: null, triggers: [], seenIds: [] };
     return { session: { ...focus, loadout: r.loadout }, save: true, sheet: null, triggers: [], seenIds: [] };
   }
-  if (pick.slot === 'kata') {
-    const base: Loadout = { ...emptyLoadout(), ...session.loadout };
-    if (base.kata === pick.id) return { session: focus, save: false, sheet: null, triggers: [], seenIds: [] };
-    return { session: { ...focus, loadout: { ...base, kata: pick.id } }, save: true, sheet: null, triggers: [], seenIds: [] };
-  }
   const base: Loadout = { ...emptyLoadout(), ...session.loadout };
-  const r = equipTool(base, Number(pick.id), earnedTools(training, abilities.tools), toolPockets(training));
-  if (r.result === 'full') return { session: { ...session, focus: pick.id, swap: pick.id }, save: false, sheet: null, triggers: ['swap'], seenIds: [] };
-  if (r.result !== 'ok') return { session: focus, save: false, sheet: null, triggers: [], seenIds: [] };
-  return { session: { ...focus, loadout: r.loadout }, save: true, sheet: null, triggers: [], seenIds: [] };
+  const key = pick.slot === 'kata' ? 'kata' : 'defense';
+  if (base[key] === pick.id) return { session: focus, save: false, sheet: null, triggers: [], seenIds: [] };
+  return { session: { ...focus, loadout: { ...base, [key]: pick.id } }, save: true, sheet: null, triggers: [], seenIds: [] };
 }

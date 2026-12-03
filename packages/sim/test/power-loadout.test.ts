@@ -55,25 +55,24 @@ describe('the self-defense slot', () => {
 
   it("Sensei's Pick fills an empty slot on the Fighting Style screen with the newest power", () => {
     const p = profileWith({ senseiPick: true, picksKnown: [] });
-    senseiPick(p, earnedPicks(signed(1, 6), content.abilities), 3, undefined, true);
+    senseiPick(p, earnedPicks(signed(1, 6), content.abilities), 3, true);
     expect(p.loadout!.defense).toBe('iron-grip');
   });
 });
 
 describe('old saves', () => {
   it("a save with tools [1, 3] and kata 'iron-wall' loads with Breaker Punch and builds a fight with no tools", () => {
-    const raw = JSON.parse(JSON.stringify({ ...newProfile(), loadout: { stance: null, virtue: null, strike: null, kata: 'iron-wall', seals: [], tools: [1, 3] } }));
+    const raw = JSON.parse(JSON.stringify({ ...newProfile(), loadout: { stance: null, virtue: null, strike: null, kata: 'iron-wall', seals: [] } }));
     const p = loadProfile(raw);
     const t = signed(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15);
     expect(normalizeLoadout(p.loadout, t, content.abilities)?.kata).toBe('breaker-punch');
     const setup = characterSetup(p, t, content.abilities);
     expect(setup.kataMove?.id).toBe('breaker-punch');
-    expect(setup.tools ?? []).toEqual([]);
     expect(p.loadout!.defense).toBeNull();
   });
 
   it("a save from before the slot gets the newest earned power once, even with Sensei's Pick off", () => {
-    const raw = JSON.parse(JSON.stringify({ ...newProfile(), senseiPick: false, runsPlayed: 3, loadout: { stance: null, virtue: null, strike: null, kata: null, seals: [], tools: [2] } }));
+    const raw = JSON.parse(JSON.stringify({ ...newProfile(), senseiPick: false, runsPlayed: 3, loadout: { stance: null, virtue: null, strike: null, kata: null, seals: [] } }));
     delete raw.defenseSeeded;
     const p = loadProfile(raw);
     expect(p.defenseSeeded).toBe(false);

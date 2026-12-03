@@ -48,14 +48,11 @@ describe('L8-B3 Seal stages', () => {
     expect(w.evolutions.every((e) => e.stage >= 2)).toBe(true);
   });
 
-  it('Tool Belt (Nov 24): the loadout shows tools, not Seal stages', () => {
+  it('Three Powers: the loadout shows self-defense powers, not Seal stages', () => {
     const model = buildStyle(t, content.abilities, null);
-    const earned = model.trays.seal.filter((p) => p.earned);
+    const earned = model.trays.defense.filter((p) => p.earned);
     expect(earned.length).toBeGreaterThan(0);
-    for (const p of earned) {
-      expect(p.stage).toBeUndefined();
-      expect(p.line).not.toContain('Stage');
-    }
+    for (const p of earned) expect(p.line).not.toContain('Stage');
     const evolved = evolutionsSince(families, new Set(), signed)[0];
     expect(sealStageLine(families, signed)(evolved.technique)).toBe(`${evolved.name} Seal: Stage ${evolved.stage}`);
   });

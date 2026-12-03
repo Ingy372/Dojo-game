@@ -29,7 +29,6 @@ export * from './defensePowers';
 export * from './powerLooks';
 export * from './strikes';
 export * from './kataPowers';
-export * from './tools';
 export * from './rewards';
 export * from './myPath';
 export * from './faith';

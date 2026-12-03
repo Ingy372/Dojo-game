@@ -142,7 +142,6 @@ import { LESSONS, noteLessonSeen, takeLesson } from '../game/lessons';
 import { bankRun, saveRunInProgress } from '../game/runSave';
 import { FONT, GRADE_COLOR, RARITY_COLOR, rarityName, clock, crisp, css, view, DPR, hiDpi } from '../ui/theme';
 import { ActionButtons } from '../input/ActionButtons';
-import { ToolRow } from '../ui/toolRow';
 import { TouchControls } from '../input/TouchControls';
 import { twistBanner, twistIcon } from '../ui/twist';
 import type { HomeSceneData } from './HomeScene';
@@ -212,8 +211,6 @@ const HUD_TOP_PX = 56;
 const ROOM_LABEL_TOP = 6;
 /** The Challenge timer's top, just under the two-line room label (was 36 with one line). */
 const TIMER_TOP = 48;
-/** The Challenge timer's bottom (20 px bold); the Tool Belt row starts below it in a Challenge room. */
-const TIMER_BOTTOM = 74;
 /** Screen y a door label may not rise above: the top bar plus the Challenge timer (bottom ~74) and an 8 px gap. */
 const DOOR_LABEL_TOP_PX = 82;
 /** B-T3-NUDGE: gap between Sensei's banner and the ROAR! word. */
@@ -526,8 +523,6 @@ export class GameScene extends Phaser.Scene {
 
   private controls!: TouchControls;
   private buttons!: ActionButtons;
-  /** Tool Belt: the equipped tools' icons and callouts (null with no tools). */
-  private toolRow: ToolRow | null = null;
   private uiCamera!: Phaser.Cameras.Scene2D.Camera;
 
   // Top-left bars, combo counter and messages (drawn by the screen camera).
@@ -753,8 +748,6 @@ export class GameScene extends Phaser.Scene {
     );
     this.makeHud();
     cam.ignore([...this.controls.objects, ...this.buttons.objects]);
-    this.toolRow = p0.tools.length > 0 ? new ToolRow(this, CONTENT.abilities.tools, p0.tools.map((t) => t.setup.technique), this.room.challenge ? TIMER_BOTTOM : HUD_TOP_PX) : null;
-    if (this.toolRow) cam.ignore(this.toolRow.objects);
     cam.fadeIn(350, 10, 8, 16);
     this.enemiesAt = 0;
     this.bossZoom = 1;
@@ -881,7 +874,6 @@ export class GameScene extends Phaser.Scene {
     this.buttons.counterWindow(this.counterWindowOpen);
 
     this.buttons.update(p);
-    this.toolRow?.update(p);
     this.placeCounterTip();
     this.drawHud();
     this.drawRunHud(now);
@@ -1844,7 +1836,6 @@ export class GameScene extends Phaser.Scene {
     this.uiCamera.setSize(width * DPR, height * DPR);
     this.controls.layout();
     this.buttons.layout();
-    this.toolRow?.layout();
     // The practice room's two-line title sits top centre: the combo words go just under it, never on it.
     const comboTop = this.practiceLabel ? this.practiceLabel.y + this.practiceLabel.height + 4 : 14;
     this.comboText.setPosition(width / 2, comboTop);
@@ -2103,18 +2094,6 @@ export class GameScene extends Phaser.Scene {
         }
         case 'virtueEnd':
           break;
-        case 'toolFired': {
-          // Tool Belt: the hero does the tool's move (if not busy) and its name pops up in the corner.
-          if (ev.playerId !== this.me) break;
-          const p = this.world.players[ev.playerId];
-          const def = CONTENT.abilities.tools.find((t) => t.technique === ev.technique);
-          if (def && def.anim !== 'none' && !this.heroAction) this.heroDo(def.anim);
-          this.ring(p.pos, 0xc9a8ff, 1.3, 0.7);
-          sfx.insight();
-          this.toolRow?.fired(ev.technique);
-          this.lesson('firstToolFired');
-          break;
-        }
         case 'kataMove': {
           // Tool Belt: the KATA button's signature move.
           const p = this.world.players[ev.playerId];

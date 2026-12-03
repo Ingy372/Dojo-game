@@ -14,8 +14,8 @@ function check(label: string, text: string): void {
 describe('PB-05 no pressure words', () => {
   it('keeps the new screen lines free of pressure, timers, prices and digits', () => {
     const screen = [
-      words.emptyStrike, words.emptyKata, words.emptySeal, words.comingLater, words.swapPrompt,
-      words.swapCancel, words.takeOut, words.gotIt, words.slotNote, words.sealRank, words.newWord,
+      words.emptyStrike, words.emptyKata, words.emptyDefense, words.defenseLearn, words.trophyPower, words.comingLater,
+      words.gotIt, words.slotNote, words.sealRank, words.newWord,
       words.hint, words.notYet, words.askSensei,
       ...Object.values(words.slots), ...Object.values(words.choose),
     ];

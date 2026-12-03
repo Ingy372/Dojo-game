@@ -49,7 +49,8 @@ describe('R-CHALLENGE P7: the real C1 patterns change nothing off Challenge', ()
         expect(JSON.stringify(run(content, seed, bot, d, tier))).toBe(JSON.stringify(run(plain, seed, bot, d, tier)));
       }
     }
-  });
+    // 112 full bot runs: 5 to 9 seconds on a busy laptop (it already went past the 5 s default before Three Powers).
+  }, 30_000);
 
   it('the real patterns do change Challenge runs', () => {
     let differs = 0;

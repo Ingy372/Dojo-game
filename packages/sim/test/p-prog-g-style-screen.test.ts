@@ -1,6 +1,7 @@
-// PB-05: Fighting Style slot cards. Tap a card, then a pick. A full Seal row asks which one to swap.
+// PB-05: Fighting Style slot cards. Tap a card, then a pick. Three Powers: one Self-Defense card replaces the Tool Belt pockets.
 import { describe, expect, it } from 'vitest';
-import { buildTraining, characterSetup, loadFeed, newProfile, toolPockets, type Loadout, type TrainingState } from '../src';
+import { buildTraining, characterSetup, loadFeed, newProfile, type Loadout, type TrainingState } from '../src';
+import whiteNew from '../../../fixtures/1-white-belt-new.json';
 import { testContent } from './load-content';
 import white from '../../../fixtures/2-white-belt-3-signoffs.json';
 import yellow from '../../../fixtures/3-yellow-belt.json';
@@ -38,36 +39,37 @@ function equip(t: TrainingState, start: Loadout | null, slot: StyleSlot, index: 
   };
   go({ kind: 'card', slot, index });
   go({ kind: 'pick', id });
-  if (session.swap) {
-    const card = buildStyle(t, content.abilities, session.loadout).cards.find((c) => c.slot === 'seal' && c.pick && c.pick.id !== id);
-    if (card) go({ kind: 'card', slot: 'seal', index: card.index });
-  }
   return { session, taps };
 }
 
 describe('PB-05 Fighting Style screen', () => {
   const belts = { white: training(white), yellow: training(yellow), orange: training(orange) } as const;
 
-  it('shows the five slot kinds, a Tool Belt pocket per kata (3 to start), and one quiet locked pocket', () => {
+  it('shows the five slot kinds, one card each, the Self-Defense card last', () => {
     for (const t of Object.values(belts)) {
       const m = buildStyle(t, content.abilities, null);
-      expect(m.cards.map((c) => c.slot).filter((s, i, all) => all.indexOf(s) === i)).toEqual(['stance', 'virtue', 'strike', 'kata', 'seal']);
-      const pockets = m.cards.filter((c) => c.slot === 'seal');
-      expect(pockets.filter((c) => c.locked === null).length).toBe(toolPockets(t));
-      expect(pockets.filter((c) => c.locked !== null).map((c) => c.locked)).toEqual(['Learn a kata!']);
-      expect(m.cards.find((c) => c.slot === 'seal')?.label).toBe('Tool');
-      // Every stage 1 tool shows: earned ones first, the rest waiting at the dojo.
-      expect(m.trays.seal.map((p) => p.id).sort((x, y) => Number(x) - Number(y))).toEqual(content.abilities.tools.map((x) => String(x.technique)));
-      expect(m.cards.some((c) => c.slot === 'kata')).toBe(true);
+      expect(m.cards.map((c) => c.slot)).toEqual(['stance', 'virtue', 'strike', 'kata', 'defense']);
+      expect(m.cards.find((c) => c.slot === 'defense')?.label).toBe('Self-Defense');
     }
   });
 
-  it('a tool card names the real technique, when it fires and what it does, with no numbers in the words', () => {
-    const p = buildStyle(belts.orange, content.abilities, null).trays.seal.find((x) => x.id === '7')!;
-    expect(p.name).toBe('#7 Palm Heel');
-    expect(p.line).toContain('Fires: when you Great Counter.');
-    expect(p.line).toContain('In class: Outside block, wrap and trap, palm heel.');
-    expect(p.line).not.toMatch(/[0-9]/);
+  it('the Self-Defense tray lists the earned powers, oldest belt first, with their level', () => {
+    const tray = buildStyle(belts.orange, content.abilities, null).trays.defense;
+    expect(tray.map((p) => p.id)).toEqual(['lightning-slip', 'iron-grip', 'thunder-throw'].slice(0, tray.length));
+    expect(tray.length).toBeGreaterThan(0);
+    for (const p of tray) {
+      expect(p.earned).toBe(true);
+      expect(p.level).toBeGreaterThanOrEqual(1);
+      expect(p.level).toBeLessThanOrEqual(5);
+      expect(p.line).toBe(content.abilities.defensePowers.find((d) => d.id === p.id)!.text);
+    }
+  });
+
+  it('a student with no self-defense sign-off sees the card locked with a line to learn one in class', () => {
+    const m = buildStyle(training(whiteNew), content.abilities, null);
+    const card = m.cards.find((c) => c.slot === 'defense')!;
+    expect(card.locked).toBe('Learn a self-defense move in class!');
+    expect(m.trays.defense).toEqual([]);
   });
 
   it('equips every earned pick in each slot in at most 3 taps', () => {
@@ -85,8 +87,9 @@ describe('PB-05 Fighting Style screen', () => {
           if (card.slot === 'strike') {
             if (pick.id === 'spin-kick') expect(shown.cards.find((c) => c.slot === 'strike')?.pick?.id).toBe('spin-kick');
             else expect(loadout?.strike).toBe(pick.id);
-          } else if (card.slot === 'seal') {
-            expect(shown.cards.filter((c) => c.slot === 'seal' && c.pick).map((c) => c.pick!.id)).toContain(pick.id);
+          } else if (card.slot === 'defense') {
+            expect(loadout?.defense).toBe(pick.id);
+            expect(shown.cards.find((c) => c.slot === 'defense')?.pick?.id).toBe(pick.id);
           } else if (card.slot === 'kata') {
             expect(loadout?.kata).toBe(pick.id);
             expect(shown.cards.find((c) => c.slot === 'kata')?.pick?.line).toBe(content.abilities.kataSignatures.find((m) => m.id === pick.id)!.text);
@@ -98,45 +101,17 @@ describe('PB-05 Fighting Style screen', () => {
     }
   });
 
-  it('asks which tool to swap when the pockets are full, and Cancel leaves it alone', () => {
-    const t = belts.yellow;
-    const tools = buildStyle(t, content.abilities, null).trays.seal.filter((p) => p.earned).map((p) => p.id);
-    const pockets = toolPockets(t);
-    expect(tools.length).toBeGreaterThan(pockets);
-    let loadout: Loadout | null = null;
-    for (let i = 0; i < pockets; i++) loadout = equip(t, loadout, 'seal', i, tools[i]).session.loadout;
-    let session: StyleSession = { ...fresh(), loadout };
-    const open = applyStyleTap(session, { kind: 'card', slot: 'seal', index: 0 }, t, content.abilities);
-    session = open.session;
-    const extra = tools[pockets];
-    const full = applyStyleTap(session, { kind: 'pick', id: extra }, t, content.abilities);
-    expect(full.session.swap).toBe(extra);
-    expect(full.session.loadout).toBe(session.loadout);
-    const cancelled = applyStyleTap(full.session, { kind: 'cancel' }, t, content.abilities);
-    expect(cancelled.session.swap).toBeNull();
-    expect(cancelled.session.loadout?.tools).toEqual(tools.slice(0, pockets).map(Number));
-    const swapped = applyStyleTap(full.session, { kind: 'card', slot: 'seal', index: 0 }, t, content.abilities);
-    expect(swapped.session.loadout?.tools).toContain(Number(extra));
-    expect(swapped.session.loadout?.tools).not.toContain(Number(tools[0]));
-  });
-
-  it('a tool can still be put in a pocket in at most 3 taps, but no longer goes into the fight (Three Powers)', () => {
+  it('a chosen self-defense power goes into the fight at its level, in 2 taps', () => {
     const t = belts.orange;
-    const got = equip(t, null, 'seal', 0, '4');
-    expect(got.taps).toBeLessThanOrEqual(3);
+    const tray = buildStyle(t, content.abilities, null).trays.defense;
+    const first = tray[0];
+    const got = equip(t, null, 'defense', 0, first.id);
+    expect(got.taps).toBe(2);
     const p = { ...newProfile(), senseiPick: false, loadout: got.session.loadout };
-    expect(characterSetup(p, t, content.abilities).tools ?? []).toEqual([]);
+    expect(characterSetup(p, t, content.abilities).defense).toMatchObject({ id: first.id, level: first.level });
   });
 
-  it('take out empties the pocket', () => {
-    const t = belts.orange;
-    const got = equip(t, null, 'seal', 0, '4');
-    const open = applyStyleTap({ ...fresh(), loadout: got.session.loadout }, { kind: 'card', slot: 'seal', index: 0 }, t, content.abilities);
-    const out = applyStyleTap(open.session, { kind: 'take-out' }, t, content.abilities);
-    expect(out.session.loadout?.tools).toEqual([]);
-  });
-
-  it('Tool Belt: a chosen kata move goes on the KATA button and adds no always-on effects', () => {
+  it('a chosen kata power goes on the KATA button and adds no always-on effects', () => {
     const t = belts.white;
     const kata = buildStyle(t, content.abilities, null).trays.kata.find((p) => p.earned);
     expect(kata?.id).toBe('kiai');
@@ -164,15 +139,13 @@ describe('PB-05 Fighting Style screen', () => {
 
   it('shows one help line, then never that line again, and waits when its tip already showed', () => {
     const first = styleHelp([], [], ['open']);
-    expect(first).toEqual({ id: 'help-slots', line: 'Tap a slot, then pick a tool.', yielded: false });
+    expect(first).toEqual({ id: 'help-slots', line: 'Tap a slot, then pick a move.', yielded: false });
     expect(styleHelp(['help-slots'], [], ['open'])).toBeNull();
     const waited = styleHelp([], ['seal-unlock-equip-tip'], ['open']);
     expect(waited?.yielded).toBe(true);
     expect(waited?.id).toBe('help-slots');
-    const seal = styleHelp(['help-slots'], [], ['seal']);
-    expect(seal?.id).toBe('help-seals');
-    const swap = styleHelp(['help-slots', 'help-seals'], [], ['swap']);
-    expect(swap?.line).toBe('Pockets full? Pick a tool to swap.');
+    const defense = styleHelp(['help-slots'], [], ['defense']);
+    expect(defense).toEqual({ id: 'help-defense', line: 'Self-defense in class gives you a power.', yielded: false });
   });
 
   it('keeps every card and the tray at least 44 pt on the two phone sizes', () => {
@@ -209,7 +182,7 @@ describe('PB-05 Fighting Style screen', () => {
 
   it('shows no digits on the screen except the live Self-Defense #4 label', () => {
     for (const t of [...Object.values(belts), training(green)]) {
-      const m = buildStyle(t, content.abilities, null, [], { showNote: true, triggers: ['open', 'seal', 'swap', 'kata', 'kata-soon', 'kata-pick'] });
+      const m = buildStyle(t, content.abilities, null, [], { showNote: true, triggers: ['open', 'defense', 'kata', 'kata-soon', 'kata-pick'] });
       const names = [
         ...content.abilities.families.flatMap((f) => [f.name, ...f.ranks.map((r) => r.name)]),
         ...content.abilities.strikeDefs.map((s) => s.name),
@@ -225,12 +198,8 @@ describe('PB-05 Fighting Style screen', () => {
         if (!bit) continue;
         // Curriculum names are shown as written (Basic Form 1, Self-Defense #4). The words around them have no digits.
         let left = bit;
-        // Longest first, so a tool name ("#3 Spin Back Fist") goes before a shorter name inside it ("Back Fist").
+        // Longest first, so a longer name goes before a shorter name inside it.
         for (const name of [...names].sort((x, y) => (y?.length ?? 0) - (x?.length ?? 0))) if (name) left = left.split(name).join('');
-        // L8-SPEC section 4: a Seal's stage is shown as "Stage 2" (the one number the spec adds).
-        left = left.replace(/Stage [1-4]/, '');
-        // Tool Belt: a self-defense number is shown as written ("#7", the real technique's number).
-        left = left.replace(/#\d+/g, '');
         expect(left).not.toMatch(/\d/);
       }
     }
