@@ -105,3 +105,34 @@ pictures use about 11x the memory of today's scenery once loaded (the town groun
 loaded whole), so big grounds must be cut into pieces loaded near the hero, or stored a step below full sharpness.
 The older bot-made art (other belts' monsters, Home Dojo, decorations) was only ever rendered at 80; it needs a
 re-render from its Blender files.
+
+### Sharp art in the real game, test link `?sharp=1` (Dec 3, Jay: "Yes, build it")
+
+- **How it works:** `python tools/art-import/import_art.py --sharp [packs]` builds a sharp copy of every pack that
+  has a `"sharp"` block in `approved.json`, into `assets/art/sharp/`. Ids, sizes and anchors are the same as the
+  normal pack; only the pictures are larger, and each frame carries its own "res" (picture pixels per pack pixel).
+  The game (`apps/client/src/art/art.ts`, `register`) draws a sharp frame at 1/res, so no screen needed changes.
+  `?sharp=1` picks the sharp copies (off in beta builds, like every test link).
+- **Sharp renders kept in the repo:** `incoming-art/claude-town/sprites-2x/` (whole town, day and night, 160 px per
+  tile) and `incoming-art/tower-rooms/sprites-2x/` (the stone kit). Made with the normal scripts plus `--ppt 160`.
+- **Packs with a sharp copy:** `town`, `tower-t1`, `player-a`, `player-a-faces`, `player-a-hair-02` (the default
+  hair only). Other hairs, outfits, monsters, Home Dojo, Action Zone and other belts' Towers are unchanged.
+
+| Pack | Phone memory, today to sharp | Download, today to sharp |
+| --- | --- | --- |
+| town | 39 to 169 MB | 2.7 to 1.5 MB (near-exact WebP, quality 92) |
+| tower-t1 | 2 to 7 MB | 0.3 to 0.6 MB |
+| player-a | 57 to 93 MB | 6.2 to 9.7 MB |
+| player-a-faces | 11 to 17 MB | 2.5 to 3.9 MB |
+| player-a-hair-02 | 7 to 12 MB | 1.3 to 2.1 MB |
+
+- **Choices made for memory:** town ground at about 89 px per tile (each quarter must fit a 2048 page), standing
+  pieces at 160; hero at 96 (its renders are 120). White belt monsters are untouched: their pack already takes
+  145 MB of phone memory at 96 px per tile, so full sharpness for them needs fewer frames or directions, or a
+  compressed texture format, before it is safe.
+- **Open before this could go live:** test on real phones (memory, load time); the town pack loads every belt
+  stage's pieces at once, which could be trimmed to the student's stage; the frame trick relies on Phaser's WebGL
+  drawing (`frame.cutWidth` set after the page position is worked out), so the rare canvas fallback would draw
+  sharp frames wrong; pick one set of art for `main` rather than shipping both.
+- Checked: 1,825 tests and type checks pass; town and Tower floor compared at 2532 x 1170 in the browser
+  (`docs/visual-polish/sharpness/in-game-*.jpg`, today above, sharp below). Not checked on a phone.
