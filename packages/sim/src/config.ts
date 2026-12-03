@@ -354,6 +354,12 @@ export const SELL_PRICE: Readonly<Record<Rarity, number>> = {
  * learning in the game (clean kata, Street Smarts), then the Tower. Repeats of the same thing pay full only for the
  * first few times each day. A promotion is always the biggest coin gift in the game.
  */
+/**
+ * Three Powers (Dec 3): clean practice runs in Action Zone that give a power its Polished and
+ * Mastered looks. Looks only: practice never changes a power's strength (rule 10), and looks are never lost.
+ */
+export const POWER_LOOKS = { polished: 5, mastered: 20 } as const;
+
 export const EARN = {
   /** Real training (paid once each, when the game first sees it). */
   promotion: 1000,
