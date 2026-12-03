@@ -11,6 +11,7 @@ export * from './rng';
 export * from './effects';
 export * from './katas';
 export * from './kataPractice';
+export * from './drills';
 export * from './insight';
 export * from './loot';
 export * from './fakeStudent';

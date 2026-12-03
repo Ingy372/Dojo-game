@@ -1,0 +1,98 @@
+// Action Zone practice (Jay, Dec 3): self-defense techniques and kick combos as tap-the-steps memory drills,
+// the same game as kata practice without the arrows. "Remembering the steps in the right order." The steps are
+// data (content/drills), the step buttons are data (content/dojo/drill-moves.json). Just practice: no power,
+// no Experience, no items, nothing about real rank.
+
+import type { KataMoveDef } from './kataPractice';
+
+export type DrillKind = 'kick' | 'defense';
+
+/**
+ * A step button. Same shape as KataMoveDef (so one button drawer serves both), plus `art`: the real animation key the
+ * art session makes. While `standIn` is true the hero plays `anim`, the closest existing motion.
+ */
+export interface DrillMoveDef extends KataMoveDef {
+  art: string;
+}
+
+export type DrillReact = 'flinch' | 'stagger' | 'fall';
+
+export interface DrillBeat {
+  move: string;
+  /** Done to the other side (#2 is #1 the other way). */
+  mirror?: boolean;
+  /** How the training partner answers this step in Make it real (none: the attack is turned aside, or they stay down). */
+  react?: DrillReact;
+}
+
+export interface DrillDef {
+  /** "kick-1", "defense-3" */
+  id: string;
+  kind: DrillKind;
+  number: number;
+  /** "Kick Combo 1", "Self-Defense #3" */
+  name: string;
+  /** The belt it is learned at. */
+  belt: string;
+  /** The partner animation that feeds it in Make it real; null for kicks. */
+  attack: string | null;
+  beats: DrillBeat[];
+  /** Moves from similar techniques shown as extra buttons, so a short technique still tests memory. */
+  decoys: string[];
+}
+
+const REACTS: readonly DrillReact[] = ['flinch', 'stagger', 'fall'];
+
+/** Checks content/dojo/drill-moves.json. */
+export function parseDrillMoves(raw: unknown): DrillMoveDef[] {
+  const list = (raw as { moves?: unknown })?.moves;
+  if (!Array.isArray(list) || list.length === 0) throw new Error('drill moves: needs a moves list');
+  const seen = new Set<string>();
+  return list.map((m: Partial<DrillMoveDef>, i) => {
+    if (typeof m?.id !== 'string' || typeof m.name !== 'string' || typeof m.icon !== 'string' || typeof m.anim !== 'string' || typeof m.art !== 'string')
+      throw new Error(`drill moves: move ${i + 1} needs id, name, icon, anim and art`);
+    if (seen.has(m.id)) throw new Error(`drill moves: ${m.id} is listed twice`);
+    seen.add(m.id);
+    return { id: m.id, name: m.name, icon: m.icon, anim: m.anim, art: m.art, standIn: m.standIn === true };
+  });
+}
+
+/** Checks one content/drills file against the known moves. Throws naming the drill on anything malformed. */
+export function parseDrills(raw: unknown, moves: readonly DrillMoveDef[]): DrillDef[] {
+  const list = (raw as { drills?: unknown })?.drills;
+  if (!Array.isArray(list) || list.length === 0) throw new Error('drills: needs a drills list');
+  const known = new Set(moves.map((m) => m.id));
+  const seen = new Set<string>();
+  return list.map((d: Partial<DrillDef>, i) => {
+    const where = `drill ${typeof d?.id === 'string' ? d.id : i + 1}`;
+    if (typeof d?.id !== 'string' || typeof d.name !== 'string' || typeof d.belt !== 'string' || typeof d.number !== 'number') throw new Error(`${where}: needs id, number, name and belt`);
+    if (d.kind !== 'kick' && d.kind !== 'defense') throw new Error(`${where}: kind must be kick or defense`);
+    if (d.attack !== null && typeof d.attack !== 'string') throw new Error(`${where}: attack must be a partner animation or null`);
+    if (seen.has(d.id)) throw new Error(`${where}: listed twice`);
+    seen.add(d.id);
+    if (!Array.isArray(d.beats) || d.beats.length === 0) throw new Error(`${where}: needs at least one beat`);
+    const beats = d.beats.map((b: Partial<DrillBeat>, j) => {
+      if (typeof b?.move !== 'string' || !known.has(b.move)) throw new Error(`${where}: beat ${j + 1} names an unknown move "${String(b?.move)}"`);
+      if (b.react !== undefined && !REACTS.includes(b.react)) throw new Error(`${where}: beat ${j + 1} has a bad react`);
+      return { move: b.move, ...(b.mirror === true ? { mirror: true } : {}), ...(b.react ? { react: b.react } : {}) };
+    });
+    const decoys = Array.isArray(d.decoys) ? d.decoys : [];
+    for (const x of decoys) {
+      if (typeof x !== 'string' || !known.has(x)) throw new Error(`${where}: decoy "${String(x)}" is an unknown move`);
+      if (beats.some((b) => b.move === x)) throw new Error(`${where}: decoy "${x}" is also one of its steps`);
+    }
+    return { id: d.id, kind: d.kind, number: d.number, name: d.name, belt: d.belt, attack: d.attack ?? null, beats, decoys: [...decoys] };
+  });
+}
+
+/** True when every step's move has its real animation (no stand-in). Unready drills are hidden from players. */
+export function drillReady(d: DrillDef, moves: readonly DrillMoveDef[]): boolean {
+  const byId = new Map(moves.map((m) => [m.id, m]));
+  return d.beats.every((b) => byId.get(b.move)?.standIn === false);
+}
+
+/** The drill's buttons: its own moves plus decoys, in drill-moves.json order (never the answer order), no repeats. */
+export function drillButtons(d: DrillDef, moves: readonly DrillMoveDef[]): DrillMoveDef[] {
+  const want = new Set([...d.beats.map((b) => b.move), ...d.decoys]);
+  return moves.filter((m) => want.has(m.id));
+}

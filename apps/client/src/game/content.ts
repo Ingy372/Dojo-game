@@ -1,7 +1,10 @@
 // All game content (rooms, enemies, Insights, loot), loaded from the content folder
 // and checked once when the game starts.
 
-import { loadContent, parseKata, parseKataMoves, type KataDef, type KataMoveDef } from '@dojo/sim';
+import { loadContent, parseDrillMoves, parseDrills, parseKata, parseKataMoves, type DrillDef, type DrillMoveDef, type KataDef, type KataMoveDef } from '@dojo/sim';
+import drillMoves from '../../../../content/dojo/drill-moves.json';
+import kickCombos from '../../../../content/drills/kick-combos.json';
+import selfDefense from '../../../../content/drills/self-defense.json';
 import kataMoves from '../../../../content/dojo/kata-moves.json';
 import insights from '../../../../content/insights/insights.json';
 import gear from '../../../../content/loot/gear.json';
@@ -34,3 +37,7 @@ export const KATAS: ReadonlyMap<string, KataDef> = new Map(sorted(katas).map((ra
 
 /** Nov 20 (Jay): the technique buttons for kata practice. */
 export const KATA_MOVES: readonly KataMoveDef[] = parseKataMoves(kataMoves);
+
+/** Dec 3 (Action Zone practice): the step buttons and the drills for self-defense and kick-combo practice. */
+export const DRILL_MOVES: readonly DrillMoveDef[] = parseDrillMoves(drillMoves);
+export const DRILLS: readonly DrillDef[] = [...parseDrills(kickCombos, DRILL_MOVES), ...parseDrills(selfDefense, DRILL_MOVES)];

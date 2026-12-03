@@ -1,0 +1,390 @@
+{
+  "note": "Dec 3: self-defense #1-15 as tap-the-steps drills, Claude's reading of docs/self-defense.md (drafts waiting on Jay). Steps that happen by themselves (stepping across the center line, stepping out) are not tapped. FLAG: #1 and #2 say only \"block\"; drafted as an outside block. #2 is #1 to the other side (mirror). react is how the training partner answers each step in Make it real (none = the attack is turned aside, or the partner stays down after a throw). #13 and #14 use a padded training stick.",
+  "drills": [
+    {
+      "id": "defense-1",
+      "kind": "defense",
+      "number": 1,
+      "name": "Self-Defense #1",
+      "belt": "white",
+      "attack": "partner_jab",
+      "beats": [
+        {
+          "move": "parry"
+        },
+        {
+          "move": "outside-block"
+        },
+        {
+          "move": "side-step"
+        },
+        {
+          "move": "double-punch",
+          "react": "stagger"
+        }
+      ],
+      "decoys": [
+        "back-fist",
+        "inside-block"
+      ]
+    },
+    {
+      "id": "defense-2",
+      "kind": "defense",
+      "number": 2,
+      "name": "Self-Defense #2",
+      "belt": "white",
+      "attack": "partner_jab",
+      "beats": [
+        {
+          "move": "parry",
+          "mirror": true
+        },
+        {
+          "move": "outside-block",
+          "mirror": true
+        },
+        {
+          "move": "side-step",
+          "mirror": true
+        },
+        {
+          "move": "double-punch",
+          "react": "stagger",
+          "mirror": true
+        }
+      ],
+      "decoys": [
+        "back-fist",
+        "inside-block"
+      ]
+    },
+    {
+      "id": "defense-3",
+      "kind": "defense",
+      "number": 3,
+      "name": "Self-Defense #3",
+      "belt": "white",
+      "attack": "partner_hook_punch",
+      "beats": [
+        {
+          "move": "inside-block"
+        },
+        {
+          "move": "spin"
+        },
+        {
+          "move": "back-fist",
+          "react": "stagger"
+        }
+      ],
+      "decoys": [
+        "spin-elbow",
+        "outside-block"
+      ]
+    },
+    {
+      "id": "defense-4",
+      "kind": "defense",
+      "number": 4,
+      "name": "Self-Defense #4",
+      "belt": "white",
+      "attack": "partner_reach",
+      "beats": [
+        {
+          "move": "outside-block"
+        },
+        {
+          "move": "double-punch-low",
+          "react": "flinch"
+        },
+        {
+          "move": "punch-high",
+          "react": "stagger"
+        }
+      ],
+      "decoys": [
+        "double-punch",
+        "inside-block"
+      ]
+    },
+    {
+      "id": "defense-5",
+      "kind": "defense",
+      "number": 5,
+      "name": "Self-Defense #5",
+      "belt": "white",
+      "attack": "partner_hook_punch",
+      "beats": [
+        {
+          "move": "inside-block"
+        },
+        {
+          "move": "spin-elbow",
+          "react": "flinch"
+        },
+        {
+          "move": "back-fist",
+          "react": "stagger"
+        }
+      ],
+      "decoys": [
+        "spin",
+        "outside-block"
+      ]
+    },
+    {
+      "id": "defense-6",
+      "kind": "defense",
+      "number": 6,
+      "name": "Self-Defense #6",
+      "belt": "yellow",
+      "attack": "partner_hook_punch",
+      "beats": [
+        {
+          "move": "outside-block"
+        },
+        {
+          "move": "arm-wrap"
+        },
+        {
+          "move": "chin-strike",
+          "react": "flinch"
+        },
+        {
+          "move": "hook-punch",
+          "react": "flinch"
+        },
+        {
+          "move": "elbow",
+          "react": "stagger"
+        }
+      ],
+      "decoys": [
+        "palm-heel",
+        "back-fist"
+      ]
+    },
+    {
+      "id": "defense-7",
+      "kind": "defense",
+      "number": 7,
+      "name": "Self-Defense #7",
+      "belt": "yellow",
+      "attack": "partner_hook_punch",
+      "beats": [
+        {
+          "move": "outside-block"
+        },
+        {
+          "move": "arm-wrap"
+        },
+        {
+          "move": "palm-heel",
+          "react": "stagger"
+        }
+      ],
+      "decoys": [
+        "chin-strike",
+        "elbow"
+      ]
+    },
+    {
+      "id": "defense-8",
+      "kind": "defense",
+      "number": 8,
+      "name": "Self-Defense #8",
+      "belt": "yellow",
+      "attack": "partner_hook_punch",
+      "beats": [
+        {
+          "move": "block-strike-low",
+          "react": "stagger"
+        }
+      ],
+      "decoys": [
+        "block-strike-high",
+        "outside-block"
+      ]
+    },
+    {
+      "id": "defense-9",
+      "kind": "defense",
+      "number": 9,
+      "name": "Self-Defense #9",
+      "belt": "yellow",
+      "attack": "partner_hook_punch",
+      "beats": [
+        {
+          "move": "block-strike-high",
+          "react": "stagger"
+        }
+      ],
+      "decoys": [
+        "block-strike-low",
+        "outside-block"
+      ]
+    },
+    {
+      "id": "defense-10",
+      "kind": "defense",
+      "number": 10,
+      "name": "Self-Defense #10",
+      "belt": "yellow",
+      "attack": "partner_hook_punch",
+      "beats": [
+        {
+          "move": "side-step"
+        },
+        {
+          "move": "knifehand-block"
+        },
+        {
+          "move": "grab"
+        },
+        {
+          "move": "back-fist",
+          "react": "stagger"
+        }
+      ],
+      "decoys": [
+        "arm-wrap",
+        "palm-heel"
+      ]
+    },
+    {
+      "id": "defense-11",
+      "kind": "defense",
+      "number": 11,
+      "name": "Self-Defense #11",
+      "belt": "orange",
+      "attack": "partner_hook_punch",
+      "beats": [
+        {
+          "move": "outside-block"
+        },
+        {
+          "move": "osotogari",
+          "react": "fall"
+        },
+        {
+          "move": "rib-punch"
+        }
+      ],
+      "decoys": [
+        "stomp",
+        "arm-wrap"
+      ]
+    },
+    {
+      "id": "defense-12",
+      "kind": "defense",
+      "number": 12,
+      "name": "Self-Defense #12",
+      "belt": "orange",
+      "attack": "partner_hook_punch",
+      "beats": [
+        {
+          "move": "outside-block"
+        },
+        {
+          "move": "osotogari",
+          "react": "fall"
+        },
+        {
+          "move": "rib-punch"
+        },
+        {
+          "move": "stomp"
+        }
+      ],
+      "decoys": [
+        "arm-wrap",
+        "palm-heel"
+      ]
+    },
+    {
+      "id": "defense-13",
+      "kind": "defense",
+      "number": 13,
+      "name": "Self-Defense #13",
+      "belt": "orange",
+      "attack": "partner_stick_swing",
+      "beats": [
+        {
+          "move": "fighting-stance"
+        },
+        {
+          "move": "inside-kick",
+          "react": "flinch"
+        },
+        {
+          "move": "spin"
+        },
+        {
+          "move": "side-kick",
+          "react": "stagger"
+        }
+      ],
+      "decoys": [
+        "spin-kick",
+        "outside-kick"
+      ]
+    },
+    {
+      "id": "defense-14",
+      "kind": "defense",
+      "number": 14,
+      "name": "Self-Defense #14",
+      "belt": "orange",
+      "attack": "partner_stick_swing",
+      "beats": [
+        {
+          "move": "fighting-stance"
+        },
+        {
+          "move": "inside-kick",
+          "react": "flinch"
+        },
+        {
+          "move": "spin"
+        },
+        {
+          "move": "spin-kick",
+          "react": "stagger"
+        }
+      ],
+      "decoys": [
+        "side-kick",
+        "outside-kick"
+      ]
+    },
+    {
+      "id": "defense-15",
+      "kind": "defense",
+      "number": 15,
+      "name": "Self-Defense #15",
+      "belt": "orange",
+      "attack": "partner_jab",
+      "beats": [
+        {
+          "move": "side-step"
+        },
+        {
+          "move": "parry"
+        },
+        {
+          "move": "outside-block"
+        },
+        {
+          "move": "double-punch",
+          "react": "stagger"
+        }
+      ],
+      "decoys": [
+        "inside-block",
+        "back-fist"
+      ]
+    }
+  ]
+}

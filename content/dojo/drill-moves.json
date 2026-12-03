@@ -1,0 +1,253 @@
+{
+  "note": "Dec 3 (Action Zone practice): the step buttons for self-defense and kick-combo practice, in the order they sit on the pad (blocks, punches, open-hand strikes, kicks, steps, grabs and throws), never the answer order. Same shape as kata-moves.json plus art: the real animation key the art session makes (incoming-art/claude-drill-moves). While standIn is true, anim is the closest existing kata motion and the drill is hidden from players (testing flag ?drills=all shows it). When Jay approves a move and it is imported, set anim to its art key and standIn to false. Names are drafts waiting on Jay.",
+  "moves": [
+    {
+      "id": "parry",
+      "name": "Parry",
+      "icon": "block-parry",
+      "anim": "kata_inside_block",
+      "art": "drill_parry",
+      "standIn": true
+    },
+    {
+      "id": "inside-block",
+      "name": "Inside Block",
+      "icon": "block-inside",
+      "anim": "kata_inside_block",
+      "art": "kata_inside_block",
+      "standIn": false
+    },
+    {
+      "id": "outside-block",
+      "name": "Outside Block",
+      "icon": "block-outside",
+      "anim": "kata_reverse_inside_block",
+      "art": "drill_outside_block",
+      "standIn": true
+    },
+    {
+      "id": "knifehand-block",
+      "name": "Double Knifehand Block",
+      "icon": "block-knife",
+      "anim": "kata_break_hold",
+      "art": "drill_knifehand_block",
+      "standIn": true
+    },
+    {
+      "id": "block-strike-low",
+      "name": "Block and Strike Low",
+      "icon": "block-strike-low",
+      "anim": "kata_reverse_punch",
+      "art": "drill_block_strike_low",
+      "standIn": true
+    },
+    {
+      "id": "block-strike-high",
+      "name": "Block and Strike High",
+      "icon": "block-strike-high",
+      "anim": "kata_spear_hand",
+      "art": "drill_block_strike_high",
+      "standIn": true
+    },
+    {
+      "id": "double-punch",
+      "name": "Double Punch",
+      "icon": "punch-double",
+      "anim": "kata_punch",
+      "art": "drill_double_punch",
+      "standIn": true
+    },
+    {
+      "id": "double-punch-low",
+      "name": "Double Punch Low",
+      "icon": "punch-double-low",
+      "anim": "kata_punch",
+      "art": "drill_double_punch_low",
+      "standIn": true
+    },
+    {
+      "id": "punch-high",
+      "name": "Punch High",
+      "icon": "punch-high",
+      "anim": "kata_punch",
+      "art": "drill_punch_high",
+      "standIn": true
+    },
+    {
+      "id": "hook-punch",
+      "name": "Hook Punch",
+      "icon": "punch-hook",
+      "anim": "kata_reverse_punch",
+      "art": "drill_hook_punch",
+      "standIn": true
+    },
+    {
+      "id": "rib-punch",
+      "name": "Punch to the Ribs",
+      "icon": "punch-low",
+      "anim": "kata_reverse_punch",
+      "art": "drill_rib_punch",
+      "standIn": true
+    },
+    {
+      "id": "back-fist",
+      "name": "Back Fist",
+      "icon": "backfist",
+      "anim": "kata_backfist",
+      "art": "drill_back_fist",
+      "standIn": true
+    },
+    {
+      "id": "spin-elbow",
+      "name": "Spin Elbow",
+      "icon": "backfist-elbow",
+      "anim": "kata_backfist",
+      "art": "drill_spin_elbow",
+      "standIn": true
+    },
+    {
+      "id": "elbow",
+      "name": "Elbow",
+      "icon": "backfist-elbow",
+      "anim": "kata_backfist",
+      "art": "drill_elbow",
+      "standIn": true
+    },
+    {
+      "id": "chin-strike",
+      "name": "Chin Strike",
+      "icon": "spear-chin",
+      "anim": "kata_spear_hand",
+      "art": "drill_chin_strike",
+      "standIn": true
+    },
+    {
+      "id": "palm-heel",
+      "name": "Palm Heel",
+      "icon": "spear-palm",
+      "anim": "kata_spear_hand",
+      "art": "drill_palm_heel",
+      "standIn": true
+    },
+    {
+      "id": "front-kick",
+      "name": "Front Kick",
+      "icon": "kick",
+      "anim": "kata_rear_leg_front_kick",
+      "art": "kata_rear_leg_front_kick",
+      "standIn": false
+    },
+    {
+      "id": "inside-kick",
+      "name": "Inside Kick",
+      "icon": "kick-inside",
+      "anim": "kata_rear_leg_front_kick",
+      "art": "drill_inside_kick",
+      "standIn": true
+    },
+    {
+      "id": "outside-kick",
+      "name": "Outside Kick",
+      "icon": "kick-outside",
+      "anim": "kata_rear_leg_front_kick",
+      "art": "drill_outside_kick",
+      "standIn": true
+    },
+    {
+      "id": "round-kick",
+      "name": "Round Kick",
+      "icon": "kick-round",
+      "anim": "kata_rear_leg_front_kick",
+      "art": "drill_round_kick",
+      "standIn": true
+    },
+    {
+      "id": "side-kick",
+      "name": "Side Kick",
+      "icon": "kick-side",
+      "anim": "kata_rear_leg_front_kick",
+      "art": "drill_side_kick",
+      "standIn": true
+    },
+    {
+      "id": "spin-kick",
+      "name": "Spin Kick",
+      "icon": "kick-spin",
+      "anim": "kata_rear_leg_front_kick",
+      "art": "drill_spin_kick",
+      "standIn": true
+    },
+    {
+      "id": "jump-spin-kick",
+      "name": "Jumping Spin Kick",
+      "icon": "kick-jump-spin",
+      "anim": "kata_rear_leg_front_kick",
+      "art": "drill_jump_spin_kick",
+      "standIn": true
+    },
+    {
+      "id": "butterfly-kick",
+      "name": "Butterfly Kick",
+      "icon": "kick-butterfly",
+      "anim": "kata_rear_leg_front_kick",
+      "art": "drill_butterfly_kick",
+      "standIn": true
+    },
+    {
+      "id": "side-step",
+      "name": "Step to the Side",
+      "icon": "step-side",
+      "anim": "kata_break_hold",
+      "art": "drill_side_step",
+      "standIn": true
+    },
+    {
+      "id": "spin",
+      "name": "Spin",
+      "icon": "step-spin",
+      "anim": "kata_backfist",
+      "art": "drill_spin",
+      "standIn": true
+    },
+    {
+      "id": "fighting-stance",
+      "name": "Jump to Fighting Stance",
+      "icon": "step-stance",
+      "anim": "kata_high_block",
+      "art": "drill_fighting_stance",
+      "standIn": true
+    },
+    {
+      "id": "arm-wrap",
+      "name": "Arm Wrap",
+      "icon": "break-wrap",
+      "anim": "kata_break_hold",
+      "art": "drill_arm_wrap",
+      "standIn": true
+    },
+    {
+      "id": "grab",
+      "name": "Grab the Arm",
+      "icon": "break-grab",
+      "anim": "kata_break_hold",
+      "art": "drill_grab",
+      "standIn": true
+    },
+    {
+      "id": "osotogari",
+      "name": "Osotogari",
+      "icon": "break-throw",
+      "anim": "kata_low_block",
+      "art": "drill_osotogari",
+      "standIn": true
+    },
+    {
+      "id": "stomp",
+      "name": "Stomp",
+      "icon": "kick-stomp",
+      "anim": "kata_low_block",
+      "art": "drill_stomp",
+      "standIn": true
+    }
+  ]
+}
