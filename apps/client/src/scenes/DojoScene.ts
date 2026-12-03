@@ -91,6 +91,7 @@ import { PATH_WORDS as PW, fill } from '../ui/pathScreen';
 import { drawTrainingStation } from '../ui/trainingStation';
 import { CHEST_WORDS as CW, chestIcon, streakAura } from '../ui/classChest';
 import { addCelebrationLight, sparkleBurst } from '../fx/celebrate';
+import { DojoWarmth } from '../fx/dojoWarmth';
 
 /** Pixels per tile in the room (before it's scaled to fit the screen). */
 const TILE = 48;
@@ -160,6 +161,8 @@ export class DojoScene extends Phaser.Scene {
   private quietUntil = 0;
 
   private worldLayer!: Phaser.GameObjects.Container;
+  /** Visual polish (Dec 3): sunbeams, dust motes and soft shade (fx/dojoWarmth.ts). */
+  private warmth: DojoWarmth | null = null;
   private decoLayer!: Phaser.GameObjects.Container;
   private decoViews = new Map<string, Phaser.GameObjects.Container>();
   /** Dust, footprints and other mess on the floor. */
@@ -278,6 +281,19 @@ export class DojoScene extends Phaser.Scene {
       depth: 0,
       add: (g) => this.worldLayer.addAt(g, this.worldLayer.getIndex(this.standLayer)),
     }, (c) => this.standLayer.add(c));
+    // VISUAL POLISH (Dec 3): warm light in the room. Floor pieces sit under the mats and the hero; beams over them.
+    const hour = new Date().getHours();
+    const warmth = new DojoWarmth(this, {
+      tile: TILE,
+      width: CONTENT.dojo.room.width,
+      height: CONTENT.dojo.room.height,
+      addFloor: (o) => this.worldLayer.addAt(o, this.worldLayer.getIndex(this.decoLayer)),
+      addAir: (o) => this.worldLayer.addAt(o, this.worldLayer.getIndex(this.standLayer) + 1),
+      night: hour >= 19 || hour < 6,
+      still: reducedMotion(),
+    });
+    this.warmth = warmth;
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => warmth.destroy());
     this.redrawDecorations();
     this.redrawSpots();
 
@@ -1325,6 +1341,7 @@ export class DojoScene extends Phaser.Scene {
     this.uiRects.push(title.getBounds());
     const chores = choresLeft(this.dojo);
     const status = chores > 0 ? `Tidy up: ${chores} left` : '✓ Spotless';
+    this.warmth?.setSpotless(chores === 0);
     this.text(pad + title.width + 12, 12, status, 14, chores > 0 ? '#e8d9b5' : '#bff5ec', true);
     if (this.dojo.calmMindRuns > 0) {
       const n = this.dojo.calmMindRuns;
