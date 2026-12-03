@@ -4,7 +4,9 @@ import { crisp, hiDpi, view } from '../ui/theme';
 
 declare const __BUILD_TIME__: string;
 import { loadArt } from '../art/art';
-import { hasLook, playerPacks } from '../game/look';
+import { hasLook, loadLook, playerPacks } from '../game/look';
+import { addTitleBackdrop, type TitleBackdrop } from '../fx/titleBackdrop';
+import { makeStandingCharacter } from '../art/player';
 import { sfx } from '../audio/Sfx';
 import { reducedMotion } from '../game/motion';
 import { markSavedNoteSeen, needsSavedNote, testFlags } from '../game/beta';
@@ -19,6 +21,9 @@ export class TitleScene extends Phaser.Scene {
   private subtitle!: Phaser.GameObjects.Text;
   private belt!: Phaser.GameObjects.Rectangle;
   private prompt!: Phaser.GameObjects.Text;
+  /** Visual polish (Dec 3): the living picture behind the words, and the player's own hero looking on. */
+  private backdrop: TitleBackdrop | null = null;
+  private hero: Phaser.GameObjects.Container | null = null;
 
   constructor() {
     super('Title');
@@ -47,6 +52,7 @@ export class TitleScene extends Phaser.Scene {
         fontStyle: 'bold',
       })
       .setOrigin(0.5)
+      .setShadow(0, 3, 'rgba(20,18,44,0.7)', 8, false, true)
       .setResolution(crisp);
 
     // Placeholder white belt under the title.
@@ -55,17 +61,20 @@ export class TitleScene extends Phaser.Scene {
     this.subtitle = this.add
       .text(0, 0, SCREENS.titleLine, {
         fontFamily: 'system-ui, sans-serif',
-        color: '#b9ad99',
+        color: '#f2e2c4',
       })
       .setOrigin(0.5)
+      .setShadow(0, 2, 'rgba(20,18,44,0.8)', 5, false, true)
       .setResolution(crisp);
 
     this.prompt = this.add
       .text(0, 0, 'Tap to start', {
         fontFamily: 'system-ui, sans-serif',
-        color: '#f2e9d8',
+        color: '#fff6dc',
+        fontStyle: 'bold',
       })
       .setOrigin(0.5)
+      .setShadow(0, 2, 'rgba(20,18,44,0.8)', 5, false, true)
       .setResolution(crisp);
     // The pulse stops with reduced motion.
     const pulse = this.tweens.add({ targets: this.prompt, alpha: 0.35, duration: 900, yoyo: true, repeat: -1 });
@@ -80,7 +89,7 @@ export class TitleScene extends Phaser.Scene {
     const built = new Date(__BUILD_TIME__);
     const stamp = built.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
     this.add
-      .text(8, 6, `Version: ${stamp}`, { fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: '#6f6658' })
+      .text(8, 6, `Version: ${stamp}`, { fontFamily: 'system-ui, sans-serif', fontSize: '11px', color: '#b8b3d6' })
       .setResolution(crisp);
 
     let started = false;
@@ -118,6 +127,9 @@ export class TitleScene extends Phaser.Scene {
     this.scale.on(Phaser.Scale.Events.RESIZE, this.layout, this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.scale.off(Phaser.Scale.Events.RESIZE, this.layout, this);
+      this.backdrop?.destroy();
+      this.backdrop = null;
+      this.hero = null;
     });
   }
 
@@ -139,9 +151,19 @@ export class TitleScene extends Phaser.Scene {
   private layout(): void {
     const size = view(this);
     const { width, height } = size;
-    const cx = width / 2;
-    const cy = height / 2;
-    const titleSize = Math.round(Math.min(width * 0.09, height * 0.18));
+    // The picture is rebuilt to fit the screen; the words sit in its clear sky, left of the Tower.
+    this.backdrop?.destroy();
+    this.hero?.destroy();
+    this.backdrop = addTitleBackdrop(this, width, height, reducedMotion());
+    this.hero = null;
+    if (hasLook()) {
+      const t = currentTraining();
+      const spot = this.backdrop.hero;
+      this.hero = makeStandingCharacter(this, spot.x, spot.y, spot.r, t.belt, t.stripesThisBelt, loadLook()).container.setDepth(-10);
+    }
+    const cx = this.backdrop.words.x;
+    const cy = this.backdrop.words.y;
+    const titleSize = Math.round(Math.min(width * 0.085, height * 0.17));
 
     this.title.setFontSize(titleSize).setPosition(cx, cy - titleSize * 0.4);
     this.belt
