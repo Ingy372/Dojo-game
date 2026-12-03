@@ -3,8 +3,7 @@
 // it has already celebrated as a small snapshot. Moments come biggest first:
 // promotion, then stripes, then sign-offs, then Sensei's Seal, then the Blessing.
 
-import type { SealFamilyDef } from './abilities';
-import type { ToolDef } from './abilities';
+import type { DefensePowerDef, KataSignatureDef, SealFamilyDef } from './abilities';
 import { evolutionsSince, signedOffTechniques, techniquesIn, type Evolution } from './sealFamilies';
 import type { BeltInfo, RequirementStatus, TrainingState, VirtueInfo } from './training';
 import { byTier, TRAINING_STATS } from './config';
@@ -71,8 +70,10 @@ export type RewardMoment =
   | { kind: 'signOffs'; list: Array<{ requirement: RequirementStatus; ability: string }> }
   /** L8-B3: a Seal family reached a new stage (after the sign-off cards; once, since the snapshot moves on). */
   | { kind: 'evolved'; evolution: Evolution }
-  /** Tool Belt: a sign-off earned a new tool (after the sign-off cards, and smaller than them). */
-  | { kind: 'newTool'; technique: number; name: string; text: string }
+  /** Three Powers: a sign-off earned a new power (after the sign-off cards, and smaller than them). Level 1 for a kata. */
+  | { kind: 'newPower'; slot: 'defense' | 'kata'; id: string; name: string; text: string; level: number }
+  /** Three Powers: more sign-offs in a family made its power stronger (one card, at the final level). */
+  | { kind: 'powerGrew'; id: string; name: string; level: number }
   | { kind: 'testApproved'; testDate: string | null }
   /** OV-B5: a new class added Blessing runs. full: it was already at the most it holds. */
   | { kind: 'blessing'; full: boolean };
@@ -103,17 +104,32 @@ function stripeKeys(t: TrainingState): string[] {
   return t.virtues.flatMap((v) => v.earned.map((s) => `${s.word}|${s.belt}|${s.earnedOn}`));
 }
 
-/** The ability a sign-off unlocks, in words: "Technique Seal: Sweep". */
-export function abilityLabel(t: TrainingState, id: string): string {
+/** Three Powers: the power data `abilityLabel` and `rewardMoments` name powers from. */
+export interface PowerDefs {
+  defensePowers: readonly DefensePowerDef[];
+  kataSignatures: readonly KataSignatureDef[];
+}
+
+/** The ability a sign-off unlocks, in words: "Stance: Cat Stance", "Kata power: Kiai!", "Iron Grip (2 of 5)". */
+export function abilityLabel(t: TrainingState, id: string, powers?: PowerDefs): string {
   const st = t.stances.find((s) => s.requirement.id === id);
   if (st) return `Stance: ${st.def.name}`;
   const a = t.abilities.find((x) => x.requirement.id === id);
   if (!a) return '';
   // R-STANCE-d2: katas unlock nothing for the beta.
   // Grok playtest Nov 23 (O4): "later update" read as unfinished; kata practice and its coins are in now.
-  // Tool Belt (Nov 24): a kata earns its KATA move and a Tool Belt pocket; a self-defense technique earns a tool.
-  if (a.requirement.type === 'kata') return 'Kata move + a Tool Belt pocket';
-  if (a.kind === 'seal') return 'New tool for your Tool Belt';
+  // Three Powers (Dec 3): a kata earns its kata power; a self-defense technique earns (or grows) its family's power.
+  if (a.requirement.type === 'kata') {
+    const k = powers?.kataSignatures.find((m) => m.requirement === id);
+    return k ? `Kata power: ${k.name}` : 'Kata power';
+  }
+  if (a.kind === 'seal') {
+    const n = t.abilities.filter((x) => x.kind === 'seal').indexOf(a) + 1;
+    const d = powers?.defensePowers.find((p) => p.techniques.includes(n));
+    if (!d) return 'Self-defense power';
+    const signed = signedOffTechniques(t);
+    return `${d.name} (${d.techniques.filter((x) => signed.has(x)).length} of 5)`;
+  }
   const kind = a.kind === 'stance' ? 'Stance' : 'Strike upgrade';
   const name = a.stance?.name ?? a.perk?.name;
   return name ? `${kind}: ${name}` : `${kind} (power arrives in a later update)`;
@@ -124,10 +140,12 @@ export function abilityLabel(t: TrainingState, id: string): string {
  * `blessingAdded` is what `creditBlessing` returned: runs a new class added, or null for none.
  * `families`: the Seal families, so an evolution can follow its sign-off (L8-B3).
  */
-export function rewardMoments(prev: ProgressSnapshot | null, t: TrainingState, stance = "Beginner's Stance", blessingAdded: number | null = null, families: readonly SealFamilyDef[] = [], tools: readonly ToolDef[] = []): RewardMoment[] {
+export function rewardMoments(prev: ProgressSnapshot | null, t: TrainingState, stance = "Beginner's Stance", blessingAdded: number | null = null, families: readonly SealFamilyDef[] = [], defensePowers: readonly DefensePowerDef[] = [], kataSignatures: readonly KataSignatureDef[] = []): RewardMoment[] {
+  const powers: PowerDefs = { defensePowers, kataSignatures };
+  // Three Powers: with self-defense powers, Seals stay hidden (no Seal stage cards).
+  const shownFamilies = defensePowers.length > 0 ? [] : families;
   if (!prev || prev.studentId !== t.studentId) {
-    // Tool Belt: with tools, Seal stages are no longer shown.
-    return unlockCascade(t, stance, tools.length > 0 ? [] : families);
+    return unlockCascade(t, stance, shownFamilies, powers);
   }
   // Going down in rank can only happen while testing with fake profiles: nothing to celebrate.
   if (t.tier < prev.tier) return [];
@@ -153,17 +171,22 @@ export function rewardMoments(prev: ProgressSnapshot | null, t: TrainingState, s
   }
 
   const oldSigned = new Set(prev.signed);
-  const fresh = [...t.requirements, ...t.stances.map((s) => s.requirement)].filter((r) => r.signedOff && !oldSigned.has(r.id)).map((r) => ({ requirement: r, ability: abilityLabel(t, r.id) }));
+  const fresh = [...t.requirements, ...t.stances.map((s) => s.requirement)].filter((r) => r.signedOff && !oldSigned.has(r.id)).map((r) => ({ requirement: r, ability: abilityLabel(t, r.id, powers) }));
   if (fresh.length > MAX_SINGLE_SIGNOFFS) out.push({ kind: 'signOffs', list: fresh });
   else for (const f of fresh) out.push({ kind: 'signOff', ...f });
-  if (tools.length > 0) {
-    // Tool Belt: each newly signed technique with a tool gets a small New tool card.
-    const had = techniquesIn(t, oldSigned);
-    for (const n of [...signedOffTechniques(t)].filter((x) => !had.has(x)).sort((a, b) => a - b)) {
-      const tool = tools.find((x) => x.technique === n);
-      if (tool) out.push({ kind: 'newTool', technique: n, name: tool.name, text: tool.text });
-    }
-  } else for (const evolution of evolutionsSince(families, techniquesIn(t, oldSigned), signedOffTechniques(t))) out.push({ kind: 'evolved', evolution });
+  // Three Powers: one card per family whose level went up (New power from 0, grew stronger after),
+  // then a New kata power card per newly signed kata with a power. All smaller than the sign-off cards.
+  const had = techniquesIn(t, oldSigned);
+  const now = signedOffTechniques(t);
+  for (const d of defensePowers) {
+    const from = d.techniques.filter((n) => had.has(n)).length;
+    const to = d.techniques.filter((n) => now.has(n)).length;
+    if (to <= from) continue;
+    out.push(from === 0 ? { kind: 'newPower', slot: 'defense', id: d.id, name: d.name, text: d.text, level: to } : { kind: 'powerGrew', id: d.id, name: d.name, level: to });
+  }
+  const newKatas = new Set(t.requirements.filter((r) => r.signedOff && !oldSigned.has(r.id)).map((r) => r.id));
+  for (const k of kataSignatures) if (newKatas.has(k.requirement)) out.push({ kind: 'newPower', slot: 'kata', id: k.id, name: k.name, text: k.text, level: 1 });
+  for (const evolution of evolutionsSince(shownFamilies, had, now)) out.push({ kind: 'evolved', evolution });
 
   if (t.gate.sealLit && !prev.approved) out.push({ kind: 'testApproved', testDate: t.gate.testDate });
   if (blessingAdded !== null) out.push({ kind: 'blessing', full: blessingAdded === 0 });
@@ -179,18 +202,18 @@ function titleAtRank(v: VirtueInfo, rank: number): string {
  * earned these in the dojo." The opening card, then each sign-off in the order it was earned
  * (more than 3 are shown together), then each stripe. Nothing earned yet: the preview.
  */
-export function unlockCascade(t: TrainingState, stance: string, families: readonly SealFamilyDef[] = []): RewardMoment[] {
+export function unlockCascade(t: TrainingState, stance: string, families: readonly SealFamilyDef[] = [], powers?: PowerDefs): RewardMoment[] {
   const signed = [...t.requirements, ...t.stances.map((s) => s.requirement)]
     .filter((r) => r.signedOff)
     .map((r, i) => ({ r, i }))
     .sort((a, b) => (a.r.signedOffOn ?? '9999').localeCompare(b.r.signedOffOn ?? '9999') || a.i - b.i)
-    .map(({ r }) => ({ requirement: r, ability: abilityLabel(t, r.id) }));
+    .map(({ r }) => ({ requirement: r, ability: abilityLabel(t, r.id, powers) }));
   const stripes: RewardMoment[] = t.virtues.flatMap((v) =>
     v.earned.map((s, i) => ({ kind: 'stripe' as const, word: s.word, virtue: titleAtRank(v, i + 1), rank: i + 1, belt: t.belts.find((b) => b.id === s.belt)?.name ?? s.belt })),
   );
   const count = signed.length + stripes.length;
   const next = t.path.next;
-  const preview: WelcomePreview | null = count === 0 ? { stance, next, ability: next ? abilityLabel(t, next.id) : '' } : null;
+  const preview: WelcomePreview | null = count === 0 ? { stance, next, ability: next ? abilityLabel(t, next.id, powers) : '' } : null;
   // L8-B3: families already past rank 3 are listed on this welcome card, with no card each.
   const evolutions = evolutionsSince(families, new Set(), signedOffTechniques(t));
   const out: RewardMoment[] = [{ kind: 'welcome', name: t.firstName, belt: t.belt, count, preview, evolutions }];

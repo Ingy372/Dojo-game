@@ -12,6 +12,8 @@
   "fires": { "greatCounter": "Fires: when you Great Counter.", "block": "Fires: when you Block.", "strike": "Fires: when you kick (STRIKE).", "dash": "Fires: when you Dash.", "crowded": "Fires: when enemies crowd you.", "hit": "Fires: when you get hit." },
   "inClass": "In class: {reminder}",
   "newTool": { "title": "New tool! #{n} {name}", "line": "You learned it in class. Now it's in your Tool Belt.", "row": "New tool: #{n} {name}" },
+  "newPower": { "title": "New power: {name}", "kataTitle": "New kata power: {name}", "line": "You learned it in class. Tap its button in the Tower!", "row": "New power: {name}", "kataRow": "New kata power: {name}" },
+  "powerGrew": { "title": "{name} grew stronger ({level} of {max})", "line": "Every sign-off makes it stronger.", "row": "{name} grew stronger ({level} of {max})" },
   "comingLater": "Coming later",
   "swapPrompt": "Swap with which one?",
   "swapCancel": "Cancel",
