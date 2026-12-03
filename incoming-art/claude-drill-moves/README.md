@@ -1,0 +1,99 @@
+# Action Zone practice drills: hero and partner animations (Claude, Dec 3 2026). NOT in the game yet
+
+Part A of `docs/superpowers/plans/2026-12-03-action-zone-practice.md`. Jay asked (Dec 3) for this to start while he
+was away, so every call below is Claude's and **waits on Jay's OK**. Nothing here is imported into `assets/`.
+
+**Start here: `preview/index.html`** (open it in a browser). It shows every move by name beside Jay's own words, and
+each technique (#1-#15 and kick combos 1-3) played as Make it real with the partner. `preview/all-final-poses.png` is
+the one-picture contact sheet.
+
+## What's here
+
+| Folder | What |
+| --- | --- |
+| `sprites/body-a/`, `sprites/body-b/` | The game renders: `player-<body>.json` plus one PNG sheet per layer per animation, the same layers, size and camera as the Hero v3 kata sheets |
+| `preview/` | `index.html` (the review page), `all-final-poses.png`, `moves/<anim>.gif` (every animation, front / corner / side), `real/<drill>.gif` (each technique with the partner, side view) |
+| `source/` | The scripts (below). `build/` (not committed) holds the built `.blend` files and render parts |
+| `approved-snippet.json` | The packs to add to `tools/art-import/approved.json` once Jay approves |
+
+## Keys delivered
+
+Every key in the plan's contract table that is not marked "exists" (the front kick and inside block are the approved
+kata art: `kata_rear_leg_front_kick`, `kata_inside_block`). All are one-shots at 20 fps that hold their last frame
+(`holdLastFrame`) unless marked; every one has all 8 facings (rows N, NE, E, SE, S, SW, W, NW).
+
+FRAMES_TABLE
+
+**Frame size and layers:** 192 x 240 px per frame (1.5x, the Hero v3 size; the game draws it at 1/1.5 with
+`"res": 1.5`), feet at (96, 205.44), 120 px per tile, the house camera (orthographic, 35 degrees down). Layers: body,
+skin, gi, belt (+ sheen, centre, rim, tape overlays), prop-broom and prop-rag (empty, as in the kata sheets),
+face-01..06, hair-01..18, and on the partner sheets **prop-stick** (the padded training stick, untinted, order 38,
+drawn only in `partner_stick_swing`, listed in its `props`).
+
+## How the art works (for the game)
+
+- **Left foot forward, mirror for the right side**, as with the kata moves. Self-defense #2 is #1 mirrored.
+- **Every hero move starts from the drill guard** (a left-foot-forward fighting stance, both fists up) and ends on its
+  finished pose. Moves that continue a previous step say so in the JSON (`startsFrom`): arm wrap starts from the
+  outside block; chin strike, hook punch and palm heel from the arm wrap; elbow from the hook punch; grab from the
+  knifehand block; osotogari from the outside block; rib punch from osotogari; stomp from the rib punch.
+- **Spins never change facing:** the spin, spin elbow, spin kick, jumping spin kick and butterfly kick turn a full
+  turn to the right and end facing the way they started, so they stay in one direction row.
+- **Moving moves** carry the kata `travel` field the game already reads (`tiles`, `startOffset`, `endOffset`: the
+  picture starts on the hero's spot and ends that far ahead): punch high +0.18, jump to a fighting stance -0.22 (a hop
+  back), side step and block-and-strike +0.04. Sideways steps add `sideways.right` (tiles; negative = left): side step
+  -0.32, block-and-strike -0.12.
+- **The partner** is the same model with a partner look (the previews use a blue gi, yellow belt, another face and
+  hair; the game chooses). It stands **0.9 tiles** in front of the hero, facing the hero (`partner.distance` in the JSON).
+  Its attacks are slow (a clear wind-up, then a slow reach), stop short of the hero, and hold the reached pose so the
+  game can wait for the taps. Reactions: `partner_flinch` and `partner_stagger` end back in the guard on the same
+  spot; `partner_fall` is a soft backward breakfall that ends lying on the back with the feet 0.55 tiles towards the
+  hero (`lying` in the JSON); `partner_get_up` returns it to the guard on its spot (then the existing bow).
+- **Floor moves** (rib punch, stomp): place the hero so the lying partner's ribs are **0.52 tiles** ahead of the
+  hero's spot (`partner.ribsAhead`). From the standing distance that is a slide of about 0.58 tiles towards the
+  partner after the fall.
+- Nothing is graphic: strikes stop just short, the throw is a breakfall, the weapon is a blue foam stick.
+
+## Rebuild
+
+From the repository root, with Blender 5.3 (`source/env.sh` holds the paths):
+
+```bash
+. incoming-art/claude-drill-moves/source/env.sh
+# 1. build the two blends (the Hero v3 kata model + every drill and partner action + the padded stick)
+for X in a b; do "$B" -b incoming-art/claude-hero-v2/source/player_hero2_kata_$X.blend -P $D/source/make_drill_moves.py -- --stick --save "$W/$D/build/hero_drill_$X.blend"; done
+# 2. render (8 Blender copies at once per body, about 75 min per body for the hero moves, 45 for the partner) and merge
+bash $D/source/render_drills.sh "a b" hero
+bash $D/source/render_drills.sh "a b" partner
+#    one move again: bash $D/source/render_drills.sh "a b" hero drill_osotogari
+# 3. previews (game look) and the review page
+python $D/source/make_drill_previews.py --sheets $D/sprites/body-a --out $D/preview
+# quick pose checks while animating (not game quality; shows the stick too):
+"$B" -b $D/build/hero_drill_a.blend -P $D/source/quick_stills.py -- --out <dir> --anims drill_parry --frames all --dirs S,SE,E
+python incoming-art/claude-kata-moves/source/make_sheet.py <dir> <out.png>
+python $D/source/pair_check.py <dir> <out.png> drill_parry:6:partner_jab:20     # hero (E) and partner (W) together
+```
+
+`make_drill_moves.py` loads the pose helpers from `claude-kata-moves/source/make_kata_moves.py` (read only) and adds a
+reach limit so a kicking foot never leaves the leg. `refresh_info.py` rewrites the JSON notes and timing fields from
+the blend without re-rendering.
+
+## Import (only after Jay approves)
+
+1. Copy the 40 packs in `approved-snippet.json` into the `packs` of `tools/art-import/approved.json`, and put the
+   approval date in their notes.
+2. Run:
+
+```bash
+python3 tools/art-import/import_art.py IMPORT_LIST
+```
+
+3. Commit `assets/art/`. The game loads them like the kata packs (`player-<body>-drill`, `-drill-faces`,
+   `-drill-<hair>`), only in the Action Zone.
+
+**Added download size:** SIZE_LINE (measured with `python incoming-art/claude-drill-moves/source/import_plan.py measure <scratch dir>`,
+which packs them the same way into a scratch folder).
+
+## Calls Claude made, and questions for Jay
+
+QUESTIONS
