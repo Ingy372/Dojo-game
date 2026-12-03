@@ -147,3 +147,20 @@ export function askDrillHint(r: DrillRun): { move: string } | null {
   r.hinted = true;
   return drillHint(r);
 }
+
+// ---------------------------------------------------------------- what a student may practise
+
+/**
+ * The drills of one kind this student may practise: every belt up to and including the current one (a white belt has
+ * kick combo 1 and self-defense #1-5), in number order. Drills with a stand-in move are left out unless
+ * `includeUnready` (the testing flag).
+ */
+export function practiceDrills(drills: readonly DrillDef[], kind: DrillKind, beltIds: readonly string[], currentBelt: string, moves: readonly DrillMoveDef[], includeUnready = false): DrillDef[] {
+  const upTo = beltIds.indexOf(currentBelt);
+  if (upTo < 0) return [];
+  const reached = new Set(beltIds.slice(0, upTo + 1));
+  return drills.filter((d) => d.kind === kind && reached.has(d.belt) && (includeUnready || drillReady(d, moves))).sort((a, b) => a.number - b.number);
+}
+
+/** The clean-run count key for a drill: "defense:3", "kick:1". */
+export const drillCleanKey = (d: DrillDef): string => `${d.kind}:${d.number}`;

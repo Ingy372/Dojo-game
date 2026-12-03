@@ -367,6 +367,18 @@ export const EARN = {
   kataFirstClean: 250,
   kataClean: 30,
   kataWithMistakes: 3,
+  /**
+   * Self-defense and kick-combo practice (Dec 3, Action Zone practice; Claude's draft amounts): kata's pattern with
+   * smaller amounts for shorter drills. Unlike kata, each drill pays only its first few runs a day (then nothing but
+   * the one-time first clean amount), so tapping a short technique over and over never beats a Tower run.
+   */
+  drillFirstClean: 60,
+  drillClean: 8,
+  drillWithMistakes: 1,
+  kickFirstClean: 120,
+  kickClean: 15,
+  kickWithMistakes: 2,
+  drillPaidPerDay: 3,
   /** Street Smarts: the first finish, each star (a better choice found), and replays (the first few a day). */
   scenarioFirst: 100,
   scenarioStar: 40,

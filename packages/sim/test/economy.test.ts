@@ -71,7 +71,7 @@ describe('coin economy (Nov 23, "Hard work = Reward")', () => {
     const summary = { items: [], results: [], result: 'lost', test: false, tier: 1 } as unknown as Parameters<typeof finishRun>[1];
     finishRun(p, summary);
     expect(p.coins).toBe(COINS.run);
-    p.coinDay = { day: D1, runs: EARN.runsFullPerDay, kata: {}, scenarios: {} };
+    p.coinDay = { day: D1, runs: EARN.runsFullPerDay, kata: {}, scenarios: {}, drills: {} };
     finishRun(p, summary, D1);
     expect(p.coins).toBe(COINS.run + COINS.run * EARN.runAfterShare);
   });
