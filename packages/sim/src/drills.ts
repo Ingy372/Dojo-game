@@ -3,7 +3,7 @@
 // data (content/drills), the step buttons are data (content/dojo/drill-moves.json). Just practice: no power,
 // no Experience, no items, nothing about real rank.
 
-import { KATA_HINT_AFTER, type KataMoveDef } from './kataPractice';
+import { KATA_HINT_AFTER, readMoveRole, type KataMoveDef } from './kataPractice';
 
 export type DrillKind = 'kick' | 'defense';
 
@@ -53,7 +53,7 @@ export function parseDrillMoves(raw: unknown): DrillMoveDef[] {
       throw new Error(`drill moves: move ${i + 1} needs id, name, icon, anim and art`);
     if (seen.has(m.id)) throw new Error(`drill moves: ${m.id} is listed twice`);
     seen.add(m.id);
-    return { id: m.id, name: m.name, icon: m.icon, anim: m.anim, art: m.art, standIn: m.standIn === true };
+    return { id: m.id, name: m.name, icon: m.icon, anim: m.anim, art: m.art, standIn: m.standIn === true, ...readMoveRole(m, 'drill moves') };
   });
 }
 

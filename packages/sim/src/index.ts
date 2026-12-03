@@ -13,6 +13,7 @@ export * from './katas';
 export * from './kataPractice';
 export * from './drills';
 export * from './senseiCalls';
+export * from './makeItReal';
 export * from './insight';
 export * from './loot';
 export * from './fakeStudent';

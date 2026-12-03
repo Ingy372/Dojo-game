@@ -15,6 +15,21 @@ export interface KataMoveDef {
   anim: string;
   /** True while `anim` is a stand-in for a move not modelled yet. */
   standIn: boolean;
+  /** Dec 3 (Make it real): a block brings a training partner; a strike lands on one. */
+  role: MoveRole;
+  /** For a block: the partner attack it answers. */
+  answers?: string;
+}
+
+export type MoveRole = 'block' | 'strike' | 'other';
+const ROLES: readonly MoveRole[] = ['block', 'strike', 'other'];
+
+/** Reads a move's role and answer (both optional in the data; a move without a role is 'other'). */
+export function readMoveRole(m: { id?: string; role?: unknown; answers?: unknown }, where: string): { role: MoveRole; answers?: string } {
+  const role = m.role === undefined ? 'other' : (m.role as MoveRole);
+  if (!ROLES.includes(role)) throw new Error(`${where}: ${String(m.id)} has a bad role`);
+  if (m.answers !== undefined && (typeof m.answers !== 'string' || !m.answers.startsWith('partner_'))) throw new Error(`${where}: ${String(m.id)} answers must be a partner animation`);
+  return { role, ...(typeof m.answers === 'string' ? { answers: m.answers } : {}) };
 }
 
 /** Misses on one beat before the right button glows. */
@@ -29,7 +44,7 @@ export function parseKataMoves(raw: unknown): KataMoveDef[] {
     if (typeof m?.id !== 'string' || typeof m.name !== 'string' || typeof m.icon !== 'string' || typeof m.anim !== 'string') throw new Error(`kata moves: move ${i + 1} needs id, name, icon and anim`);
     if (seen.has(m.id)) throw new Error(`kata moves: ${m.id} is listed twice`);
     seen.add(m.id);
-    return { id: m.id, name: m.name, icon: m.icon, anim: m.anim, standIn: m.standIn === true };
+    return { id: m.id, name: m.name, icon: m.icon, anim: m.anim, standIn: m.standIn === true, ...readMoveRole(m, 'kata moves') };
   });
 }
 
