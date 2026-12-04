@@ -1,0 +1,596 @@
+{
+  "packs": {
+    "player-a-drill": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. Base layers and the padded stick.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2",
+            "prop-stick"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-faces": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. Faces.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-hair-01": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-01.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "hair-01"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-hair-02": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-02.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "hair-02"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-hair-03": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-03.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "hair-03"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-hair-04": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-04.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "hair-04"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-hair-05": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-05.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "hair-05"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-hair-06": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-06.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "hair-06"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-hair-07": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-07.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "hair-07"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-hair-08": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-08.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "hair-08"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-hair-09": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-09.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "hair-09"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-hair-10": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-10.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "hair-10"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-hair-11": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-11.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "hair-11"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-hair-12": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-12.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "hair-12"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-hair-13": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-13.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "hair-13"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-hair-14": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-14.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "hair-14"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-hair-15": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-15.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "hair-15"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-hair-16": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-16.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "hair-16"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-hair-17": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-17.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "hair-17"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-drill-hair-18": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-18.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-a/player-a.json",
+          "layers": [
+            "hair-18"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. Base layers and the padded stick.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2",
+            "prop-stick"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-faces": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. Faces.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-hair-01": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-01.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "hair-01"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-hair-02": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-02.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "hair-02"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-hair-03": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-03.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "hair-03"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-hair-04": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-04.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "hair-04"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-hair-05": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-05.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "hair-05"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-hair-06": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-06.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "hair-06"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-hair-07": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-07.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "hair-07"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-hair-08": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-08.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "hair-08"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-hair-09": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-09.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "hair-09"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-hair-10": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-10.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "hair-10"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-hair-11": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-11.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "hair-11"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-hair-12": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-12.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "hair-12"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-hair-13": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-13.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "hair-13"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-hair-14": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-14.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "hair-14"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-hair-15": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-15.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "hair-15"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-hair-16": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-16.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "hair-16"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-hair-17": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-17.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "hair-17"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-drill-hair-18": {
+      "note": "Action Zone practice drills and the training partner (Claude, Dec 3 2026; approved by Jay on <date>). Loaded only in the Action Zone. hair-18.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-drill-moves/sprites/body-b/player-b.json",
+          "layers": [
+            "hair-18"
+          ]
+        }
+      ],
+      "res": 1.5
+    }
+  }
+}
