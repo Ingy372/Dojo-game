@@ -311,6 +311,12 @@
       "tint": true,
       "optional": false,
       "group": "hair"
+    },
+    {
+      "name": "prop-stick",
+      "order": 38,
+      "tint": false,
+      "optional": false
     }
   ],
   "animations": {
@@ -480,9 +486,15 @@
       "side": "left foot forward; mirror for the right side",
       "holdLastFrame": true,
       "travel": {
+        "tiles": 0.04,
+        "startOffset": 0.0,
+        "endOffset": 0.04
+      },
+      "sideways": {
         "right": -0.12,
-        "forward": 0.04,
-        "note": "tiles"
+        "startOffset": 0.0,
+        "endOffset": -0.12,
+        "note": "tiles to the right of the facing (negative = left); mirrored with the picture"
       }
     },
     "drill_block_strike_low": {
@@ -540,9 +552,15 @@
       "side": "left foot forward; mirror for the right side",
       "holdLastFrame": true,
       "travel": {
+        "tiles": 0.04,
+        "startOffset": 0.0,
+        "endOffset": 0.04
+      },
+      "sideways": {
         "right": -0.12,
-        "forward": 0.04,
-        "note": "tiles"
+        "startOffset": 0.0,
+        "endOffset": -0.12,
+        "note": "tiles to the right of the facing (negative = left); mirrored with the picture"
       }
     },
     "drill_butterfly_kick": {
@@ -877,9 +895,9 @@
       "side": "left foot forward; mirror for the right side",
       "holdLastFrame": true,
       "travel": {
-        "right": 0.0,
-        "forward": -0.22,
-        "note": "tiles; the hero hops back this far"
+        "tiles": -0.22,
+        "startOffset": 0.0,
+        "endOffset": -0.22
       }
     },
     "drill_grab": {
@@ -1100,7 +1118,7 @@
       "keyFrames": {
         "impact": 12
       },
-      "note": "Jumping Spin Kick (right leg): the spin kick in the air: the hero springs off the front foot as he turns, the straight leg sweeps round at head height, and he lands back in the guard",
+      "note": "Jumping Spin Kick (right leg): the spin kick in the air: the hero springs off the front foot as the body turns, the straight leg sweeps round at head height, and lands back in the guard",
       "side": "left foot forward; mirror for the right side",
       "holdLastFrame": true
     },
@@ -1215,7 +1233,7 @@
       "holdLastFrame": true,
       "startsFrom": "the end of drill_outside_block",
       "partner": {
-        "distance": 0.75,
+        "distance": 0.9,
         "note": "partner standing, facing the hero, after partner_hook_punch (its right foot stepped in); the hero's right leg reaps the partner's right leg"
       }
     },
@@ -1495,9 +1513,9 @@
       "side": "left foot forward; mirror for the right side",
       "holdLastFrame": true,
       "travel": {
-        "right": 0.0,
-        "forward": 0.18,
-        "note": "tiles; the picture starts on the hero's spot and ends this far forward"
+        "tiles": 0.18,
+        "startOffset": 0.0,
+        "endOffset": 0.18
       }
     },
     "drill_rib_punch": {
@@ -1725,9 +1743,15 @@
       "side": "left foot forward; mirror for the right side",
       "holdLastFrame": true,
       "travel": {
+        "tiles": 0.04,
+        "startOffset": 0.0,
+        "endOffset": 0.04
+      },
+      "sideways": {
         "right": -0.32,
-        "forward": 0.04,
-        "note": "tiles, in the facing's frame; the picture starts on the hero's spot and ends this far away"
+        "startOffset": 0.0,
+        "endOffset": -0.32,
+        "note": "tiles to the right of the facing (negative = left); mirrored with the picture"
       }
     },
     "drill_spin": {
@@ -1891,7 +1915,7 @@
       "keyFrames": {
         "impact": 12
       },
-      "note": "Spin Kick (spinning outside kick, right leg): pivoting on the front foot the hero turns his back, looks over his shoulder, and the straight leg sweeps round at head height, landing back in the guard facing the front",
+      "note": "Spin Kick (spinning outside kick, right leg): pivoting on the front foot the hero turns the back, looks over the shoulder, and the straight leg sweeps round at head height, landing back in the guard facing the front",
       "side": "left foot forward; mirror for the right side",
       "holdLastFrame": true
     },
@@ -1954,6 +1978,604 @@
         "ribsAhead": 0.52,
         "note": "partner lying on the back (the end of partner_fall); place it so its ribs are this many tiles ahead of the hero's spot"
       }
+    },
+    "partner_fall": {
+      "frames": 22,
+      "fps": 20,
+      "durationSec": 1.1,
+      "loop": false,
+      "tags": {
+        "impact": "17"
+      },
+      "sheets": {
+        "body": "player-b_body_partner_fall.png",
+        "skin": "player-b_skin_partner_fall.png",
+        "gi": "player-b_gi_partner_fall.png",
+        "belt": "player-b_belt_partner_fall.png",
+        "belt-sheen": "player-b_belt-sheen_partner_fall.png",
+        "belt-center": "player-b_belt-center_partner_fall.png",
+        "belt-center-edge": "player-b_belt-center-edge_partner_fall.png",
+        "belt-rim": "player-b_belt-rim_partner_fall.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_partner_fall.png",
+        "belt-tape1": "player-b_belt-tape1_partner_fall.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_partner_fall.png",
+        "belt-tape2": "player-b_belt-tape2_partner_fall.png",
+        "prop-broom": "player-b_prop-broom_partner_fall.png",
+        "prop-rag": "player-b_prop-rag_partner_fall.png",
+        "face-01": "player-b_face-01_partner_fall.png",
+        "face-02": "player-b_face-02_partner_fall.png",
+        "face-03": "player-b_face-03_partner_fall.png",
+        "face-04": "player-b_face-04_partner_fall.png",
+        "face-05": "player-b_face-05_partner_fall.png",
+        "face-06": "player-b_face-06_partner_fall.png",
+        "hair-01": "player-b_hair-01_partner_fall.png",
+        "hair-02": "player-b_hair-02_partner_fall.png",
+        "hair-03": "player-b_hair-03_partner_fall.png",
+        "hair-04": "player-b_hair-04_partner_fall.png",
+        "hair-05": "player-b_hair-05_partner_fall.png",
+        "hair-06": "player-b_hair-06_partner_fall.png",
+        "hair-07": "player-b_hair-07_partner_fall.png",
+        "hair-08": "player-b_hair-08_partner_fall.png",
+        "hair-09": "player-b_hair-09_partner_fall.png",
+        "hair-10": "player-b_hair-10_partner_fall.png",
+        "hair-11": "player-b_hair-11_partner_fall.png",
+        "hair-12": "player-b_hair-12_partner_fall.png",
+        "hair-13": "player-b_hair-13_partner_fall.png",
+        "hair-14": "player-b_hair-14_partner_fall.png",
+        "hair-15": "player-b_hair-15_partner_fall.png",
+        "hair-16": "player-b_hair-16_partner_fall.png",
+        "hair-17": "player-b_hair-17_partner_fall.png",
+        "hair-18": "player-b_hair-18_partner_fall.png",
+        "prop-stick": "player-b_prop-stick_partner_fall.png"
+      },
+      "keyFrames": {
+        "impact": 18
+      },
+      "note": "Partner Fall: a soft backward breakfall: tip back, sit down low, roll onto the back with the chin tucked and slap the mat with both arms; holds lying, feet towards the hero",
+      "side": "the partner's own left foot forward (a real render)",
+      "holdLastFrame": true,
+      "partner": {
+        "distance": 0.9
+      },
+      "lying": {
+        "feetAhead": 0.55,
+        "note": "tiles ahead of the partner's spot (towards the hero) where its feet end; its ribs lie about 0.2 tiles behind the spot"
+      }
+    },
+    "partner_flinch": {
+      "frames": 12,
+      "fps": 20,
+      "durationSec": 0.6,
+      "loop": false,
+      "tags": {
+        "impact": "2"
+      },
+      "sheets": {
+        "body": "player-b_body_partner_flinch.png",
+        "skin": "player-b_skin_partner_flinch.png",
+        "gi": "player-b_gi_partner_flinch.png",
+        "belt": "player-b_belt_partner_flinch.png",
+        "belt-sheen": "player-b_belt-sheen_partner_flinch.png",
+        "belt-center": "player-b_belt-center_partner_flinch.png",
+        "belt-center-edge": "player-b_belt-center-edge_partner_flinch.png",
+        "belt-rim": "player-b_belt-rim_partner_flinch.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_partner_flinch.png",
+        "belt-tape1": "player-b_belt-tape1_partner_flinch.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_partner_flinch.png",
+        "belt-tape2": "player-b_belt-tape2_partner_flinch.png",
+        "prop-broom": "player-b_prop-broom_partner_flinch.png",
+        "prop-rag": "player-b_prop-rag_partner_flinch.png",
+        "face-01": "player-b_face-01_partner_flinch.png",
+        "face-02": "player-b_face-02_partner_flinch.png",
+        "face-03": "player-b_face-03_partner_flinch.png",
+        "face-04": "player-b_face-04_partner_flinch.png",
+        "face-05": "player-b_face-05_partner_flinch.png",
+        "face-06": "player-b_face-06_partner_flinch.png",
+        "hair-01": "player-b_hair-01_partner_flinch.png",
+        "hair-02": "player-b_hair-02_partner_flinch.png",
+        "hair-03": "player-b_hair-03_partner_flinch.png",
+        "hair-04": "player-b_hair-04_partner_flinch.png",
+        "hair-05": "player-b_hair-05_partner_flinch.png",
+        "hair-06": "player-b_hair-06_partner_flinch.png",
+        "hair-07": "player-b_hair-07_partner_flinch.png",
+        "hair-08": "player-b_hair-08_partner_flinch.png",
+        "hair-09": "player-b_hair-09_partner_flinch.png",
+        "hair-10": "player-b_hair-10_partner_flinch.png",
+        "hair-11": "player-b_hair-11_partner_flinch.png",
+        "hair-12": "player-b_hair-12_partner_flinch.png",
+        "hair-13": "player-b_hair-13_partner_flinch.png",
+        "hair-14": "player-b_hair-14_partner_flinch.png",
+        "hair-15": "player-b_hair-15_partner_flinch.png",
+        "hair-16": "player-b_hair-16_partner_flinch.png",
+        "hair-17": "player-b_hair-17_partner_flinch.png",
+        "hair-18": "player-b_hair-18_partner_flinch.png",
+        "prop-stick": "player-b_prop-stick_partner_flinch.png"
+      },
+      "keyFrames": {
+        "impact": 3
+      },
+      "note": "Partner Flinch: a small jolt back, hands in by the face, then back to the guard",
+      "side": "the partner's own left foot forward (a real render)",
+      "holdLastFrame": true,
+      "partner": {
+        "distance": 0.9
+      }
+    },
+    "partner_get_up": {
+      "frames": 24,
+      "fps": 20,
+      "durationSec": 1.2,
+      "loop": false,
+      "tags": {
+        "impact": "23"
+      },
+      "sheets": {
+        "body": "player-b_body_partner_get_up.png",
+        "skin": "player-b_skin_partner_get_up.png",
+        "gi": "player-b_gi_partner_get_up.png",
+        "belt": "player-b_belt_partner_get_up.png",
+        "belt-sheen": "player-b_belt-sheen_partner_get_up.png",
+        "belt-center": "player-b_belt-center_partner_get_up.png",
+        "belt-center-edge": "player-b_belt-center-edge_partner_get_up.png",
+        "belt-rim": "player-b_belt-rim_partner_get_up.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_partner_get_up.png",
+        "belt-tape1": "player-b_belt-tape1_partner_get_up.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_partner_get_up.png",
+        "belt-tape2": "player-b_belt-tape2_partner_get_up.png",
+        "prop-broom": "player-b_prop-broom_partner_get_up.png",
+        "prop-rag": "player-b_prop-rag_partner_get_up.png",
+        "face-01": "player-b_face-01_partner_get_up.png",
+        "face-02": "player-b_face-02_partner_get_up.png",
+        "face-03": "player-b_face-03_partner_get_up.png",
+        "face-04": "player-b_face-04_partner_get_up.png",
+        "face-05": "player-b_face-05_partner_get_up.png",
+        "face-06": "player-b_face-06_partner_get_up.png",
+        "hair-01": "player-b_hair-01_partner_get_up.png",
+        "hair-02": "player-b_hair-02_partner_get_up.png",
+        "hair-03": "player-b_hair-03_partner_get_up.png",
+        "hair-04": "player-b_hair-04_partner_get_up.png",
+        "hair-05": "player-b_hair-05_partner_get_up.png",
+        "hair-06": "player-b_hair-06_partner_get_up.png",
+        "hair-07": "player-b_hair-07_partner_get_up.png",
+        "hair-08": "player-b_hair-08_partner_get_up.png",
+        "hair-09": "player-b_hair-09_partner_get_up.png",
+        "hair-10": "player-b_hair-10_partner_get_up.png",
+        "hair-11": "player-b_hair-11_partner_get_up.png",
+        "hair-12": "player-b_hair-12_partner_get_up.png",
+        "hair-13": "player-b_hair-13_partner_get_up.png",
+        "hair-14": "player-b_hair-14_partner_get_up.png",
+        "hair-15": "player-b_hair-15_partner_get_up.png",
+        "hair-16": "player-b_hair-16_partner_get_up.png",
+        "hair-17": "player-b_hair-17_partner_get_up.png",
+        "hair-18": "player-b_hair-18_partner_get_up.png",
+        "prop-stick": "player-b_prop-stick_partner_get_up.png"
+      },
+      "keyFrames": {
+        "impact": 24
+      },
+      "note": "Partner Get Up: from lying on the back the partner sits up, pushes off the mat onto one knee, stands and comes back to the guard on the same spot",
+      "side": "the partner's own left foot forward (a real render)",
+      "holdLastFrame": true,
+      "partner": {
+        "distance": 0.9
+      },
+      "startsFrom": "the end of partner_fall"
+    },
+    "partner_hook_punch": {
+      "frames": 24,
+      "fps": 20,
+      "durationSec": 1.2,
+      "loop": false,
+      "tags": {
+        "impact": "18"
+      },
+      "sheets": {
+        "body": "player-b_body_partner_hook_punch.png",
+        "skin": "player-b_skin_partner_hook_punch.png",
+        "gi": "player-b_gi_partner_hook_punch.png",
+        "belt": "player-b_belt_partner_hook_punch.png",
+        "belt-sheen": "player-b_belt-sheen_partner_hook_punch.png",
+        "belt-center": "player-b_belt-center_partner_hook_punch.png",
+        "belt-center-edge": "player-b_belt-center-edge_partner_hook_punch.png",
+        "belt-rim": "player-b_belt-rim_partner_hook_punch.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_partner_hook_punch.png",
+        "belt-tape1": "player-b_belt-tape1_partner_hook_punch.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_partner_hook_punch.png",
+        "belt-tape2": "player-b_belt-tape2_partner_hook_punch.png",
+        "prop-broom": "player-b_prop-broom_partner_hook_punch.png",
+        "prop-rag": "player-b_prop-rag_partner_hook_punch.png",
+        "face-01": "player-b_face-01_partner_hook_punch.png",
+        "face-02": "player-b_face-02_partner_hook_punch.png",
+        "face-03": "player-b_face-03_partner_hook_punch.png",
+        "face-04": "player-b_face-04_partner_hook_punch.png",
+        "face-05": "player-b_face-05_partner_hook_punch.png",
+        "face-06": "player-b_face-06_partner_hook_punch.png",
+        "hair-01": "player-b_hair-01_partner_hook_punch.png",
+        "hair-02": "player-b_hair-02_partner_hook_punch.png",
+        "hair-03": "player-b_hair-03_partner_hook_punch.png",
+        "hair-04": "player-b_hair-04_partner_hook_punch.png",
+        "hair-05": "player-b_hair-05_partner_hook_punch.png",
+        "hair-06": "player-b_hair-06_partner_hook_punch.png",
+        "hair-07": "player-b_hair-07_partner_hook_punch.png",
+        "hair-08": "player-b_hair-08_partner_hook_punch.png",
+        "hair-09": "player-b_hair-09_partner_hook_punch.png",
+        "hair-10": "player-b_hair-10_partner_hook_punch.png",
+        "hair-11": "player-b_hair-11_partner_hook_punch.png",
+        "hair-12": "player-b_hair-12_partner_hook_punch.png",
+        "hair-13": "player-b_hair-13_partner_hook_punch.png",
+        "hair-14": "player-b_hair-14_partner_hook_punch.png",
+        "hair-15": "player-b_hair-15_partner_hook_punch.png",
+        "hair-16": "player-b_hair-16_partner_hook_punch.png",
+        "hair-17": "player-b_hair-17_partner_hook_punch.png",
+        "hair-18": "player-b_hair-18_partner_hook_punch.png",
+        "prop-stick": "player-b_prop-stick_partner_hook_punch.png"
+      },
+      "keyFrames": {
+        "impact": 19
+      },
+      "note": "Partner Hook Punch: the right foot steps in, the right fist winds back wide, then swings round slowly in a wide arc at head height and stops short; holds there",
+      "side": "the partner's own left foot forward (a real render)",
+      "holdLastFrame": true,
+      "partner": {
+        "distance": 0.9
+      }
+    },
+    "partner_jab": {
+      "frames": 20,
+      "fps": 20,
+      "durationSec": 1.0,
+      "loop": false,
+      "tags": {
+        "impact": "15"
+      },
+      "sheets": {
+        "body": "player-b_body_partner_jab.png",
+        "skin": "player-b_skin_partner_jab.png",
+        "gi": "player-b_gi_partner_jab.png",
+        "belt": "player-b_belt_partner_jab.png",
+        "belt-sheen": "player-b_belt-sheen_partner_jab.png",
+        "belt-center": "player-b_belt-center_partner_jab.png",
+        "belt-center-edge": "player-b_belt-center-edge_partner_jab.png",
+        "belt-rim": "player-b_belt-rim_partner_jab.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_partner_jab.png",
+        "belt-tape1": "player-b_belt-tape1_partner_jab.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_partner_jab.png",
+        "belt-tape2": "player-b_belt-tape2_partner_jab.png",
+        "prop-broom": "player-b_prop-broom_partner_jab.png",
+        "prop-rag": "player-b_prop-rag_partner_jab.png",
+        "face-01": "player-b_face-01_partner_jab.png",
+        "face-02": "player-b_face-02_partner_jab.png",
+        "face-03": "player-b_face-03_partner_jab.png",
+        "face-04": "player-b_face-04_partner_jab.png",
+        "face-05": "player-b_face-05_partner_jab.png",
+        "face-06": "player-b_face-06_partner_jab.png",
+        "hair-01": "player-b_hair-01_partner_jab.png",
+        "hair-02": "player-b_hair-02_partner_jab.png",
+        "hair-03": "player-b_hair-03_partner_jab.png",
+        "hair-04": "player-b_hair-04_partner_jab.png",
+        "hair-05": "player-b_hair-05_partner_jab.png",
+        "hair-06": "player-b_hair-06_partner_jab.png",
+        "hair-07": "player-b_hair-07_partner_jab.png",
+        "hair-08": "player-b_hair-08_partner_jab.png",
+        "hair-09": "player-b_hair-09_partner_jab.png",
+        "hair-10": "player-b_hair-10_partner_jab.png",
+        "hair-11": "player-b_hair-11_partner_jab.png",
+        "hair-12": "player-b_hair-12_partner_jab.png",
+        "hair-13": "player-b_hair-13_partner_jab.png",
+        "hair-14": "player-b_hair-14_partner_jab.png",
+        "hair-15": "player-b_hair-15_partner_jab.png",
+        "hair-16": "player-b_hair-16_partner_jab.png",
+        "hair-17": "player-b_hair-17_partner_jab.png",
+        "hair-18": "player-b_hair-18_partner_jab.png",
+        "prop-stick": "player-b_prop-stick_partner_jab.png"
+      },
+      "keyFrames": {
+        "impact": 16
+      },
+      "note": "Partner Jab: a slow left jab at face height that stops short; holds there",
+      "side": "the partner's own left foot forward (a real render)",
+      "holdLastFrame": true,
+      "partner": {
+        "distance": 0.9
+      }
+    },
+    "partner_low_kick": {
+      "frames": 19,
+      "fps": 20,
+      "durationSec": 0.95,
+      "loop": false,
+      "tags": {
+        "impact": "14"
+      },
+      "sheets": {
+        "body": "player-b_body_partner_low_kick.png",
+        "skin": "player-b_skin_partner_low_kick.png",
+        "gi": "player-b_gi_partner_low_kick.png",
+        "belt": "player-b_belt_partner_low_kick.png",
+        "belt-sheen": "player-b_belt-sheen_partner_low_kick.png",
+        "belt-center": "player-b_belt-center_partner_low_kick.png",
+        "belt-center-edge": "player-b_belt-center-edge_partner_low_kick.png",
+        "belt-rim": "player-b_belt-rim_partner_low_kick.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_partner_low_kick.png",
+        "belt-tape1": "player-b_belt-tape1_partner_low_kick.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_partner_low_kick.png",
+        "belt-tape2": "player-b_belt-tape2_partner_low_kick.png",
+        "prop-broom": "player-b_prop-broom_partner_low_kick.png",
+        "prop-rag": "player-b_prop-rag_partner_low_kick.png",
+        "face-01": "player-b_face-01_partner_low_kick.png",
+        "face-02": "player-b_face-02_partner_low_kick.png",
+        "face-03": "player-b_face-03_partner_low_kick.png",
+        "face-04": "player-b_face-04_partner_low_kick.png",
+        "face-05": "player-b_face-05_partner_low_kick.png",
+        "face-06": "player-b_face-06_partner_low_kick.png",
+        "hair-01": "player-b_hair-01_partner_low_kick.png",
+        "hair-02": "player-b_hair-02_partner_low_kick.png",
+        "hair-03": "player-b_hair-03_partner_low_kick.png",
+        "hair-04": "player-b_hair-04_partner_low_kick.png",
+        "hair-05": "player-b_hair-05_partner_low_kick.png",
+        "hair-06": "player-b_hair-06_partner_low_kick.png",
+        "hair-07": "player-b_hair-07_partner_low_kick.png",
+        "hair-08": "player-b_hair-08_partner_low_kick.png",
+        "hair-09": "player-b_hair-09_partner_low_kick.png",
+        "hair-10": "player-b_hair-10_partner_low_kick.png",
+        "hair-11": "player-b_hair-11_partner_low_kick.png",
+        "hair-12": "player-b_hair-12_partner_low_kick.png",
+        "hair-13": "player-b_hair-13_partner_low_kick.png",
+        "hair-14": "player-b_hair-14_partner_low_kick.png",
+        "hair-15": "player-b_hair-15_partner_low_kick.png",
+        "hair-16": "player-b_hair-16_partner_low_kick.png",
+        "hair-17": "player-b_hair-17_partner_low_kick.png",
+        "hair-18": "player-b_hair-18_partner_low_kick.png",
+        "prop-stick": "player-b_prop-stick_partner_low_kick.png"
+      },
+      "keyFrames": {
+        "impact": 15
+      },
+      "note": "Partner Low Kick: the right knee lifts and the foot pushes slowly out low towards the shin and stops short; holds there",
+      "side": "the partner's own left foot forward (a real render)",
+      "holdLastFrame": true,
+      "partner": {
+        "distance": 0.9
+      }
+    },
+    "partner_overhead": {
+      "frames": 22,
+      "fps": 20,
+      "durationSec": 1.1,
+      "loop": false,
+      "tags": {
+        "impact": "17"
+      },
+      "sheets": {
+        "body": "player-b_body_partner_overhead.png",
+        "skin": "player-b_skin_partner_overhead.png",
+        "gi": "player-b_gi_partner_overhead.png",
+        "belt": "player-b_belt_partner_overhead.png",
+        "belt-sheen": "player-b_belt-sheen_partner_overhead.png",
+        "belt-center": "player-b_belt-center_partner_overhead.png",
+        "belt-center-edge": "player-b_belt-center-edge_partner_overhead.png",
+        "belt-rim": "player-b_belt-rim_partner_overhead.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_partner_overhead.png",
+        "belt-tape1": "player-b_belt-tape1_partner_overhead.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_partner_overhead.png",
+        "belt-tape2": "player-b_belt-tape2_partner_overhead.png",
+        "prop-broom": "player-b_prop-broom_partner_overhead.png",
+        "prop-rag": "player-b_prop-rag_partner_overhead.png",
+        "face-01": "player-b_face-01_partner_overhead.png",
+        "face-02": "player-b_face-02_partner_overhead.png",
+        "face-03": "player-b_face-03_partner_overhead.png",
+        "face-04": "player-b_face-04_partner_overhead.png",
+        "face-05": "player-b_face-05_partner_overhead.png",
+        "face-06": "player-b_face-06_partner_overhead.png",
+        "hair-01": "player-b_hair-01_partner_overhead.png",
+        "hair-02": "player-b_hair-02_partner_overhead.png",
+        "hair-03": "player-b_hair-03_partner_overhead.png",
+        "hair-04": "player-b_hair-04_partner_overhead.png",
+        "hair-05": "player-b_hair-05_partner_overhead.png",
+        "hair-06": "player-b_hair-06_partner_overhead.png",
+        "hair-07": "player-b_hair-07_partner_overhead.png",
+        "hair-08": "player-b_hair-08_partner_overhead.png",
+        "hair-09": "player-b_hair-09_partner_overhead.png",
+        "hair-10": "player-b_hair-10_partner_overhead.png",
+        "hair-11": "player-b_hair-11_partner_overhead.png",
+        "hair-12": "player-b_hair-12_partner_overhead.png",
+        "hair-13": "player-b_hair-13_partner_overhead.png",
+        "hair-14": "player-b_hair-14_partner_overhead.png",
+        "hair-15": "player-b_hair-15_partner_overhead.png",
+        "hair-16": "player-b_hair-16_partner_overhead.png",
+        "hair-17": "player-b_hair-17_partner_overhead.png",
+        "hair-18": "player-b_hair-18_partner_overhead.png",
+        "prop-stick": "player-b_prop-stick_partner_overhead.png"
+      },
+      "keyFrames": {
+        "impact": 18
+      },
+      "note": "Partner Overhead Strike: the right fist rises high above the head, then comes slowly down in front and stops short; holds there",
+      "side": "the partner's own left foot forward (a real render)",
+      "holdLastFrame": true,
+      "partner": {
+        "distance": 0.9
+      }
+    },
+    "partner_reach": {
+      "frames": 21,
+      "fps": 20,
+      "durationSec": 1.05,
+      "loop": false,
+      "tags": {
+        "impact": "16"
+      },
+      "sheets": {
+        "body": "player-b_body_partner_reach.png",
+        "skin": "player-b_skin_partner_reach.png",
+        "gi": "player-b_gi_partner_reach.png",
+        "belt": "player-b_belt_partner_reach.png",
+        "belt-sheen": "player-b_belt-sheen_partner_reach.png",
+        "belt-center": "player-b_belt-center_partner_reach.png",
+        "belt-center-edge": "player-b_belt-center-edge_partner_reach.png",
+        "belt-rim": "player-b_belt-rim_partner_reach.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_partner_reach.png",
+        "belt-tape1": "player-b_belt-tape1_partner_reach.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_partner_reach.png",
+        "belt-tape2": "player-b_belt-tape2_partner_reach.png",
+        "prop-broom": "player-b_prop-broom_partner_reach.png",
+        "prop-rag": "player-b_prop-rag_partner_reach.png",
+        "face-01": "player-b_face-01_partner_reach.png",
+        "face-02": "player-b_face-02_partner_reach.png",
+        "face-03": "player-b_face-03_partner_reach.png",
+        "face-04": "player-b_face-04_partner_reach.png",
+        "face-05": "player-b_face-05_partner_reach.png",
+        "face-06": "player-b_face-06_partner_reach.png",
+        "hair-01": "player-b_hair-01_partner_reach.png",
+        "hair-02": "player-b_hair-02_partner_reach.png",
+        "hair-03": "player-b_hair-03_partner_reach.png",
+        "hair-04": "player-b_hair-04_partner_reach.png",
+        "hair-05": "player-b_hair-05_partner_reach.png",
+        "hair-06": "player-b_hair-06_partner_reach.png",
+        "hair-07": "player-b_hair-07_partner_reach.png",
+        "hair-08": "player-b_hair-08_partner_reach.png",
+        "hair-09": "player-b_hair-09_partner_reach.png",
+        "hair-10": "player-b_hair-10_partner_reach.png",
+        "hair-11": "player-b_hair-11_partner_reach.png",
+        "hair-12": "player-b_hair-12_partner_reach.png",
+        "hair-13": "player-b_hair-13_partner_reach.png",
+        "hair-14": "player-b_hair-14_partner_reach.png",
+        "hair-15": "player-b_hair-15_partner_reach.png",
+        "hair-16": "player-b_hair-16_partner_reach.png",
+        "hair-17": "player-b_hair-17_partner_reach.png",
+        "hair-18": "player-b_hair-18_partner_reach.png",
+        "prop-stick": "player-b_prop-stick_partner_reach.png"
+      },
+      "keyFrames": {
+        "impact": 17
+      },
+      "note": "Partner Reach: the right foot steps in and the right open hand reaches slowly straight out at throat height and stops short; holds there",
+      "side": "the partner's own left foot forward (a real render)",
+      "holdLastFrame": true,
+      "partner": {
+        "distance": 0.9
+      }
+    },
+    "partner_stagger": {
+      "frames": 18,
+      "fps": 20,
+      "durationSec": 0.9,
+      "loop": false,
+      "tags": {
+        "impact": "3"
+      },
+      "sheets": {
+        "body": "player-b_body_partner_stagger.png",
+        "skin": "player-b_skin_partner_stagger.png",
+        "gi": "player-b_gi_partner_stagger.png",
+        "belt": "player-b_belt_partner_stagger.png",
+        "belt-sheen": "player-b_belt-sheen_partner_stagger.png",
+        "belt-center": "player-b_belt-center_partner_stagger.png",
+        "belt-center-edge": "player-b_belt-center-edge_partner_stagger.png",
+        "belt-rim": "player-b_belt-rim_partner_stagger.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_partner_stagger.png",
+        "belt-tape1": "player-b_belt-tape1_partner_stagger.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_partner_stagger.png",
+        "belt-tape2": "player-b_belt-tape2_partner_stagger.png",
+        "prop-broom": "player-b_prop-broom_partner_stagger.png",
+        "prop-rag": "player-b_prop-rag_partner_stagger.png",
+        "face-01": "player-b_face-01_partner_stagger.png",
+        "face-02": "player-b_face-02_partner_stagger.png",
+        "face-03": "player-b_face-03_partner_stagger.png",
+        "face-04": "player-b_face-04_partner_stagger.png",
+        "face-05": "player-b_face-05_partner_stagger.png",
+        "face-06": "player-b_face-06_partner_stagger.png",
+        "hair-01": "player-b_hair-01_partner_stagger.png",
+        "hair-02": "player-b_hair-02_partner_stagger.png",
+        "hair-03": "player-b_hair-03_partner_stagger.png",
+        "hair-04": "player-b_hair-04_partner_stagger.png",
+        "hair-05": "player-b_hair-05_partner_stagger.png",
+        "hair-06": "player-b_hair-06_partner_stagger.png",
+        "hair-07": "player-b_hair-07_partner_stagger.png",
+        "hair-08": "player-b_hair-08_partner_stagger.png",
+        "hair-09": "player-b_hair-09_partner_stagger.png",
+        "hair-10": "player-b_hair-10_partner_stagger.png",
+        "hair-11": "player-b_hair-11_partner_stagger.png",
+        "hair-12": "player-b_hair-12_partner_stagger.png",
+        "hair-13": "player-b_hair-13_partner_stagger.png",
+        "hair-14": "player-b_hair-14_partner_stagger.png",
+        "hair-15": "player-b_hair-15_partner_stagger.png",
+        "hair-16": "player-b_hair-16_partner_stagger.png",
+        "hair-17": "player-b_hair-17_partner_stagger.png",
+        "hair-18": "player-b_hair-18_partner_stagger.png",
+        "prop-stick": "player-b_prop-stick_partner_stagger.png"
+      },
+      "keyFrames": {
+        "impact": 4
+      },
+      "note": "Partner Stagger: a bigger rock back, the front foot hops back and the arms swing out for balance, then the partner steps back in to the guard",
+      "side": "the partner's own left foot forward (a real render)",
+      "holdLastFrame": true,
+      "partner": {
+        "distance": 0.9
+      }
+    },
+    "partner_stick_swing": {
+      "frames": 27,
+      "fps": 20,
+      "durationSec": 1.35,
+      "loop": false,
+      "tags": {
+        "impact": "17"
+      },
+      "sheets": {
+        "body": "player-b_body_partner_stick_swing.png",
+        "skin": "player-b_skin_partner_stick_swing.png",
+        "gi": "player-b_gi_partner_stick_swing.png",
+        "belt": "player-b_belt_partner_stick_swing.png",
+        "belt-sheen": "player-b_belt-sheen_partner_stick_swing.png",
+        "belt-center": "player-b_belt-center_partner_stick_swing.png",
+        "belt-center-edge": "player-b_belt-center-edge_partner_stick_swing.png",
+        "belt-rim": "player-b_belt-rim_partner_stick_swing.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_partner_stick_swing.png",
+        "belt-tape1": "player-b_belt-tape1_partner_stick_swing.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_partner_stick_swing.png",
+        "belt-tape2": "player-b_belt-tape2_partner_stick_swing.png",
+        "prop-broom": "player-b_prop-broom_partner_stick_swing.png",
+        "prop-rag": "player-b_prop-rag_partner_stick_swing.png",
+        "face-01": "player-b_face-01_partner_stick_swing.png",
+        "face-02": "player-b_face-02_partner_stick_swing.png",
+        "face-03": "player-b_face-03_partner_stick_swing.png",
+        "face-04": "player-b_face-04_partner_stick_swing.png",
+        "face-05": "player-b_face-05_partner_stick_swing.png",
+        "face-06": "player-b_face-06_partner_stick_swing.png",
+        "hair-01": "player-b_hair-01_partner_stick_swing.png",
+        "hair-02": "player-b_hair-02_partner_stick_swing.png",
+        "hair-03": "player-b_hair-03_partner_stick_swing.png",
+        "hair-04": "player-b_hair-04_partner_stick_swing.png",
+        "hair-05": "player-b_hair-05_partner_stick_swing.png",
+        "hair-06": "player-b_hair-06_partner_stick_swing.png",
+        "hair-07": "player-b_hair-07_partner_stick_swing.png",
+        "hair-08": "player-b_hair-08_partner_stick_swing.png",
+        "hair-09": "player-b_hair-09_partner_stick_swing.png",
+        "hair-10": "player-b_hair-10_partner_stick_swing.png",
+        "hair-11": "player-b_hair-11_partner_stick_swing.png",
+        "hair-12": "player-b_hair-12_partner_stick_swing.png",
+        "hair-13": "player-b_hair-13_partner_stick_swing.png",
+        "hair-14": "player-b_hair-14_partner_stick_swing.png",
+        "hair-15": "player-b_hair-15_partner_stick_swing.png",
+        "hair-16": "player-b_hair-16_partner_stick_swing.png",
+        "hair-17": "player-b_hair-17_partner_stick_swing.png",
+        "hair-18": "player-b_hair-18_partner_stick_swing.png",
+        "prop-stick": "player-b_prop-stick_partner_stick_swing.png"
+      },
+      "keyFrames": {
+        "impact": 18
+      },
+      "note": "Partner Stick Swing: a padded training stick comes up by the right shoulder, then swings slowly down and across in front and stops low on the far side, short of the hero; holds there",
+      "side": "the partner's own left foot forward (a real render)",
+      "holdLastFrame": true,
+      "partner": {
+        "distance": 0.9
+      },
+      "props": [
+        "prop-stick"
+      ]
     }
   },
   "tintGuidance": {
