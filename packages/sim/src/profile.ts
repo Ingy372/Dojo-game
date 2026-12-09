@@ -126,6 +126,8 @@ export interface Profile {
   starWallBest: number;
   /** Nov 20 (Jay): kata practice bests per kata id (fastest time trial, fewest wrong moves). */
   kataBests: Record<string, KataBest>;
+  /** Three Powers: clean practice runs (no mistakes, no hint) per material: "kata:<kataId>"; later "defense:<powerId>", "kick:<combo>". Only ever goes up. */
+  practiceClean: Record<string, number>;
   /** LP-B3: the best weekly class streak ever (weeks); the aura reads it, so it never shrinks. */
   bestStreakWeeks: number;
   /** LP-B4: coins from runs and Class Chests, spent only in the looks shop (never below 0). */
@@ -192,10 +194,10 @@ export interface Profile {
    */
   picksKnown: string[] | null;
   /**
-   * Tool Belt: true once `seedToolBelt` has turned this save's Seals into tools. New profiles start true;
-   * an older save (no field) starts false so it runs once.
+   * Three Powers: true once `seedDefenseSlot` has put the newest earned self-defense power in the
+   * slot of a save from before the slot. New profiles start true; an older save that has played starts false.
    */
-  toolBeltSeeded: boolean;
+  defenseSeeded: boolean;
   /** OV-B5: the Dojo Blessing, counted in Tower runs. */
   blessing: Blessing;
   /**
@@ -219,15 +221,15 @@ export interface Loadout {
   strike: string | null;
   /** A kata power id. null = no kata power this run. */
   kata: string | null;
-  /** Seal family ids, at most `sealSlots(tier)`, no repeats. Tool Belt: kept only to convert old saves (`seedToolBelt`). */
+  /** Seal family ids, at most `sealSlots(tier)`, no repeats. Seals are hidden from players; kept so old saves load unchanged. */
   seals: string[];
-  /** Tool Belt: the technique numbers in the pockets, at most `toolPockets(training)`, no repeats. */
-  tools: number[];
+  /** Three Powers: the self-defense power id on its button. null = Sensei's Pick (newest earned) or none. */
+  defense: string | null;
 }
 
 /** An empty loadout: every slot at its default. */
 export function emptyLoadout(): Loadout {
-  return { stance: null, virtue: null, strike: null, kata: null, seals: [], tools: [] };
+  return { stance: null, virtue: null, strike: null, kata: null, seals: [], defense: null };
 }
 
 const LOADOUT_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -259,13 +261,13 @@ export function readLoadout(data: unknown): Loadout | null {
   // name every object has built in ("constructor", "toString", "__proto__"), is dropped.
   const id = (v: unknown) => (typeof v === 'string' && LOADOUT_ID.test(v) && !(v in Object.prototype) ? v : null);
   const seals = Array.isArray(l.seals) ? l.seals.map(id).filter((v, i, all): v is string => v !== null && all.indexOf(v) === i) : [];
-  const tools = Array.isArray(l.tools) ? l.tools.filter((v, i, all): v is number => Number.isInteger(v) && (v as number) >= 1 && all.indexOf(v) === i) : [];
-  const out: Loadout = { stance: id(l.stance), virtue: id(l.virtue), strike: id(l.strike), kata: id(l.kata), seals, tools };
+  // Three Powers: an old save's Tool Belt pockets (`tools`) are dropped quietly.
+  const out: Loadout = { stance: id(l.stance), virtue: id(l.virtue), strike: id(l.strike), kata: id(l.kata), seals, defense: id(l.defense) };
   // R-STANCE-d1 (Manager): an old Form save keeps its migrated stance even with no virtue, so
   // { form: 'rooted-form' } becomes { stance: null (Ready), virtue: null (default) }, not null.
   const raw = data as Record<string, unknown>;
   const hadStance = 'form' in raw || raw.stance === null || (typeof raw.stance === 'string' && Object.prototype.hasOwnProperty.call(OLD_STANCE_IDS, raw.stance));
-  return out.stance || out.virtue || out.strike || out.kata || out.seals.length > 0 || out.tools.length > 0 || hadStance ? out : null;
+  return out.stance || out.virtue || out.strike || out.kata || out.defense || out.seals.length > 0 || hadStance ? out : null;
 }
 
 export interface StreetSmartsSave {
@@ -311,6 +313,7 @@ export function newProfile(): Profile {
     story: readStory(undefined, false),
     starWallBest: 0,
     kataBests: {},
+    practiceClean: {},
     bestStreakWeeks: 0,
     coins: 0,
     coinDay: newCoinDay(),
@@ -328,7 +331,7 @@ export function newProfile(): Profile {
     styleHelpSeen: [],
     senseiPick: true,
     picksKnown: null,
-    toolBeltSeeded: true,
+    defenseSeeded: true,
     blessing: newBlessing(),
     strikeSeeded: true,
     grandfatheredStances: [],
@@ -380,7 +383,10 @@ export function loadProfile(data: unknown): Profile {
     return newProfile();
   }
   const fresh = newProfile();
-  return { ...fresh, ...p, equipped: { ...fresh.equipped, ...p.equipped }, bests: { ...fresh.bests, ...p.bests }, floorsByTier: p.floorsByTier && typeof p.floorsByTier === 'object' ? { ...p.floorsByTier } : {}, look: readLook(p.look), guideStep: typeof p.guideStep === 'number' ? p.guideStep : p.runsPlayed > 0 ? GUIDE_DONE : 0, streetSmarts: readStreetSmarts(p.streetSmarts), difficulty: isDifficulty(p.difficulty) ? p.difficulty : null, difficultyChosenByPlayer: p.difficultyChosenByPlayer === true, floorLosses: readFloorLosses(p.floorLosses), guidedOfferedOn: typeof p.guidedOfferedOn === 'string' ? p.guidedOfferedOn : null, difficultyLineShown: p.difficultyLineShown === true, playLimitMinutes: isPlayLimit(p.playLimitMinutes) ? p.playLimitMinutes : 0, beltEntry: readBeltEntry(p.beltEntry), monsterJournal: readJournal(p.monsterJournal), decorEarning: readDecorEarning(p.decorEarning), runsStarted: typeof p.runsStarted === 'number' && p.runsStarted >= 0 ? p.runsStarted : p.runsPlayed ?? 0, lessons: readLessonLog(p.lessons), welcomeWeek: p.welcomeWeek ? readWelcomeWeekLog(p.welcomeWeek) : { existing: (p.runsPlayed ?? 0) > 0 ? false : null, introduced: [] }, pathIntroSeen: typeof p.pathIntroSeen === 'boolean' ? p.pathIntroSeen : !((p.runsPlayed ?? 0) > 0), creedSeen: p.creedSeen === true, homeTour: isHomeTourStop(p.homeTour) ? p.homeTour : null, homeTourDone: typeof p.homeTourDone === 'boolean' ? p.homeTourDone : (p.runsPlayed ?? 0) > 0, story: readStory(p.story, (p.runsPlayed ?? 0) > 0 || p.homeTourDone === true), starWallBest: typeof p.starWallBest === 'number' && p.starWallBest > 0 ? Math.floor(p.starWallBest) : 0, kataBests: readKataBests(p.kataBests), bestStreakWeeks: typeof p.bestStreakWeeks === 'number' && p.bestStreakWeeks > 0 ? Math.floor(p.bestStreakWeeks) : 0, coins: readCoins(p.coins), coinDay: readCoinDay(p.coinDay), coinOnce: Array.isArray(p.coinOnce) ? p.coinOnce.filter((v) => typeof v === 'string') : [], realPaid: Array.isArray(p.realPaid) ? p.realPaid.filter((v) => typeof v === 'string') : null, shop: readShopSave(p.shop), sealsSeen: Array.isArray(p.sealsSeen) ? p.sealsSeen.filter((v) => typeof v === 'string') : null, trophiesSeen: Array.isArray(p.trophiesSeen) ? p.trophiesSeen.filter((v) => typeof v === 'string') : null, keeperCelebrated: typeof p.keeperCelebrated === 'boolean' ? p.keeperCelebrated : oldKeeperWin(p.lastRun), patternsSeen: Array.isArray(p.patternsSeen) ? p.patternsSeen.filter((v) => typeof v === 'string') : [], styleSeen: Array.isArray(p.styleSeen) ? p.styleSeen.filter((v) => typeof v === 'string') : null, styleHelpSeen: Array.isArray(p.styleHelpSeen) ? p.styleHelpSeen.filter((v) => typeof v === 'string') : [], senseiPick: p.senseiPick !== false, picksKnown: Array.isArray(p.picksKnown) ? p.picksKnown.filter((v) => typeof v === 'string') : null, toolBeltSeeded: p.toolBeltSeeded === true, blessing: readBlessing(p.blessing), ...migrateReadyStance(p, readLoadout(p.loadout)), ...readLoadoutV2Flags(p) };
+  const out: Profile = { ...fresh, ...p, equipped: { ...fresh.equipped, ...p.equipped }, bests: { ...fresh.bests, ...p.bests }, floorsByTier: p.floorsByTier && typeof p.floorsByTier === 'object' ? { ...p.floorsByTier } : {}, look: readLook(p.look), guideStep: typeof p.guideStep === 'number' ? p.guideStep : p.runsPlayed > 0 ? GUIDE_DONE : 0, streetSmarts: readStreetSmarts(p.streetSmarts), difficulty: isDifficulty(p.difficulty) ? p.difficulty : null, difficultyChosenByPlayer: p.difficultyChosenByPlayer === true, floorLosses: readFloorLosses(p.floorLosses), guidedOfferedOn: typeof p.guidedOfferedOn === 'string' ? p.guidedOfferedOn : null, difficultyLineShown: p.difficultyLineShown === true, playLimitMinutes: isPlayLimit(p.playLimitMinutes) ? p.playLimitMinutes : 0, beltEntry: readBeltEntry(p.beltEntry), monsterJournal: readJournal(p.monsterJournal), decorEarning: readDecorEarning(p.decorEarning), runsStarted: typeof p.runsStarted === 'number' && p.runsStarted >= 0 ? p.runsStarted : p.runsPlayed ?? 0, lessons: readLessonLog(p.lessons), welcomeWeek: p.welcomeWeek ? readWelcomeWeekLog(p.welcomeWeek) : { existing: (p.runsPlayed ?? 0) > 0 ? false : null, introduced: [] }, pathIntroSeen: typeof p.pathIntroSeen === 'boolean' ? p.pathIntroSeen : !((p.runsPlayed ?? 0) > 0), creedSeen: p.creedSeen === true, homeTour: isHomeTourStop(p.homeTour) ? p.homeTour : null, homeTourDone: typeof p.homeTourDone === 'boolean' ? p.homeTourDone : (p.runsPlayed ?? 0) > 0, story: readStory(p.story, (p.runsPlayed ?? 0) > 0 || p.homeTourDone === true), starWallBest: typeof p.starWallBest === 'number' && p.starWallBest > 0 ? Math.floor(p.starWallBest) : 0, kataBests: readKataBests(p.kataBests), practiceClean: readPracticeClean(p.practiceClean), bestStreakWeeks: typeof p.bestStreakWeeks === 'number' && p.bestStreakWeeks > 0 ? Math.floor(p.bestStreakWeeks) : 0, coins: readCoins(p.coins), coinDay: readCoinDay(p.coinDay), coinOnce: Array.isArray(p.coinOnce) ? p.coinOnce.filter((v) => typeof v === 'string') : [], realPaid: Array.isArray(p.realPaid) ? p.realPaid.filter((v) => typeof v === 'string') : null, shop: readShopSave(p.shop), sealsSeen: Array.isArray(p.sealsSeen) ? p.sealsSeen.filter((v) => typeof v === 'string') : null, trophiesSeen: Array.isArray(p.trophiesSeen) ? p.trophiesSeen.filter((v) => typeof v === 'string') : null, keeperCelebrated: typeof p.keeperCelebrated === 'boolean' ? p.keeperCelebrated : oldKeeperWin(p.lastRun), patternsSeen: Array.isArray(p.patternsSeen) ? p.patternsSeen.filter((v) => typeof v === 'string') : [], styleSeen: Array.isArray(p.styleSeen) ? p.styleSeen.filter((v) => typeof v === 'string') : null, styleHelpSeen: Array.isArray(p.styleHelpSeen) ? p.styleHelpSeen.filter((v) => typeof v === 'string') : [], senseiPick: p.senseiPick !== false, picksKnown: Array.isArray(p.picksKnown) ? p.picksKnown.filter((v) => typeof v === 'string') : null, defenseSeeded: typeof p.defenseSeeded === 'boolean' ? p.defenseSeeded : !((p.runsPlayed ?? 0) > 0) && readLoadout(p.loadout) === null, blessing: readBlessing(p.blessing), ...migrateReadyStance(p, readLoadout(p.loadout)), ...readLoadoutV2Flags(p) };
+  // Three Powers: the Tool Belt's one-time flag is gone; an old save's copy is dropped.
+  delete (out as Profile & { toolBeltSeeded?: unknown }).toolBeltSeeded;
+  return out;
 }
 
 function readStreetSmarts(v: unknown): StreetSmartsSave {
@@ -695,4 +701,14 @@ export function sealBell(profile: Profile, beltId: string, lit: boolean): boolea
   if (!lit || seen.includes(beltId)) return false;
   seen.push(beltId);
   return !old;
+}
+
+/** Three Powers: clean practice counts from a save. Whole numbers of 0 or more; anything else is dropped. */
+function readPracticeClean(v: unknown): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (!v || typeof v !== 'object') return out;
+  for (const [k, n] of Object.entries(v as Record<string, unknown>)) {
+    if (typeof n === 'number' && Number.isInteger(n) && n >= 0 && !(k in Object.prototype)) out[k] = n;
+  }
+  return out;
 }

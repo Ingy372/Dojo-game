@@ -95,7 +95,7 @@ describe('Q-PREMIUM-2 L4 / L5 / L7 / L9 / L10 / L11', () => {
   });
   it('L10: the practice room shows a title and a hint', () => {
     const s = read('scenes/GameScene.ts');
-    expect(s).toMatch(/'Practice room\\nTry STRIKE, COUNTER and DASH\.'/);
+    expect(s).toMatch(/'Practice room\\nTry your kick, COUNTER and DASH\.'/);
     expect(s).toMatch(/this\.practiceLabel\?\.setX\(width \/ 2\)/);
   });
   it('L11: the Welcome home card sits over the right panel, dims nothing and dismisses on tap', () => {

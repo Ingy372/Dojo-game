@@ -74,6 +74,8 @@ export function kataCoins(profile: Profile, kataId: string, wrong: number, hinte
     firstClean = !profile.coinOnce.includes(key);
     if (firstClean) profile.coinOnce.push(key);
     coins = firstClean ? EARN.kataFirstClean : EARN.kataClean;
+    // Three Powers: a clean run counts toward the kata power's look (looks only, never strength).
+    profile.practiceClean[key] = (profile.practiceClean[key] ?? 0) + 1;
   }
   profile.coins += coins;
   return { coins, firstClean };

@@ -143,7 +143,8 @@ import { LESSONS, noteLessonSeen, takeLesson } from '../game/lessons';
 import { bankRun, saveRunInProgress } from '../game/runSave';
 import { FONT, GRADE_COLOR, RARITY_COLOR, rarityName, clock, crisp, css, view, DPR, hiDpi } from '../ui/theme';
 import { ActionButtons } from '../input/ActionButtons';
-import { ToolRow } from '../ui/toolRow';
+import { buttonSetup, powerStyle } from '../game/powerButtons';
+import { playPowerFx } from '../fx/powerFx';
 import { TouchControls } from '../input/TouchControls';
 import { twistBanner, twistIcon } from '../ui/twist';
 import type { HomeSceneData } from './HomeScene';
@@ -213,8 +214,6 @@ const HUD_TOP_PX = 56;
 const ROOM_LABEL_TOP = 6;
 /** The Challenge timer's top, just under the two-line room label (was 36 with one line). */
 const TIMER_TOP = 48;
-/** The Challenge timer's bottom (20 px bold); the Tool Belt row starts below it in a Challenge room. */
-const TIMER_BOTTOM = 74;
 /** Screen y a door label may not rise above: the top bar plus the Challenge timer (bottom ~74) and an 8 px gap. */
 const DOOR_LABEL_TOP_PX = 82;
 /** B-T3-NUDGE: gap between Sensei's banner and the ROAR! word. */
@@ -527,8 +526,6 @@ export class GameScene extends Phaser.Scene {
 
   private controls!: TouchControls;
   private buttons!: ActionButtons;
-  /** Tool Belt: the equipped tools' icons and callouts (null with no tools). */
-  private toolRow: ToolRow | null = null;
   private uiCamera!: Phaser.Cameras.Scene2D.Camera;
 
   // Top-left bars, combo counter and messages (drawn by the screen camera).
@@ -738,7 +735,7 @@ export class GameScene extends Phaser.Scene {
     for (const e of this.world.enemies) this.makeEnemy(e);
 
     const p0 = this.world.players[this.me];
-    this.buttons = new ActionButtons(this, () => sfx.unlock(), { virtue: !!p0.virtue, kata: !!p0.kataMove }, () => this.virtueReadyLine());
+    this.buttons = new ActionButtons(this, () => sfx.unlock(), buttonSetup(p0, loadSave()), () => this.virtueReadyLine());
     this.controls = new TouchControls(
       this,
       cam,
@@ -754,8 +751,6 @@ export class GameScene extends Phaser.Scene {
     );
     this.makeHud();
     cam.ignore([...this.controls.objects, ...this.buttons.objects]);
-    this.toolRow = p0.tools.length > 0 ? new ToolRow(this, CONTENT.abilities.tools, p0.tools.map((t) => t.setup.technique), this.room.challenge ? TIMER_BOTTOM : HUD_TOP_PX) : null;
-    if (this.toolRow) cam.ignore(this.toolRow.objects);
     cam.fadeIn(350, 10, 8, 16);
     this.enemiesAt = 0;
     this.bossZoom = 1;
@@ -764,8 +759,10 @@ export class GameScene extends Phaser.Scene {
     this.bossWatchFrom = this.time.now + 600;
     if (this.run && this.run.depth === 0 && !this.run.bowed && !this.run.tutorial) this.askForBow();
     else this.introduceRoom();
-    // Tool Belt: the first fight with a KATA button, Sensei says what it is (once).
+    // The first fight with a KATA button, Sensei says what it is (once).
     if (p0.kataMove) this.time.delayedCall(1800, () => this.lesson('firstKataButton'));
+    // Three Powers: the same for the self-defense button (one new lesson per session still holds).
+    if (p0.defense) this.time.delayedCall(1800, () => this.lesson('firstDefenseButton'));
 
     this.layout();
     this.scale.on(Phaser.Scale.Events.RESIZE, this.layout, this);
@@ -882,7 +879,6 @@ export class GameScene extends Phaser.Scene {
     this.buttons.counterWindow(this.counterWindowOpen);
 
     this.buttons.update(p);
-    this.toolRow?.update(p);
     this.placeCounterTip();
     this.drawHud();
     this.drawRunHud(now);
@@ -1750,7 +1746,7 @@ export class GameScene extends Phaser.Scene {
     if (!this.run) {
       // Q-PREMIUM-2 L10: the practice room says what it is and what to try (top centre, clear of the bars and ◀ Home).
       this.practiceLabel = this.add
-        .text(0, 12, 'Practice room\nTry STRIKE, COUNTER and DASH.', { ...small, fontSize: '14px', align: 'center', fontStyle: 'bold', color: '#ffd166' })
+        .text(0, 12, 'Practice room\nTry your kick, COUNTER and DASH.', { ...small, fontSize: '14px', align: 'center', fontStyle: 'bold', color: '#ffd166' })
         .setOrigin(0.5, 0)
         .setResolution(crisp());
       this.cameras.main.ignore(this.practiceLabel);
@@ -1845,7 +1841,6 @@ export class GameScene extends Phaser.Scene {
     this.uiCamera.setSize(width * DPR, height * DPR);
     this.controls.layout();
     this.buttons.layout();
-    this.toolRow?.layout();
     // The practice room's two-line title sits top centre: the combo words go just under it, never on it.
     const comboTop = this.practiceLabel ? this.practiceLabel.y + this.practiceLabel.height + 4 : 14;
     this.comboText.setPosition(width / 2, comboTop);
@@ -2118,28 +2113,28 @@ export class GameScene extends Phaser.Scene {
         }
         case 'virtueEnd':
           break;
-        case 'toolFired': {
-          // Tool Belt: the hero does the tool's move (if not busy) and its name pops up in the corner.
-          if (ev.playerId !== this.me) break;
-          const p = this.world.players[ev.playerId];
-          const def = CONTENT.abilities.tools.find((t) => t.technique === ev.technique);
-          if (def && def.anim !== 'none' && !this.heroAction) this.heroDo(def.anim);
-          this.ring(p.pos, 0xc9a8ff, 1.3, 0.7);
-          sfx.insight();
-          this.toolRow?.fired(ev.technique);
-          this.lesson('firstToolFired');
-          break;
-        }
         case 'kataMove': {
-          // Tool Belt: the KATA button's signature move.
+          // The KATA button's power. Three Powers: its own code-drawn effect in its belt colour (powerFx.ts),
+          // under enemy warnings; no full-screen flash, so a warning is never covered.
           const p = this.world.players[ev.playerId];
           const move = CONTENT.abilities.kataSignatures.find((m) => m.id === ev.id);
           sfx.greatCounter();
           this.heroDo(move?.anim === 'strike' ? 'strike' : 'counter');
           this.impact(FEEL.perfect);
-          this.flashScreen(0xc9a8ff, 0.4, 240);
-          this.ring(p.pos, 0xc9a8ff, move?.radius ?? 2);
+          this.playPower(ev.id, p.pos, { level: 1, from: this.prevPos, facing: p.facing, radius: move?.radius });
           if (move) this.popWord(move.name, '#e8d8ff', RATING.name);
+          break;
+        }
+        case 'defensePower': {
+          // Three Powers: the self-defense button's power (Lightning Slip, Iron Grip, Thunder Throw).
+          const p = this.world.players[ev.playerId];
+          const def = CONTENT.abilities.defensePowers.find((d) => d.id === ev.id);
+          const target = ev.enemyId ? this.world.enemies.find((e) => e.id === ev.enemyId)?.pos : undefined;
+          sfx.greatCounter();
+          this.heroDo(def?.anim === 'jab' ? 'jab' : 'counter');
+          if (target) this.impact(FEEL.perfect);
+          this.playPower(ev.id, p.pos, { level: ev.level, target, from: this.prevPos, facing: p.facing, radius: p.defense?.radius });
+          if (def) this.popWord(def.name, '#d8fbfb', RATING.name);
           break;
         }
         case 'virtueRefused': {
@@ -3918,6 +3913,13 @@ export class GameScene extends Phaser.Scene {
   /** K28: the one shake rule (hits and named-monster wind-ups): Brown rank and up or Challenge, 65%, never with Reduced motion. */
   private shakeScale(kind: 'hurt' | 'windup' | 'block'): number {
     return hurtShakeScale({ kind, beltTier: currentTraining().belt.tier, difficulty: this.world.difficulty, reducedMotion: reducedMotion() });
+  }
+
+  /** Three Powers: a power's effect in its belt colour and practice look, drawn under enemy warnings (FX_DEPTH). */
+  private playPower(id: string, at: Vec2, o: { level: number; target?: Vec2; from?: Vec2; facing?: Vec2; radius?: number }): void {
+    const style = powerStyle(this.training, loadSave(), id);
+    if (!style) return;
+    playPowerFx(this, id, at, { ...o, color: style.color, look: style.look, place: { tile: TILE, depth: FX_DEPTH, add: (g) => this.addWorld(g) } });
   }
 
   /** LP-B4b: shop effects draw in the world, under enemy warnings, bars and numbers. */

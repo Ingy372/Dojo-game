@@ -40,12 +40,10 @@ export interface RawContent {
   sealFamilies: unknown;
   /** PB-03: content/abilities/strikes.json. */
   strikes: unknown;
-  /** PB-04: content/abilities/kata-powers.json. */
-  kataPowers: unknown;
-  /** Tool Belt: content/abilities/tools.json (missing = no tools). */
-  tools?: unknown;
-  /** Tool Belt: content/abilities/kata-signatures.json (missing = no kata moves). */
+  /** content/abilities/kata-signatures.json, the kata powers (missing = none). */
   kataSignatures?: unknown;
+  /** Three Powers: content/abilities/self-defense-powers.json (missing = no self-defense powers). */
+  defensePowers?: unknown;
   dojoRoom: unknown;
   decorations: unknown;
   twists: unknown;
@@ -113,7 +111,7 @@ export function loadContent(raw: RawContent): Content {
     enemies,
     insights: loadInsights(raw.insights),
     loot,
-    abilities: loadAbilities(raw.abilities, raw.sealFamilies, raw.strikes, raw.kataPowers, raw.tools, raw.kataSignatures),
+    abilities: loadAbilities(raw.abilities, raw.sealFamilies, raw.strikes, raw.kataSignatures, raw.defensePowers),
     dojo,
     twists: loadTwists(raw.twists),
     elites,
