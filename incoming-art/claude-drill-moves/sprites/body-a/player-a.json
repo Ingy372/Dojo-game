@@ -431,6 +431,62 @@
       "side": "left foot forward; mirror for the right side",
       "holdLastFrame": true
     },
+    "drill_back_fist_left": {
+      "frames": 8,
+      "fps": 20,
+      "durationSec": 0.4,
+      "loop": false,
+      "tags": {
+        "impact": "3"
+      },
+      "sheets": {
+        "body": "player-a_body_drill_back_fist_left.png",
+        "skin": "player-a_skin_drill_back_fist_left.png",
+        "gi": "player-a_gi_drill_back_fist_left.png",
+        "belt": "player-a_belt_drill_back_fist_left.png",
+        "belt-sheen": "player-a_belt-sheen_drill_back_fist_left.png",
+        "belt-center": "player-a_belt-center_drill_back_fist_left.png",
+        "belt-center-edge": "player-a_belt-center-edge_drill_back_fist_left.png",
+        "belt-rim": "player-a_belt-rim_drill_back_fist_left.png",
+        "belt-tape1-edge": "player-a_belt-tape1-edge_drill_back_fist_left.png",
+        "belt-tape1": "player-a_belt-tape1_drill_back_fist_left.png",
+        "belt-tape2-edge": "player-a_belt-tape2-edge_drill_back_fist_left.png",
+        "belt-tape2": "player-a_belt-tape2_drill_back_fist_left.png",
+        "prop-broom": "player-a_prop-broom_drill_back_fist_left.png",
+        "prop-rag": "player-a_prop-rag_drill_back_fist_left.png",
+        "face-01": "player-a_face-01_drill_back_fist_left.png",
+        "face-02": "player-a_face-02_drill_back_fist_left.png",
+        "face-03": "player-a_face-03_drill_back_fist_left.png",
+        "face-04": "player-a_face-04_drill_back_fist_left.png",
+        "face-05": "player-a_face-05_drill_back_fist_left.png",
+        "face-06": "player-a_face-06_drill_back_fist_left.png",
+        "hair-01": "player-a_hair-01_drill_back_fist_left.png",
+        "hair-02": "player-a_hair-02_drill_back_fist_left.png",
+        "hair-03": "player-a_hair-03_drill_back_fist_left.png",
+        "hair-04": "player-a_hair-04_drill_back_fist_left.png",
+        "hair-05": "player-a_hair-05_drill_back_fist_left.png",
+        "hair-06": "player-a_hair-06_drill_back_fist_left.png",
+        "hair-07": "player-a_hair-07_drill_back_fist_left.png",
+        "hair-08": "player-a_hair-08_drill_back_fist_left.png",
+        "hair-09": "player-a_hair-09_drill_back_fist_left.png",
+        "hair-10": "player-a_hair-10_drill_back_fist_left.png",
+        "hair-11": "player-a_hair-11_drill_back_fist_left.png",
+        "hair-12": "player-a_hair-12_drill_back_fist_left.png",
+        "hair-13": "player-a_hair-13_drill_back_fist_left.png",
+        "hair-14": "player-a_hair-14_drill_back_fist_left.png",
+        "hair-15": "player-a_hair-15_drill_back_fist_left.png",
+        "hair-16": "player-a_hair-16_drill_back_fist_left.png",
+        "hair-17": "player-a_hair-17_drill_back_fist_left.png",
+        "hair-18": "player-a_hair-18_drill_back_fist_left.png"
+      },
+      "keyFrames": {
+        "impact": 4
+      },
+      "note": "Back Fist, left hand: the cocked left fist whips out knuckles first to face height as the left shoulder drives forward, and stops extended in front",
+      "side": "left foot forward; mirror for the right side",
+      "holdLastFrame": true,
+      "startsFrom": "the end of drill_spin_left"
+    },
     "drill_block_strike_high": {
       "frames": 9,
       "fps": 20,
@@ -569,7 +625,7 @@
       "durationSec": 1.0,
       "loop": false,
       "tags": {
-        "impact": "14"
+        "impact": "13"
       },
       "sheets": {
         "body": "player-a_body_drill_butterfly_kick.png",
@@ -612,11 +668,12 @@
         "hair-18": "player-a_hair-18_drill_butterfly_kick.png"
       },
       "keyFrames": {
-        "impact": 15
+        "impact": 14
       },
-      "note": "Butterfly Kick (Action Zone's name for the tornado kick, right leg): wind up, turn the back and spring into the air; as the turn comes round the right leg snaps a round kick across at head height; land back in the guard",
+      "note": "Butterfly Kick (right leg): from the round kick's landing across the centre line the hero turns to the left (the opposite way from the spin kicks), chambers the left knee at the partner, jumps off the right foot and throws an inside kick with the right leg across at head height in the air; lands back in the guard facing the front",
       "side": "left foot forward; mirror for the right side",
-      "holdLastFrame": true
+      "holdLastFrame": true,
+      "startsFrom": "the end of drill_round_kick"
     },
     "drill_chin_strike": {
       "frames": 9,
@@ -781,6 +838,61 @@
         "impact": 7
       },
       "note": "Double Punch Low: a quick left punch then a right punch, both to the solar plexus; ends with the right fist out",
+      "side": "left foot forward; mirror for the right side",
+      "holdLastFrame": true
+    },
+    "drill_double_punch_side": {
+      "frames": 11,
+      "fps": 20,
+      "durationSec": 0.55,
+      "loop": false,
+      "tags": {
+        "impact": "6"
+      },
+      "sheets": {
+        "body": "player-a_body_drill_double_punch_side.png",
+        "skin": "player-a_skin_drill_double_punch_side.png",
+        "gi": "player-a_gi_drill_double_punch_side.png",
+        "belt": "player-a_belt_drill_double_punch_side.png",
+        "belt-sheen": "player-a_belt-sheen_drill_double_punch_side.png",
+        "belt-center": "player-a_belt-center_drill_double_punch_side.png",
+        "belt-center-edge": "player-a_belt-center-edge_drill_double_punch_side.png",
+        "belt-rim": "player-a_belt-rim_drill_double_punch_side.png",
+        "belt-tape1-edge": "player-a_belt-tape1-edge_drill_double_punch_side.png",
+        "belt-tape1": "player-a_belt-tape1_drill_double_punch_side.png",
+        "belt-tape2-edge": "player-a_belt-tape2-edge_drill_double_punch_side.png",
+        "belt-tape2": "player-a_belt-tape2_drill_double_punch_side.png",
+        "prop-broom": "player-a_prop-broom_drill_double_punch_side.png",
+        "prop-rag": "player-a_prop-rag_drill_double_punch_side.png",
+        "face-01": "player-a_face-01_drill_double_punch_side.png",
+        "face-02": "player-a_face-02_drill_double_punch_side.png",
+        "face-03": "player-a_face-03_drill_double_punch_side.png",
+        "face-04": "player-a_face-04_drill_double_punch_side.png",
+        "face-05": "player-a_face-05_drill_double_punch_side.png",
+        "face-06": "player-a_face-06_drill_double_punch_side.png",
+        "hair-01": "player-a_hair-01_drill_double_punch_side.png",
+        "hair-02": "player-a_hair-02_drill_double_punch_side.png",
+        "hair-03": "player-a_hair-03_drill_double_punch_side.png",
+        "hair-04": "player-a_hair-04_drill_double_punch_side.png",
+        "hair-05": "player-a_hair-05_drill_double_punch_side.png",
+        "hair-06": "player-a_hair-06_drill_double_punch_side.png",
+        "hair-07": "player-a_hair-07_drill_double_punch_side.png",
+        "hair-08": "player-a_hair-08_drill_double_punch_side.png",
+        "hair-09": "player-a_hair-09_drill_double_punch_side.png",
+        "hair-10": "player-a_hair-10_drill_double_punch_side.png",
+        "hair-11": "player-a_hair-11_drill_double_punch_side.png",
+        "hair-12": "player-a_hair-12_drill_double_punch_side.png",
+        "hair-13": "player-a_hair-13_drill_double_punch_side.png",
+        "hair-14": "player-a_hair-14_drill_double_punch_side.png",
+        "hair-15": "player-a_hair-15_drill_double_punch_side.png",
+        "hair-16": "player-a_hair-16_drill_double_punch_side.png",
+        "hair-17": "player-a_hair-17_drill_double_punch_side.png",
+        "hair-18": "player-a_hair-18_drill_double_punch_side.png"
+      },
+      "keyFrames": {
+        "impact": 7
+      },
+      "note": "Double Punch to the Side: the hips drop a little and both punches go in low and angled to the right, at the attacker's side: the left fist to the ribs, then the right fist to the kidneys; ends with the right fist out",
       "side": "left foot forward; mirror for the right side",
       "holdLastFrame": true
     },
@@ -1011,6 +1123,61 @@
       "side": "left foot forward; mirror for the right side",
       "holdLastFrame": true,
       "startsFrom": "the end of drill_arm_wrap"
+    },
+    "drill_inside_block_right": {
+      "frames": 9,
+      "fps": 20,
+      "durationSec": 0.45,
+      "loop": false,
+      "tags": {
+        "impact": "5"
+      },
+      "sheets": {
+        "body": "player-a_body_drill_inside_block_right.png",
+        "skin": "player-a_skin_drill_inside_block_right.png",
+        "gi": "player-a_gi_drill_inside_block_right.png",
+        "belt": "player-a_belt_drill_inside_block_right.png",
+        "belt-sheen": "player-a_belt-sheen_drill_inside_block_right.png",
+        "belt-center": "player-a_belt-center_drill_inside_block_right.png",
+        "belt-center-edge": "player-a_belt-center-edge_drill_inside_block_right.png",
+        "belt-rim": "player-a_belt-rim_drill_inside_block_right.png",
+        "belt-tape1-edge": "player-a_belt-tape1-edge_drill_inside_block_right.png",
+        "belt-tape1": "player-a_belt-tape1_drill_inside_block_right.png",
+        "belt-tape2-edge": "player-a_belt-tape2-edge_drill_inside_block_right.png",
+        "belt-tape2": "player-a_belt-tape2_drill_inside_block_right.png",
+        "prop-broom": "player-a_prop-broom_drill_inside_block_right.png",
+        "prop-rag": "player-a_prop-rag_drill_inside_block_right.png",
+        "face-01": "player-a_face-01_drill_inside_block_right.png",
+        "face-02": "player-a_face-02_drill_inside_block_right.png",
+        "face-03": "player-a_face-03_drill_inside_block_right.png",
+        "face-04": "player-a_face-04_drill_inside_block_right.png",
+        "face-05": "player-a_face-05_drill_inside_block_right.png",
+        "face-06": "player-a_face-06_drill_inside_block_right.png",
+        "hair-01": "player-a_hair-01_drill_inside_block_right.png",
+        "hair-02": "player-a_hair-02_drill_inside_block_right.png",
+        "hair-03": "player-a_hair-03_drill_inside_block_right.png",
+        "hair-04": "player-a_hair-04_drill_inside_block_right.png",
+        "hair-05": "player-a_hair-05_drill_inside_block_right.png",
+        "hair-06": "player-a_hair-06_drill_inside_block_right.png",
+        "hair-07": "player-a_hair-07_drill_inside_block_right.png",
+        "hair-08": "player-a_hair-08_drill_inside_block_right.png",
+        "hair-09": "player-a_hair-09_drill_inside_block_right.png",
+        "hair-10": "player-a_hair-10_drill_inside_block_right.png",
+        "hair-11": "player-a_hair-11_drill_inside_block_right.png",
+        "hair-12": "player-a_hair-12_drill_inside_block_right.png",
+        "hair-13": "player-a_hair-13_drill_inside_block_right.png",
+        "hair-14": "player-a_hair-14_drill_inside_block_right.png",
+        "hair-15": "player-a_hair-15_drill_inside_block_right.png",
+        "hair-16": "player-a_hair-16_drill_inside_block_right.png",
+        "hair-17": "player-a_hair-17_drill_inside_block_right.png",
+        "hair-18": "player-a_hair-18_drill_inside_block_right.png"
+      },
+      "keyFrames": {
+        "impact": 6
+      },
+      "note": "Inside Block, right hand: stepping the right foot across the centre line, the right forearm swings from beside the right ear across the body to stop upright past the left cheek; the hips turn with it, starting the turn to the left",
+      "side": "left foot forward; mirror for the right side",
+      "holdLastFrame": true
     },
     "drill_inside_kick": {
       "frames": 15,
@@ -1343,7 +1510,7 @@
       "keyFrames": {
         "impact": 8
       },
-      "note": "Outside Kick (outside crescent, right leg): the straight leg rises across the body, then sweeps out across the front at head height and comes back down to the guard",
+      "note": "Outside Kick (outside crescent, right leg): the straight leg rises across the body, sweeps out across the front at head height, then retracts behind the hero to the rear-left diagonal and plants there, ready for the spin kick",
       "side": "left foot forward; mirror for the right side",
       "holdLastFrame": true
     },
@@ -1454,7 +1621,7 @@
       "keyFrames": {
         "impact": 6
       },
-      "note": "Parry: the rear (right) open hand meets the jab and pushes it across to the inside with a small turn of the palm; the lead fist stays in the guard",
+      "note": "Parry: the lead (left) open hand meets the jab in front of the face and sweeps it across the body to the hero's right side, pushing the attacker's arm to the attacker's outside; the rear fist stays up by the chin",
       "side": "left foot forward; mirror for the right side",
       "holdLastFrame": true
     },
@@ -1629,7 +1796,7 @@
       "keyFrames": {
         "impact": 8
       },
-      "note": "Round Kick (right leg): the knee lifts and turns over as the standing foot pivots, the shin snaps across at head height (instep), then the knee comes back and the foot lands in the guard",
+      "note": "Round Kick (right leg): the knee lifts and turns over as the standing foot pivots, the shin snaps across at head height (instep), then the foot comes down in front, across the centre line on the hero's left side, ready for the butterfly kick",
       "side": "left foot forward; mirror for the right side",
       "holdLastFrame": true
     },
@@ -1918,6 +2085,118 @@
       "note": "Spin Kick (spinning outside kick, right leg): pivoting on the front foot the hero turns the back, looks over the shoulder, and the straight leg sweeps round at head height, landing back in the guard facing the front",
       "side": "left foot forward; mirror for the right side",
       "holdLastFrame": true
+    },
+    "drill_spin_kick_planted": {
+      "frames": 18,
+      "fps": 20,
+      "durationSec": 0.9,
+      "loop": false,
+      "tags": {
+        "impact": "11"
+      },
+      "sheets": {
+        "body": "player-a_body_drill_spin_kick_planted.png",
+        "skin": "player-a_skin_drill_spin_kick_planted.png",
+        "gi": "player-a_gi_drill_spin_kick_planted.png",
+        "belt": "player-a_belt_drill_spin_kick_planted.png",
+        "belt-sheen": "player-a_belt-sheen_drill_spin_kick_planted.png",
+        "belt-center": "player-a_belt-center_drill_spin_kick_planted.png",
+        "belt-center-edge": "player-a_belt-center-edge_drill_spin_kick_planted.png",
+        "belt-rim": "player-a_belt-rim_drill_spin_kick_planted.png",
+        "belt-tape1-edge": "player-a_belt-tape1-edge_drill_spin_kick_planted.png",
+        "belt-tape1": "player-a_belt-tape1_drill_spin_kick_planted.png",
+        "belt-tape2-edge": "player-a_belt-tape2-edge_drill_spin_kick_planted.png",
+        "belt-tape2": "player-a_belt-tape2_drill_spin_kick_planted.png",
+        "prop-broom": "player-a_prop-broom_drill_spin_kick_planted.png",
+        "prop-rag": "player-a_prop-rag_drill_spin_kick_planted.png",
+        "face-01": "player-a_face-01_drill_spin_kick_planted.png",
+        "face-02": "player-a_face-02_drill_spin_kick_planted.png",
+        "face-03": "player-a_face-03_drill_spin_kick_planted.png",
+        "face-04": "player-a_face-04_drill_spin_kick_planted.png",
+        "face-05": "player-a_face-05_drill_spin_kick_planted.png",
+        "face-06": "player-a_face-06_drill_spin_kick_planted.png",
+        "hair-01": "player-a_hair-01_drill_spin_kick_planted.png",
+        "hair-02": "player-a_hair-02_drill_spin_kick_planted.png",
+        "hair-03": "player-a_hair-03_drill_spin_kick_planted.png",
+        "hair-04": "player-a_hair-04_drill_spin_kick_planted.png",
+        "hair-05": "player-a_hair-05_drill_spin_kick_planted.png",
+        "hair-06": "player-a_hair-06_drill_spin_kick_planted.png",
+        "hair-07": "player-a_hair-07_drill_spin_kick_planted.png",
+        "hair-08": "player-a_hair-08_drill_spin_kick_planted.png",
+        "hair-09": "player-a_hair-09_drill_spin_kick_planted.png",
+        "hair-10": "player-a_hair-10_drill_spin_kick_planted.png",
+        "hair-11": "player-a_hair-11_drill_spin_kick_planted.png",
+        "hair-12": "player-a_hair-12_drill_spin_kick_planted.png",
+        "hair-13": "player-a_hair-13_drill_spin_kick_planted.png",
+        "hair-14": "player-a_hair-14_drill_spin_kick_planted.png",
+        "hair-15": "player-a_hair-15_drill_spin_kick_planted.png",
+        "hair-16": "player-a_hair-16_drill_spin_kick_planted.png",
+        "hair-17": "player-a_hair-17_drill_spin_kick_planted.png",
+        "hair-18": "player-a_hair-18_drill_spin_kick_planted.png"
+      },
+      "keyFrames": {
+        "impact": 12
+      },
+      "note": "Spin Kick from the plant (right leg): from the outside kick's plant behind on the rear-left diagonal the hero keeps turning to the right on the front foot, looks over the shoulder, and the straight leg sweeps round at head height, landing back in the guard facing the front",
+      "side": "left foot forward; mirror for the right side",
+      "holdLastFrame": true,
+      "startsFrom": "the end of drill_outside_kick"
+    },
+    "drill_spin_left": {
+      "frames": 14,
+      "fps": 20,
+      "durationSec": 0.7,
+      "loop": false,
+      "tags": {
+        "impact": "11"
+      },
+      "sheets": {
+        "body": "player-a_body_drill_spin_left.png",
+        "skin": "player-a_skin_drill_spin_left.png",
+        "gi": "player-a_gi_drill_spin_left.png",
+        "belt": "player-a_belt_drill_spin_left.png",
+        "belt-sheen": "player-a_belt-sheen_drill_spin_left.png",
+        "belt-center": "player-a_belt-center_drill_spin_left.png",
+        "belt-center-edge": "player-a_belt-center-edge_drill_spin_left.png",
+        "belt-rim": "player-a_belt-rim_drill_spin_left.png",
+        "belt-tape1-edge": "player-a_belt-tape1-edge_drill_spin_left.png",
+        "belt-tape1": "player-a_belt-tape1_drill_spin_left.png",
+        "belt-tape2-edge": "player-a_belt-tape2-edge_drill_spin_left.png",
+        "belt-tape2": "player-a_belt-tape2_drill_spin_left.png",
+        "prop-broom": "player-a_prop-broom_drill_spin_left.png",
+        "prop-rag": "player-a_prop-rag_drill_spin_left.png",
+        "face-01": "player-a_face-01_drill_spin_left.png",
+        "face-02": "player-a_face-02_drill_spin_left.png",
+        "face-03": "player-a_face-03_drill_spin_left.png",
+        "face-04": "player-a_face-04_drill_spin_left.png",
+        "face-05": "player-a_face-05_drill_spin_left.png",
+        "face-06": "player-a_face-06_drill_spin_left.png",
+        "hair-01": "player-a_hair-01_drill_spin_left.png",
+        "hair-02": "player-a_hair-02_drill_spin_left.png",
+        "hair-03": "player-a_hair-03_drill_spin_left.png",
+        "hair-04": "player-a_hair-04_drill_spin_left.png",
+        "hair-05": "player-a_hair-05_drill_spin_left.png",
+        "hair-06": "player-a_hair-06_drill_spin_left.png",
+        "hair-07": "player-a_hair-07_drill_spin_left.png",
+        "hair-08": "player-a_hair-08_drill_spin_left.png",
+        "hair-09": "player-a_hair-09_drill_spin_left.png",
+        "hair-10": "player-a_hair-10_drill_spin_left.png",
+        "hair-11": "player-a_hair-11_drill_spin_left.png",
+        "hair-12": "player-a_hair-12_drill_spin_left.png",
+        "hair-13": "player-a_hair-13_drill_spin_left.png",
+        "hair-14": "player-a_hair-14_drill_spin_left.png",
+        "hair-15": "player-a_hair-15_drill_spin_left.png",
+        "hair-16": "player-a_hair-16_drill_spin_left.png",
+        "hair-17": "player-a_hair-17_drill_spin_left.png",
+        "hair-18": "player-a_hair-18_drill_spin_left.png"
+      },
+      "keyFrames": {
+        "impact": 12
+      },
+      "note": "Spin to the Left: from the right inside block the hero keeps turning the same way, a full turn to the left on the balls of the feet, eyes over the left shoulder, the right foot stepping back to the guard; ends facing the front with the left fist cocked by the right shoulder",
+      "side": "left foot forward; mirror for the right side",
+      "holdLastFrame": true,
+      "startsFrom": "the end of drill_inside_block_right"
     },
     "drill_stomp": {
       "frames": 12,

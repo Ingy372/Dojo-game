@@ -177,7 +177,7 @@ python3 tools/art-import/import_art.py player-a-drill player-a-drill-faces playe
 3. Commit `assets/art/`. The game loads them like the kata packs (`player-<body>-drill`, `-drill-faces`,
    `-drill-<hair>`), only in the Action Zone.
 
-**Added download size:** **about 32 MB per player** (one body pack 21 MB + faces 8.4 MB + one hair 3.1 MB), about 3x the kata
+**Added download size:** (measured Dec 3 with 29 hero moves; the 5 moves added Dec 9 should add roughly 12%, so about 36 MB per player: re-measure before importing) **about 32 MB per player** (one body pack 21 MB + faces 8.4 MB + one hair 3.1 MB), about 3x the kata
 packs (11 MB). All 40 packs together are **264 MB** (132 MB per body). That is too big to put inside the app, so the
 game should download only the player's own body, faces and hair when the Action Zone first opens (and the partner's,
 if the partner uses the other body or hair). **Question for Jay / the game session:** if that is still too big, the
