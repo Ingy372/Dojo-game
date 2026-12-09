@@ -96,12 +96,26 @@ const setAway = (now: boolean): void => {
   if (ctx) void (away ? ctx.suspend() : ctx.resume());
 };
 document.addEventListener('visibilitychange', () => setAway(document.hidden));
+// Nov 26 (phone check): after a phone call an iPhone leaves the sound "interrupted", and a page may only
+// restart it from a touch. So the first touch after coming back wakes the music and effects again.
+const wakeSound = (): void => {
+  const ctx = sfx.context();
+  if (ctx && !away && ctx.state !== 'running') void ctx.resume().catch(() => {});
+};
+window.addEventListener('pointerdown', wakeSound, { capture: true });
+window.addEventListener('keydown', wakeSound, { capture: true });
 
 // B-WRAP: inside the phone app, also follow the app's own background/foreground events,
 // and lock the screen sideways.
 if (Capacitor.isNativePlatform()) {
   void App.addListener('appStateChange', ({ isActive }) => setAway(!isActive));
   void ScreenOrientation.lock({ orientation: 'landscape' }).catch(() => {});
+}
+
+// B-WEB: in the browser game (not the phone apps, not while developing), keep a copy of the files already
+// loaded so the game still opens and plays on a weak or dropped connection (assets/sw.js).
+if (!import.meta.env.DEV && !Capacitor.isNativePlatform() && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => void navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 
 // Developer builds only (never in the published game): lets automated checks reach the game.

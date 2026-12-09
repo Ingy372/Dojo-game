@@ -167,7 +167,8 @@ const registered = new Set<PackName>();
 export function loadArt(scene: Phaser.Scene, packs: PackName[]): void {
   for (const pack of packs) {
     if (scene.cache.json.exists(jsonKey(pack))) {
-      // A background load that stopped half way (its scene closed) can leave the list without its pictures.
+      // A background load that stopped half way (its scene closed), or a page that failed on a weak signal (Nov 26),
+      // is asked for again, so the art comes back on the next screen without reopening the game.
       const data = scene.cache.json.get(jsonKey(pack)) as PackFile;
       data.pages.forEach((file, i) => {
         if (!scene.textures.exists(pageKey(pack, i))) scene.load.image(pageKey(pack, i), `art/${file}`);
