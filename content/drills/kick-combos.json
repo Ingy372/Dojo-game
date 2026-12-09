@@ -1,0 +1,118 @@
+{
+  "note": "Dec 3: kick combos 1-3 from docs/curriculum.md (Jay, Oct 23). Each builds on the one before. The first front kick is the right leg, the second the left (Jay, Dec 3: mirror = the left leg).",
+  "drills": [
+    {
+      "id": "kick-1",
+      "kind": "kick",
+      "number": 1,
+      "name": "Kick Combo 1",
+      "belt": "white",
+      "attack": null,
+      "beats": [
+        {
+          "move": "front-kick"
+        },
+        {
+          "move": "front-kick",
+          "mirror": true
+        },
+        {
+          "move": "inside-kick"
+        },
+        {
+          "move": "outside-kick"
+        },
+        {
+          "move": "spin-kick"
+        }
+      ],
+      "decoys": [
+        "round-kick",
+        "side-kick"
+      ]
+    },
+    {
+      "id": "kick-2",
+      "kind": "kick",
+      "number": 2,
+      "name": "Kick Combo 2",
+      "belt": "yellow",
+      "attack": null,
+      "beats": [
+        {
+          "move": "front-kick"
+        },
+        {
+          "move": "front-kick",
+          "mirror": true
+        },
+        {
+          "move": "inside-kick"
+        },
+        {
+          "move": "outside-kick"
+        },
+        {
+          "move": "spin-kick"
+        },
+        {
+          "move": "jump-spin-kick"
+        },
+        {
+          "move": "jump-spin-kick"
+        },
+        {
+          "move": "jump-spin-kick"
+        }
+      ],
+      "decoys": [
+        "round-kick",
+        "side-kick"
+      ]
+    },
+    {
+      "id": "kick-3",
+      "kind": "kick",
+      "number": 3,
+      "name": "Kick Combo 3",
+      "belt": "orange",
+      "attack": null,
+      "beats": [
+        {
+          "move": "front-kick"
+        },
+        {
+          "move": "front-kick",
+          "mirror": true
+        },
+        {
+          "move": "inside-kick"
+        },
+        {
+          "move": "outside-kick"
+        },
+        {
+          "move": "spin-kick"
+        },
+        {
+          "move": "jump-spin-kick"
+        },
+        {
+          "move": "jump-spin-kick"
+        },
+        {
+          "move": "jump-spin-kick"
+        },
+        {
+          "move": "round-kick"
+        },
+        {
+          "move": "butterfly-kick"
+        }
+      ],
+      "decoys": [
+        "side-kick"
+      ]
+    }
+  ]
+}

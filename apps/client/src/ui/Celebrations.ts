@@ -163,7 +163,7 @@ export class Celebrations {
     // VISUAL POLISH (Dec 3): light behind the card and a small pop as it arrives. A real promotion gets the most,
     // other real achievements a warm glow and sparkles, game-only cards a soft glow. Faith scrolls stay calm.
     if (step.kind !== 'verse' && step.kind !== 'creed') {
-      const real = step.kind === 'coins' || (step.kind === 'moment' && step.moment.kind !== 'evolved' && step.moment.kind !== 'newTool');
+      const real = step.kind === 'coins' || (step.kind === 'moment' && step.moment.kind !== 'evolved');
       const tier: CelebrationTier = step.kind === 'bow' || step.kind === 'gate' || step.kind === 'summary' ? 'top' : real ? 'real' : 'game';
       addCelebrationLight(this.scene, this.layer, width, height, tier, reducedMotion());
       popIn(this.scene, this.layer, width, height, reducedMotion());

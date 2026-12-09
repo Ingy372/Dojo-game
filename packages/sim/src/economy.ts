@@ -4,7 +4,8 @@
 // times each day and a little after that, so learning something new always pays better than grinding.
 // Nothing is ever taken away and nothing has a deadline or streak (kids rules). Numbers live in config (EARN).
 
-import { EARN } from './config';
+import { EARN, SENSEI_CALLS } from './config';
+import type { DrillDef } from './drills';
 import type { Profile } from './profile';
 import type { TrainingState } from './training';
 
@@ -14,10 +15,14 @@ export interface CoinDay {
   runs: number;
   kata: Record<string, number>;
   scenarios: Record<string, number>;
+  /** Paid self-defense and kick-combo runs today, per drill id (Dec 3). */
+  drills: Record<string, number>;
+  /** Paid Sensei Calls rounds today (Dec 3). */
+  calls: number;
 }
 
 export function newCoinDay(day = ''): CoinDay {
-  return { day, runs: 0, kata: {}, scenarios: {} };
+  return { day, runs: 0, kata: {}, scenarios: {}, drills: {}, calls: 0 };
 }
 
 export function readCoinDay(v: unknown): CoinDay {
@@ -33,6 +38,8 @@ export function readCoinDay(v: unknown): CoinDay {
     runs: typeof d?.runs === 'number' && d.runs >= 0 ? Math.floor(d.runs) : 0,
     kata: counts(d?.kata),
     scenarios: counts(d?.scenarios),
+    drills: counts(d?.drills),
+    calls: typeof d?.calls === 'number' && d.calls >= 0 ? Math.floor(d.calls) : 0,
   };
 }
 
@@ -79,6 +86,47 @@ export function kataCoins(profile: Profile, kataId: string, wrong: number, hinte
   }
   profile.coins += coins;
   return { coins, firstClean };
+}
+
+// ---------------------------------------------------------------- drill practice (self-defense, kick combos)
+
+/**
+ * Coins for a finished drill (Dec 3): kata's pattern with smaller amounts (one-time first clean, then clean, then with
+ * mistakes or a hint). The first clean amount is always paid; otherwise each drill pays only its first
+ * EARN.drillPaidPerDay clean runs a day (and as many runs with mistakes), so repeating one short technique all day
+ * never out-earns a Tower run.
+ */
+export function drillCoins(profile: Profile, drill: DrillDef, wrong: number, hinted = false, day = ''): KataPay {
+  const kick = drill.kind === 'kick';
+  const key = 'drill:' + drill.id;
+  const clean = wrong === 0 && !hinted;
+  const d = today(profile, day);
+  if (clean && !profile.coinOnce.includes(key)) {
+    profile.coinOnce.push(key);
+    d.drills[drill.id] = (d.drills[drill.id] ?? 0) + 1;
+    const coins = kick ? EARN.kickFirstClean : EARN.drillFirstClean;
+    profile.coins += coins;
+    return { coins, firstClean: true };
+  }
+  // Clean runs and runs with mistakes have their own counts, so a few messy tries never use up the clean pay.
+  const k = clean ? drill.id : `${drill.id}~mistakes`;
+  const n = d.drills[k] ?? 0;
+  d.drills[k] = n + 1;
+  if (n >= EARN.drillPaidPerDay) return { coins: 0, firstClean: false };
+  const coins = clean ? (kick ? EARN.kickClean : EARN.drillClean) : kick ? EARN.kickWithMistakes : EARN.drillWithMistakes;
+  profile.coins += coins;
+  return { coins, firstClean: false };
+}
+
+/** Coins for a Sensei Calls round: per clean technique, plus a bonus for a perfect round; the first few rounds a day. */
+export function senseiCallsCoins(profile: Profile, cleanCount: number, day = ''): number {
+  const d = today(profile, day);
+  // A round with nothing clean pays nothing and doesn't use up one of the day's paid rounds.
+  if (cleanCount <= 0 || d.calls >= SENSEI_CALLS.paidRoundsPerDay) return 0;
+  d.calls++;
+  const coins = cleanCount * SENSEI_CALLS.coinsPerClean + (cleanCount >= SENSEI_CALLS.perRound ? SENSEI_CALLS.perfectBonus : 0);
+  profile.coins += coins;
+  return coins;
 }
 
 // ---------------------------------------------------------------- Street Smarts

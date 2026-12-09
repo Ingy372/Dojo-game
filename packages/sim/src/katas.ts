@@ -25,6 +25,8 @@ export interface KataBeat {
   anim?: string;
   /** Nov 25 (Jay): a pose the hero turns into when this beat's arrow is tapped (e.g. a Cat Stance before stepping out). */
   pivot?: string;
+  /** Dec 3 (Make it real): where the real application is special, the attack this beat answers, or keep the attacker. */
+  real?: { attack?: string; keep?: boolean };
 }
 
 export interface KataDef {
@@ -56,7 +58,11 @@ export function parseKata(raw: unknown): KataDef {
       if (b.lead !== undefined && b.lead !== 'L' && b.lead !== 'R') throw new Error(`${where}: step ${s.n} beat ${j + 1} lead must be L or R`);
       if (b.anim !== undefined && (typeof b.anim !== 'string' || !b.anim)) throw new Error(`${where}: step ${s.n} beat ${j + 1} anim must be a name`);
       if (b.pivot !== undefined && (typeof b.pivot !== 'string' || !b.pivot)) throw new Error(`${where}: step ${s.n} beat ${j + 1} pivot must be a name`);
-      return { dir: b.dir as Facing, move: b.move, kiai: b.kiai === true, ...(b.lead ? { lead: b.lead } : {}), ...(b.anim ? { anim: b.anim } : {}), ...(b.pivot ? { pivot: b.pivot } : {}) };
+      const real = b.real;
+      if (real !== undefined && (typeof real !== 'object' || real === null || (real.attack !== undefined && typeof real.attack !== 'string') || (real.keep !== undefined && typeof real.keep !== 'boolean')))
+        throw new Error(`${where}: step ${s.n} beat ${j + 1} real must be { attack?, keep? }`);
+      const realOut = real ? { real: { ...(real.attack ? { attack: real.attack } : {}), ...(real.keep ? { keep: true } : {}) } } : {};
+      return { dir: b.dir as Facing, move: b.move, kiai: b.kiai === true, ...(b.lead ? { lead: b.lead } : {}), ...(b.anim ? { anim: b.anim } : {}), ...(b.pivot ? { pivot: b.pivot } : {}), ...realOut };
     });
     const note = (s as { note?: unknown }).note;
     return { n: s.n, facing: [...s.facing], beats, ...(typeof note === 'string' ? { note } : {}) };

@@ -9,7 +9,23 @@ import {
   matBowHere,
   modsFrom,
   newMatGate,
+  callableDrills,
+  drillPartnerCues,
+  kataPartnerCues,
+  realUnlocked,
+  drillButtons,
+  newCallRound,
+  recordCallRound,
+  type CallRound,
+  drillCleanKey,
+  drillCoins,
   kataCoins,
+  practiceDrills,
+  recordPracticeClean,
+  type DrillBeat,
+  type DrillDef,
+  type DrillKind,
+  type DrillMoveDef,
   practiceKatas,
   recordKataRun,
   type Facing as KataFacing,
@@ -24,18 +40,26 @@ import {
 } from '@dojo/sim';
 import heavyBagJson from '../../../../content/dojo/action-zone/heavy-bag.json';
 import { INSIDE, INSIDE_PACK } from '../game/actionZone';
-import { CONTENT, KATAS, KATA_MOVES } from '../game/content';
+import { CONTENT, DRILLS, DRILL_MOVES, KATAS, KATA_MOVES } from '../game/content';
+import { testFlags } from '../game/beta';
+import { localDay } from '../game/lessons';
 import { PRAYERS } from '../game/prayers';
 import { reducedMotion } from '../game/motion';
 import { loadSave, writeSave } from '../game/save';
 import { currentTraining } from '../game/student';
-import { kataPacks, loadLook } from '../game/look';
+import { drillPacks, kataPacks, loadLook } from '../game/look';
 import { addStatic, loadArt, staticArt, staticSprites } from '../art/art';
-import { addKataMoves } from '../art/player';
+import { addDrillMoves, addKataMoves } from '../art/player';
 import { sfx } from '../audio/Sfx';
 import { ActionButtons } from '../input/ActionButtons';
 import { closeX, openBoardReader } from '../ui/boardReader';
 import { KataMenu, KataPad } from '../ui/kataPractice';
+import { DrillMenu, DrillPad, PracticeMenu, type PracticeKind } from '../ui/drillPractice';
+import { CallPad } from '../ui/senseiCalls';
+import { PracticePartner } from '../ui/practicePartner';
+import type { RowReal } from '../ui/kataPractice';
+import type { PracticePad } from '../ui/practicePad';
+import PRACTICE_WORDS from '../../../../content/dojo/practice-words.json';
 import { PrayerMenu } from '../ui/prayerMenu';
 import { playBow } from '../ui/bow';
 import { addExitCue } from '../ui/exitCue';
@@ -125,7 +149,11 @@ export class InsideScene extends WalkScene {
   /** The room the rules step: the plain room, or (while training) the one with the bags as targets. */
   private activeRoom: Room = INSIDE.room;
   /** Kata practice: the pad while playing, where the hero is stepping to, and whether it holds the Open Leg Stance. */
-  private kataPad: KataPad | null = null;
+  private kataPad: PracticePad | null = null;
+  /** Drill practice (Dec 3): the stance the hero holds between steps (null: kata's Open Leg Stance). */
+  private readyAnim: string | null = null;
+  /** Make it real (Dec 3): the training partners for the practice being played, or null in the air. */
+  private partner: PracticePartner | null = null;
   private kataTarget: Vec2 | null = null;
   private kataReady = false;
   /** A front kick's step forward still to hand over to the hero's position when the next move starts (tiles). */
@@ -308,9 +336,10 @@ export class InsideScene extends WalkScene {
         this.kataQueuedAt = this.time.now;
         this.kataQueued.shift()!();
       }
-      const holds = this.heroAction?.startsWith('kata_');
+      const holds = this.heroAction?.startsWith('kata_') || this.heroAction?.startsWith('drill_');
       if (this.heroAction && (this.hero.current !== this.heroAction || (this.hero.finished && !holds))) this.heroAction = null;
-      if (!this.heroAction && this.kataReady) this.hero.play(this.hero.has(KATA_READY_ANIM) ? KATA_READY_ANIM : this.hero.has(KATA_READY_FALLBACK) ? KATA_READY_FALLBACK : 'idle');
+      if (!this.heroAction && this.kataReady && this.readyAnim) this.hero.play(this.hero.has(this.readyAnim) ? this.readyAnim : 'idle');
+      else if (!this.heroAction && this.kataReady) this.hero.play(this.hero.has(KATA_READY_ANIM) ? KATA_READY_ANIM : this.hero.has(KATA_READY_FALLBACK) ? KATA_READY_FALLBACK : 'idle');
       return true;
     }
     if (!this.heroAction) return false;
@@ -381,7 +410,9 @@ export class InsideScene extends WalkScene {
     }
     const k = INSIDE.kataSpot;
     if (k && Math.hypot(pos.x - k.center.x, pos.y - k.center.y) <= k.radius) {
-      this.walkUp.show('Practice\nKata', () => this.kataMenu());
+      // Dec 3: one Practice menu once there is more than kata to practise (until then, kata exactly as before).
+      if (this.practiceKinds().length > 1) this.walkUp.show(PRACTICE_WORDS.walkUp, () => this.practiceMenu());
+      else this.walkUp.show('Practice\nKata', () => this.kataMenu());
       return;
     }
     const bible = INSIDE.prayerSpot;
@@ -563,22 +594,348 @@ export class InsideScene extends WalkScene {
     this.paused = true;
     this.world.players.p1.path = null;
     this.controls.reset();
-    // The kata moves' art is only fetched the first time (it isn't needed anywhere else).
+    this.withKataArt(() => this.openKataMenu(katas, training));
+  }
+
+  /** The kata moves' art is only fetched the first time (it isn't needed anywhere else; drills stand in with it). */
+  private withKataArt(then: () => void): void {
     if (!this.kataArtReady) {
       const look = loadLook();
       if (addKataMoves(this, this.hero, look)) this.kataArtReady = true;
       else {
-        this.say('Getting ready...');
+        this.say(PRACTICE_WORDS.gettingReady);
         loadArt(this, kataPacks(look));
         this.load.once(Phaser.Loader.Events.COMPLETE, () => {
           this.kataArtReady = addKataMoves(this, this.hero, look);
-          if (this.mode === 'game') this.openKataMenu(katas, training);
+          if (this.mode === 'game') then();
         });
         this.load.start();
         return;
       }
     }
-    this.openKataMenu(katas, training);
+    then();
+  }
+
+  // ---------- self-defense and kick-combo practice (Dec 3) ----------
+
+  /** The testing flag ?drills=all shows drills still on stand-in motions. */
+  private drillsTesting(): boolean {
+    return testFlags().get('drills') === 'all';
+  }
+
+  private drillsFor(kind: DrillKind, training = currentTraining()): DrillDef[] {
+    return practiceDrills(DRILLS, kind, training.belts.map((b) => b.id), training.belt.id, DRILL_MOVES, this.drillsTesting());
+  }
+
+  /** The kinds of practice this student has something in. */
+  private practiceKinds(): PracticeKind[] {
+    const training = currentTraining();
+    const kinds: PracticeKind[] = [];
+    if (practiceKatas(KATAS, training.belts.map((b) => b.id), training.belt.id, KATA_MOVES).length) kinds.push('kata');
+    if (this.drillsFor('defense', training).length) kinds.push('defense');
+    if (this.drillsFor('kick', training).length) kinds.push('kick');
+    if (this.callPool(training).length >= 2) kinds.push('calls');
+    return kinds;
+  }
+
+  private practiceMenu(): void {
+    const kinds = this.practiceKinds();
+    if (kinds.length <= 1 && kinds[0] !== 'defense' && kinds[0] !== 'kick') {
+      this.kataMenu();
+      return;
+    }
+    this.mode = 'game';
+    this.paused = true;
+    this.world.players.p1.path = null;
+    this.controls.reset();
+    const back = (): void => {
+      this.paused = false;
+      this.mode = 'walk';
+    };
+    this.withKataArt(() =>
+      new PracticeMenu(
+        this,
+        kinds,
+        (k) => {
+          const training = currentTraining();
+          if (k === 'kata') this.openKataMenu(practiceKatas(KATAS, training.belts.map((b) => b.id), training.belt.id, KATA_MOVES), training);
+          else if (k === 'defense' || k === 'kick') this.openDrillMenu(k);
+          else this.startCalls();
+        },
+        back,
+      ),
+    );
+  }
+
+  private openDrillMenu(kind: DrillKind): void {
+    const training = currentTraining();
+    const profile = loadSave();
+    // The drill animation pack, when the art exists (else the kata motions stand in). Fetched the first time.
+    const look = loadLook();
+    if (!addDrillMoves(this, this.hero, look)) {
+      this.say(PRACTICE_WORDS.gettingReady);
+      loadArt(this, drillPacks(look));
+      this.load.once(Phaser.Loader.Events.COMPLETE, () => {
+        addDrillMoves(this, this.hero, look);
+        if (this.mode === 'game') this.openDrillMenu(kind);
+      });
+      this.load.start();
+      return;
+    }
+    new DrillMenu(
+      this,
+      this.drillsFor(kind, training),
+      new Map(training.belts.map((b) => [b.id, b])),
+      (d) => profile.practiceClean[drillCleanKey(d)] ?? 0,
+      (d, watch) => this.startDrill(d, watch),
+      () => {
+        this.paused = false;
+        this.mode = 'walk';
+      },
+      // Make it real is for self-defense (and kata), not kick combos.
+      kind === 'defense' ? (d) => this.realRow(drillCleanKey(d)) : undefined,
+    );
+  }
+
+  // ---------- Make it real (Dec 3) ----------
+
+  private static readonly REAL_KEY = 'dojo.practiceReal';
+
+  /** The items whose Make it real switch is on (kept on this phone, like the Time Trial switch). */
+  private realOnKeys(): Set<string> {
+    try {
+      const v = JSON.parse(localStorage.getItem(InsideScene.REAL_KEY) ?? '[]') as unknown;
+      return new Set(Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  /** Make it real is shown for this item: switched on, and unlocked by a clean run. */
+  private realOn(key: string): boolean {
+    return this.realOnKeys().has(key) && realUnlocked(loadSave(), key);
+  }
+
+  /** A row's Make it real switch: locked (with a short line) until the item's first clean run. */
+  private realRow(key: string): RowReal {
+    const unlocked = realUnlocked(loadSave(), key);
+    return {
+      on: unlocked && this.realOnKeys().has(key),
+      unlocked,
+      toggle: () => {
+        if (!unlocked) {
+          this.toast(PRACTICE_WORDS.realLocked);
+          return;
+        }
+        const keys = this.realOnKeys();
+        if (keys.has(key)) keys.delete(key);
+        else keys.add(key);
+        try {
+          localStorage.setItem(InsideScene.REAL_KEY, JSON.stringify([...keys]));
+        } catch {
+          // Private windows: the switch just isn't remembered.
+        }
+      },
+    };
+  }
+
+  /** A short line in the middle of the screen, over any menu. */
+  private toast(line: string): void {
+    const { width, height } = view(this);
+    const t = this.add
+      .text(width / 2, height - 30, line, { fontFamily: FONT, fontStyle: 'bold', fontSize: '15px', color: '#fff6e0', stroke: '#14121c', strokeThickness: 5, align: 'center' })
+      .setOrigin(0.5)
+      .setResolution(crisp())
+      .setDepth(130);
+    this.tweens.add({ targets: t, y: t.y - 10, alpha: { from: 1, to: 0 }, delay: 1500, duration: 400, onComplete: () => t.destroy() });
+  }
+
+  /** Training partners for a practice, drawn into the room. */
+  private makePartner(cues: ReturnType<typeof kataPartnerCues>, drill: DrillDef | null): PracticePartner {
+    const training = currentTraining();
+    return new PracticePartner(
+      {
+        scene: this,
+        layer: this.standLayer,
+        tile: TILE,
+        heroPos: () => this.world.players.p1.pos,
+        drillFace: InsideScene.DRILL_FACE,
+        look: loadLook(),
+        // Partners wear the first belt's colour: plain students, whatever the hero's rank.
+        belt: training.belts[0] ? { ...training.belts[0], tier: 1 } : training.belt,
+      },
+      cues,
+      drill !== null,
+      (i) => !!drill?.beats[i]?.mirror,
+    );
+  }
+
+  /** The techniques Sensei may call. */
+  private callPool(training = currentTraining()): DrillDef[] {
+    return callableDrills(DRILLS, training.belts.map((b) => b.id), training.belt.id, DRILL_MOVES, this.drillsTesting());
+  }
+
+  /** Sensei Calls: the hero bows in like a drill, then Sensei calls five numbers. */
+  private startCalls(): void {
+    const pool = this.callPool();
+    // The seed only picks which numbers are called; the rules stay deterministic for a given seed.
+    const round = newCallRound(pool, Math.floor(Math.random() * 2 ** 31));
+    if (!round) {
+      this.stopKata();
+      return;
+    }
+    const look = loadLook();
+    if (!addDrillMoves(this, this.hero, look)) {
+      loadArt(this, drillPacks(look));
+      this.load.once(Phaser.Loader.Events.COMPLETE, () => {
+        addDrillMoves(this, this.hero, look);
+        this.startCalls();
+      });
+      this.load.start();
+      return;
+    }
+    const pad: CallPad = new CallPad(this, round, pool, DRILL_MOVES, {
+      beat: (beat, move, index) => this.drillBeat(beat, move, index),
+      called: () => {
+        this.heroAction = null;
+      },
+      done: (r) => this.finishCalls(r),
+      quit: () => this.stopKata(),
+    });
+    this.beginDrillPad(pad);
+  }
+
+  private finishCalls(round: CallRound): void {
+    const pad = this.kataPad as CallPad | null;
+    if (!pad) return;
+    const profile = loadSave();
+    const res = recordCallRound(profile, round, localDay());
+    writeSave(profile);
+    this.bowOutKata(() => {
+      sfx.kataDone();
+      pad.showRoundResult({
+        ...res,
+        bestCount: profile.senseiCallsBest,
+        again: () => {
+          this.stopKata();
+          this.startCalls();
+        },
+        done: () => this.stopKata(),
+      });
+    });
+  }
+
+  /** The way the hero faces for a drill (side on, so kicks and strikes read clearly). */
+  private static readonly DRILL_FACE: KataFacing = 'R';
+
+  /** A self-defense technique or kick combo on the drill pad (Watch first plays it). */
+  private startDrill(drill: DrillDef, watch = false): void {
+    const real = drill.kind === 'defense' && this.realOn(drillCleanKey(drill));
+    const pad: DrillPad = new DrillPad(this, drill, drillButtons(drill, DRILL_MOVES), {
+      beat: (beat, move, index) => this.drillBeat(beat, move, index),
+      done: (wrong) => this.finishDrill(drill, wrong),
+      quit: () => this.stopKata(),
+      watched: () =>
+        this.bowOutKata(() =>
+          pad.showWatchEnd({
+            tryIt: () => {
+              this.stopKata();
+              this.startDrill(drill);
+            },
+            done: () => this.stopKata(),
+          }),
+        ),
+    }, watch);
+    this.beginDrillPad(pad, real ? this.makePartner(drillPartnerCues(drill), drill) : null);
+  }
+
+  /** Like kata: the hero steps to the logo's middle and bows in; then turns side on in a fighting stance and the pad shows. */
+  private beginDrillPad(pad: DrillPad, partner: PracticePartner | null = null): void {
+    const k = INSIDE.kataSpot!;
+    const me = this.world.players.p1;
+    this.mode = 'kata';
+    this.paused = true;
+    this.controls.reset();
+    me.path = null;
+    me.facing = { ...KATA_VEC.F };
+    this.kataReady = false;
+    this.kataPendingStep = null;
+    this.kataAfterTurn = null;
+    this.kataQueued = [];
+    this.readyAnim = 'idle';
+    this.hero.setMirrored(false);
+    this.kataTarget = { ...k.center };
+    this.kataPad = pad;
+    this.partner = partner;
+    this.lookAt = { x: k.center.x + (view(this).width / 2 - pad.freeCenterX) / (TILE * this.zoom), y: k.center.y };
+    this.time.delayedCall(450, () => {
+      if (this.kataPad !== pad) return;
+      me.facing = { ...KATA_VEC.F };
+      this.heroAction = this.hero.has('bow') ? 'bow' : null;
+      playBow(
+        this,
+        this.player,
+        () => {
+          if (this.kataPad !== pad) return;
+          this.heroAction = null;
+          me.facing = { ...KATA_VEC[InsideScene.DRILL_FACE] };
+          this.hero.face(me.facing.x, me.facing.y);
+          this.kataReady = true;
+          // The partner steps in as the pad shows.
+          this.partner?.begin();
+          pad.start();
+        },
+        this.hero,
+      );
+    });
+  }
+
+  /** One step: the hero does it (its real animation once imported, else the stand-in), then glides back to the middle. */
+  private drillBeat(beat: DrillBeat, move: DrillMoveDef, index: number): void {
+    const me = this.world.players.p1;
+    this.kataSettleStep();
+    const v = KATA_VEC[InsideScene.DRILL_FACE];
+    me.facing = { ...v };
+    this.hero.face(v.x, v.y);
+    const name = this.hero.has(move.art) ? move.art : move.anim;
+    const travel = this.hero.art.animations[name]?.travel;
+    this.hero.setMirrored(!!beat.mirror);
+    this.heroDo(name);
+    this.kataTarget = { ...INSIDE.kataSpot!.center };
+    if (travel) {
+      // A stepping kick: its picture starts behind the feet point (as in kata); the hero glides back afterwards.
+      this.kataStepBy({ x: -v.x * travel.startOffset, y: -v.y * travel.startOffset });
+      this.kataPendingStep = { x: v.x * travel.endOffset, y: v.y * travel.endOffset };
+    }
+    this.sparks({ x: me.pos.x + v.x * 0.6, y: me.pos.y + v.y * 0.6 }, 5, 0xffffff);
+    if (index % 2 === 1 && !reducedMotion()) this.cameras.main.shake(60, 0.0015);
+    this.partner?.beat(index);
+  }
+
+  /** Coins, the clean-run count, then the bow out and the result card. */
+  private finishDrill(drill: DrillDef, wrong: number): void {
+    const pad = this.kataPad as DrillPad | null;
+    if (!pad) return;
+    const profile = loadSave();
+    const hinted = pad.hinted;
+    const pay = drillCoins(profile, drill, wrong, hinted, localDay());
+    if (wrong === 0 && !hinted) recordPracticeClean(profile, drillCleanKey(drill));
+    writeSave(profile);
+    this.bowOutKata(() => {
+      sfx.kataDone();
+      pad.showResult({
+        wrong,
+        hinted,
+        coins: pay.coins,
+        firstClean: pay.firstClean,
+        cleanRuns: profile.practiceClean[drillCleanKey(drill)] ?? 0,
+        again: () => {
+          this.stopKata();
+          this.startDrill(drill);
+        },
+        done: () => this.stopKata(),
+      });
+    });
   }
 
   private openKataMenu(katas: KataDef[], training: ReturnType<typeof currentTraining>): void {
@@ -592,6 +949,7 @@ export class InsideScene extends WalkScene {
         this.paused = false;
         this.mode = 'walk';
       },
+      (k) => this.realRow(`kata:${k.id}`),
     );
   }
 
@@ -690,7 +1048,10 @@ export class InsideScene extends WalkScene {
           this.heroDo(beat.pivot);
         }
       },
-      beat: (beat, move, index) => beatFn(beat, move, index),
+      beat: (beat, move, index) => {
+        beatFn(beat, move, index);
+        this.partner?.beat(index, beat.dir);
+      },
       done: (wrong, ms) => this.finishKata(kata, timeTrial, wrong, ms),
       quit: () => this.stopKata(),
       // Jay, Nov 24: Watch first ends with the bow out and "Your turn!" (Try it plays the same kata).
@@ -705,6 +1066,8 @@ export class InsideScene extends WalkScene {
       ),
     }, watch);
     this.kataPad = pad;
+    // Dec 3: Make it real brings training partners, worked out from the kata's beats.
+    this.partner = this.realOn(`kata:${kata.id}`) ? this.makePartner(kataPartnerCues(kata, KATA_MOVES), null) : null;
     // The camera puts the logo's middle in the open space between the arrow pad and the technique buttons.
     this.lookAt = { x: k.center.x + (view(this).width / 2 - pad.freeCenterX) / (TILE * this.zoom), y: k.center.y };
     // Bow in once the hero stands in the middle.
@@ -721,6 +1084,7 @@ export class InsideScene extends WalkScene {
           this.kataReady = true;
           this.say('Open Leg Stance');
           pad.start();
+          this.partner?.begin();
         },
         this.hero,
       );
@@ -772,13 +1136,14 @@ export class InsideScene extends WalkScene {
 
   /** Back to the middle, face the front and bow out; then the result card. The bests are saved. */
   private finishKata(kata: KataDef, timeTrial: boolean, wrong: number, ms: number | null): void {
-    const pad = this.kataPad;
+    const pad = this.kataPad as KataPad | null;
     if (!pad) return;
     const profile = loadSave();
     // Nov 23 (Jay): kata practice earns coins: a big one-time amount for each kata's first clean run, then an ok amount per clean run.
     // Jay, Nov 24: a run that used the Hint button pays like a run with mistakes and sets no bests.
     const hinted = pad.hinted;
     const pay = kataCoins(profile, kata.id, wrong, hinted);
+    // kataCoins also counts a clean run toward the Polished and Mastered looks (once).
     const result = recordKataRun(profile.kataBests[kata.id], wrong, ms, hinted);
     profile.kataBests = { ...profile.kataBests, [kata.id]: result.best };
     writeSave(profile);
@@ -852,6 +1217,9 @@ export class InsideScene extends WalkScene {
   private stopKata(): void {
     this.kataPad?.destroy();
     this.kataPad = null;
+    this.partner?.destroy();
+    this.partner = null;
+    this.readyAnim = null;
     this.kataSettleStep();
     this.hero.setMirrored(false);
     this.kataTarget = null;
