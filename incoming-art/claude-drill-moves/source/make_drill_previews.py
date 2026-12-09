@@ -24,11 +24,11 @@ sys.argv = ["x", "--sheets", A.sheets, "--out", A.out]
 exec(open(lib_path, encoding="utf-8").read().split("# ------------------------------------------------------------------ the full-set review pictures")[0], g)
 J, compose, PAL, FW, FH = g["J"], g["compose"], g["PAL"], g["FW"], g["FH"]
 ANIMS = J["animations"]
-# the two reused kata moves (front kick, inside block) come from the approved Hero v3 kata sheets, for the sequences only
+# the reused kata moves (front kick right and left, inside block) come from the approved Hero v3 kata sheets, for the sequences only
 KATA_DIR = os.path.join(HERE, "..", "..", "claude-hero-v2", "sprites-kata", os.path.basename(os.path.normpath(A.sheets)))
 _kj = json.load(open([os.path.join(KATA_DIR, f) for f in os.listdir(KATA_DIR) if f.endswith(".json")][0]))
 REUSED = {}
-for _k in ("kata_rear_leg_front_kick", "kata_inside_block"):
+for _k in ("kata_rear_leg_front_kick", "kata_rear_leg_front_kick_left", "kata_inside_block"):
     _a = dict(_kj["animations"][_k])
     _a["sheets"] = {l: os.path.relpath(os.path.join(KATA_DIR, f), A.sheets) for l, f in _a["sheets"].items()}
     REUSED[_k] = _a
@@ -41,14 +41,14 @@ HOLD_MS = 900
 
 # Jay's words (docs/curriculum.md, docs/self-defense.md) for each move, and where it is used.
 DRILLS = {
-    "kick-1": ("Kick Combo 1", None, ["front-kick", "front-kick", "inside-kick", "outside-kick", "spin-kick"],
+    "kick-1": ("Kick Combo 1", None, ["front-kick", "front-kick-left", "inside-kick", "outside-kick", "spin-kick-planted"],
                "Kick combo 1: front kick, front kick, inside kick, outside kick, spinning outside kick (spin kick)."),
-    "kick-2": ("Kick Combo 2", None, ["front-kick", "front-kick", "inside-kick", "outside-kick", "spin-kick", "jump-spin-kick", "jump-spin-kick", "jump-spin-kick"],
+    "kick-2": ("Kick Combo 2", None, ["front-kick", "front-kick-left", "inside-kick", "outside-kick", "spin-kick-planted", "jump-spin-kick", "jump-spin-kick", "jump-spin-kick"],
                "Kick combo 2: same as 1 with an additional 3 jumping spin kicks."),
-    "kick-3": ("Kick Combo 3", None, ["front-kick", "front-kick", "inside-kick", "outside-kick", "spin-kick", "jump-spin-kick", "jump-spin-kick", "jump-spin-kick", "round-kick", "butterfly-kick"],
+    "kick-3": ("Kick Combo 3", None, ["front-kick", "front-kick-left", "inside-kick", "outside-kick", "spin-kick-planted", "jump-spin-kick", "jump-spin-kick", "jump-spin-kick", "round-kick", "butterfly-kick"],
                "Kick combo 3: same as 2 with an additional round kick and tornado kick (we call it butterfly kick)."),
-    "defense-1": ("Self-Defense #1", "partner_jab", ["parry", "outside-block", "side-step", "double-punch"], "A punch. Parry, block, step to the side, double punch."),
-    "defense-3": ("Self-Defense #3", "partner_hook_punch", ["inside-block", "spin", "back-fist"], "Hook punch. Step across the center line with an inside block, spin, back fist."),
+    "defense-1": ("Self-Defense #1", "partner_jab", ["parry", "outside-block", "side-step", "double-punch-side"], "A punch. Parry, block, step to the side, double punch."),
+    "defense-3": ("Self-Defense #3", "partner_hook_punch", ["inside-block-right", "spin-left", "back-fist-left"], "Hook punch. Step across the center line with an inside block, spin, back fist."),
     "defense-4": ("Self-Defense #4", "partner_reach", ["outside-block", "double-punch-low", "punch-high"], "Straight reach for the throat. Step forward with an outside block, double punch to the solar plexus, step and punch high to the face."),
     "defense-5": ("Self-Defense #5", "partner_hook_punch", ["inside-block", "spin-elbow", "back-fist"], "Hook punch. Like #3: step across the center line, inside block, spin with an elbow, step out, finish with a back fist."),
     "defense-6": ("Self-Defense #6", "partner_hook_punch", ["outside-block", "arm-wrap", "chin-strike", "hook-punch", "elbow"], "Hook punch. Step and meet it with an outside block, wrap the arm, strike up under the chin to the bridge of the nose, hook punch to the cheek, bring the elbow back to strike the other side."),
@@ -62,20 +62,25 @@ DRILLS = {
     "defense-14": ("Self-Defense #14", "partner_stick_swing", ["fighting-stance", "inside-kick", "spin", "spin-kick"], "A weapon coming toward the student. Jump to a fighting stance, inside kick the weapon, turn, spin kick toward the head."),
     "defense-15": ("Self-Defense #15", "partner_jab", ["side-step", "parry", "outside-block", "double-punch"], "Straight jab. Step to the side, parry, outside block, double punch to the head."),
 }
-KATA = {"front-kick": "kata_rear_leg_front_kick", "inside-block": "kata_inside_block"}   # reused kata art
-STRIKES = {"double-punch", "double-punch-low", "punch-high", "back-fist", "spin-elbow", "chin-strike", "hook-punch", "elbow", "palm-heel",
-           "block-strike-low", "block-strike-high", "side-kick", "spin-kick"}
+KATA = {"front-kick": "kata_rear_leg_front_kick", "front-kick-left": "kata_rear_leg_front_kick_left", "inside-block": "kata_inside_block"}   # reused kata art
+STRIKES = {"double-punch", "double-punch-side", "back-fist-left", "double-punch-low", "punch-high", "back-fist", "spin-elbow", "chin-strike", "hook-punch", "elbow", "palm-heel",
+           "block-strike-low", "block-strike-high", "side-kick", "spin-kick", "spin-kick-planted"}
 THROWS = {"osotogari"}
 FLOOR = {"rib-punch", "stomp"}
 
 MOVE_WORDS = {   # move id -> where Jay names it
+    "spin-kick-planted": "Kick combo 1 (Jay, Dec 9): after the outside kick the leg retracts behind to the rear-left diagonal; once it plants, the spin kick",
+    "double-punch-side": "#1, #2 (Jay, Dec 9): the double punch goes to the side (kidneys and ribs), not the front",
+    "inside-block-right": "#3 (Jay, Dec 9): the inside block is with the RIGHT hand and goes across the body",
+    "spin-left": "#3 (Jay, Dec 9): then the spin completes (the block starts the turn, so it turns to the left)",
+    "back-fist-left": "#3 (Jay, Dec 9): the back fist is thrown with the LEFT hand",
     "inside-kick": "Kick combo 1 (inside kick); #13, #14 (inside kick the weapon)", "outside-kick": "Kick combo 1 (outside kick)",
     "spin-kick": "Kick combo 1: \"spinning outside kick (spin kick)\"; #14 (spin kick toward the head)", "jump-spin-kick": "Kick combo 2: \"3 jumping spin kicks\"",
-    "round-kick": "Kick combo 3 (round kick)", "butterfly-kick": "Kick combo 3: \"tornado kick (we call it butterfly kick)\"", "side-kick": "#13: \"side kick to the solar plexus\"",
-    "parry": "#1, #2, #15 (parry)", "side-step": "#1, #2, #15 (step to the side); #10", "double-punch": "#1, #2 (double punch); #15: \"double punch to the head\"",
+    "round-kick": "Kick combo 3 (round kick; Jay, Dec 9: it lands across the centre line on the left side)", "butterfly-kick": "Kick combo 3: \"tornado kick (we call it butterfly kick)\"; Jay, Dec 9: turn the opposite way from the spin kicks, chamber the left knee at the opponent, jump, inside kick with the right leg", "side-kick": "#13: \"side kick to the solar plexus\"",
+    "parry": "#1, #2, #15 (parry; Jay, Dec 9: across the body, pushing the attacker's arm to the attacker's outside)", "side-step": "#1, #2, #15 (step to the side); #10", "double-punch": "#1, #2 (double punch); #15: \"double punch to the head\"",
     "double-punch-low": "#4: \"double punch to the solar plexus\"", "punch-high": "#4: \"step and punch high to the face\"",
-    "outside-block": "#4, #6-#9, #11, #12, #15 (outside block); #1 \"block\" (not named: drafted as an outside block)", "spin": "#3, #13 (spin); #14 (turn)",
-    "back-fist": "#3, #5 (back fist); #10: \"right back fist\"", "spin-elbow": "#5: \"spin with an elbow\"", "arm-wrap": "#6: \"wrap the arm\"; #7: \"wrap and trap the arm\"",
+    "outside-block": "#4, #6-#9, #11, #12, #15 (outside block); #1 \"block\" (not named: drafted as an outside block)", "spin": "#13 (spin); #14 (turn)",
+    "back-fist": "#5 (back fist); #10: \"right back fist\"", "spin-elbow": "#5: \"spin with an elbow\"", "arm-wrap": "#6: \"wrap the arm\"; #7: \"wrap and trap the arm\"",
     "chin-strike": "#6: \"strike up under the chin to the bridge of the nose\"", "hook-punch": "#6: \"hook punch to the cheek\"",
     "elbow": "#6: \"bring the elbow back to strike the other side\"", "palm-heel": "#7: \"palm heel to the nose\"",
     "block-strike-low": "#8: \"outside block, striking the solar plexus at the same moment\"", "block-strike-high": "#9: \"outside block, attacking the nose at the same moment\"",
@@ -244,7 +249,7 @@ section{{background:var(--card);border-radius:10px;padding:12px;margin:12px 0}} 
 <p>Every animation for the Action Zone practice drills (self-defense #1-15, kick combos 1-3) and the training partner, made from the
 same Blender hero as the kata moves. Nothing here is in the game yet. Each move shows Jay's own words beside the animation
 (front, corner and side views, game speed). Further down, each technique plays as <b>Make it real</b> with the partner.
-Self-defense #2 is #1 mirrored. The front kick and inside block are the approved kata art.</p>
+Self-defense #2 is #1 mirrored. The front kicks (right, then left) and the #5 inside block are the approved kata art.</p>
 <p><img src="all-final-poses.png" alt="every finished pose"></p>
 <h2>Make it real: each technique in order</h2>{''.join(real)}
 <h2>Every move</h2>{''.join(rows)}

@@ -7,6 +7,33 @@ was away, so every call below is Claude's and **waits on Jay's OK**. Nothing her
 each technique (#1-#15 and kick combos 1-3) played as Make it real with the partner. `preview/all-final-poses.png` is
 the one-picture contact sheet.
 
+## Fixes from Jay's review (Dec 9 2026)
+
+Jay reviewed the drills on Dec 9. What changed (all re-rendered for both bodies; the review page and Make-it-real GIFs
+are rebuilt):
+
+| Technique | Jay's note | What the art does now | Keys |
+| --- | --- | --- | --- |
+| Self-defense #1 (#2 mirrored) | The parry goes ACROSS the body, pushing the attacker's arm to the attacker's outside | The partner jabs with its left fist, so the hero's **left (lead) open hand** sweeps the jab across the body to the hero's right side. (#15 uses the same parry.) | `drill_parry` (changed) |
+| Self-defense #1 | The double punch goes to the side (kidneys and ribs), not the front | A new move: hips drop a little, both punches go in low and angled to the right, at the attacker's side (left to the ribs, right to the kidneys). #15 keeps the punches to the head. | `drill_double_punch_side` (new) |
+| Self-defense #3 | The inside block is with the RIGHT hand, across the body; then the spin completes; the back fist is the LEFT hand | Three new moves in a chain: the right forearm swings across the body to the left cheek as the right foot steps across the centre line, which starts the turn; the spin then turns **to the left** (the way the block started it) and ends with the left fist cocked; the left back fist whips out | `drill_inside_block_right`, `drill_spin_left`, `drill_back_fist_left` (new) |
+| Kick combo 1 (and 2, 3) | The second front kick is on the LEFT leg | Uses the approved kata art `kata_rear_leg_front_kick_left` (the first front kick lands right foot forward, the left leg kicks next and lands left foot forward again) | no new art |
+| Kick combo 1 (and 2, 3) | After the kick before the spin kick (the outside kick), the leg retracts behind to the rear-left diagonal; once it plants, the spin kick | The outside kick now ends with the right foot planted behind the hero on the rear-left diagonal, hips turned; a new spin kick starts from that plant and turns to the right as before | `drill_outside_kick` (changed), `drill_spin_kick_planted` (new) |
+| Kick combo 3 | After the round kick snaps it lands across the centre line on the left; rotate the OPPOSITE way from the spin kicks, chamber the left knee at the opponent, jump, inside kick with the right leg | The round kick now lands across the centre line, front-left. The butterfly kick starts there: a full turn **to the left**, the left knee chambers pointing at the partner, a jump off the right foot and a right-leg inside (crescent) kick at head height in the air, landing in the guard | `drill_round_kick`, `drill_butterfly_kick` (changed) |
+
+**Still waiting on Jay's videos (not changed):** the footwork of #1 (the side step), all of #6, and all of #12.
+
+**For the game session:** the drill sequences change to: #1 `parry, outside-block, side-step, double-punch-side`;
+#3 `inside-block-right, spin-left, back-fist-left`; kick combo 1 `front-kick, front-kick-left, inside-kick,
+outside-kick, spin-kick-planted` (combos 2 and 3 start the same). `drill_spin_kick` stays for #14 (from the guard).
+`drill_outside_kick` and `drill_round_kick` no longer end in the guard (they end planted, ready for the next kick).
+
+**New questions for Jay:**
+- **#5** is "like #3". Should #5 also block with the right hand, turn to the left and finish with the left back fist? (It
+  is unchanged for now: left inside block, right-turning spin elbow, right back fist.)
+- **#3 footwork:** Claude drew "step across the center line" as the right foot stepping across with the block. Right?
+- **Kick combo 1:** are the inside and outside kicks on the right leg? (Unchanged: right leg.)
+
 ## What's here
 
 | Folder | What |
@@ -22,36 +49,41 @@ Every key in the plan's contract table that is not marked "exists" (the front ki
 kata art: `kata_rear_leg_front_kick`, `kata_inside_block`). All are one-shots at 20 fps that hold their last frame
 (`holdLastFrame`) unless marked; every one has all 8 facings (rows N, NE, E, SE, S, SW, W, NW).
 
-29 hero moves and 10 partner moves, for both bodies (A and B):
+34 hero moves and 10 partner moves, for both bodies (A and B):
 
 | Key | Frames | Length | Impact frame | Notes |
 | --- | --- | --- | --- | --- |
 | `drill_arm_wrap` | 12 | 0.60 s | 10 | starts from the end of drill_outside_block |
 | `drill_back_fist` | 10 | 0.50 s | 6 |  |
+| `drill_back_fist_left` | 8 | 0.40 s | 4 | starts from the end of drill_spin_left (#3, Dec 9) |
 | `drill_block_strike_high` | 9 | 0.45 s | 6 | travel +0.04; sideways -0.12 |
 | `drill_block_strike_low` | 9 | 0.45 s | 6 | travel +0.04; sideways -0.12 |
-| `drill_butterfly_kick` | 20 | 1.00 s | 15 |  |
+| `drill_butterfly_kick` | 20 | 1.00 s | 14 | turns to the left; starts from the end of drill_round_kick (Dec 9) |
 | `drill_chin_strike` | 9 | 0.45 s | 6 | starts from the end of drill_arm_wrap |
 | `drill_double_punch` | 11 | 0.55 s | 7 |  |
 | `drill_double_punch_low` | 11 | 0.55 s | 7 |  |
+| `drill_double_punch_side` | 11 | 0.55 s | 7 | to the attacker's side, ribs and kidneys (#1, Dec 9) |
 | `drill_elbow` | 9 | 0.45 s | 6 | starts from the end of drill_hook_punch |
 | `drill_fighting_stance` | 13 | 0.65 s | 10 | travel -0.22 |
 | `drill_grab` | 10 | 0.50 s | 7 | starts from the end of drill_knifehand_block |
 | `drill_hook_punch` | 9 | 0.45 s | 6 | starts from the end of drill_arm_wrap |
+| `drill_inside_block_right` | 9 | 0.45 s | 6 | right hand, steps across the centre line (#3, Dec 9) |
 | `drill_inside_kick` | 15 | 0.75 s | 8 |  |
 | `drill_jump_spin_kick` | 18 | 0.90 s | 12 |  |
 | `drill_knifehand_block` | 9 | 0.45 s | 6 |  |
 | `drill_osotogari` | 16 | 0.80 s | 11 | starts from the end of drill_outside_block |
 | `drill_outside_block` | 9 | 0.45 s | 6 |  |
-| `drill_outside_kick` | 15 | 0.75 s | 8 |  |
+| `drill_outside_kick` | 15 | 0.75 s | 8 | ends planted behind on the rear-left diagonal (Dec 9) |
 | `drill_palm_heel` | 9 | 0.45 s | 6 | starts from the end of drill_arm_wrap |
 | `drill_parry` | 9 | 0.45 s | 6 |  |
 | `drill_punch_high` | 10 | 0.50 s | 7 | travel +0.18 |
 | `drill_rib_punch` | 11 | 0.55 s | 8 | starts from the end of drill_osotogari |
-| `drill_round_kick` | 15 | 0.75 s | 8 |  |
+| `drill_round_kick` | 15 | 0.75 s | 8 | ends planted across the centre line, front-left (Dec 9) |
 | `drill_side_kick` | 15 | 0.75 s | 8 |  |
 | `drill_side_step` | 10 | 0.50 s | 8 | travel +0.04; sideways -0.32 |
 | `drill_spin` | 12 | 0.60 s | 10 |  |
+| `drill_spin_kick_planted` | 18 | 0.90 s | 12 | starts from the end of drill_outside_kick (Dec 9) |
+| `drill_spin_left` | 14 | 0.70 s | 12 | turns to the left; starts from the end of drill_inside_block_right (#3, Dec 9) |
 | `drill_spin_elbow` | 13 | 0.65 s | 10 |  |
 | `drill_spin_kick` | 18 | 0.90 s | 12 |  |
 | `drill_stomp` | 12 | 0.60 s | 9 | starts from the end of drill_rib_punch |
@@ -78,9 +110,12 @@ drawn only in `partner_stick_swing`, listed in its `props`).
 - **Every hero move starts from the drill guard** (a left-foot-forward fighting stance, both fists up) and ends on its
   finished pose. Moves that continue a previous step say so in the JSON (`startsFrom`): arm wrap starts from the
   outside block; chin strike, hook punch and palm heel from the arm wrap; elbow from the hook punch; grab from the
-  knifehand block; osotogari from the outside block; rib punch from osotogari; stomp from the rib punch.
-- **Spins never change facing:** the spin, spin elbow, spin kick, jumping spin kick and butterfly kick turn a full
-  turn to the right and end facing the way they started, so they stay in one direction row.
+  knifehand block; osotogari from the outside block; rib punch from osotogari; stomp from the rib punch; spin to the left from the
+  right inside block, and the left back fist from the spin to the left; the planted spin kick from the outside kick;
+  the butterfly kick from the round kick.
+- **Spins never change facing:** every spin turns a full turn and ends facing the way it started, so it stays in one
+  direction row. The spin, spin elbow and the spin kicks turn to the right; `drill_spin_left` (#3) and the butterfly
+  kick turn to the left (Jay, Dec 9).
 - **Moving moves** carry the kata `travel` field the game already reads (`tiles`, `startOffset`, `endOffset`: the
   picture starts on the hero's spot and ends that far ahead): punch high +0.18, jump to a fighting stance -0.22 (a hop
   back), side step and block-and-strike +0.04. Sideways steps add `sideways.right` (tiles; negative = left): side step
@@ -154,18 +189,19 @@ which packs them the same way into a scratch folder).
 Jay's notes were silent or open on these, so Claude made the standard martial-arts version. Each is quick to change.
 
 **Kicks**
-1. **Kick drills use the right (rear) leg every time and land back in the guard**, so the game can repeat them. Should
-   combos alternate legs instead?
+1. **Kick drills use the right (rear) leg** (Jay, Dec 9: the second front kick is the left leg, done). The outside
+   kick and the round kick now end planted for the next kick; the others land back in the guard.
 2. **Spin kick** is drawn as a straight-leg spinning outside crescent. Did you mean a spinning hook or back kick?
-3. **Butterfly kick** is drawn as a tornado kick (jump-spin, round kick in the air). Is that what Action Zone calls the
-   butterfly kick, or do you want the flat-body butterfly twist?
-4. **Spins turn to the right, a full turn**, and end facing the partner again.
+3. **Butterfly kick** (Jay, Dec 9): turn to the left from the round kick's landing, left knee chamber, jump, right-leg
+   inside kick in the air. Done.
+4. **Spins turn to the right, a full turn**, and end facing the partner again (except #3's spin and the butterfly
+   kick, which turn to the left).
 
 **Self-defense**
-5. **#1's block** is drawn as an outside block (inside to outside), with the rear fist kept at the chin.
-6. **Parry** uses the rear (right) open hand.
+5. **#1's block** (footwork waits on Jay's video) is drawn as an outside block (inside to outside), with the rear fist kept at the chin.
+6. **Parry** uses the lead (left) open hand, across the body (Jay, Dec 9).
 7. **Side step** goes to the left (off the attacking line), about a third of a tile.
-8. **Back fist** in #3 and #5 is the right hand.
+8. **Back fist** in #5 and #10 is the right hand; in #3 it is the left hand (Jay, Dec 9).
 9. "Step across the center line" is not a separate move; the side step covers it. Does it need its own picture?
 10. **Elbow strikes** are drawn at chest height with a strong hip turn, because on the big-headed game body a
     face-height elbow hides behind the head.

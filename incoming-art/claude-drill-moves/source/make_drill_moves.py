@@ -228,6 +228,10 @@ def phase(f, a, b):
     return smooth((f - a) / (b - a))
 
 
+def mix(a, b, t):
+    return a + (b - a) * t
+
+
 def fwd_vec(th):
     r = math.radians(th)
     return (math.sin(r), math.cos(r))
@@ -368,25 +372,34 @@ build("drill_inside_kick", kick_frames(15,
       pivot_turn=lambda f: path([(1, (0,), "smooth"), (6, (30,), "smooth"), (13, (0,), "smooth")])(f)[0]),
       "Inside Kick (inside crescent, right leg): the straight leg swings up from the outside across the front at head height, sole leading, and comes back down to the guard", 8)
 
-# Outside kick (outside crescent): the straight right leg rises across the body to the inside, then sweeps out
-# across the front at head height to the outside, and comes back down.
+# Outside kick (outside crescent; kick combo 1, Jay Dec 9): the straight right leg rises across the body to the
+# inside, then sweeps out across the front at head height to the outside; then, instead of returning to the guard,
+# the knee folds and the leg retracts BEHIND the hero to his rear-left diagonal (crossing behind the standing leg) and
+# plants on the ball of the foot, the hips turned with it: the set-up for the spin kick, which starts from here.
+OK_PLANT = (0.20, -0.10, 0.0, -90.0, 0.3)       # the right foot planted behind on the rear-left diagonal (x, z, up, yaw, pitch)
+OK_BODY = body(0.10, -0.02, -70.0)
+OK_PIVOT = -30.0                                # the standing (left) foot turned with the hips
 build("drill_outside_kick", kick_frames(15,
       path([(1, RF_G, "smooth"), (4, (0.22, 0.20, 0.32, 20, -0.3), "smooth"), (7, (0.04, 0.44, 0.82, 0, -0.9), "smooth"),
-            (9, (-0.34, 0.34, 0.60, -30, -0.6), "lin"), (12, (-0.14, -0.05, 0.10, -35, 0.0), "smooth"), (15, RF_G, "smooth")]),
+            (9, (-0.34, 0.34, 0.60, -30, -0.6), "lin"), (12, (0.04, -0.08, 0.18, -70, 0.2), "smooth"), (15, OK_PLANT, "smooth")]),
       body_track([(1, G_BODY, "smooth"), (5, body(0.03, -0.02, 15.0, lean=-8), "smooth"), (8, body(0.03, -0.02, -15.0, lean=-10), "smooth"),
-                  (12, body(0.06, 0.0, -25.0), "smooth"), (15, G_BODY, "smooth")]), KH,
-      pivot_turn=lambda f: path([(1, (0,), "smooth"), (6, (25,), "smooth"), (13, (0,), "smooth")])(f)[0]),
-      "Outside Kick (outside crescent, right leg): the straight leg rises across the body, then sweeps out across the front at head height and comes back down to the guard", 8)
+                  (12, body(0.08, -0.02, -50.0), "smooth"), (15, OK_BODY, "smooth")]), KH,
+      pivot_turn=lambda f: path([(1, (0,), "smooth"), (6, (25,), "smooth"), (10, (0,), "smooth"), (15, (OK_PIVOT,), "smooth")])(f)[0]),
+      "Outside Kick (outside crescent, right leg): the straight leg rises across the body, sweeps out across the front at head height, then retracts behind the hero to the rear-left diagonal and plants there, ready for the spin kick", 8)
 
-# Round kick: the right knee lifts up and turns over as the standing foot pivots, the shin snaps across at head
-# height, the instep landing in front, then the knee comes back and the foot lands in the guard.
+# Round kick (kick combo 3, Jay Dec 9): the right knee lifts and turns over as the standing foot pivots, the shin
+# snaps across at head height (instep); then, instead of coming back, the foot comes down in FRONT, across the hero's
+# centre line on his left side, the hips staying turned: the start of the butterfly kick, which begins from here.
+RK_LAND = (0.18, 0.38, 0.0, 50.0, 0.0)          # the right foot planted across the centre line, front-left (x, z, up, yaw, pitch)
+RK_BODY = body(0.12, 0.14, 80.0)
+RK_PIVOT = 80.0
 build("drill_round_kick", kick_frames(15,
       path([(1, RF_G, "smooth"), (5, (-0.30, 0.10, 0.50, -60, -0.6), "smooth"), (8, (0.04, 0.50, 0.80, -10, -1.0), "snap"),
-            (10, (-0.28, 0.12, 0.50, -60, -0.6), "smooth"), (15, RF_G, "smooth")]),
+            (10, (0.10, 0.44, 0.42, -20, -0.6), "smooth"), (13, (0.17, 0.40, 0.08, 30, -0.1), "smooth"), (15, RK_LAND, "smooth")]),
       body_track([(1, G_BODY, "smooth"), (5, body(0.04, -0.02, 30.0, lean=-6, side_tilt=8), "smooth"), (8, body(0.03, -0.02, 70.0, lean=-8, side_tilt=18, look=-40), "snap"),
-                  (10, body(0.04, -0.02, 35.0, lean=-6, side_tilt=8), "smooth"), (15, G_BODY, "smooth")]), KH,
-      pivot_turn=lambda f: path([(1, (0,), "smooth"), (6, (70,), "smooth"), (10, (70,), "smooth"), (15, (0,), "smooth")])(f)[0]),
-      "Round Kick (right leg): the knee lifts and turns over as the standing foot pivots, the shin snaps across at head height (instep), then the knee comes back and the foot lands in the guard", 8)
+                  (10, body(0.05, 0.04, 70.0, lean=-4, side_tilt=8, look=-30), "smooth"), (15, RK_BODY, "smooth")]), KH,
+      pivot_turn=lambda f: path([(1, (0,), "smooth"), (6, (70,), "smooth"), (15, (RK_PIVOT,), "smooth")])(f)[0]),
+      "Round Kick (right leg): the knee lifts and turns over as the standing foot pivots, the shin snaps across at head height (instep), then the foot comes down in front, across the centre line on the hero's left side, ready for the butterfly kick", 8)
 
 # Side kick (#13, after the spin): the right knee pulls up to the chest, the hips turn side-on as the standing foot
 # pivots, the heel drives straight out at the solar plexus with the body leaning away, then the knee comes back and
@@ -428,24 +441,114 @@ build("drill_jump_spin_kick", kick_frames(SPK,
       rootf=lambda f: (spin_th(f, 3, 15), 0.22 * math.sin(math.pi * min(1, max(0, (f - 5) / 10.0))))),
       "Jumping Spin Kick (right leg): the spin kick in the air: the hero springs off the front foot as the body turns, the straight leg sweeps round at head height, and lands back in the guard", 12)
 
-# Butterfly kick (Jay: "tornado kick (we call it butterfly kick)"): the hero winds up, turns the back and springs
-# into the air, and as the turn comes round the right leg snaps a round kick across at head height; lands back in
-# the guard facing the front.
+# Spin kick from the plant (kick combos 1-3, Jay Dec 9): starts where the outside kick planted the right foot behind
+# on the rear-left diagonal, the hips already turned; pivoting on the front foot the hero keeps turning to the right,
+# the back coming round, eyes over the right shoulder, and the straight right leg sweeps round at head height,
+# landing back in the guard facing the front.
+build("drill_spin_kick_planted", kick_frames(SPK,
+      path([(1, OK_PLANT, "smooth"), (4, (0.04, -0.20, 0.10, -60, 0.0), "smooth"), (9, (-0.30, 0.30, 0.66, -40, -0.8), "smooth"),
+            (13, (-0.30, 0.34, 0.70, -40, -0.8), "lin"), (16, (-0.12, -0.10, 0.10, -40, 0.0), "smooth"), (SPK, RF_G, "smooth")]),
+      body_track([(1, OK_BODY, "smooth"), (4, body(0.08, 0.0, -50.0, look=-30), "smooth"), (9, body(0.05, -0.04, 10.0, lean=-12, side_tilt=12, look=-20), "smooth"),
+                  (13, body(0.05, -0.04, 10.0, lean=-12, side_tilt=12), "smooth"), (SPK, G_BODY, "smooth")]),
+      hands_track([(1, {}, "smooth"), (5, KICK_HANDS, "smooth"), (15, KICK_HANDS, "smooth"), (SPK, {}, "smooth")]),
+      pivot_turn=lambda f: path([(1, (OK_PIVOT,), "smooth"), (6, (0,), "smooth")])(f)[0],
+      rootf=lambda f: (spin_th(f, 2, 14), 0.0)),
+      "Spin Kick from the plant (right leg): from the outside kick's plant behind on the rear-left diagonal the hero keeps turning to the right on the front foot, looks over the shoulder, and the straight leg sweeps round at head height, landing back in the guard facing the front", 12,
+      extra={"startsFrom": "the end of drill_outside_kick"})
+
+# Butterfly kick (Jay: "tornado kick (we call it butterfly kick)"; Jay Dec 9): starts where the round kick planted the
+# right foot across the centre line on the left. Pivoting on that foot the hero turns to the LEFT (the opposite way
+# from the spin kicks), a full turn; as he comes round the left knee chambers up pointing at the partner (the way the
+# kicks have been thrown), he jumps off the right foot and, in the air, the right leg throws an inside (crescent)
+# kick across at head height; he lands on the left foot, then the right, back in the guard facing the front.
 BFK = 20
-build("drill_butterfly_kick", kick_frames(BFK,
-      path([(1, RF_G, "smooth"), (5, (-0.12, -0.18, 0.06, -40, 0.0), "smooth"), (10, (-0.10, 0.05, 0.40, -30, -0.6), "smooth"),
-            (13, (-0.30, 0.10, 0.55, -60, -0.6), "smooth"), (15, (0.04, 0.50, 0.80, -10, -1.0), "snap"),
-            (17, (-0.20, 0.0, 0.25, -50, -0.4), "smooth"), (BFK, RF_G, "smooth")]),
-      body_track([(1, G_BODY, "smooth"), (4, body(0.14, 0.0, -45.0, look=-30), "smooth"), (10, body(0.04, -0.02, 0.0, lean=-4, look=-20), "smooth"),
-                  (13, body(0.04, -0.02, 30.0, lean=-6, side_tilt=8), "smooth"), (15, body(0.03, -0.02, 70.0, lean=-8, side_tilt=18, look=-40), "snap"),
-                  (18, body(0.12, 0.0, -25.0), "smooth"), (BFK, G_BODY, "smooth")]),
-      hands_track([(1, {}, "smooth"), (4, P(hand("L", 0.20, 0.70, 0.10), hand("R", 0.10, 0.75, 0.25)), "smooth"), (9, P(hand("L", 0.02, 0.95, 0.15), hand("R", 0.02, 0.95, 0.12)), "smooth"),
-                   (15, KICK_HANDS, "smooth"), (BFK, {}, "smooth")]),
-      rootf=lambda f: (spin_th(f, 4, 15), 0.26 * math.sin(math.pi * min(1, max(0, (f - 7) / 10.0)))),
-      lf=lambda f: 0.10 * math.sin(math.pi * min(1, max(0, (f - 8) / 7.0)))),
-      "Butterfly Kick (Action Zone's name for the tornado kick, right leg): wind up, turn the back and spring into the air; as the turn comes round the right leg snaps a round kick across at head height; land back in the guard", 15)
+# the turn is about a point between the hips and the planted foot (the weight is on that foot); pivoting exactly on
+# the foot would swing the hero out of the picture
+BK_PIV = (RK_LAND[0] * 0.5, RK_LAND[1] * 0.55)
+BK_BODY = body_track([(1, RK_BODY, "smooth"), (5, body(0.10, 0.04, 50.0, look=30), "smooth"), (10, body(0.08, 0.0, 10.0, look=10), "smooth"),
+                      (12, body(0.04, -0.02, -8.0, lean=-6), "smooth"), (14, body(0.03, -0.02, 10.0, lean=-10), "snap"),
+                      (17, body(0.12, 0.0, -20.0), "smooth"), (BFK, G_BODY, "smooth")])
+BK_HANDS = hands_track([(1, {}, "smooth"), (5, P(hand("L", 0.00, 0.86, 0.14), hand("R", -0.02, 0.88, 0.14)), "smooth"),
+                        (11, P(hand("L", 0.10, 1.00, 0.18), hand("R", 0.08, 1.00, 0.16)), "smooth"), (14, KICK_HANDS, "smooth"),
+                        (17, KICK_HANDS, "smooth"), (BFK, {}, "smooth")])
+BK_LEFT = path([(1, (LF[0], LF[1], 0.0, 10 + RK_PIVOT, 0.0), "smooth"), (4, (LF[0], LF[1], 0.04, 40.0, 0.4), "smooth"),
+                (9, (0.08, 0.24, 0.38, 10.0, -0.6), "smooth"), (13, (0.08, 0.24, 0.38, 10.0, -0.6), "smooth"),
+                (16, (LF[0], LF[1], 0.05, 10.0, 0.1), "smooth"), (17, (LF[0], LF[1], 0.0, 10.0, 0.0), "smooth")])
+BK_RIGHT = path([(1, RK_LAND, "smooth"), (10, RK_LAND, "smooth"), (12, (-0.32, 0.20, 0.40, -30, -0.4), "smooth"),
+                 (14, (-0.08, 0.44, 0.84, 0, -0.9), "smooth"), (16, (0.26, 0.34, 0.56, 30, -0.6), "lin"),
+                 (18, (0.00, -0.06, 0.10, -30, 0.0), "smooth"), (BFK, RF_G, "smooth")])
+
+
+def butterfly_pose(f):
+    p = dict(G)
+    p.update(BK_BODY(f))
+    p.update(BK_HANDS(f))
+    th = 360.0 * phase(f, 1, 13)                 # a full turn to the LEFT, pivoting on the planted right foot
+    rx, rz = pivot_root(BK_PIV, BK_PIV, th)
+    jump = 0.26 * math.sin(math.pi * min(1.0, max(0.0, (f - 10) / 7.0)))
+    p.update(root(rx, rz, th, up=jump))
+    x, z, up, yaw, pitch = BK_LEFT(f)
+    p.update(foot_at("L", x, z, up=up, yaw=yaw, pitch=pitch))
+    x, z, up, yaw, pitch = BK_RIGHT(f)
+    p.update(foot_at("R", x, z, up=up, yaw=yaw, pitch=pitch))
+    return p
+
+
+build("drill_butterfly_kick", per_frame(BFK, butterfly_pose),
+      "Butterfly Kick (right leg): from the round kick's landing across the centre line the hero turns to the left (the opposite way from the spin kicks), chambers the left knee at the partner, jumps off the right foot and throws an inside kick with the right leg across at head height in the air; lands back in the guard facing the front", 14,
+      extra={"startsFrom": "the end of drill_round_kick"})
 
 # ================================================================== A3-A5: self-defense steps
+# ---- Self-defense #3 (Jay, Dec 9): "the inside block is with the RIGHT hand and goes across the body; then the spin
+# completes, and the back fist is thrown with the LEFT hand". The partner's right hook comes in at the hero's left.
+# Inside block, right hand (Action Zone's inside block goes outside to inside): stepping the right foot across the
+# centre line, the right fist starts up by the right ear and the forearm swings across the body to stop upright past
+# the left cheek, meeting the hook; the hips turn with it, which starts the turn to the LEFT (the opposite way from
+# the other spins). The lead fist drops to the chest.
+IBR_FOOT = (0.03, 0.02, 15.0)                  # where the right foot steps across the centre line (x, z, yaw)
+IBR_LOAD = g(body(0.07, 0.0, -38.0), hand("R", 0.22, 1.03, 0.06), elbows(r=(0.25, 0.1, -0.1)),
+             foot_at("R", (RF[0] + IBR_FOOT[0]) / 2, (RF[1] + IBR_FOOT[1]) / 2, up=0.06, yaw=-10))
+IBR_DONE = g(body(0.09, 0.03, 40.0), hand("R", -0.16, 1.00, 0.30), elbows(r=(0.0, -0.45, 0.2)), hand("L", 0.06, 0.84, 0.14),
+             foot_at("R", IBR_FOOT[0], IBR_FOOT[1], yaw=IBR_FOOT[2]), foot_at("L", LF[0], LF[1], yaw=35))
+strike("drill_inside_block_right", [(3, IBR_LOAD, "smooth"), (6, IBR_DONE, "snap"), (9, IBR_DONE, "smooth")],
+       "Inside Block, right hand: stepping the right foot across the centre line, the right forearm swings from beside the right ear across the body to stop upright past the left cheek; the hips turn with it, starting the turn to the left", 6)
+
+# Spin to the left (#3): from the block the hero keeps turning the same way, a full turn to the LEFT on the balls of
+# the feet, eyes coming round over the left shoulder, the right foot stepping back to its guard spot as the turn
+# finishes; it ends facing the front with the left shoulder forward and the left fist cocked by the right shoulder,
+# elbow up, ready for the back fist.
+BFL_ROLL = float(os.environ.get("BFL_ROLL", "90"))
+BFL_LOAD = g(body(0.09, 0.0, -55.0), hand("L", -0.13, 0.93, 0.12), elbows((0.15, 0.35, -0.2)), hand("R", 0.03, 0.87, 0.14))
+SPL_TUCK = g(body(0.09, 0.0, 10.0, look=25), hand("L", 0.00, 0.86, 0.12), hand("R", -0.02, 0.88, 0.14))
+SPL_N = 14
+
+
+def spin_left_pose(f):
+    p = track([(1, IBR_DONE, "smooth"), (4, SPL_TUCK, "smooth"), (9, SPL_TUCK, "smooth"), (12, BFL_LOAD, "smooth"), (SPL_N, BFL_LOAD, "smooth")])(f)
+    th = 360.0 * phase(f, 2, 12)
+    rx, rz = pivot_root(PIV, PIV, th)
+    p.update(root(rx, rz, th))
+    lift = math.sin(math.pi * phase(f, 2, 12)) if 2 < f < 12 else 0.0
+    back = phase(f, 6, 12)
+    p.update(foot_at("L", LF[0], LF[1], yaw=mix(35.0, 10.0, phase(f, 8, 12)), pitch=0.35 * lift))
+    p.update(foot_at("R", mix(IBR_FOOT[0], RF[0], back), mix(IBR_FOOT[1], RF[1], back), up=0.06 * math.sin(math.pi * back),
+                     yaw=mix(IBR_FOOT[2], -40.0, back)))
+    return p
+
+
+build("drill_spin_left", per_frame(SPL_N, spin_left_pose),
+      "Spin to the Left: from the right inside block the hero keeps turning the same way, a full turn to the left on the balls of the feet, eyes over the left shoulder, the right foot stepping back to the guard; ends facing the front with the left fist cocked by the right shoulder", 12,
+      extra={"startsFrom": "the end of drill_inside_block_right"})
+
+# Back fist, left hand (#3): the cocked left fist whips out, knuckles first, to face height as the left shoulder
+# drives forward; it stops extended in front, the rear fist by the chin.
+BFL_HIT = g(body(0.08, 0.03, -38.0), hand("L", 0.12, 0.99, 0.48), elbows((0.25, 0.35, -0.1)), hands(l_roll=BFL_ROLL), hand("R", 0.02, 0.87, 0.15))
+BFL_DONE = P(BFL_HIT, hand("L", 0.12, 0.98, 0.45))
+build("drill_back_fist_left", [(1, BFL_LOAD, "smooth"), (4, BFL_HIT, "snap"), (6, BFL_DONE, "smooth"), (8, BFL_DONE, "smooth")],
+      "Back Fist, left hand: the cocked left fist whips out knuckles first to face height as the left shoulder drives forward, and stops extended in front", 4,
+      extra={"startsFrom": "the end of drill_spin_left"})
+
+PARRY_ROLL = float(os.environ.get("PARRY_ROLL", "60"))     # the parrying palm turned to face across the body
 HIP_GUARD_R = hand("R", 0.02, 0.89, 0.13)
 CHIN_L = hand("L", 0.03, 0.88, 0.16)
 
@@ -479,12 +582,14 @@ SE_HIT = g(body(0.09, 0.05, 45.0), hand("R", -0.14, 0.84, 0.16), elbows(r=(0.05,
 turn_move("drill_spin_elbow", 13, [(1, G, "smooth"), (3, SE_LOAD, "smooth"), (8, SE_LOAD, "smooth"), (10, SE_HIT, "snap"), (13, SE_HIT, "smooth")], (2, 10),
           "Spin Elbow: on the balls of the feet the hero turns a full turn to the right and, as the body comes round, the right elbow swings across at head height, fist by the chest; it ends with the elbow out in front", 10)
 
-# Parry (#1, #2, #15): the rear (right) open hand meets the jab and pushes it across to the inside with a small
-# turn of the palm, then stays up; the lead fist stays in the guard.
-PA_MEET = g(hand("R", -0.02, 0.95, 0.34), hands(r_shape=OPEN, r_roll=-40))
-PA_DONE = g(body(0.07, 0.0, -32.0), hand("R", 0.14, 0.93, 0.28), hands(r_shape=OPEN, r_roll=-70))
+# Parry (#1, #2, #15; Jay, Dec 9: "across the body, pushing the attacker's arm to the attacker's outside"). The
+# partner jabs with its LEFT fist, whose outside is the hero's right, so the hero's LEFT (lead) open hand meets the jab
+# in front of the face and sweeps it right across the body to the hero's right side, palm pushing; the rear fist
+# stays up by the chin.
+PA_MEET = g(body(0.07, 0.0, -20.0), hand("L", 0.08, 0.96, 0.36), hands(l_shape=OPEN, l_roll=PARRY_ROLL), elbows((0.05, -0.2, 0.1)))
+PA_DONE = g(body(0.08, 0.0, -42.0), hand("L", -0.18, 0.94, 0.32), hands(l_shape=OPEN, l_roll=PARRY_ROLL), elbows((0.0, -0.3, 0.15)))
 strike("drill_parry", [(3, PA_MEET, "smooth"), (6, PA_DONE, "snap"), (9, PA_DONE, "smooth")],
-       "Parry: the rear (right) open hand meets the jab and pushes it across to the inside with a small turn of the palm; the lead fist stays in the guard", 6)
+       "Parry: the lead (left) open hand meets the jab in front of the face and sweeps it across the body to the hero's right side, pushing the attacker's arm to the attacker's outside; the rear fist stays up by the chin", 6)
 
 # Outside block (#1, #2, #4, #6-#9, #11, #12, #15): Action Zone's inside block goes outside to inside (Jay, Nov 21),
 # so the outside block is the other way: the left forearm starts across the body by the right shoulder and swings
@@ -518,6 +623,16 @@ strike("drill_double_punch", two_punches(0.97, "head"),
 # Double punch low (#4: "double punch to the solar plexus"): the same two punches to the middle.
 strike("drill_double_punch_low", two_punches(0.70, "solar plexus"),
        "Double Punch Low: a quick left punch then a right punch, both to the solar plexus; ends with the right fist out", 7)
+
+# Double punch to the side (#1, #2; Jay, Dec 9: "to the side, kidneys and ribs, not the front"). After the parry has
+# pushed the jab across and the hero has stepped off the line, the partner's side is in front of the hero, to the
+# right: the hips drop a little and both punches go in low and angled to the right, the left fist to the ribs, then
+# the right fist to the kidneys; it ends with the right fist out.
+DPS_J1 = g(body(0.12, 0.03, -48.0), hand("L", -0.12, 0.74, 0.44), elbows((0.0, -0.3, 0.1)), hand("R", 0.02, 0.89, 0.13))
+DPS_J1b = g(body(0.11, 0.02, -30.0), hand("L", 0.03, 0.88, 0.20))
+DPS_C2 = g(body(0.13, 0.06, 5.0), hand("R", 0.10, 0.72, 0.46), elbows(r=(0.0, -0.3, 0.1)), hand("L", 0.03, 0.88, 0.16))
+strike("drill_double_punch_side", [(3, DPS_J1, "snap"), (5, DPS_J1b, "smooth"), (7, DPS_C2, "snap"), (11, DPS_C2, "smooth")],
+       "Double Punch to the Side: the hips drop a little and both punches go in low and angled to the right, at the attacker's side: the left fist to the ribs, then the right fist to the kidneys; ends with the right fist out", 7)
 
 # Punch high (#4: "step and punch high to the face"): the front foot slides forward a short step and the rear (right)
 # fist drives to face height as the hips turn square.
