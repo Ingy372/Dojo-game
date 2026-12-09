@@ -1632,3 +1632,10 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - **Checked:** all tests, both type checks and the build pass. In the browser at 667x375 and 844x390: the five buttons fit with room between them and answer taps; a student with no powers sees only the three base buttons; each effect plays under a winding-up enemy's warning and cleans itself up; the Fighting Style screen for a new white belt (locked card), a yellow belt and an orange belt; the three power cards. Screenshots: `docs/superpowers/screens/2026-12-03-three-powers/`.
 - The golden fight record was re-recorded (the yellow student uses Kick Rush, the bots press the new button; every run still wins).
 - **Next:** Jay looks at the screenshots and the draft words and looks (list in `docs/decisions.md`, Dec 3 Three Powers), then says whether to push the branch for a phone preview link. Not merged to `main`.
+
+## Dec 9: branch review and the combined beta branch (branch `claude/beta-combined`)
+
+- Looked at every branch not on `main` (live is still Nov 27). Made Jay a review page with a play link and pictures per branch. Jay accepted hero v3/motion, visual polish, art alive and Three Powers; the practice setup is right but the drill animations need fixes (notes in decisions.md, worked on in a separate session).
+- Backed up `claude/motion-test` (6 unpushed saves) and `claude/az-practice-art-df04af` (never pushed) to GitHub.
+- Built `claude/beta-combined`: everything accepted plus the practice drills (hidden) and the beta web link. 1,907 tests, type checks and both builds pass.
+- **Next:** Jay plays the combined preview link; with his OK it goes to `main`. Then the beta must-fixes from the Dec 2 playtest (stacked treasure cards, the tidy-up stall, a first-name screen, the sliding COUNTER button, Street Smarts answer order, a gentler first climb, a short tutorial ending in place of Chapters 3-6).
