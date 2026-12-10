@@ -1625,3 +1625,10 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - Falling stones on the Tower Path now drop smoothly with a growing shadow and a dust landing. Tutorial chests give 3 set items (Everyday, Special, Special; no Rares). Everyday reveals are warm white, not gold. All tests pass.
 - **Drop check on real climbs (400 simulated White belt climbs, Standard):** a strong player finds about 14 items a climb (about 4.5 from enemies, 4 from S grades, 1 from bells, 4.5 from chests) and a Rare or Epic in 9 climbs of 10. A struggling kid finds about 1.4 items and a Rare about every 5 climbs. Rares feel common for good players; waiting on Jay's call before changing anything.
 - Jay is re-planning the tutorial's flow in another session.
+
+## Dec 10: smooth motion sample from Jay's videos (branch `claude/drill-anim-fixes-4b598a`)
+
+- **Jay:** the hero's kicks, punches and blocks are boxy and jerky; they must be smooth and accurate because students copy them. He filmed self-defense #1-15 slowly (three videos, kept on his PC only) as the reference to map and correct the drill moves.
+- **Why they were boxy:** each move was 2 or 3 typed-in poses joined by straight lines, the whole body starting and stopping together, about 10 pictures at 20 a second.
+- **Built (sample only, not in the game):** Self-Defense #1 made from Jay's video: a free joint-tracking tool (MediaPipe, on his PC, outside the repository) follows his body, then a Blender script cleans it, removes the pauses, scales it to the hero and keys every frame at 30 a second. Review page: `incoming-art/claude-smooth-motion/preview/defense-1-compare.html` (now beside new, slow motion buttons). Notes in that folder's README.
+- **Next:** Jay's verdict on the sample (look, speed). If yes: map #1-15 from the videos, list every difference from the drill art for Jay to confirm, then make all 15 (split into tap steps, both bodies, all facings) and decide the download size. Kick combos, kata and the Tower moves need their own videos or a hand pass with the same rules.

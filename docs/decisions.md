@@ -2348,3 +2348,10 @@ Jay: explain every system through the tutorial so nothing is hidden, with a stor
 - **Falling stones fall smoothly** ("the rocks falling feels boxy"): the drop is counted between the rules' ticks with the screen's clock, starts slow and speeds up, a shadow grows under it, and dust and a small shake mark the landing. The warning circle and timing are unchanged.
 - **Tutorial chests hold set rarities, never random ones:** the vault gives 1 Everyday + 1 Special, the boss chest 1 Special; no two are the same piece. Enemies and grades drop nothing in the tutorial. So the first Rare is found in the real Tower (`TUTORIAL_FLOOR.chestItems` in `packages/sim/src/run.ts`).
 - **Everyday items never shine gold** (gold is the Legendary colour, so they looked Legendary): their reveal uses a warm white.
+
+## Dec 10: smooth hero motion comes from Jay's own movement
+
+- **Jay picked "option C" (Dec 10):** follow his joints in his reference videos with a free tracking tool, then clean the result by hand rules (curved paths, hips before hands, no sliding feet). He approved installing the tool (MediaPipe Pose) on his PC; it lives outside the repository in `C:\Users\Muth3\dojo-mocap-venv`.
+- **Jay's videos never go into the repository** or the game's files. Review pages that show the video stay in a `build/` folder that is not committed.
+- **The videos are the reference for correcting the drill moves** made in the earlier sessions (self-defense #1-15 and the kick combos). First correction found, #1: left open-hand parry across with a crossing step, RIGHT-arm outside block, turn to the right, left then right punch.
+- **Claude's calls, waiting on Jay:** 30 pictures a second for the new moves (was 20); the sample plays at about 1.6 times Jay's slow demonstration with the pauses cut to a fifth.
