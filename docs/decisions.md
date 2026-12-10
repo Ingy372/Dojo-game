@@ -2355,3 +2355,4 @@ Jay: explain every system through the tutorial so nothing is hidden, with a stor
 - **Jay's videos never go into the repository** or the game's files. Review pages that show the video stay in a `build/` folder that is not committed.
 - **The videos are the reference for correcting the drill moves** made in the earlier sessions (self-defense #1-15 and the kick combos). First correction found, #1: left open-hand parry across with a crossing step, RIGHT-arm outside block, turn to the right, left then right punch.
 - **Claude's calls, waiting on Jay:** 30 pictures a second for the new moves (was 20); the sample plays at about 1.6 times Jay's slow demonstration with the pauses cut to a fifth.
+- **Jay (Dec 10): go ahead and map all 15 from the videos.** He does not need to re-record at full force: striking power is tuned in the script (slow start, fast landing, a short stop at full reach, fist from the hip). The head must stay steady and the body upright in strikes.

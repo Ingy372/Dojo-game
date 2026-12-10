@@ -187,7 +187,7 @@ for part in filter(None, A.strikes.split(",")):
     while a > 0 and v[a] > 0.2 * v[peak] and v[a - 1] <= v[a] + 1e-9:
         a -= 1
     b = peak
-    while b < n - 1 and v[b] > 0.2 * v[peak]:
+    while b < min(n - 1, j + 2) and v[b] > 0.2 * v[peak]:    # never later than the marked landing time
         b += 1
     strikes.append((s_, a, b, ch))
 strikes.sort(key=lambda x: x[1])
