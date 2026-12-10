@@ -3,8 +3,9 @@
 Jay (Dec 10): the hero's kicks, punches and blocks look boxy and jerky; he filmed self-defense #1-15 slowly so the
 moves can be mapped from him. He picked "option C": follow his joints in the video, then clean the result up.
 
-**Look at `preview/defense-1-compare.html`**: Self-Defense #1 as the drill art is now beside the version made from
-Jay's video, each at its own real speed, with slow motion buttons.
+**Look at `preview/index.html`**: all 15 techniques. Each page plays the drill art as it is now beside the version made
+from Jay's video, each at its own real speed, with slow motion buttons. (Jay, Dec 10, on the first #1 sample: "so much
+smoother"; map all 15.)
 
 ## How it works
 
@@ -14,7 +15,16 @@ Jay's video, each at its own real speed, with slow motion buttons.
    from the planted foot and stops planted feet sliding, removes the pauses and speeds the rest up evenly, then scales
    it to the hero's short arms and legs and keys every frame on the same rig the kata and drill moves use (30 fps).
    Hands near the head are placed from the head, because the hero's head is much bigger than his arms are long.
-3. `source/preview_stills.py` renders quick white test pictures; `source/make_compare_page.py` builds the review page
+3. **Posture and head** (Jay, Dec 10: too much head movement and hunch in the punches): the trunk's lean is slowed,
+   halved and softly capped (`--posture`), and the head stays level and keeps looking where Jay looks while the hips
+   and shoulders turn under it.
+4. **Strike power** (Jay, Dec 10: the strikes look weak; he did not hit hard in his kitchen): each strike is marked by
+   hand in `source/techniques.json` (side and the second it lands). The script makes it start slow, arrive at top
+   speed in about 60% of the time (`--snap`), stop dead for 3 pictures at full reach (`--stick`), drives the arm right
+   out, adds a little shoulder twist, and for punches marked `c` starts the fist from the hip (the camera often cannot
+   see the chambered hand). The path stays Jay's. **Jay does not need to re-record at full force.**
+5. `source/build_all.py` builds every technique in `techniques.json`, the test pictures and the pages.
+6. `source/preview_stills.py` renders quick white test pictures; `source/make_compare_page.py` builds the review page
    (`--video` adds Jay's video as a third column: that page stays in `build/`, which is not committed).
 
 ## What the video showed about #1 (differs from the drill art)
@@ -25,6 +35,6 @@ both the parry and the block and never turns.
 
 ## Not done yet
 
-One take, body A only, two test views, not split into tap steps, not tinted, no partner. The sample runs 3.9 s (125
-pictures) against 2 s (39 pictures) for the current four steps, so about three times the pictures: the download size
-needs deciding before all 15 are made.
+Body A only, two test views, plain white test pictures, not split into tap steps, no partner. Open and closed hands and
+strike times were marked by eye. The new moves are about three times the pictures of the drill art, so the download
+size needs deciding before the real renders.

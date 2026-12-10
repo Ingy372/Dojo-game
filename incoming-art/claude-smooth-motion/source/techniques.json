@@ -1,0 +1,18 @@
+{
+  "_note": "One entry per self-defense technique: which of Jay's three reference videos, the seconds it runs from and to, when each strike lands (L/R hand, LF/RF foot; c = punch from the fist chambered at the hip), when a hand is open, and the drill moves it replaces. Times were marked by Claude from the videos (Dec 10 2026).",
+  "1":  {"video": "1-5",   "t0": 0.15, "t1": 7.3,  "strikes": "L:5.67,R:6.4c",          "open": "L:0.3-2.1",                 "old": "parry,outside-block,side-step,double-punch-side", "shift": "drill_side_step:0.32"},
+  "2":  {"video": "1-5",   "t0": 9.5,  "t1": 16.4, "strikes": "R:14.97,L:15.6c",        "open": "R:10.3-12.3",               "old": "parry,outside-block,side-step,double-punch-side", "shift": "drill_side_step:0.32"},
+  "3":  {"video": "1-5",   "t0": 19.3, "t1": 26.6, "strikes": "L:25.54",                "open": "",                          "old": "inside-block-right,spin-left,back-fist-left"},
+  "4":  {"video": "1-5",   "t0": 29.6, "t1": 35.3, "strikes": "R:32.4c,L:33.25c,R:34.48c", "open": "",                       "old": "outside-block,double-punch-low,punch-high"},
+  "5":  {"video": "1-5",   "t0": 38.0, "t1": 46.9, "strikes": "R:40.74,L:45.78",        "open": "",                          "old": "inside-block,spin-elbow,back-fist"},
+  "6":  {"video": "6-10",  "t0": 0.2,  "t1": 8.1,  "strikes": "R:4.6,R:6.67,R:7.6",     "open": "L:0.9-3.0",                 "old": "outside-block,arm-wrap,chin-strike,hook-punch,elbow"},
+  "7":  {"video": "6-10",  "t0": 9.8,  "t1": 15.0, "strikes": "R:14.3",                 "open": "L:10.6-12.6,R:13.4-15.0",   "old": "outside-block,arm-wrap,palm-heel"},
+  "8":  {"video": "6-10",  "t0": 16.3, "t1": 19.0, "strikes": "R:18.0",                 "open": "",                          "old": "block-strike-low"},
+  "9":  {"video": "6-10",  "t0": 19.9, "t1": 22.8, "strikes": "R:21.61",                "open": "",                          "old": "block-strike-high"},
+  "10": {"video": "6-10",  "t0": 23.4, "t1": 28.4, "strikes": "R:27.37",                "open": "L:24.2-26.0,R:24.2-26.2",   "old": "side-step,knifehand-block,grab,back-fist"},
+  "11": {"video": "11-15", "t0": 0.2,  "t1": 8.6,  "strikes": "R:7.84",                 "open": "L:1.2-3.8,R:1.2-3.8",       "old": "outside-block,osotogari,rib-punch"},
+  "12": {"video": "11-15", "t0": 10.3, "t1": 18.3, "strikes": "R:16.54,RF:17.94",       "open": "L:11.6-14.0,R:11.6-14.0",   "old": "outside-block,osotogari,rib-punch,stomp"},
+  "13": {"video": "11-15", "t0": 21.5, "t1": 29.4, "strikes": "LF:28.07",               "open": "",                          "old": "fighting-stance,inside-kick,spin,side-kick"},
+  "14": {"video": "11-15", "t0": 31.0, "t1": 36.8, "strikes": "",                       "open": "",                          "old": "fighting-stance,inside-kick,spin,spin-kick"},
+  "15": {"video": "11-15", "t0": 38.4, "t1": 45.7, "strikes": "L:44.35,R:45.25c",       "open": "L:40.3-41.6",               "old": "side-step,parry,outside-block,double-punch"}
+}

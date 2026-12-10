@@ -28,6 +28,10 @@ ap.add_argument("--fps", type=int, default=30)
 ap.add_argument("--end-hold", type=int, default=8)       # frames held on the finished pose
 ap.add_argument("--open", default="")                    # open hands by source time: "L:0.3-2.0,R:1.0-1.5"
 ap.add_argument("--dump", default="")
+ap.add_argument("--snap", type=float, default=0.6)       # a strike takes this share of its (already sped up) time
+ap.add_argument("--stick", type=int, default=3)          # frames a strike is held at full reach
+ap.add_argument("--strikes", default="")                 # source times strikes land: "L:5.7,R:6.4c,RF:12.1"
+ap.add_argument("--posture", type=float, default=0.10)   # the most the trunk may lean or tip (radians)
 A = ap.parse_args(argv)
 
 # MediaPipe joints
@@ -99,7 +103,7 @@ for i in range(1, n):
     hip[i, :2] = hip[i - 1, :2] - (J[i, a, :2] - J[i - 1, a, :2])
 hip[:, 2] = -np.minimum(low[0], low[1])                  # hips above the lowest foot
 hip[:, :2] = gauss(hip[:, :2], 0.10 / dt)
-hip[:, 2] = gauss(hip[:, 2], 0.10 / dt)
+hip[:, 2] = gauss(hip[:, 2], 0.18 / dt)
 W = J + hip[:, None, :]                                  # every joint in the room
 stand_ankle = float(np.median(np.minimum(W[:, AN_L, 2], W[:, AN_R, 2])))
 
@@ -147,6 +151,13 @@ fx, fy = np.sin(hips_yaw), np.cos(hips_yaw)              # the hips' forward, as
 lean = gauss(np.arctan2(spine[:, 0] * fx + spine[:, 1] * fy, spine[:, 2]), 0.12 / dt)
 tilt = gauss(np.arctan2(spine[:, 0] * fy - spine[:, 1] * fx, spine[:, 2]), 0.12 / dt)   # + = toward the left
 lean0, tilt0 = float(np.median(lean[:k0])), float(np.median(tilt[:k0]))
+# Posture: a martial artist's trunk stays close to upright, and the hero's big head makes any lean look like a
+# hunch. Depth is also the tracker's weakest reading. So leans are slowed, halved and softly capped.
+soft = lambda x: A.posture * np.tanh(x / A.posture)
+lean_a = soft(gauss(lean - lean0, 0.22 / dt) * 0.5)
+tilt_a = soft(gauss(tilt - tilt0, 0.22 / dt) * 0.5)
+# Head: stays level and looks steadily where Jay looks, while the hips and shoulders turn under it.
+look = gauss(ear_yaw, 0.30 / dt)
 
 # ------------------------------------------------------------------ 3. take out the pauses, speed up evenly
 def speed_of(j):
@@ -156,10 +167,64 @@ energy = np.max(np.stack([speed_of(WR_L), speed_of(WR_R), speed_of(AN_L), speed_
 rate = np.clip(gauss(energy, 0.08 / dt) / 0.45, A.hold, 1.0)
 rate = gauss(rate, 0.10 / dt)
 tau = np.concatenate([[0], np.cumsum((rate[1:] + rate[:-1]) / 2 * dt)]) / A.speed
-N = int(round(tau[-1] * A.fps)) + 1
+
+# Strikes. Jay showed these slowly and softly; a strike reads as strong when the hand starts slow, arrives at top
+# speed, stops dead for a moment at full reach, and the body is still while it does. The path stays his.
+# Which moves are strikes is given by hand (--strikes "L:5.67,R:6.4c,RF:12.1": side and the source time it lands;
+# LF/RF are kicks; a "c" means the punch starts from the fist chambered at the hip, which the camera often cannot
+# see), because the tracker's depth is too soft to tell a punch from a block on its own.
+LIMB = {"L": WR_L, "R": WR_R, "LF": AN_L, "RF": AN_R}
+mid_sh = (W[:, SH_L] + W[:, SH_R]) / 2
+def limb_path(s_):
+    rel = W[:, LIMB[s_]] - (hc if s_.endswith("F") else mid_sh)
+    return rel, gauss(np.linalg.norm(np.gradient(rel, dt, axis=0), axis=1), 0.03 / dt)
+strikes = []                                             # (side, start index, impact index, from the chamber?)
+for part in filter(None, A.strikes.split(",")):
+    s_, tm = part.split(":"); ch = tm.endswith("c"); tm = float(tm.rstrip("c")); rel, v = limb_path(s_)
+    j = int(np.argmin(np.abs(t - tm))); lo = max(0, j - int(0.7 / dt))
+    peak = lo + int(np.argmax(v[lo:j + 1]))
+    a = peak
+    while a > 0 and v[a] > 0.2 * v[peak] and v[a - 1] <= v[a] + 1e-9:
+        a -= 1
+    b = peak
+    while b < n - 1 and v[b] > 0.2 * v[peak]:
+        b += 1
+    strikes.append((s_, a, b, ch))
+strikes.sort(key=lambda x: x[1])
+kept = []
+for st in strikes:                                       # one at a time: drop any that overlaps the one before
+    if not kept or st[1] > kept[-1][2] + 2:
+        kept.append(st)
+strikes = kept
+chamber = {"L": np.zeros(n), "R": np.zeros(n)}           # 0..1: how much the fist is drawn to the hip before a punch
+env = {"L": np.zeros(n), "R": np.zeros(n)}               # 0..1: how much "strike" each arm has in it
+tau2 = tau.copy(); xp = []; fp = []; shift = 0.0; last = 0
+for s_, a, b, ch in strikes:
+    rel, v = limb_path(s_)
+    q = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(rel[a:b + 1], axis=0), axis=1))]); q = q / max(q[-1], 1e-6)
+    D = tau[b] - tau[a]; D2 = max(min(D, 4.0 / A.fps), D * A.snap)
+    xp += list(tau[last:a] + shift); fp += list(range(last, a))
+    xp += list(tau[a] + shift + D2 * np.sqrt(q) + np.arange(b - a + 1) * 1e-7); fp += list(range(a, b + 1))
+    shift += D2 - D
+    xp.append(tau[b] + shift + A.stick / A.fps); fp.append(b)            # the stick: nothing moves
+    shift += A.stick / A.fps
+    last = b + 1
+    if s_ in env:
+        env[s_][a:b + 1] = np.maximum(env[s_][a:b + 1], q)
+        k = np.arange(b + 1, n); env[s_][b + 1:] = np.maximum(env[s_][b + 1:], np.clip(1 - (t[k] - t[b]) / 0.35, 0, 1))
+        if ch:
+            k = np.arange(0, a); chamber[s_][:a] = np.maximum(chamber[s_][:a], np.clip(1 - (t[a] - t[k]) / 0.45, 0, 1))
+            chamber[s_][a:b + 1] = np.maximum(chamber[s_][a:b + 1], (1 - q) ** 2)
+    print("strike %s: source %.2f-%.2f s, %.2f s -> %.2f s" % (s_, t[a], t[b], D, D2))
+for s_ in chamber:
+    chamber[s_] = gauss(chamber[s_], 0.05 / dt)
+xp += list(tau[last:] + shift); fp += list(range(last, n))
+xp = np.array(xp); fp = np.array(fp, float)
+N = int(round(xp[-1] * A.fps)) + 1
 out_tau = np.arange(N) / A.fps
-src = np.interp(out_tau, tau, np.arange(n))              # which source frame each game frame shows
-print("source %.2f s -> game %.2f s, %d frames at %d fps" % (t[-1] - t[0], tau[-1], N + A.end_hold, A.fps))
+src = np.interp(out_tau, xp, fp)                         # which source frame each game frame shows
+tau = None
+print("source %.2f s -> game %.2f s, %d frames at %d fps" % (t[-1] - t[0], xp[-1], N + A.end_hold, A.fps))
 
 
 def samp(x):
@@ -188,7 +253,9 @@ PB = rig.pose.bones
 for pb in PB:
     pb.location = (0, 0, 0); pb.rotation_euler = (0, 0, 0); pb.scale = (1, 1, 1)
 
-g_hip, g_hy, g_sy, g_ey, g_lean, g_tilt = samp(hip), samp(hips_yaw), samp(sh_yaw), samp(ear_yaw), samp(lean), samp(tilt)
+g_hip, g_hy, g_sy, g_ey, g_lean, g_tilt = samp(hip), samp(hips_yaw), samp(sh_yaw), samp(look), samp(lean_a), samp(tilt_a)
+g_env = {s_: samp(env[s_]) for s_ in ("L", "R")}
+g_ch = {s_: samp(chamber[s_]) for s_ in ("L", "R")}
 g_W = samp(W)
 g_feet = {s: {k: samp(v) for k, v in feet[s].items()} for s in feet}
 origin = np.array([hip[0, 0], hip[0, 1]])                # the hero starts on its own spot
@@ -235,12 +302,13 @@ for f in range(1, total + 1):
     hx, hy = (g_hip[i, :2] - ankle_mid0) * S_LEG
     hz = min(H_HIP, H_ANKLE + (g_hip[i, 2] - stand_ankle) * S_LEG)
     drop = H_HIP - hz
-    ln, tl = g_lean[i] - lean0, g_tilt[i] - tilt0
+    ln, tl = g_lean[i], g_tilt[i]
     PB["hips"].location = (hx, -drop, hy)
-    PB["hips"].rotation_euler = (0.07 + ln * 0.8, g_hy[i], -tl * 0.8)
-    ct = g_sy[i] - g_hy[i]
+    PB["hips"].rotation_euler = (0.07 + ln, g_hy[i], -tl)
+    ct = (g_sy[i] - g_hy[i]) * (1 + 0.2 * max(g_env["L"][i], g_env["R"][i]))     # a little more twist into a strike
     PB["chest"].rotation_euler = (0.035, ct, 0.0)
-    PB["head"].rotation_euler = (-0.297 - ln * 0.5, float(np.clip(g_ey[i] - g_sy[i], -1.2, 1.2)), 0.0)
+    hyaw = float(np.clip(g_ey[i] - (g_hy[i] + ct), -1.3, 1.3))
+    PB["head"].rotation_euler = (-0.297 - ln, hyaw, tl)
     # feet
     for s in ("L", "R"):
         ft = g_feet[s]
@@ -255,8 +323,11 @@ for f in range(1, total + 1):
         hs = PB["upper_arm." + s].head
         off = (g_W[i, wr] - g_W[i, sh]) * S_ARM
         L = np.linalg.norm(off)
-        if L > H_ARM * 0.985:
-            off = off / L * H_ARM * 0.985
+        full = H_ARM * 0.985
+        if g_env[s][i] > 0 and L > 1e-4:                                   # a strike lands with the arm driven right out
+            off = off * (1 + g_env[s][i] * 0.85 * max(0.0, full / L - 1)); L = np.linalg.norm(off)
+        if L > full:
+            off = off / L * full
         p = np.array([hs.x + off[0], -hs.y + off[1], hs.z + off[2]])       # (left, forward, up)
         # near the head the hand is placed from the head instead (the hero's head is much bigger than his arms are
         # long), so "by the cheek" or "in front of the face" stays true
@@ -266,6 +337,10 @@ for f in range(1, total + 1):
         hb = PB["head"]; hcn = hb.head + (hb.tail - hb.head) * 0.5
         ph = np.array([hcn.x, -hcn.y, hcn.z]) + dj * 1.6
         p = p * (1 - wgt) + ph * wgt
+        if g_ch[s][i] > 0:                                                 # fist drawn back to the hip before a punch
+            sg = 1.0 if s == "L" else -1.0; yw = g_hy[i]
+            cp = np.array([hx + sg * 0.15 * math.cos(yw) + (-0.03) * math.sin(yw), hy - sg * 0.15 * math.sin(yw) + (-0.03) * math.cos(yw), hz + 0.10])
+            p = p + (cp - p) * g_ch[s][i] * 0.9
         p = push_out(p, (hx, hy, -drop))
         r = REST_HAND[s]
         PB["hand_ik." + s].location = (p[0] - r[0], p[2] - r[2], p[1] - r[1])
@@ -310,7 +385,7 @@ for f in range(1, total + 1):
     for prop in ("broom", "rag", "stick"):
         if prop in PB:
             PB[prop].scale = (0.0, 0.0, 0.0); PB[prop].keyframe_insert("scale", frame=f)
-    row.update(hips=[float(hx), float(hy), float(hz)], yaw=float(g_hy[i]), src_t=float(t_src[i]))
+    row.update(hips=[float(hx), float(hy), float(hz)], yaw=float(g_hy[i]), src_t=float(t_src[i]), lean=float(ln), tilt=float(tl), sy=float(g_sy[i]), ey=float(g_ey[i]), head=hyaw)
     dump.append(row)
 
 act.frame_range = (1, total); act.use_frame_range = True
