@@ -1,0 +1,322 @@
+"""Smooth motion sample (Claude, Dec 10 2026). NOT in the game: a test Jay judges.
+
+Turns a tracked video of Jay (track_video.py -> JSON of body joints) into a hero animation:
+
+    blender -b incoming-art/claude-drill-moves/build/hero_drill_a.blend -P make_from_track.py -- \
+        --track d1_track.json --name smooth_defense_1 --t0 0.2 --t1 7.0 --save build/hero_smooth_a.blend \
+        [--speed 1.6] [--fps 30] [--open L:0.3-2.0] [--dump curves.json]
+
+What it does, in order:
+  1. stands the tracked skeleton upright (the phone looks down a little) and smooths the jitter out of every joint;
+  2. works out how the body travels over the floor from whichever foot is planted, and stops planted feet sliding;
+  3. removes the pauses Jay left between the steps and speeds the rest up evenly, so the paths and the order the
+     body parts move in stay exactly his;
+  4. scales the motion to the hero (short arms and legs, big head), keeps the hands out of the head and body, and
+     keys every frame of the same rig channels the kata and drill moves use.
+"""
+import bpy, sys, json, math, argparse
+import numpy as np
+from mathutils import Vector
+
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+ap = argparse.ArgumentParser()
+ap.add_argument("--track", required=True); ap.add_argument("--name", required=True); ap.add_argument("--save", required=True)
+ap.add_argument("--t0", type=float, default=0.0); ap.add_argument("--t1", type=float, default=1e9)
+ap.add_argument("--speed", type=float, default=1.6)      # how much faster than Jay's slow demonstration
+ap.add_argument("--hold", type=float, default=0.2)       # pauses keep this share of their length
+ap.add_argument("--fps", type=int, default=30)
+ap.add_argument("--end-hold", type=int, default=8)       # frames held on the finished pose
+ap.add_argument("--open", default="")                    # open hands by source time: "L:0.3-2.0,R:1.0-1.5"
+ap.add_argument("--dump", default="")
+A = ap.parse_args(argv)
+
+# MediaPipe joints
+NOSE, EAR_L, EAR_R = 0, 7, 8
+SH_L, SH_R, EL_L, EL_R, WR_L, WR_R = 11, 12, 13, 14, 15, 16
+HP_L, HP_R, KN_L, KN_R, AN_L, AN_R, HE_L, HE_R, TO_L, TO_R = 23, 24, 25, 26, 27, 28, 29, 30, 31, 32
+
+# The hero rig (metres; world X = the hero's left, -Y = forward, Z = up)
+H_HIP, H_ANKLE, H_LEG, H_ARM = 0.55, 0.07, 0.48, 0.36
+REST_HAND = {"L": (0.19, 0.01, 0.54), "R": (-0.19, 0.01, 0.54)}          # (left, forward, up)
+REST_FOOT_X = {"L": 0.085, "R": -0.085}
+HEAD_C, HEAD_R = (0.0, 0.02, 1.13), 0.215                                 # the big head, as a ball the hands stay out of
+BODY_R = 0.105                                                            # the trunk, as a post the hands stay out of
+
+
+def gauss(x, sigma):
+    """Smooths along time (axis 0), mirrored at the ends."""
+    if sigma <= 0:
+        return x
+    r = int(math.ceil(sigma * 3))
+    k = np.exp(-0.5 * (np.arange(-r, r + 1) / sigma) ** 2); k /= k.sum()
+    pad = [(r, r)] + [(0, 0)] * (x.ndim - 1)
+    xp = np.pad(x, pad, mode="edge")
+    return np.apply_along_axis(lambda v: np.convolve(v, k, mode="valid"), 0, xp)
+
+
+# ------------------------------------------------------------------ 1. load, stand upright, smooth
+T = json.load(open(A.track))
+fr = [f for f in T["frames"] if f["ok"] and A.t0 <= f["t"] <= A.t1]
+t = np.array([f["t"] for f in fr]); t = np.maximum.accumulate(t)
+t = t + np.arange(len(t)) * 1e-6
+raw = np.array([f["world"] for f in fr])                 # (n, 33, 4): x right in the picture, y down, z away
+vis = raw[:, :, 3]
+# to (left, forward, up): Jay faces the camera at the start, so his left is the picture's right and forward is at us
+J = np.stack([raw[:, :, 0], -raw[:, :, 2], -raw[:, :, 1]], axis=2)
+dt = float(np.median(np.diff(t)))
+# even time steps first
+tu = np.arange(t[0], t[-1], dt)
+J = np.stack([[np.interp(tu, t, J[:, j, c]) for c in range(3)] for j in range(33)], axis=0).transpose(2, 0, 1)
+t = tu; n = len(t)
+# the phone looks down a little: tip everything so the trunk is upright in the first half second
+k0 = max(3, int(0.4 / dt))
+trunk = ((J[:k0, SH_L] + J[:k0, SH_R]) / 2 - (J[:k0, HP_L] + J[:k0, HP_R]) / 2).mean(axis=0)
+tip = math.atan2(trunk[1], trunk[2])                     # lean toward the camera = camera pitch
+c, s = math.cos(tip), math.sin(tip)
+J = np.stack([J[..., 0], J[..., 1] * c - J[..., 2] * s, J[..., 1] * s + J[..., 2] * c], axis=2)
+J = gauss(J, 0.07 / dt)                                  # takes the tracker's jitter out
+print("frames", n, "dt %.4f" % dt, "camera tip %.1f deg" % math.degrees(tip))
+
+seg = lambda a, b: float(np.median(np.linalg.norm(J[:, a] - J[:, b], axis=1)))
+J_LEG = (seg(HP_L, KN_L) + seg(KN_L, AN_L) + seg(HP_R, KN_R) + seg(KN_R, AN_R)) / 2
+J_ARM = (seg(SH_L, EL_L) + seg(EL_L, WR_L) + seg(SH_R, EL_R) + seg(EL_R, WR_R)) / 2
+S_LEG, S_ARM = H_LEG / J_LEG, H_ARM / J_ARM
+print("Jay leg %.3f arm %.3f -> scales %.3f %.3f" % (J_LEG, J_ARM, S_LEG, S_ARM))
+
+# ------------------------------------------------------------------ 2. travel over the floor, planted feet
+low = np.minimum(np.minimum(J[:, HE_L, 2], J[:, TO_L, 2]), J[:, AN_L, 2] - 0.06), np.minimum(np.minimum(J[:, HE_R, 2], J[:, TO_R, 2]), J[:, AN_R, 2] - 0.06)
+sup = np.zeros(n, int)                                   # 0 = left foot carries the body, 1 = right
+cur = 0 if low[0][0] <= low[1][0] else 1
+for i in range(n):
+    other = 1 - cur
+    if low[other][i] < low[cur][i] - 0.025:              # the other foot is clearly lower: it has taken over
+        cur = other
+    sup[i] = cur
+AN = (AN_L, AN_R)
+hip = np.zeros((n, 3))                                   # where the middle of the hips is over the floor
+for i in range(1, n):
+    a = AN[sup[i]]
+    hip[i, :2] = hip[i - 1, :2] - (J[i, a, :2] - J[i - 1, a, :2])
+hip[:, 2] = -np.minimum(low[0], low[1])                  # hips above the lowest foot
+hip[:, :2] = gauss(hip[:, :2], 0.10 / dt)
+hip[:, 2] = gauss(hip[:, 2], 0.10 / dt)
+W = J + hip[:, None, :]                                  # every joint in the room
+stand_ankle = float(np.median(np.minimum(W[:, AN_L, 2], W[:, AN_R, 2])))
+
+feet = {}
+for side, (a, he, to) in (("L", (AN_L, HE_L, TO_L)), ("R", (AN_R, HE_R, TO_R))):
+    p = W[:, a].copy()
+    sp = np.linalg.norm(np.gradient(p[:, :2], dt, axis=0), axis=1)
+    down = (p[:, 2] < stand_ankle + 0.05) & (gauss(sp, 0.05 / dt) < 0.30)
+    # close one-frame gaps, drop very short contacts
+    i = 0; lock = np.zeros(n)
+    while i < n:
+        if down[i]:
+            j = i
+            while j < n and down[j]:
+                j += 1
+            if (j - i) * dt >= 0.15:
+                p[i:j, :2] = np.median(p[i:j, :2], axis=0)
+                p[i:j, 2] = stand_ankle
+                lock[i:j] = 1
+            i = j
+        else:
+            i += 1
+    w = gauss(lock, 0.05 / dt)[:, None]                  # ease in and out of each plant
+    p = W[:, a] * (1 - w) + p * w
+    p = gauss(p, 0.04 / dt)
+    p[:, 2] = np.maximum(p[:, 2], stand_ankle)
+    d = W[:, to] - W[:, he]
+    yaw = np.unwrap(np.arctan2(d[:, 0], d[:, 1]))        # toes: + = turned to the left
+    yaw = gauss(yaw, 0.12 / dt)
+    pitch = np.clip(np.arctan2(W[:, he, 2] - W[:, to, 2], np.linalg.norm(d[:, :2], axis=1) + 1e-6), 0, 1.0) * (1 - w[:, 0])
+    feet[side] = dict(p=p, yaw=yaw, pitch=gauss(pitch, 0.08 / dt), lock=lock)
+
+# body angles
+def yaw_of(l, r, sig):
+    d = W[:, l] - W[:, r]
+    return gauss(np.unwrap(np.arctan2(-d[:, 1], d[:, 0])), sig / dt)   # + = turned to the left
+
+hips_yaw = yaw_of(HP_L, HP_R, 0.12)
+sh_yaw = yaw_of(SH_L, SH_R, 0.10)
+ear_yaw = yaw_of(EAR_L, EAR_R, 0.15)
+hc = (W[:, HP_L] + W[:, HP_R]) / 2
+sc_ = (W[:, SH_L] + W[:, SH_R]) / 2
+spine = sc_ - hc
+fx, fy = np.sin(hips_yaw), np.cos(hips_yaw)              # the hips' forward, as (left, forward)
+lean = gauss(np.arctan2(spine[:, 0] * fx + spine[:, 1] * fy, spine[:, 2]), 0.12 / dt)
+tilt = gauss(np.arctan2(spine[:, 0] * fy - spine[:, 1] * fx, spine[:, 2]), 0.12 / dt)   # + = toward the left
+lean0, tilt0 = float(np.median(lean[:k0])), float(np.median(tilt[:k0]))
+
+# ------------------------------------------------------------------ 3. take out the pauses, speed up evenly
+def speed_of(j):
+    return np.linalg.norm(np.gradient(W[:, j], dt, axis=0), axis=1)
+
+energy = np.max(np.stack([speed_of(WR_L), speed_of(WR_R), speed_of(AN_L), speed_of(AN_R), speed_of(HP_L) * 2, speed_of(EL_L), speed_of(EL_R)]), axis=0)
+rate = np.clip(gauss(energy, 0.08 / dt) / 0.45, A.hold, 1.0)
+rate = gauss(rate, 0.10 / dt)
+tau = np.concatenate([[0], np.cumsum((rate[1:] + rate[:-1]) / 2 * dt)]) / A.speed
+N = int(round(tau[-1] * A.fps)) + 1
+out_tau = np.arange(N) / A.fps
+src = np.interp(out_tau, tau, np.arange(n))              # which source frame each game frame shows
+print("source %.2f s -> game %.2f s, %d frames at %d fps" % (t[-1] - t[0], tau[-1], N + A.end_hold, A.fps))
+
+
+def samp(x):
+    x = np.asarray(x, float)
+    i0 = np.clip(np.floor(src).astype(int), 0, n - 2); f = src - i0
+    f = f.reshape((-1,) + (1,) * (x.ndim - 1))
+    return x[i0] * (1 - f) + x[i0 + 1] * f
+
+
+open_spans = {"L": [], "R": []}
+for part in filter(None, A.open.split(",")):
+    side, span = part.split(":"); a, b = span.split("-")
+    open_spans[side].append((float(a), float(b)))
+t_src = samp(t)
+
+# ------------------------------------------------------------------ 4. onto the hero
+rig = bpy.data.objects["MartialArtistRig"]
+old = bpy.data.actions.get(A.name)
+if old:
+    bpy.data.actions.remove(old)
+act = bpy.data.actions.new(A.name); act.use_fake_user = True
+if rig.animation_data is None:
+    rig.animation_data_create()
+rig.animation_data.action = act
+PB = rig.pose.bones
+for pb in PB:
+    pb.location = (0, 0, 0); pb.rotation_euler = (0, 0, 0); pb.scale = (1, 1, 1)
+
+g_hip, g_hy, g_sy, g_ey, g_lean, g_tilt = samp(hip), samp(hips_yaw), samp(sh_yaw), samp(ear_yaw), samp(lean), samp(tilt)
+g_W = samp(W)
+g_feet = {s: {k: samp(v) for k, v in feet[s].items()} for s in feet}
+origin = np.array([hip[0, 0], hip[0, 1]])                # the hero starts on its own spot
+ankle_mid0 = ((feet["L"]["p"][0, :2] + feet["R"]["p"][0, :2]) / 2)
+FIST, OPEN = (1.0, 1.0, 1.0), (0.55, 1.75, 0.95)
+dump = []
+
+
+def to_world(left, fwd, up):
+    return Vector((left, -fwd, up))
+
+
+def set_pos(name, v):
+    pb = PB[name]
+    m = pb.matrix.copy(); m.translation = v
+    pb.matrix = m
+
+
+def key(name, *props, frame):
+    for p in props:
+        PB[name].keyframe_insert(p, frame=frame)
+
+
+def push_out(p, hips_xy):
+    """Keeps a hand target outside the head (a ball) and the trunk (a post under it)."""
+    hx, hy, hz = hips_xy[0] + HEAD_C[0], hips_xy[1] + HEAD_C[1], HEAD_C[2] + hips_xy[2]
+    d = np.array([p[0] - hx, p[1] - hy, p[2] - hz]); L = np.linalg.norm(d)
+    if L < HEAD_R:                                       # pushed out level, so a hand by the face stays at face height
+        flat = math.sqrt(max(HEAD_R ** 2 - d[2] ** 2, 1e-6)); h = math.hypot(d[0], d[1])
+        if h < 1e-4:
+            d[1] = 1.0; h = 1.0
+        p = np.array([hx + d[0] / h * flat, hy + d[1] / h * flat, p[2]])
+    if 0.50 + hips_xy[2] < p[2] < 0.90 + hips_xy[2]:
+        d = np.array([p[0] - hips_xy[0], p[1] - hips_xy[1]]); L = np.linalg.norm(d)
+        if L < BODY_R:
+            d = d / (L + 1e-6) * BODY_R; p = np.array([hips_xy[0] + d[0], hips_xy[1] + d[1], p[2]])
+    return p
+
+
+total = N + A.end_hold
+for f in range(1, total + 1):
+    i = min(f - 1, N - 1)
+    # hips: where, how high, turned, leaning
+    hx, hy = (g_hip[i, :2] - ankle_mid0) * S_LEG
+    hz = min(H_HIP, H_ANKLE + (g_hip[i, 2] - stand_ankle) * S_LEG)
+    drop = H_HIP - hz
+    ln, tl = g_lean[i] - lean0, g_tilt[i] - tilt0
+    PB["hips"].location = (hx, -drop, hy)
+    PB["hips"].rotation_euler = (0.07 + ln * 0.8, g_hy[i], -tl * 0.8)
+    ct = g_sy[i] - g_hy[i]
+    PB["chest"].rotation_euler = (0.035, ct, 0.0)
+    PB["head"].rotation_euler = (-0.297 - ln * 0.5, float(np.clip(g_ey[i] - g_sy[i], -1.2, 1.2)), 0.0)
+    # feet
+    for s in ("L", "R"):
+        ft = g_feet[s]
+        px, py = (ft["p"][i, :2] - ankle_mid0) * S_LEG
+        up = (ft["p"][i, 2] - stand_ankle) * S_LEG
+        PB["foot_ik." + s].location = (px - REST_FOOT_X[s], up, py)
+        PB["foot_ik." + s].rotation_euler = (ft["pitch"][i], ft["yaw"][i], 0.0)
+    bpy.context.view_layer.update()
+    row = {"f": f}
+    for s, (sh, el, wr, hp, kn, an) in (("L", (SH_L, EL_L, WR_L, HP_L, KN_L, AN_L)), ("R", (SH_R, EL_R, WR_R, HP_R, KN_R, AN_R))):
+        # hand: Jay's wrist from his shoulder, scaled to the hero's arm, from the hero's shoulder
+        hs = PB["upper_arm." + s].head
+        off = (g_W[i, wr] - g_W[i, sh]) * S_ARM
+        L = np.linalg.norm(off)
+        if L > H_ARM * 0.985:
+            off = off / L * H_ARM * 0.985
+        p = np.array([hs.x + off[0], -hs.y + off[1], hs.z + off[2]])       # (left, forward, up)
+        # near the head the hand is placed from the head instead (the hero's head is much bigger than his arms are
+        # long), so "by the cheek" or "in front of the face" stays true
+        jh = (g_W[i, EAR_L] + g_W[i, EAR_R]) / 2
+        dj = g_W[i, wr] - jh
+        wgt = float(np.clip((0.33 - np.linalg.norm(dj)) / 0.13, 0, 1)); wgt = wgt * wgt * (3 - 2 * wgt)
+        hb = PB["head"]; hcn = hb.head + (hb.tail - hb.head) * 0.5
+        ph = np.array([hcn.x, -hcn.y, hcn.z]) + dj * 1.6
+        p = p * (1 - wgt) + ph * wgt
+        p = push_out(p, (hx, hy, -drop))
+        r = REST_HAND[s]
+        PB["hand_ik." + s].location = (p[0] - r[0], p[2] - r[2], p[1] - r[1])
+        is_open = any(a <= t_src[i] <= b for a, b in open_spans[s])
+        PB["hand." + s].scale = OPEN if is_open else FIST
+        row["hand" + s] = [float(v) for v in p]
+        # elbow: points where Jay's elbow points
+        e = g_W[i, el] - (g_W[i, sh] + g_W[i, wr]) / 2
+        bend = np.linalg.norm(e) / (J_ARM / 2)
+        e = e / (np.linalg.norm(e) + 1e-6)
+        side_sign = 1.0 if s == "L" else -1.0
+        fb = np.array([side_sign * math.cos(g_sy[i]) * 0.5 - math.sin(g_sy[i]) * -0.5, -side_sign * math.sin(g_sy[i]) * 0.5 - math.cos(g_sy[i]) * 0.5, -0.7])   # out, back and down
+        fb /= np.linalg.norm(fb)
+        k = float(np.clip((bend - 0.12) / 0.25, 0, 1))
+        e = e * k + fb * (1 - k); e /= np.linalg.norm(e)
+        mid = np.array([hs.x, -hs.y, hs.z]) + off / 2
+        row["pole" + s] = [float(v) for v in (mid + e * 0.5)]
+        # knee: points where Jay's knee points
+        kd = g_W[i, kn] - (g_W[i, hp] + g_W[i, an]) / 2
+        kb = np.linalg.norm(kd) / (J_LEG / 2)
+        kd = kd / (np.linalg.norm(kd) + 1e-6)
+        fy_ = g_feet[s]["yaw"][i]
+        kf = np.array([math.sin(fy_), math.cos(fy_), 0.0])                 # straight leg: the knee follows the toes
+        k = float(np.clip((kb - 0.10) / 0.2, 0, 1))
+        kd = kd * k + kf * (1 - k); kd /= np.linalg.norm(kd)
+        th = PB["thigh." + s].head; fk = PB["foot_ik." + s].head
+        kmid = (np.array([th.x, -th.y, th.z]) + np.array([fk.x, -fk.y, fk.z])) / 2
+        row["knee" + s] = [float(v) for v in (kmid + kd * 0.6)]
+    bpy.context.view_layer.update()
+    for s in ("L", "R"):
+        set_pos("elbow_pole." + s, to_world(*row["pole" + s]))
+        set_pos("knee_pole." + s, to_world(*row["knee" + s]))
+    for name in ("hips",):
+        key(name, "location", "rotation_euler", frame=f)
+    key("chest", "rotation_euler", frame=f); key("head", "rotation_euler", frame=f)
+    key("root", "location", "rotation_euler", frame=f)
+    for s in ("L", "R"):
+        key("foot_ik." + s, "location", "rotation_euler", frame=f)
+        key("hand_ik." + s, "location", frame=f)
+        key("hand." + s, "scale", "rotation_euler", frame=f)
+        key("elbow_pole." + s, "location", frame=f); key("knee_pole." + s, "location", frame=f)
+    for prop in ("broom", "rag", "stick"):
+        if prop in PB:
+            PB[prop].scale = (0.0, 0.0, 0.0); PB[prop].keyframe_insert("scale", frame=f)
+    row.update(hips=[float(hx), float(hy), float(hz)], yaw=float(g_hy[i]), src_t=float(t_src[i]))
+    dump.append(row)
+
+act.frame_range = (1, total); act.use_frame_range = True
+act["sprite_fps"] = A.fps; act["sprite_loop"] = False; act["sprite_tags"] = ""; act["sprite_order"] = 900
+act["sprite_info"] = json.dumps({"holdLastFrame": True, "note": "From Jay's reference video (smooth motion sample)"})
+if A.dump:
+    json.dump({"fps": A.fps, "frames": dump}, open(A.dump, "w"))
+bpy.ops.wm.save_as_mainfile(filepath=A.save)
+print("made", A.name, total, "frames; saved", A.save)
