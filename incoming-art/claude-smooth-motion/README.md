@@ -3,7 +3,7 @@
 Jay (Dec 10): the hero's kicks, punches and blocks look boxy and jerky; he filmed self-defense #1-15 slowly so the
 moves can be mapped from him. He picked "option C": follow his joints in the video, then clean the result up.
 
-**Look at `preview/index.html`**: all 15 techniques. Each page plays the drill art as it is now beside the version made
+**Look at `preview/all-moves.html`**: self-defense #1-15 and kick combos 1-3 in one page (`source/make_viewer.py`; the combos show the drill art only, there is no video of them yet). `preview/index.html` lists the 15 single pages. Each page plays the drill art as it is now beside the version made
 from Jay's video, each at its own real speed, with slow motion buttons. (Jay, Dec 10, on the first #1 sample: "so much
 smoother"; map all 15.)
 
@@ -23,8 +23,11 @@ smoother"; map all 15.)
    speed in about 60% of the time (`--snap`), stop dead for 3 pictures at full reach (`--stick`), drives the arm right
    out, adds a little shoulder twist, and for punches marked `c` starts the fist from the hip (the camera often cannot
    see the chambered hand). The path stays Jay's. **Jay does not need to re-record at full force.**
-5. `source/build_all.py` builds every technique in `techniques.json`, the test pictures and the pages.
-6. `source/preview_stills.py` renders quick white test pictures; `source/make_compare_page.py` builds the review page
+5. **Depth and kicks** (Dec 11): arm bones are made whole in depth (`--depth`), so strikes aimed at the camera reach
+   fully; kicks marked `LF`/`RF` drive the leg right out (`w` = a swinging kick with no stop, `@0.9` = the height it
+   peaks at on the hero); a hand over the head comes out in front of the face.
+6. `source/build_all.py` builds every technique in `techniques.json`, the test pictures and the pages.
+7. `source/preview_stills.py` renders quick white test pictures; `source/make_compare_page.py` builds the review page
    (`--video` adds Jay's video as a third column: that page stays in `build/`, which is not committed).
 
 ## What the video showed about #1 (differs from the drill art)

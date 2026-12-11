@@ -31,6 +31,7 @@ ap.add_argument("--dump", default="")
 ap.add_argument("--snap", type=float, default=0.6)       # a strike takes this share of its (already sped up) time
 ap.add_argument("--stick", type=int, default=3)          # frames a strike is held at full reach
 ap.add_argument("--strikes", default="")                 # source times strikes land: "L:5.7,R:6.4c,RF:12.1"
+ap.add_argument("--depth", type=int, default=1)          # 1 = make the arm bones whole in depth
 ap.add_argument("--posture", type=float, default=0.10)   # the most the trunk may lean or tip (radians)
 A = ap.parse_args(argv)
 
@@ -65,6 +66,22 @@ t = np.array([f["t"] for f in fr]); t = np.maximum.accumulate(t)
 t = t + np.arange(len(t)) * 1e-6
 raw = np.array([f["world"] for f in fr])                 # (n, 33, 4): x right in the picture, y down, z away
 vis = raw[:, :, 3]
+# The tracker flattens depth: an arm pointing at the camera comes out short. Each arm bone has a fixed length, so
+# what is missing in the picture plane must be depth. The tracker's own depth is scaled up to make the bone whole
+# (never flipped, at most 2.5 times), so punches aimed at the camera reach as far as punches across it.
+def whole(v):
+    l2 = np.hypot(v[:, 0], v[:, 1]); l3 = np.linalg.norm(v, axis=1)
+    Lb = max(np.percentile(l2, 97), np.median(l3))
+    g = np.clip(np.sqrt(np.maximum(Lb ** 2 - l2 ** 2, 0)) / np.maximum(np.abs(v[:, 2]), 1e-3), 1.0, 2.5)
+    g = np.convolve(np.pad(g, 3, mode="edge"), np.ones(7) / 7, mode="valid")
+    out = v.copy(); out[:, 2] *= g
+    return out
+if A.depth:
+    P = raw[:, :, :3].copy()
+    for sh_, el_, wr_ in ((11, 13, 15), (12, 14, 16)):
+        e2 = P[:, sh_] + whole(P[:, el_] - P[:, sh_]); w2 = e2 + whole(P[:, wr_] - P[:, el_])
+        P[:, el_] = e2; P[:, wr_] = w2
+    raw = np.concatenate([P, raw[:, :, 3:]], axis=2)
 # to (left, forward, up): Jay faces the camera at the start, so his left is the picture's right and forward is at us
 J = np.stack([raw[:, :, 0], -raw[:, :, 2], -raw[:, :, 1]], axis=2)
 dt = float(np.median(np.diff(t)))
@@ -179,8 +196,13 @@ def limb_path(s_):
     rel = W[:, LIMB[s_]] - (hc if s_.endswith("F") else mid_sh)
     return rel, gauss(np.linalg.norm(np.gradient(rel, dt, axis=0), axis=1), 0.03 / dt)
 strikes = []                                             # (side, start index, impact index, from the chamber?)
+kicks = []                                               # (side, peak index, peak height wanted on the hero or 0)
 for part in filter(None, A.strikes.split(",")):
-    s_, tm = part.split(":"); ch = tm.endswith("c"); tm = float(tm.rstrip("c")); rel, v = limb_path(s_)
+    s_, tm = part.split(":"); tm, _, high = tm.partition("@"); ch = "c" in tm; swing = "w" in tm; tm = float(tm.rstrip("cw")); rel, v = limb_path(s_)
+    if s_.endswith("F"):                                 # a kick: w = a swinging kick (no stop), @0.9 = how high it peaks on the hero
+        kicks.append((s_[0], int(np.argmin(np.abs(t - tm))), float(high) if high else 0.0))
+        if swing:
+            continue
     j = int(np.argmin(np.abs(t - tm))); lo = max(0, j - int(0.7 / dt))
     peak = lo + int(np.argmax(v[lo:j + 1]))
     a = peak
@@ -218,6 +240,22 @@ for s_, a, b, ch in strikes:
     print("strike %s: source %.2f-%.2f s, %.2f s -> %.2f s" % (s_, t[a], t[b], D, D2))
 for s_ in chamber:
     chamber[s_] = gauss(chamber[s_], 0.05 / dt)
+# Kicks: while the foot is in the air around the marked peak, the leg is driven right out and (if asked) the kick is
+# raised to the height it is aimed at; the hero's legs are short, so Jay's height scaled down lands too low.
+kenv = {"L": np.zeros(n), "R": np.zeros(n)}; kscale = {"L": np.ones(n), "R": np.ones(n)}
+for sd, j, high in kicks:
+    hgt = feet[sd]["p"][:, 2] - stand_ankle
+    a = j
+    while a > 0 and hgt[a] > 0.05:
+        a -= 1
+    b = j
+    while b < n - 1 and hgt[b] > 0.05:
+        b += 1
+    e = np.clip(hgt[a:b + 1] / max(hgt[j], 1e-3), 0, 1)
+    kenv[sd][a:b + 1] = np.maximum(kenv[sd][a:b + 1], e)
+    if high > 0:
+        kscale[sd][a:b + 1] = np.maximum(kscale[sd][a:b + 1], 1 + e * max(0.0, (high - H_ANKLE) / max(hgt[j] * S_LEG, 1e-3) - 1))
+    print("kick %sF: in the air %.2f-%.2f s, peak %.2f m (hero %.2f)" % (sd, t[a], t[b], hgt[j], H_ANKLE + hgt[j] * S_LEG * kscale[sd][j]))
 xp += list(tau[last:] + shift); fp += list(range(last, n))
 xp = np.array(xp); fp = np.array(fp, float)
 N = int(round(xp[-1] * A.fps)) + 1
@@ -256,6 +294,7 @@ for pb in PB:
 g_hip, g_hy, g_sy, g_ey, g_lean, g_tilt = samp(hip), samp(hips_yaw), samp(sh_yaw), samp(look), samp(lean_a), samp(tilt_a)
 g_env = {s_: samp(env[s_]) for s_ in ("L", "R")}
 g_ch = {s_: samp(chamber[s_]) for s_ in ("L", "R")}
+g_ke = {s_: samp(kenv[s_]) for s_ in ("L", "R")}; g_ks = {s_: samp(kscale[s_]) for s_ in ("L", "R")}
 g_W = samp(W)
 g_feet = {s: {k: samp(v) for k, v in feet[s].items()} for s in feet}
 origin = np.array([hip[0, 0], hip[0, 1]])                # the hero starts on its own spot
@@ -279,14 +318,15 @@ def key(name, *props, frame):
         PB[name].keyframe_insert(p, frame=frame)
 
 
-def push_out(p, hips_xy):
+def push_out(p, hips_xy, fwd=(0.0, 1.0)):
     """Keeps a hand target outside the head (a ball) and the trunk (a post under it)."""
     hx, hy, hz = hips_xy[0] + HEAD_C[0], hips_xy[1] + HEAD_C[1], HEAD_C[2] + hips_xy[2]
     d = np.array([p[0] - hx, p[1] - hy, p[2] - hz]); L = np.linalg.norm(d)
     if L < HEAD_R:                                       # pushed out level, so a hand by the face stays at face height
         flat = math.sqrt(max(HEAD_R ** 2 - d[2] ** 2, 1e-6)); h = math.hypot(d[0], d[1])
+        d[0] += fwd[0] * 0.10; d[1] += fwd[1] * 0.10; h = math.hypot(d[0], d[1])   # a hand over the head comes out in front
         if h < 1e-4:
-            d[1] = 1.0; h = 1.0
+            d[0], d[1] = fwd[0], fwd[1]; h = 1.0
         p = np.array([hx + d[0] / h * flat, hy + d[1] / h * flat, p[2]])
     if 0.50 + hips_xy[2] < p[2] < 0.90 + hips_xy[2]:
         d = np.array([p[0] - hips_xy[0], p[1] - hips_xy[1]]); L = np.linalg.norm(d)
@@ -313,7 +353,14 @@ for f in range(1, total + 1):
     for s in ("L", "R"):
         ft = g_feet[s]
         px, py = (ft["p"][i, :2] - ankle_mid0) * S_LEG
-        up = (ft["p"][i, 2] - stand_ankle) * S_LEG
+        up = (ft["p"][i, 2] - stand_ankle) * S_LEG * g_ks[s][i]
+        if up > 0.03:                                    # a raised foot never leaves the leg; a kick drives the leg right out
+            sg = 1.0 if s == "L" else -1.0
+            jx, jy, jz = hx + sg * 0.085 * math.cos(g_hy[i]), hy - sg * 0.085 * math.sin(g_hy[i]), hz - 0.02
+            v = np.array([px - jx, py - jy, up + H_ANKLE - jz]); Lv = np.linalg.norm(v); full = H_LEG * 0.97
+            Ln = min(Lv + g_ke[s][i] * 0.85 * max(0.0, full - Lv), H_LEG * 0.995)
+            if Lv > 1e-4 and abs(Ln - Lv) > 1e-5:
+                v = v / Lv * Ln; px, py, up = jx + v[0], jy + v[1], max(0.0, jz + v[2] - H_ANKLE)
         PB["foot_ik." + s].location = (px - REST_FOOT_X[s], up, py)
         PB["foot_ik." + s].rotation_euler = (ft["pitch"][i], ft["yaw"][i], 0.0)
     bpy.context.view_layer.update()
@@ -341,7 +388,7 @@ for f in range(1, total + 1):
             sg = 1.0 if s == "L" else -1.0; yw = g_hy[i]
             cp = np.array([hx + sg * 0.15 * math.cos(yw) + (-0.03) * math.sin(yw), hy - sg * 0.15 * math.sin(yw) + (-0.03) * math.cos(yw), hz + 0.10])
             p = p + (cp - p) * g_ch[s][i] * 0.9
-        p = push_out(p, (hx, hy, -drop))
+        p = push_out(p, (hx, hy, -drop), (math.sin(g_ey[i]), math.cos(g_ey[i])))
         r = REST_HAND[s]
         PB["hand_ik." + s].location = (p[0] - r[0], p[2] - r[2], p[1] - r[1])
         is_open = any(a <= t_src[i] <= b for a, b in open_spans[s])
@@ -369,6 +416,8 @@ for f in range(1, total + 1):
         th = PB["thigh." + s].head; fk = PB["foot_ik." + s].head
         kmid = (np.array([th.x, -th.y, th.z]) + np.array([fk.x, -fk.y, fk.z])) / 2
         row["knee" + s] = [float(v) for v in (kmid + kd * 0.6)]
+        fkw = PB["foot_ik." + s].head; shn = PB["shin." + s].tail
+        row["foot" + s] = [float(fkw.x), float(-fkw.y), float(fkw.z), float(shn.z), float(g_feet[s]["p"][i, 2] - stand_ankle)]
     bpy.context.view_layer.update()
     for s in ("L", "R"):
         set_pos("elbow_pole." + s, to_world(*row["pole" + s]))

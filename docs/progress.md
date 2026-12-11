@@ -1641,3 +1641,11 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - **What the videos show that the drill art does differently (Jay to confirm on the pages):** #1, #2 and #15 turn to the side for the double punch and use one hand to parry and the other to block; #5 is #3's mirror of the drill art (right-arm block, turn to the left, left back fist); #6's three strikes are all the right arm; #13's side kick and #14's spin kick are the left leg.
 - **Weak spots:** the kicks in #13 and #14 look low on the short-legged hero; strikes straight at the camera move less than they should; #6's strike up under the chin cannot go above the big head.
 - **Next:** Jay reviews the 15 pages. Then: tune from his notes, split each into tap steps, both bodies, all facings, real renders, partner timing, and decide the download size. Kick combos, kata and Tower moves still need videos or a hand pass.
+
+## Dec 11: weak spots fixed, one viewer for self-defense 1-15 and kick combos 1-3 (branch `claude/drill-anim-fixes-4b598a`)
+
+- **Jay:** fix the weak areas, then send a way to view self-defense #1-15 and kick combos 1-3. He will record the first three kata next so they can be mapped the same way.
+- **Fixed:** arms aimed at the camera are made whole in depth (the tracker flattens depth), so those strikes reach fully; a kicking leg is driven right out and never leaves the hip; #13's side kick peaks at chest height and #14's spin kick as high as the hero's leg allows; a hand over the head comes out in front of the face (#6's strike under the chin).
+- **Viewer:** `incoming-art/claude-smooth-motion/preview/all-moves.html` (one file, no video in it): each technique's drill art beside the new version; kick combos 1-3 show the drill art only, because there is no video of them yet.
+- **Not fixed:** open and closed hands are still marked by eye (the tracker cannot tell them apart). Kicks aimed at the camera look short in the two test views.
+- **Next:** Jay's notes on the 15. Map the first three kata when his videos arrive; kick combos need a video too. Then tap steps, both bodies, all facings, real renders, partner timing, download size.
