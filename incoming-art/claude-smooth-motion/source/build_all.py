@@ -34,8 +34,8 @@ for k in ids:
     c = T[k]; name = "smooth_defense_" + k
     out = run([A.blender, "-b", blend if os.path.exists(blend) else drill, "-P", os.path.join(HERE, "make_from_track.py"), "--",
                "--track", os.path.join(A.tracks, "track_%s.json" % c["video"]), "--name", name, "--t0", str(c["t0"]), "--t1", str(c["t1"]),
-               "--open", c["open"], "--strikes", c["strikes"], "--save", blend, "--dump", os.path.join(build, "d%s_curves.json" % k)])
-    print("#" + k, " | ".join(l for l in out.splitlines() if l.startswith(("strike", "source"))))
+               "--open", c["open"], "--strikes", c["strikes"], "--save", blend, "--dump", os.path.join(build, "d%s_curves.json" % k)] + [x for kk in c if kk.startswith("--") for x in (kk, str(c[kk]))])
+    print("#" + k, " | ".join(l for l in out.splitlines() if l.startswith(("strike", "source", "kick", "note"))))
     for f in os.listdir(stills):
         if f.startswith(name + "__"):
             os.remove(os.path.join(stills, f))

@@ -32,6 +32,9 @@ ap.add_argument("--snap", type=float, default=0.6)       # a strike takes this s
 ap.add_argument("--stick", type=int, default=3)          # frames a strike is held at full reach
 ap.add_argument("--strikes", default="")                 # source times strikes land: "L:5.7,R:6.4c,RF:12.1"
 ap.add_argument("--depth", type=int, default=1)          # 1 = make the arm bones whole in depth
+ap.add_argument("--pin", default="")                     # a hand kept in a set place: "R:20.4-22.1:ear,L:3.3-8.1:hold"
+ap.add_argument("--look", default="")                    # the head looks at where a hand is at a moment: "26.9-28.4:R@27.37"
+ap.add_argument("--end-stance", type=float, default=0.0)  # the feet finish at least this far apart (hero metres)
 ap.add_argument("--posture", type=float, default=0.10)   # the most the trunk may lean or tip (radians)
 A = ap.parse_args(argv)
 
@@ -65,6 +68,30 @@ fr = [f for f in T["frames"] if f["ok"] and A.t0 <= f["t"] <= A.t1]
 t = np.array([f["t"] for f in fr]); t = np.maximum.accumulate(t)
 t = t + np.arange(len(t)) * 1e-6
 raw = np.array([f["world"] for f in fr])                 # (n, 33, 4): x right in the picture, y down, z away
+IMG = np.array([f["img"] for f in fr])[:, :, :2] * np.array(T["size"])   # the same joints in the picture, in pixels
+t_raw = t.copy()
+# A fast foot can be lost for a few pictures (a blur at the top of a kick): the tracker then puts it somewhere else
+# entirely and it jumps back a moment later. No foot moves half a metre in one picture, so such a stretch is bridged
+# with a smooth curve from where the leg was going before to where it is going after.
+_px = np.median(np.linalg.norm((IMG[:, 11] + IMG[:, 12]) / 2 - (IMG[:, 23] + IMG[:, 24]) / 2, axis=1)) / max(1e-6, np.median(np.linalg.norm((raw[:, 11, :3] + raw[:, 12, :3]) / 2 - (raw[:, 23, :3] + raw[:, 24, :3]) / 2, axis=1)))
+for hp_, js in ((23, (25, 27, 29, 31)), (24, (26, 28, 30, 32))):
+    an_ = js[1]; jump = np.concatenate([[0], np.linalg.norm(np.diff(IMG[:, an_], axis=0), axis=1)]) / _px
+    idx = [int(i) for i in np.where(jump > 0.42)[0]]; k = 0
+    while k + 1 < len(idx):
+        ia, ib = idx[k], idx[k + 1]
+        if t[ib] - t[ia] < 0.45 and ia >= 4 and ib + 3 < len(t):
+            g0, g1 = ia - 2, ib                          # last good picture before, first good after
+            for j_ in js:
+                R = raw[:, j_, :3] - raw[:, hp_, :3]; m = g1 - g0
+                v0 = (R[g0] - R[g0 - 2]) / 2 * m; v1 = (R[g1 + 2] - R[g1]) / 2 * m
+                for q_ in range(g0 + 1, g1):
+                    u = (q_ - g0) / m; h00 = 2 * u ** 3 - 3 * u ** 2 + 1; h10 = u ** 3 - 2 * u ** 2 + u; h01 = -2 * u ** 3 + 3 * u ** 2; h11 = u ** 3 - u ** 2
+                    raw[q_, j_, :3] = raw[q_, hp_, :3] + h00 * R[g0] + h10 * v0 + h01 * R[g1] + h11 * v1
+                    IMG[q_, j_] = IMG[g0, j_] + (IMG[g1, j_] - IMG[g0, j_]) * u
+            print("note lost %s foot bridged %.2f-%.2f s" % ("left" if hp_ == 23 else "right", t[g0], t[g1]))
+            k += 2
+        else:
+            k += 1
 vis = raw[:, :, 3]
 # The tracker flattens depth: an arm pointing at the camera comes out short. Each arm bone has a fixed length, so
 # what is missing in the picture plane must be depth. The tracker's own depth is scaled up to make the bone whole
@@ -106,11 +133,28 @@ print("Jay leg %.3f arm %.3f -> scales %.3f %.3f" % (J_LEG, J_ARM, S_LEG, S_ARM)
 
 # ------------------------------------------------------------------ 2. travel over the floor, planted feet
 low = np.minimum(np.minimum(J[:, HE_L, 2], J[:, TO_L, 2]), J[:, AN_L, 2] - 0.06), np.minimum(np.minimum(J[:, HE_R, 2], J[:, TO_R, 2]), J[:, AN_R, 2] - 0.06)
+# A foot that is planted does not move in the picture (the phone is fixed). That is a far surer sign than the
+# tracker's foot height, which reads a foot further from the camera as lifted (a cross-legged stance, a step back).
+Pi = np.stack([[np.interp(tu, t_raw, IMG[:, j, c]) for c in range(2)] for j in range(33)], axis=0).transpose(2, 0, 1)
+Pi = gauss(Pi, 0.05 / dt)
+legpx = sum(np.linalg.norm(Pi[:, a] - Pi[:, b], axis=1) for a, b in ((HP_L, KN_L), (KN_L, AN_L), (HP_R, KN_R), (KN_R, AN_R))) / 2
+ppm = gauss(legpx, 0.5 / dt) / J_LEG                     # pixels per metre where Jay is standing
+ispd = lambda j: np.linalg.norm(np.gradient(Pi[:, j], dt, axis=0), axis=1) / ppm
+still = []
+for a_, he_, to_ in ((AN_L, HE_L, TO_L), (AN_R, HE_R, TO_R)):
+    hgt_ = np.minimum(np.minimum(J[:, he_, 2], J[:, to_, 2]), J[:, a_, 2] - 0.06)
+    lowest = np.minimum(low[0], low[1])
+    # some part of the foot is still (a foot may pivot on its heel or its ball) and it is not held up high
+    still.append((gauss(np.minimum(np.minimum(ispd(a_), ispd(he_)), ispd(to_)), 0.04 / dt) < 0.22) & (hgt_ < lowest + 0.24))
 sup = np.zeros(n, int)                                   # 0 = left foot carries the body, 1 = right
 cur = 0 if low[0][0] <= low[1][0] else 1
 for i in range(n):
     other = 1 - cur
-    if low[other][i] < low[cur][i] - 0.025:              # the other foot is clearly lower: it has taken over
+    if still[cur][i]:
+        pass
+    elif still[other][i]:
+        cur = other
+    elif low[other][i] < low[cur][i] - 0.025:            # neither is still: the clearly lower foot carries the body
         cur = other
     sup[i] = cur
 AN = (AN_L, AN_R)
@@ -128,7 +172,7 @@ feet = {}
 for side, (a, he, to) in (("L", (AN_L, HE_L, TO_L)), ("R", (AN_R, HE_R, TO_R))):
     p = W[:, a].copy()
     sp = np.linalg.norm(np.gradient(p[:, :2], dt, axis=0), axis=1)
-    down = (p[:, 2] < stand_ankle + 0.05) & (gauss(sp, 0.05 / dt) < 0.30)
+    down = ((p[:, 2] < stand_ankle + 0.05) & (gauss(sp, 0.05 / dt) < 0.30)) | (still[0 if side == "L" else 1] & (gauss(sp, 0.05 / dt) < 0.45))
     # close one-frame gaps, drop very short contacts
     i = 0; lock = np.zeros(n)
     while i < n:
@@ -152,6 +196,29 @@ for side, (a, he, to) in (("L", (AN_L, HE_L, TO_L)), ("R", (AN_R, HE_R, TO_R))):
     yaw = gauss(yaw, 0.12 / dt)
     pitch = np.clip(np.arctan2(W[:, he, 2] - W[:, to, 2], np.linalg.norm(d[:, :2], axis=1) + 1e-6), 0, 1.0) * (1 - w[:, 0])
     feet[side] = dict(p=p, yaw=yaw, pitch=gauss(pitch, 0.08 / dt), lock=lock)
+
+# The last stance: a step toward or away from the camera comes out short (depth again), so the feet can be told to
+# finish a set distance apart. The foot that lands last simply lands further out, and the hips go half way with it.
+if A.end_stance > 0:
+    dvec = feet["L"]["p"][-1, :2] - feet["R"]["p"][-1, :2]; gap = float(np.linalg.norm(dvec)); want = A.end_stance / S_LEG
+    if gap < want:
+        land = {}
+        for sd in ("L", "R"):
+            lk = feet[sd]["lock"]; b = n - 1
+            while b > 0 and lk[b] < 0.5:
+                b -= 1
+            while b > 0 and lk[b - 1] > 0.5:
+                b -= 1
+            a = b
+            while a > 0 and lk[a - 1] < 0.5:
+                a -= 1
+            land[sd] = (a, b)
+        sd = "L" if land["L"][1] >= land["R"][1] else "R"; a, b = land[sd]
+        if b > a:
+            w = np.clip((np.arange(n) - a) / float(b - a), 0, 1); w = (w * w * (3 - 2 * w))[:, None]
+            off = dvec / max(gap, 1e-6) * (want - gap) * (1 if sd == "L" else -1)
+            feet[sd]["p"][:, :2] += off * w; hip[:, :2] += 0.5 * off * w
+            print("note end stance: %s foot lands %.2f m further out" % (sd, (want - gap) * S_LEG))
 
 # body angles
 def yaw_of(l, r, sig):
@@ -198,10 +265,14 @@ def limb_path(s_):
 strikes = []                                             # (side, start index, impact index, from the chamber?)
 kicks = []                                               # (side, peak index, peak height wanted on the hero or 0)
 for part in filter(None, A.strikes.split(",")):
-    s_, tm = part.split(":"); tm, _, high = tm.partition("@"); ch = "c" in tm; swing = "w" in tm; tm = float(tm.rstrip("cw")); rel, v = limb_path(s_)
+    s_, tm = part.split(":"); tm, _, kdir = tm.partition(">"); tm, _, high = tm.partition("@"); ch = "c" in tm; swing = "w" in tm
+    fl = "".join(ch_ for ch_ in tm if ch_.isalpha()); tm = float(tm.rstrip("cwefsx")); rel, v = limb_path(s_)
     if s_.endswith("F"):                                 # a kick: w = a swinging kick (no stop), @0.9 = how high it peaks on the hero
-        kicks.append((s_[0], int(np.argmin(np.abs(t - tm))), float(high) if high else 0.0))
+        kicks.append((s_[0], int(np.argmin(np.abs(t - tm))), float(high) if high else 0.0, fl, float(kdir or 0)))
         if swing:
+            continue
+        if "s" in fl:                                    # a side kick: the thrust is the last 0.3 s before it lands
+            j = int(np.argmin(np.abs(t - tm))); strikes.append((s_, max(0, j - int(0.30 / dt)), j, ch, fl))
             continue
     j = int(np.argmin(np.abs(t - tm))); lo = max(0, j - int(0.7 / dt))
     peak = lo + int(np.argmax(v[lo:j + 1]))
@@ -211,7 +282,7 @@ for part in filter(None, A.strikes.split(",")):
     b = peak
     while b < min(n - 1, j + 2) and v[b] > 0.2 * v[peak]:    # never later than the marked landing time
         b += 1
-    strikes.append((s_, a, b, ch))
+    strikes.append((s_, a, b, ch, fl))
 strikes.sort(key=lambda x: x[1])
 kept = []
 for st in strikes:                                       # one at a time: drop any that overlaps the one before
@@ -220,10 +291,15 @@ for st in strikes:                                       # one at a time: drop a
 strikes = kept
 chamber = {"L": np.zeros(n), "R": np.zeros(n)}           # 0..1: how much the fist is drawn to the hip before a punch
 env = {"L": np.zeros(n), "R": np.zeros(n)}               # 0..1: how much "strike" each arm has in it
+reach = {"L": np.zeros(n), "R": np.zeros(n)}             # 0..1: how much the arm is driven out to full length (not for an elbow)
+front = {"L": np.zeros(n), "R": np.zeros(n)}             # 0..1: a straight punch: it goes out in front of the chest
+cross = {"L": np.zeros(n), "R": np.zeros(n)}             # 0..1: a hook across the body: the fist stays in front of the chest
 tau2 = tau.copy(); xp = []; fp = []; shift = 0.0; last = 0
-for s_, a, b, ch in strikes:
+for s_, a, b, ch, fl in strikes:
     rel, v = limb_path(s_)
     q = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(rel[a:b + 1], axis=0), axis=1))]); q = q / max(q[-1], 1e-6)
+    if s_.endswith("F") and "s" in fl:
+        q = np.linspace(0, 1, b - a + 1)
     D = tau[b] - tau[a]; D2 = max(min(D, 4.0 / A.fps), D * A.snap)
     xp += list(tau[last:a] + shift); fp += list(range(last, a))
     xp += list(tau[a] + shift + D2 * np.sqrt(q) + np.arange(b - a + 1) * 1e-7); fp += list(range(a, b + 1))
@@ -232,8 +308,18 @@ for s_, a, b, ch in strikes:
     shift += A.stick / A.fps
     last = b + 1
     if s_ in env:
-        env[s_][a:b + 1] = np.maximum(env[s_][a:b + 1], q)
-        k = np.arange(b + 1, n); env[s_][b + 1:] = np.maximum(env[s_][b + 1:], np.clip(1 - (t[k] - t[b]) / 0.35, 0, 1))
+        c_ = b                                           # the strike stays out for as long as Jay holds it out
+        while c_ < n - 1 and t[c_] - t[b] < 1.5 and np.hypot(*(rel[c_ + 1, [0, 2]] - rel[b, [0, 2]])) < 0.09:
+            c_ += 1
+        e_ = np.zeros(n); e_[a:b + 1] = q; e_[b:c_ + 1] = 1.0
+        k = np.arange(c_ + 1, n); e_[c_ + 1:] = np.clip(1 - (t[k] - t[c_]) / 0.35, 0, 1)
+        env[s_] = np.maximum(env[s_], e_)
+        if "e" not in fl:
+            reach[s_] = np.maximum(reach[s_], e_)
+        if "f" in fl:
+            front[s_] = np.maximum(front[s_], e_)
+        if "x" in fl:
+            cross[s_] = np.maximum(cross[s_], e_)
         if ch:
             k = np.arange(0, a); chamber[s_][:a] = np.maximum(chamber[s_][:a], np.clip(1 - (t[a] - t[k]) / 0.45, 0, 1))
             chamber[s_][a:b + 1] = np.maximum(chamber[s_][a:b + 1], (1 - q) ** 2)
@@ -243,8 +329,21 @@ for s_ in chamber:
 # Kicks: while the foot is in the air around the marked peak, the leg is driven right out and (if asked) the kick is
 # raised to the height it is aimed at; the hero's legs are short, so Jay's height scaled down lands too low.
 kenv = {"L": np.zeros(n), "R": np.zeros(n)}; kscale = {"L": np.ones(n), "R": np.ones(n)}
-for sd, j, high in kicks:
+# A side kick (s) is drawn the way it is taught: the knee chambers up, the foot shoots out in a straight line at the
+# target (>angle: 0 = the way the hero faced at the start, + = to his left), holds, comes back to the chamber, and
+# only then follows Jay's leg down again.
+side_kick = {}
+for sd, j, high, fl, kdir in kicks:
     hgt = feet[sd]["p"][:, 2] - stand_ankle
+    if "s" in fl:
+        a_s = max(0, j - int(0.30 / dt)); c_ = j
+        while c_ < n - 1 and t[c_] - t[j] < 1.0 and hgt[c_ + 1] >= 0.85 * hgt[j]:
+            c_ += 1
+        q_ = np.clip((t - t[a_s]) / max(t[j] - t[a_s], 1e-6), 0, 1) * np.clip(1 - (t - t[c_]) / 0.30, 0, 1)
+        up_ = np.clip((t - (t[a_s] - 0.40)) / 0.32, 0, 1); dn_ = np.clip(1 - (t - (t[c_] + 0.36)) / 0.30, 0, 1)
+        w_ = np.minimum(up_, dn_); w_ = w_ * w_ * (3 - 2 * w_)
+        side_kick[sd] = dict(w=w_, q=q_, high=high or 0.74, dir=(math.sin(math.radians(kdir)), math.cos(math.radians(kdir))))
+        print("note side kick %sF: chamber from %.2f s, out %.2f-%.2f s, held to %.2f s" % (sd, t[a_s] - 0.40, t[a_s], t[j], t[c_]))
     a = j
     while a > 0 and hgt[a] > 0.05:
         a -= 1
@@ -256,6 +355,21 @@ for sd, j, high in kicks:
     if high > 0:
         kscale[sd][a:b + 1] = np.maximum(kscale[sd][a:b + 1], 1 + e * max(0.0, (high - H_ANKLE) / max(hgt[j] * S_LEG, 1e-3) - 1))
     print("kick %sF: in the air %.2f-%.2f s, peak %.2f m (hero %.2f)" % (sd, t[a], t[b], hgt[j], H_ANKLE + hgt[j] * S_LEG * kscale[sd][j]))
+# A straight punch aimed at the camera: the tracker often cannot tell whether the fist is in front of the body or
+# behind it. Across and up are sure, the arm's length is known, and a punch goes out in front of the chest.
+W2 = W.copy()
+for s_, (sh_, wr_) in (("L", (SH_L, WR_L)), ("R", (SH_R, WR_R))):
+    if front[s_].max() > 0:
+        o = W[:, wr_] - W[:, sh_]
+        need = np.sqrt(np.maximum(J_ARM ** 2 - o[:, 0] ** 2 - o[:, 2] ** 2, 0)) * np.sign(np.cos(sh_yaw))
+        wf = gauss(front[s_], 0.03 / dt) * np.clip(np.abs(np.cos(sh_yaw)) / 0.3, 0, 1)
+        W2[:, wr_, 1] = W[:, sh_, 1] + o[:, 1] + (need - o[:, 1]) * wf
+        print("note straight punch %s: depth set from the arm's length" % s_)
+    if cross[s_].max() > 0:                              # a hook: never behind or inside the chest
+        o = W2[:, wr_] - W2[:, sh_]; f0, f1 = np.sin(sh_yaw), np.cos(sh_yaw)
+        lack = np.maximum(0.28 - (o[:, 0] * f0 + o[:, 1] * f1), 0) * gauss(cross[s_], 0.03 / dt)
+        W2[:, wr_, 0] += f0 * lack; W2[:, wr_, 1] += f1 * lack
+elbow = {s_: gauss(W2[:, el_] - (W2[:, sh_] + W2[:, wr_]) / 2, 0.10 / dt) for s_, (sh_, el_, wr_) in (("L", (SH_L, EL_L, WR_L)), ("R", (SH_R, EL_R, WR_R)))}
 xp += list(tau[last:] + shift); fp += list(range(last, n))
 xp = np.array(xp); fp = np.array(fp, float)
 N = int(round(xp[-1] * A.fps)) + 1
@@ -295,7 +409,10 @@ g_hip, g_hy, g_sy, g_ey, g_lean, g_tilt = samp(hip), samp(hips_yaw), samp(sh_yaw
 g_env = {s_: samp(env[s_]) for s_ in ("L", "R")}
 g_ch = {s_: samp(chamber[s_]) for s_ in ("L", "R")}
 g_ke = {s_: samp(kenv[s_]) for s_ in ("L", "R")}; g_ks = {s_: samp(kscale[s_]) for s_ in ("L", "R")}
-g_W = samp(W)
+g_sk = {s_: dict(side_kick[s_], w=samp(side_kick[s_]["w"]), q=samp(side_kick[s_]["q"])) for s_ in side_kick}
+knee = {s_: gauss(W[:, kn_] - (W[:, hp_] + W[:, an_]) / 2, 0.08 / dt) for s_, (hp_, kn_, an_) in (("L", (HP_L, KN_L, AN_L)), ("R", (HP_R, KN_R, AN_R)))}
+g_kn = {s_: samp(knee[s_]) for s_ in ("L", "R")}
+g_W = samp(W2); g_el = {s_: samp(elbow[s_]) for s_ in ("L", "R")}; g_rc = {s_: samp(reach[s_]) for s_ in ("L", "R")}
 g_feet = {s: {k: samp(v) for k, v in feet[s].items()} for s in feet}
 origin = np.array([hip[0, 0], hip[0, 1]])                # the hero starts on its own spot
 ankle_mid0 = ((feet["L"]["p"][0, :2] + feet["R"]["p"][0, :2]) / 2)
@@ -324,7 +441,8 @@ def push_out(p, hips_xy, fwd=(0.0, 1.0)):
     d = np.array([p[0] - hx, p[1] - hy, p[2] - hz]); L = np.linalg.norm(d)
     if L < HEAD_R:                                       # pushed out level, so a hand by the face stays at face height
         flat = math.sqrt(max(HEAD_R ** 2 - d[2] ** 2, 1e-6)); h = math.hypot(d[0], d[1])
-        d[0] += fwd[0] * 0.10; d[1] += fwd[1] * 0.10; h = math.hypot(d[0], d[1])   # a hand over the head comes out in front
+        bias = 0.10 * max(0.0, 1 - h / 0.10)             # a hand over or under the head comes out in front; one beside it stays beside it
+        d[0] += fwd[0] * bias; d[1] += fwd[1] * bias; h = math.hypot(d[0], d[1])
         if h < 1e-4:
             d[0], d[1] = fwd[0], fwd[1]; h = 1.0
         p = np.array([hx + d[0] / h * flat, hy + d[1] / h * flat, p[2]])
@@ -336,106 +454,178 @@ def push_out(p, hips_xy, fwd=(0.0, 1.0)):
 
 
 total = N + A.end_hold
-for f in range(1, total + 1):
-    i = min(f - 1, N - 1)
-    # hips: where, how high, turned, leaning
-    hx, hy = (g_hip[i, :2] - ankle_mid0) * S_LEG
-    hz = min(H_HIP, H_ANKLE + (g_hip[i, 2] - stand_ankle) * S_LEG)
-    drop = H_HIP - hz
-    ln, tl = g_lean[i], g_tilt[i]
-    PB["hips"].location = (hx, -drop, hy)
-    PB["hips"].rotation_euler = (0.07 + ln, g_hy[i], -tl)
-    ct = (g_sy[i] - g_hy[i]) * (1 + 0.2 * max(g_env["L"][i], g_env["R"][i]))     # a little more twist into a strike
-    PB["chest"].rotation_euler = (0.035, ct, 0.0)
-    hyaw = float(np.clip(g_ey[i] - (g_hy[i] + ct), -1.3, 1.3))
-    PB["head"].rotation_euler = (-0.297 - ln, hyaw, tl)
-    # feet
-    for s in ("L", "R"):
-        ft = g_feet[s]
-        px, py = (ft["p"][i, :2] - ankle_mid0) * S_LEG
-        up = (ft["p"][i, 2] - stand_ankle) * S_LEG * g_ks[s][i]
-        if up > 0.03:                                    # a raised foot never leaves the leg; a kick drives the leg right out
-            sg = 1.0 if s == "L" else -1.0
-            jx, jy, jz = hx + sg * 0.085 * math.cos(g_hy[i]), hy - sg * 0.085 * math.sin(g_hy[i]), hz - 0.02
-            v = np.array([px - jx, py - jy, up + H_ANKLE - jz]); Lv = np.linalg.norm(v); full = H_LEG * 0.97
-            Ln = min(Lv + g_ke[s][i] * 0.85 * max(0.0, full - Lv), H_LEG * 0.995)
-            if Lv > 1e-4 and abs(Ln - Lv) > 1e-5:
-                v = v / Lv * Ln; px, py, up = jx + v[0], jy + v[1], max(0.0, jz + v[2] - H_ANKLE)
-        PB["foot_ik." + s].location = (px - REST_FOOT_X[s], up, py)
-        PB["foot_ik." + s].rotation_euler = (ft["pitch"][i], ft["yaw"][i], 0.0)
-    bpy.context.view_layer.update()
-    row = {"f": f}
-    for s, (sh, el, wr, hp, kn, an) in (("L", (SH_L, EL_L, WR_L, HP_L, KN_L, AN_L)), ("R", (SH_R, EL_R, WR_R, HP_R, KN_R, AN_R))):
-        # hand: Jay's wrist from his shoulder, scaled to the hero's arm, from the hero's shoulder
-        hs = PB["upper_arm." + s].head
-        off = (g_W[i, wr] - g_W[i, sh]) * S_ARM
-        L = np.linalg.norm(off)
-        full = H_ARM * 0.985
-        if g_env[s][i] > 0 and L > 1e-4:                                   # a strike lands with the arm driven right out
-            off = off * (1 + g_env[s][i] * 0.85 * max(0.0, full / L - 1)); L = np.linalg.norm(off)
-        if L > full:
-            off = off / L * full
-        p = np.array([hs.x + off[0], -hs.y + off[1], hs.z + off[2]])       # (left, forward, up)
-        # near the head the hand is placed from the head instead (the hero's head is much bigger than his arms are
-        # long), so "by the cheek" or "in front of the face" stays true
-        jh = (g_W[i, EAR_L] + g_W[i, EAR_R]) / 2
-        dj = g_W[i, wr] - jh
-        wgt = float(np.clip((0.33 - np.linalg.norm(dj)) / 0.13, 0, 1)); wgt = wgt * wgt * (3 - 2 * wgt)
-        hb = PB["head"]; hcn = hb.head + (hb.tail - hb.head) * 0.5
-        ph = np.array([hcn.x, -hcn.y, hcn.z]) + dj * 1.6
-        p = p * (1 - wgt) + ph * wgt
-        if g_ch[s][i] > 0:                                                 # fist drawn back to the hip before a punch
-            sg = 1.0 if s == "L" else -1.0; yw = g_hy[i]
-            cp = np.array([hx + sg * 0.15 * math.cos(yw) + (-0.03) * math.sin(yw), hy - sg * 0.15 * math.sin(yw) + (-0.03) * math.cos(yw), hz + 0.10])
-            p = p + (cp - p) * g_ch[s][i] * 0.9
-        p = push_out(p, (hx, hy, -drop), (math.sin(g_ey[i]), math.cos(g_ey[i])))
-        r = REST_HAND[s]
-        PB["hand_ik." + s].location = (p[0] - r[0], p[2] - r[2], p[1] - r[1])
-        is_open = any(a <= t_src[i] <= b for a, b in open_spans[s])
-        PB["hand." + s].scale = OPEN if is_open else FIST
-        row["hand" + s] = [float(v) for v in p]
-        # elbow: points where Jay's elbow points
-        e = g_W[i, el] - (g_W[i, sh] + g_W[i, wr]) / 2
-        bend = np.linalg.norm(e) / (J_ARM / 2)
-        e = e / (np.linalg.norm(e) + 1e-6)
-        side_sign = 1.0 if s == "L" else -1.0
-        fb = np.array([side_sign * math.cos(g_sy[i]) * 0.5 - math.sin(g_sy[i]) * -0.5, -side_sign * math.sin(g_sy[i]) * 0.5 - math.cos(g_sy[i]) * 0.5, -0.7])   # out, back and down
-        fb /= np.linalg.norm(fb)
-        k = float(np.clip((bend - 0.12) / 0.25, 0, 1))
-        e = e * k + fb * (1 - k); e /= np.linalg.norm(e)
-        mid = np.array([hs.x, -hs.y, hs.z]) + off / 2
-        row["pole" + s] = [float(v) for v in (mid + e * 0.5)]
-        # knee: points where Jay's knee points
-        kd = g_W[i, kn] - (g_W[i, hp] + g_W[i, an]) / 2
-        kb = np.linalg.norm(kd) / (J_LEG / 2)
-        kd = kd / (np.linalg.norm(kd) + 1e-6)
-        fy_ = g_feet[s]["yaw"][i]
-        kf = np.array([math.sin(fy_), math.cos(fy_), 0.0])                 # straight leg: the knee follows the toes
-        k = float(np.clip((kb - 0.10) / 0.2, 0, 1))
-        kd = kd * k + kf * (1 - k); kd /= np.linalg.norm(kd)
-        th = PB["thigh." + s].head; fk = PB["foot_ik." + s].head
-        kmid = (np.array([th.x, -th.y, th.z]) + np.array([fk.x, -fk.y, fk.z])) / 2
-        row["knee" + s] = [float(v) for v in (kmid + kd * 0.6)]
-        fkw = PB["foot_ik." + s].head; shn = PB["shin." + s].tail
-        row["foot" + s] = [float(fkw.x), float(-fkw.y), float(fkw.z), float(shn.z), float(g_feet[s]["p"][i, 2] - stand_ankle)]
-    bpy.context.view_layer.update()
-    for s in ("L", "R"):
-        set_pos("elbow_pole." + s, to_world(*row["pole" + s]))
-        set_pos("knee_pole." + s, to_world(*row["knee" + s]))
-    for name in ("hips",):
-        key(name, "location", "rotation_euler", frame=f)
-    key("chest", "rotation_euler", frame=f); key("head", "rotation_euler", frame=f)
-    key("root", "location", "rotation_euler", frame=f)
-    for s in ("L", "R"):
-        key("foot_ik." + s, "location", "rotation_euler", frame=f)
-        key("hand_ik." + s, "location", frame=f)
-        key("hand." + s, "scale", "rotation_euler", frame=f)
-        key("elbow_pole." + s, "location", frame=f); key("knee_pole." + s, "location", frame=f)
-    for prop in ("broom", "rag", "stick"):
-        if prop in PB:
-            PB[prop].scale = (0.0, 0.0, 0.0); PB[prop].keyframe_insert("scale", frame=f)
-    row.update(hips=[float(hx), float(hy), float(hz)], yaw=float(g_hy[i]), src_t=float(t_src[i]), lean=float(ln), tilt=float(tl), sy=float(g_sy[i]), ey=float(g_ey[i]), head=hyaw)
-    dump.append(row)
+# Pins and looks are read from the first pass (where the hands end up), then the frames are made again with them.
+pins = []
+for part in filter(None, A.pin.split(",")):
+    sd, span, kind = part.split(":"); a_, b_ = span.split("-"); pins.append(dict(s=sd, a=float(a_), b=float(b_), kind=kind))
+looks = []
+for part in filter(None, A.look.split(",")):
+    span, what = part.split(":"); a_, b_ = span.split("-"); sd, _, at = what.partition("@"); looks.append(dict(a=float(a_), b=float(b_), s=sd, at=float(at)))
+smooth01 = lambda x: (lambda u: u * u * (3 - 2 * u))(min(1.0, max(0.0, x)))
+EASE = 0.18
+def span_w(tm, a_, b_):
+    w = smooth01((tm - (a_ - EASE)) / EASE)
+    return w if b_ >= t[-1] - 0.05 else w * (1 - smooth01((tm - b_) / EASE))
+def to_local(v, hips3, yw):
+    d0, d1 = v[0] - hips3[0], v[1] - hips3[1]
+    return np.array([d0 * math.cos(yw) - d1 * math.sin(yw), d0 * math.sin(yw) + d1 * math.cos(yw), v[2] - hips3[2]])
+def from_local(v, hips3, yw):
+    return np.array([hips3[0] + v[0] * math.cos(yw) + v[1] * math.sin(yw), hips3[1] - v[0] * math.sin(yw) + v[1] * math.cos(yw), hips3[2] + v[2]])
+for PASS in (0, 1):
+    if PASS == 1:
+        if not pins and not looks:
+            break
+        for pn in pins:
+            if pn["kind"] == "hold":                     # stays where it is, measured from the chest, for the whole span
+                rs = [r for r in dump if pn["a"] <= r["src_t"] <= pn["b"]]
+                pn["hand"] = np.median([to_local(r["hand" + pn["s"]], r["hips"], r["cy"]) for r in rs], axis=0)
+                pn["pole"] = np.median([to_local(r["pole" + pn["s"]], r["hips"], r["cy"]) for r in rs], axis=0)
+        for lk in looks:
+            lk["p"] = np.array(min(dump, key=lambda r: abs(r["src_t"] - lk["at"]) + r["f"] * 1e-5)[("foot" + lk["s"][0]) if lk["s"].endswith("F") else ("hand" + lk["s"])][:3])
+    dump = []
+    for f in range(1, total + 1):
+        i = min(f - 1, N - 1)
+        # hips: where, how high, turned, leaning
+        hx, hy = (g_hip[i, :2] - ankle_mid0) * S_LEG
+        hz = min(H_HIP, H_ANKLE + (g_hip[i, 2] - stand_ankle) * S_LEG)
+        drop = H_HIP - hz
+        ln, tl = g_lean[i], g_tilt[i]
+        PB["hips"].location = (hx, -drop, hy)
+        PB["hips"].rotation_euler = (0.07 + ln, g_hy[i], -tl)
+        ct = (g_sy[i] - g_hy[i]) * (1 + 0.2 * max(g_env["L"][i], g_env["R"][i]))     # a little more twist into a strike
+        PB["chest"].rotation_euler = (0.035, ct, 0.0)
+        hyaw = float(np.clip(g_ey[i] - (g_hy[i] + ct), -1.3, 1.3)); nod = 0.0
+        if PASS == 1:
+            for lk in looks:
+                w = span_w(t_src[i], lk["a"], lk["b"])
+                if w > 0:
+                    dx, dy = lk["p"][0] - hx, lk["p"][1] - hy
+                    want = math.atan2(dx, dy) - (g_hy[i] + ct); want = (want + math.pi) % (2 * math.pi) - math.pi
+                    hyaw += (float(np.clip(want, -1.3, 1.3)) - hyaw) * w
+                    nod += w * float(np.clip((0.45 if lk["s"].endswith("F") else 0.7) * math.atan2(HEAD_C[2] - drop - lk["p"][2], math.hypot(dx, dy) + 1e-6), -0.2, 0.5))
+        PB["head"].rotation_euler = (-0.297 - ln + nod, hyaw, tl)
+        # feet
+        for s in ("L", "R"):
+            ft = g_feet[s]
+            px, py = (ft["p"][i, :2] - ankle_mid0) * S_LEG
+            up = (ft["p"][i, 2] - stand_ankle) * S_LEG * g_ks[s][i]
+            if up > 0.03:                                    # a raised foot never leaves the leg; a kick drives the leg right out
+                sg = 1.0 if s == "L" else -1.0
+                jx, jy, jz = hx + sg * 0.085 * math.cos(g_hy[i]), hy - sg * 0.085 * math.sin(g_hy[i]), hz - 0.02
+                v = np.array([px - jx, py - jy, up + H_ANKLE - jz]); Lv = np.linalg.norm(v); full = H_LEG * 0.97
+                Ln = min(Lv + g_ke[s][i] * 0.85 * max(0.0, full - Lv), H_LEG * 0.995)
+                if Lv > 1e-4 and abs(Ln - Lv) > 1e-5:
+                    v = v / Lv * Ln; px, py, up = jx + v[0], jy + v[1], max(0.0, jz + v[2] - H_ANKLE)
+            if s in g_sk and g_sk[s]["w"][i] > 0:
+                sk = g_sk[s]; sg = 1.0 if s == "L" else -1.0; d0, d1 = sk["dir"]
+                jx, jy, jz = hx + sg * 0.085 * math.cos(g_hy[i]), hy - sg * 0.085 * math.sin(g_hy[i]), hz - 0.02
+                hor = math.sqrt(max((H_LEG * 0.97) ** 2 - (sk["high"] - jz) ** 2, 0.01))
+                tgt = np.array([jx + d0 * hor, jy + d1 * hor, sk["high"]]); chm = np.array([hx + d0 * 0.06, hy + d1 * 0.06, jz - 0.17])
+                pos = chm + (tgt - chm) * sk["q"][i]; w = sk["w"][i]
+                px, py, up = px + (pos[0] - px) * w, py + (pos[1] - py) * w, up + (pos[2] - H_ANKLE - up) * w
+            PB["foot_ik." + s].location = (px - REST_FOOT_X[s], up, py)
+            PB["foot_ik." + s].rotation_euler = (ft["pitch"][i], ft["yaw"][i], 0.0)
+        bpy.context.view_layer.update()
+        row = {"f": f}
+        for s, (sh, el, wr, hp, kn, an) in (("L", (SH_L, EL_L, WR_L, HP_L, KN_L, AN_L)), ("R", (SH_R, EL_R, WR_R, HP_R, KN_R, AN_R))):
+            # hand: Jay's wrist from his shoulder, scaled to the hero's arm, from the hero's shoulder
+            hs = PB["upper_arm." + s].head
+            off = (g_W[i, wr] - g_W[i, sh]) * S_ARM
+            L = np.linalg.norm(off)
+            full = H_ARM * 0.985
+            if g_rc[s][i] > 0 and L > 1e-4:                                    # a strike lands with the arm driven right out
+                off = off * (1 + g_rc[s][i] * 0.85 * max(0.0, full / L - 1)); L = np.linalg.norm(off)
+            if L > full:
+                off = off / L * full
+            p = np.array([hs.x + off[0], -hs.y + off[1], hs.z + off[2]])       # (left, forward, up)
+            # near the head the hand is placed from the head instead (the hero's head is much bigger than his arms are
+            # long), so "by the cheek" or "in front of the face" stays true
+            jh = (g_W[i, EAR_L] + g_W[i, EAR_R]) / 2
+            dj = g_W[i, wr] - jh
+            wgt = float(np.clip((0.33 - np.linalg.norm(dj)) / 0.13, 0, 1)); wgt = wgt * wgt * (3 - 2 * wgt)
+            hb = PB["head"]; hcn = hb.head + (hb.tail - hb.head) * 0.5
+            ph = np.array([hcn.x, -hcn.y, hcn.z]) + dj * 1.6
+            p = p * (1 - wgt) + ph * wgt
+            if g_ch[s][i] > 0:                                                 # fist drawn back to the hip before a punch
+                sg = 1.0 if s == "L" else -1.0; yw = g_hy[i]
+                cp = np.array([hx + sg * 0.15 * math.cos(yw) + (-0.03) * math.sin(yw), hy - sg * 0.15 * math.sin(yw) + (-0.03) * math.cos(yw), hz + 0.10])
+                p = p + (cp - p) * g_ch[s][i] * 0.9
+            row["pre" + s] = [float(v) for v in p] + [wgt] + [float(v) for v in dj] + [float(v) for v in off]
+            look_dir = (math.sin(g_hy[i] + ct + hyaw), math.cos(g_hy[i] + ct + hyaw)); shp = np.array([hs.x, -hs.y, hs.z])
+            p = push_out(p, (hx, hy, -drop), look_dir)
+            for _ in range(3):                                                 # outside the head AND within the arm's reach
+                v = p - shp; Lv = np.linalg.norm(v)
+                if Lv <= full + 1e-4:
+                    break
+                p = push_out(shp + v / Lv * full, (hx, hy, -drop), look_dir)
+            is_open = any(a <= t_src[i] <= b for a, b in open_spans[s])
+            PB["hand." + s].scale = OPEN if is_open else FIST
+            # elbow: points where Jay's elbow points
+            e = g_el[s][i]
+            bend = np.linalg.norm(e) / (J_ARM / 2)
+            e = e / (np.linalg.norm(e) + 1e-6)
+            side_sign = 1.0 if s == "L" else -1.0
+            fb = np.array([side_sign * math.cos(g_sy[i]) * 0.5 - math.sin(g_sy[i]) * -0.5, -side_sign * math.sin(g_sy[i]) * 0.5 - math.cos(g_sy[i]) * 0.5, -0.7])   # out, back and down
+            fb /= np.linalg.norm(fb)
+            k = float(np.clip((bend - 0.12) / 0.25, 0, 1))
+            e = e * k + fb * (1 - k); e /= np.linalg.norm(e)
+            mid = np.array([hs.x, -hs.y, hs.z]) + off / 2
+            pole = mid + e * 0.5
+            if PASS == 1:
+                for pn in pins:
+                    w = span_w(t_src[i], pn["a"], pn["b"]) if pn["s"] == s else 0.0
+                    if w > 0 and pn["kind"] == "hold":
+                        p = p + (from_local(pn["hand"], (hx, hy, hz), g_hy[i] + ct) - p) * w
+                        pole = pole + (from_local(pn["pole"], (hx, hy, hz), g_hy[i] + ct) - pole) * w
+                    elif w > 0 and pn["kind"] == "elbow":                      # an elbow strike out to the side: fist at its own chest, elbow level
+                        yc = g_hy[i] + ct; lc = np.array([math.cos(yc), -math.sin(yc), 0.0]); fc = np.array([math.sin(yc), math.cos(yc), 0.0])
+                        pt = shp + lc * side_sign * 0.01 + fc * 0.15 + np.array([0, 0, -0.02])
+                        pl = (shp + pt) / 2 + (lc * side_sign - fc * 0.15) * 0.5
+                        p = p + (pt - p) * w; pole = pole + (pl - pole) * w
+                    elif w > 0 and pn["kind"] == "ear":                        # the fist by the ear, the elbow out to the side
+                        yh = g_hy[i] + ct + hyaw; lf = np.array([math.cos(yh), -math.sin(yh), 0.0]); fw = np.array([math.sin(yh), math.cos(yh), 0.0])
+                        pt = np.array([hcn.x, -hcn.y, hcn.z]) + lf * side_sign * (HEAD_R + 0.045) + fw * 0.04 + np.array([0, 0, -0.01])
+                        yc = g_hy[i] + ct; lc = np.array([math.cos(yc), -math.sin(yc), 0.0]); fc = np.array([math.sin(yc), math.cos(yc), 0.0])
+                        pl = (shp + pt) / 2 + (lc * side_sign * 0.9 - fc * 0.25 + np.array([0, 0, 0.15])) * 0.5
+                        p = p + (pt - p) * w; pole = pole + (pl - pole) * w
+            r = REST_HAND[s]
+            PB["hand_ik." + s].location = (p[0] - r[0], p[2] - r[2], p[1] - r[1])
+            row["hand" + s] = [float(v) for v in p]
+            row["pole" + s] = [float(v) for v in pole]
+            # knee: points where Jay's knee points
+            kd = g_kn[s][i]
+            kb = np.linalg.norm(kd) / (J_LEG / 2)
+            kd = kd / (np.linalg.norm(kd) + 1e-6)
+            fy_ = g_feet[s]["yaw"][i]
+            kf = np.array([math.sin(fy_), math.cos(fy_), 0.0])                 # straight leg: the knee follows the toes
+            k = float(np.clip((kb - 0.10) / 0.2, 0, 1))
+            kd = kd * k + kf * (1 - k); kd /= np.linalg.norm(kd)
+            if s in g_sk and g_sk[s]["w"][i] > 0:                              # side kick: the knee comes up at the target
+                kv = np.array([g_sk[s]["dir"][0] * 0.7, g_sk[s]["dir"][1] * 0.7, 0.7])
+                kd = kd * (1 - g_sk[s]["w"][i]) + kv * g_sk[s]["w"][i]; kd /= np.linalg.norm(kd)
+            th = PB["thigh." + s].head; fk = PB["foot_ik." + s].head
+            kmid = (np.array([th.x, -th.y, th.z]) + np.array([fk.x, -fk.y, fk.z])) / 2
+            row["knee" + s] = [float(v) for v in (kmid + kd * 0.6)]
+            fkw = PB["foot_ik." + s].head; shn = PB["shin." + s].tail
+            row["foot" + s] = [float(fkw.x), float(-fkw.y), float(fkw.z), float(shn.z), float(g_feet[s]["p"][i, 2] - stand_ankle)]
+        bpy.context.view_layer.update()
+        for s in ("L", "R"):
+            set_pos("elbow_pole." + s, to_world(*row["pole" + s]))
+            set_pos("knee_pole." + s, to_world(*row["knee" + s]))
+        for name in ("hips",):
+            key(name, "location", "rotation_euler", frame=f)
+        key("chest", "rotation_euler", frame=f); key("head", "rotation_euler", frame=f)
+        key("root", "location", "rotation_euler", frame=f)
+        for s in ("L", "R"):
+            key("foot_ik." + s, "location", "rotation_euler", frame=f)
+            key("hand_ik." + s, "location", frame=f)
+            key("hand." + s, "scale", "rotation_euler", frame=f)
+            key("elbow_pole." + s, "location", frame=f); key("knee_pole." + s, "location", frame=f)
+        for prop in ("broom", "rag", "stick"):
+            if prop in PB:
+                PB[prop].scale = (0.0, 0.0, 0.0); PB[prop].keyframe_insert("scale", frame=f)
+        row.update(hips=[float(hx), float(hy), float(hz)], yaw=float(g_hy[i]), src_t=float(t_src[i]), cy=float(g_hy[i] + ct), lean=float(ln), tilt=float(tl), sy=float(g_sy[i]), ey=float(g_ey[i]), head=hyaw)
+        dump.append(row)
 
 act.frame_range = (1, total); act.use_frame_range = True
 act["sprite_fps"] = A.fps; act["sprite_loop"] = False; act["sprite_tags"] = ""; act["sprite_order"] = 900

@@ -26,8 +26,20 @@ smoother"; map all 15.)
 5. **Depth and kicks** (Dec 11): arm bones are made whole in depth (`--depth`), so strikes aimed at the camera reach
    fully; kicks marked `LF`/`RF` drive the leg right out (`w` = a swinging kick with no stop, `@0.9` = the height it
    peaks at on the hero); a hand over the head comes out in front of the face.
-6. `source/build_all.py` builds every technique in `techniques.json`, the test pictures and the pages.
-7. `source/preview_stills.py` renders quick white test pictures; `source/make_compare_page.py` builds the review page
+6. **Jay's notes on all 15** (Dec 11, after watching the viewer):
+   - **Planted feet** are found from the picture (a planted foot does not move in a fixed camera's picture), not from
+     the tracker's foot height, which reads a foot further from the camera as lifted. This fixed the cross-legged
+     stance in #2 and the wrong foot stepping in #8 and #9. `--end-stance` sets how far apart the feet finish (#15).
+   - **Straight punches at the camera** (`f` after the time): depth comes from the arm's length, in front of the chest
+     (#4). `e` = an elbow, hook or block that snaps but keeps its bend. A strike stays out as long as Jay holds it out.
+   - **Pins** (`--pin`): `ear` puts the fist by the ear with the elbow out (#3, #5); `hold` keeps a hand where it is,
+     measured from the chest (#6 and #7: the left arm after the wrap). Hands stay outside the head and within reach.
+   - **Looks** (`--look`): the head turns to where a hand or foot lands (#10 back fist, #11/#12 the person on the
+     ground, #13 the side kick).
+   - **Side kick** (`s`, with `>angle`): the knee chambers up, the foot shoots out in a straight line, holds and comes
+     back to the chamber (#13). Elbow and knee directions are smoothed.
+7. `source/build_all.py` builds every technique in `techniques.json`, the test pictures and the pages.
+8. `source/preview_stills.py` renders quick white test pictures; `source/make_compare_page.py` builds the review page
    (`--video` adds Jay's video as a third column: that page stays in `build/`, which is not committed).
 
 ## What the video showed about #1 (differs from the drill art)
