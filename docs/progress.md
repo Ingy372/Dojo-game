@@ -1656,3 +1656,11 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - **Fixed (details in `incoming-art/claude-smooth-motion/README.md`):** planted feet are now found from the picture, which fixed #2, #8 and #9; #15's last stance is set apart; straight punches at the camera get their depth from the arm's length (#4); pins hold the fist by the ear (#3, #5) and keep the left arm still after the wrap (#6, #7); #6's hook stays in front of the chest and its elbow finishes at the chest; #5 ends before Jay relaxed his arm; the head looks at the back fist (#10), the person on the ground (#11, #12) and the side kick's target (#13); #13's side kick chambers and shoots straight out; #14's inside kick had a moment where the tracker lost the blurred foot, now bridged smoothly.
 - **Checked** by still pictures and numbers at each noted moment, not by watching playback: Jay judges the motion. Viewer rebuilt: `incoming-art/claude-smooth-motion/preview/all-moves.html`.
 - **Next:** Jay's second look. His videos of kick combos 2 and 3 and the first three kata, mapped the same way.
+
+## Dec 11 (night): kicking legs in #13 and #14 (branch `claude/drill-anim-fixes-4b598a`)
+
+- **Jay:** everything is much better; only #13 and #14 need another look: the leg looks awkward and strange as it moves, not smooth like the arms.
+- **Found:** the video is blurred where a kick is fastest, so the tracker read a bent, wobbling knee (46 to 90 degrees of bend at the top of #14's inside kick, where Jay's leg is straight), and the knee flopped round when the leg pointed forwards. #13's side kick never fully straightened and unfolded in two pictures.
+- **Fixed:** the three swinging kicks (#13 inside kick, #14 inside kick and spin kick) hold the leg straight through the fast part and move more evenly; the side kick ends with a straight leg, chambers less tightly and thrusts over more pictures. Details in the smooth-motion README.
+- **Checked** by knee-bend numbers and still pictures of every frame of each kick; playback is Jay's to judge.
+- **Next:** Jay's look at #13 and #14. Then his videos of kick combos 2 and 3 and the first three kata.

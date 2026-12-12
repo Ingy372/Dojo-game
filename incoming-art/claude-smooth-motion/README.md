@@ -38,6 +38,12 @@ smoother"; map all 15.)
      ground, #13 the side kick).
    - **Side kick** (`s`, with `>angle`): the knee chambers up, the foot shoots out in a straight line, holds and comes
      back to the chamber (#13). Elbow and knee directions are smoothed.
+   - **Kicking legs** (Jay, Dec 11: the legs in #13 and #14 moved awkwardly): a fast foot the tracker loses for a
+     few pictures is bridged with a smooth curve. A swinging kick marked `k` has its leg eased straight from about
+     0.2 s before the peak to 0.1 s after (the video is blurred there and read as a bent, wobbling knee), its foot
+     path and knee direction smoothed a little more while in the air, and its knee turned steadily through the
+     straight part. The knee only ever bends across the leg (a direction along the leg made it flop). The side kick
+     now measures from the real hip joint, so it ends with a straight leg, and chambers less tightly.
 7. `source/build_all.py` builds every technique in `techniques.json`, the test pictures and the pages.
 8. `source/preview_stills.py` renders quick white test pictures; `source/make_compare_page.py` builds the review page
    (`--video` adds Jay's video as a third column: that page stays in `build/`, which is not committed).

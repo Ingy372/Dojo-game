@@ -266,7 +266,7 @@ strikes = []                                             # (side, start index, i
 kicks = []                                               # (side, peak index, peak height wanted on the hero or 0)
 for part in filter(None, A.strikes.split(",")):
     s_, tm = part.split(":"); tm, _, kdir = tm.partition(">"); tm, _, high = tm.partition("@"); ch = "c" in tm; swing = "w" in tm
-    fl = "".join(ch_ for ch_ in tm if ch_.isalpha()); tm = float(tm.rstrip("cwefsx")); rel, v = limb_path(s_)
+    fl = "".join(ch_ for ch_ in tm if ch_.isalpha()); tm = float(tm.rstrip("cwefsxk")); rel, v = limb_path(s_)
     if s_.endswith("F"):                                 # a kick: w = a swinging kick (no stop), @0.9 = how high it peaks on the hero
         kicks.append((s_[0], int(np.argmin(np.abs(t - tm))), float(high) if high else 0.0, fl, float(kdir or 0)))
         if swing:
@@ -333,14 +333,21 @@ kenv = {"L": np.zeros(n), "R": np.zeros(n)}; kscale = {"L": np.ones(n), "R": np.
 # target (>angle: 0 = the way the hero faced at the start, + = to his left), holds, comes back to the chamber, and
 # only then follows Jay's leg down again.
 side_kick = {}
+# A swinging kick marked k (a crescent or spin kick) is fastest, and most blurred, just where the leg is straight: the tracker then reads a bent,
+# wobbling knee that is not there. From about 0.2 s before the marked peak to 0.1 s after it the leg is eased straight
+# along the line from the hip to where the foot is; outside that the knee bends as tracked.
+kwin = {"L": np.zeros(n), "R": np.zeros(n)}
 for sd, j, high, fl, kdir in kicks:
     hgt = feet[sd]["p"][:, 2] - stand_ankle
+    if "k" in fl:
+        w_ = np.clip((t - (t[j] - 0.38)) / 0.20, 0, 1) * np.clip((t[j] + 0.34 - t) / 0.26, 0, 1)
+        kwin[sd] = np.maximum(kwin[sd], w_ * w_ * (3 - 2 * w_))
     if "s" in fl:
         a_s = max(0, j - int(0.30 / dt)); c_ = j
         while c_ < n - 1 and t[c_] - t[j] < 1.0 and hgt[c_ + 1] >= 0.85 * hgt[j]:
             c_ += 1
-        q_ = np.clip((t - t[a_s]) / max(t[j] - t[a_s], 1e-6), 0, 1) * np.clip(1 - (t - t[c_]) / 0.30, 0, 1)
-        up_ = np.clip((t - (t[a_s] - 0.40)) / 0.32, 0, 1); dn_ = np.clip(1 - (t - (t[c_] + 0.36)) / 0.30, 0, 1)
+        q_ = np.clip((t - t[a_s]) / max(t[j] - t[a_s], 1e-6), 0, 1) * np.clip(1 - (t - t[c_]) / 0.34, 0, 1)
+        up_ = np.clip((t - (t[a_s] - 0.40)) / 0.32, 0, 1); dn_ = np.clip(1 - (t - (t[c_] + 0.36)) / 0.40, 0, 1)
         w_ = np.minimum(up_, dn_); w_ = w_ * w_ * (3 - 2 * w_)
         side_kick[sd] = dict(w=w_, q=q_, high=high or 0.74, dir=(math.sin(math.radians(kdir)), math.cos(math.radians(kdir))))
         print("note side kick %sF: chamber from %.2f s, out %.2f-%.2f s, held to %.2f s" % (sd, t[a_s] - 0.40, t[a_s], t[j], t[c_]))
@@ -409,6 +416,8 @@ g_hip, g_hy, g_sy, g_ey, g_lean, g_tilt = samp(hip), samp(hips_yaw), samp(sh_yaw
 g_env = {s_: samp(env[s_]) for s_ in ("L", "R")}
 g_ch = {s_: samp(chamber[s_]) for s_ in ("L", "R")}
 g_ke = {s_: samp(kenv[s_]) for s_ in ("L", "R")}; g_ks = {s_: samp(kscale[s_]) for s_ in ("L", "R")}
+g_kw = {s_: samp(kwin[s_]) for s_ in ("L", "R")}
+LEG_FULL = rig.data.bones["thigh.L"].length + rig.data.bones["shin.L"].length
 g_sk = {s_: dict(side_kick[s_], w=samp(side_kick[s_]["w"]), q=samp(side_kick[s_]["q"])) for s_ in side_kick}
 knee = {s_: gauss(W[:, kn_] - (W[:, hp_] + W[:, an_]) / 2, 0.08 / dt) for s_, (hp_, kn_, an_) in (("L", (HP_L, KN_L, AN_L)), ("R", (HP_R, KN_R, AN_R)))}
 g_kn = {s_: samp(knee[s_]) for s_ in ("L", "R")}
@@ -471,10 +480,30 @@ def to_local(v, hips3, yw):
     return np.array([d0 * math.cos(yw) - d1 * math.sin(yw), d0 * math.sin(yw) + d1 * math.cos(yw), v[2] - hips3[2]])
 def from_local(v, hips3, yw):
     return np.array([hips3[0] + v[0] * math.cos(yw) + v[1] * math.sin(yw), hips3[1] - v[0] * math.sin(yw) + v[1] * math.cos(yw), hips3[2] + v[2]])
+ksm_sides = [s_ for s_ in ("L", "R") if kwin[s_].max() > 0]; ksm = {}
 for PASS in (0, 1):
     if PASS == 1:
-        if not pins and not looks:
+        if not pins and not looks and not ksm_sides:
             break
+        # a swinging kick's leg is fast and blurred in the video, so its foot path and knee direction are noisy from
+        # one picture to the next: while that foot is in the air both are smoothed a little more (about 0.1 s)
+        for s_ in ksm_sides:
+            w_ = gauss((g_ke[s_][[min(r["f"] - 1, N - 1) for r in dump]] > 0.02).astype(float), 2.0)[:, None]
+            F0 = np.array([r["ft" + s_] for r in dump]); K0 = np.array([r["kd" + s_] for r in dump])
+            # while the leg is straight the knee's direction cannot be seen; it turns steadily from where it pointed
+            # going in to where it points coming out, so the knee does not swing round as the leg folds again
+            kw_ = g_kw[s_][[min(r["f"] - 1, N - 1) for r in dump]] > 0.02; q_ = 1
+            while q_ < len(dump) - 1:
+                if kw_[q_]:
+                    e_ = q_
+                    while e_ < len(dump) - 2 and kw_[e_ + 1]:
+                        e_ += 1
+                    for m_ in range(q_, e_ + 1):
+                        u_ = (m_ - q_ + 1) / (e_ - q_ + 2); u_ = u_ * u_ * (3 - 2 * u_)
+                        K0[m_] = K0[q_ - 1] * (1 - u_) + K0[e_ + 1] * u_
+                    q_ = e_ + 1
+                q_ += 1
+            ksm[s_] = (F0 + (gauss(F0, 1.6) - F0) * w_, K0 + (gauss(K0, 2.2) - K0) * w_)
         for pn in pins:
             if pn["kind"] == "hold":                     # stays where it is, measured from the chest, for the whole span
                 rs = [r for r in dump if pn["a"] <= r["src_t"] <= pn["b"]]
@@ -504,7 +533,10 @@ for PASS in (0, 1):
                     hyaw += (float(np.clip(want, -1.3, 1.3)) - hyaw) * w
                     nod += w * float(np.clip((0.45 if lk["s"].endswith("F") else 0.7) * math.atan2(HEAD_C[2] - drop - lk["p"][2], math.hypot(dx, dy) + 1e-6), -0.2, 0.5))
         PB["head"].rotation_euler = (-0.297 - ln + nod, hyaw, tl)
+        row = {"f": f}
         # feet
+        if g_kw["L"][i] > 0 or g_kw["R"][i] > 0 or any(g_sk[s_]["w"][i] > 0 for s_ in g_sk):
+            bpy.context.view_layer.update()
         for s in ("L", "R"):
             ft = g_feet[s]
             px, py = (ft["p"][i, :2] - ankle_mid0) * S_LEG
@@ -516,17 +548,26 @@ for PASS in (0, 1):
                 Ln = min(Lv + g_ke[s][i] * 0.85 * max(0.0, full - Lv), H_LEG * 0.995)
                 if Lv > 1e-4 and abs(Ln - Lv) > 1e-5:
                     v = v / Lv * Ln; px, py, up = jx + v[0], jy + v[1], max(0.0, jz + v[2] - H_ANKLE)
+            if s in ksm:
+                px, py, up = (float(v) for v in ksm[s][0][f - 1])
+            if g_kw[s][i] > 0:                               # the straight part of a swinging kick
+                th = PB["thigh." + s].head; j3 = np.array([th.x, -th.y, th.z])
+                v = np.array([px, py, up + H_ANKLE]) - j3; Lv = np.linalg.norm(v)
+                if Lv > 1e-4:
+                    v = v / Lv * (Lv + g_kw[s][i] * max(0.0, LEG_FULL * 0.995 - Lv))
+                    px, py, up = j3[0] + v[0], j3[1] + v[1], max(0.0, j3[2] + v[2] - H_ANKLE)
             if s in g_sk and g_sk[s]["w"][i] > 0:
                 sk = g_sk[s]; sg = 1.0 if s == "L" else -1.0; d0, d1 = sk["dir"]
-                jx, jy, jz = hx + sg * 0.085 * math.cos(g_hy[i]), hy - sg * 0.085 * math.sin(g_hy[i]), hz - 0.02
-                hor = math.sqrt(max((H_LEG * 0.97) ** 2 - (sk["high"] - jz) ** 2, 0.01))
-                tgt = np.array([jx + d0 * hor, jy + d1 * hor, sk["high"]]); chm = np.array([hx + d0 * 0.06, hy + d1 * 0.06, jz - 0.17])
-                pos = chm + (tgt - chm) * sk["q"][i]; w = sk["w"][i]
+                th = PB["thigh." + s].head; jx, jy, jz = th.x, -th.y, th.z      # the real hip joint, so the leg ends straight
+                hor = math.sqrt(max((LEG_FULL * 0.99) ** 2 - (sk["high"] - jz) ** 2, 0.01))
+                tgt = np.array([jx + d0 * hor, jy + d1 * hor, sk["high"]]); chm = np.array([jx + d0 * 0.15, jy + d1 * 0.15, jz - 0.20])
+                q = float(sk["q"][i])                        # the strike's own timing already makes it land fast
+                pos = chm + (tgt - chm) * q; w = sk["w"][i]
                 px, py, up = px + (pos[0] - px) * w, py + (pos[1] - py) * w, up + (pos[2] - H_ANKLE - up) * w
+            row["ft" + s] = [float(px), float(py), float(up)]
             PB["foot_ik." + s].location = (px - REST_FOOT_X[s], up, py)
             PB["foot_ik." + s].rotation_euler = (ft["pitch"][i], ft["yaw"][i], 0.0)
         bpy.context.view_layer.update()
-        row = {"f": f}
         for s, (sh, el, wr, hp, kn, an) in (("L", (SH_L, EL_L, WR_L, HP_L, KN_L, AN_L)), ("R", (SH_R, EL_R, WR_R, HP_R, KN_R, AN_R))):
             # hand: Jay's wrist from his shoulder, scaled to the hero's arm, from the hero's shoulder
             hs = PB["upper_arm." + s].head
@@ -599,15 +640,28 @@ for PASS in (0, 1):
             fy_ = g_feet[s]["yaw"][i]
             kf = np.array([math.sin(fy_), math.cos(fy_), 0.0])                 # straight leg: the knee follows the toes
             k = float(np.clip((kb - 0.10) / 0.2, 0, 1))
+            th = PB["thigh." + s].head; fk = PB["foot_ik." + s].head
+            ax = np.array([fk.x - th.x, -fk.y + th.y, fk.z - th.z]); ax /= np.linalg.norm(ax) + 1e-6
+            # the knee can only bend across the leg: a direction along the leg says nothing, and made the knee flop
+            # when the leg pointed forwards. Then the knee bends upwards, as a raised leg's does.
+            kf = kf - ax * float(kf @ ax); upv = np.array([0.0, 0.0, 1.0]); upv = upv - ax * float(upv @ ax)
+            kf = kf + upv * max(0.0, 1 - np.linalg.norm(kf)); kf /= np.linalg.norm(kf) + 1e-6
+            k *= 1 - g_kw[s][i]
+            kd = kd - ax * float(kd @ ax); kd = kd / (np.linalg.norm(kd) + 1e-6) if np.linalg.norm(kd) > 0.25 else kf
             kd = kd * k + kf * (1 - k); kd /= np.linalg.norm(kd)
             if s in g_sk and g_sk[s]["w"][i] > 0:                              # side kick: the knee comes up at the target
-                kv = np.array([g_sk[s]["dir"][0] * 0.7, g_sk[s]["dir"][1] * 0.7, 0.7])
+                kv = upv / (np.linalg.norm(upv) + 1e-6)                        # the knee bends upwards, across the leg
                 kd = kd * (1 - g_sk[s]["w"][i]) + kv * g_sk[s]["w"][i]; kd /= np.linalg.norm(kd)
-            th = PB["thigh." + s].head; fk = PB["foot_ik." + s].head
+            row["kd" + s] = [float(v) for v in kd]
+            if s in ksm:
+                k2 = ksm[s][1][f - 1]; k2 = k2 - ax * float(k2 @ ax)
+                if np.linalg.norm(k2) > 0.05:
+                    kd = k2 / np.linalg.norm(k2)
             kmid = (np.array([th.x, -th.y, th.z]) + np.array([fk.x, -fk.y, fk.z])) / 2
             row["knee" + s] = [float(v) for v in (kmid + kd * 0.6)]
             fkw = PB["foot_ik." + s].head; shn = PB["shin." + s].tail
             row["foot" + s] = [float(fkw.x), float(-fkw.y), float(fkw.z), float(shn.z), float(g_feet[s]["p"][i, 2] - stand_ankle)]
+            kj = PB["shin." + s].head; row["leg" + s] = [float(th.x), float(-th.y), float(th.z), float(kj.x), float(-kj.y), float(kj.z), float(shn.x), float(-shn.y), float(shn.z)]
         bpy.context.view_layer.update()
         for s in ("L", "R"):
             set_pos("elbow_pole." + s, to_world(*row["pole" + s]))
