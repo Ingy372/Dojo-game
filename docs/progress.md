@@ -1639,3 +1639,11 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - Backed up `claude/motion-test` (6 unpushed saves) and `claude/az-practice-art-df04af` (never pushed) to GitHub.
 - Built `claude/beta-combined`: everything accepted plus the practice drills (hidden) and the beta web link. 1,907 tests, type checks and both builds pass.
 - **Next:** Jay plays the combined preview link; with his OK it goes to `main`. Then the beta must-fixes from the Dec 2 playtest (stacked treasure cards, the tidy-up stall, a first-name screen, the sliding COUNTER button, Street Smarts answer order, a gentler first climb, a short tutorial ending in place of Chapters 3-6).
+
+## Dec 12: art audit, first Blender batch (branch `claude/beta-combined`, art only)
+
+- **Jay:** every picture that is drawn in code (or looks drawn) should be made in Blender, look good and move where it makes sense.
+- **Audit:** every code drawing was sorted into pictures (to replace), menu frames and game-feel effects (both stay code). The list, in 14 batches with file and line for each picture: `docs/art-audit-2026-12-12.md`. Biggest gaps: the Path Tower, Town map icons, practice move icons, the Star Wall, the Masked Shade, Street Smarts props, creator emoji tabs.
+- **Made in Blender (not in the game yet):** B1 shared icons (padlock with an unlock animation, spinning coin, gold and grey stars, ticking stopwatch, door that swings open, gear bag, house, dice) and B2 the shared hero pedestal. `incoming-art/claude-icons-b1/` (previews in `preview/`).
+- **Quick win found:** the title screen still shows the code-drawn hills and Tower; a Blender title already exists behind `?art=alive`.
+- **Next:** Jay looks at the previews. If he likes the look: import B1/B2 and swap out the code drawings, then B3 (Path Tower) and B4 (Town icons).

@@ -1,0 +1,411 @@
+{
+  "pixelsPerTile": 80,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "facing": "north (the one game view)"
+  },
+  "groundRule": "a ground tile is exactly ppt x ppt px (the scene's depth is stretched by 1/sin(35)); heights show at ppt*cos(35) px per tile",
+  "sprites": {
+    "padlock-locked": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "padlock"
+      ],
+      "files": {
+        "padlock": "padlock-locked_padlock.png"
+      },
+      "groundRect": {
+        "col0": 1.1920928910669204e-08,
+        "row0": -2.6656735929719844e-08,
+        "col1": 1.600000011920929,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 1,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": false,
+      "note": "Padlock, locked (Path Gate, locked shop cards, practice 'Make it real'). 128 x 128, anchor = centre"
+    },
+    "padlock-open": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "padlock"
+      ],
+      "files": {
+        "padlock": "padlock-open_padlock.png"
+      },
+      "groundRect": {
+        "col0": 1.1920928910669204e-08,
+        "row0": -2.6656735929719844e-08,
+        "col1": 1.600000011920929,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 1,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": false,
+      "note": "Padlock, open (an unlocked Gate step). 128 x 128, anchor = centre"
+    },
+    "padlock-unlock": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "padlock"
+      ],
+      "files": {
+        "padlock": "padlock-unlock_padlock.png"
+      },
+      "groundRect": {
+        "col0": 1.1920928910669204e-08,
+        "row0": -2.6656735929719844e-08,
+        "col1": 1.600000011920929,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 12,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": false,
+      "note": "Padlock unlocking: two shakes, the shackle pops up and swings open (1 s, once). 128 x 128, anchor = centre"
+    },
+    "coin": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "coin"
+      ],
+      "files": {
+        "coin": "coin_coin.png"
+      },
+      "groundRect": {
+        "col0": 2.9999999523162844,
+        "row0": -2.6656735929719844e-08,
+        "col1": 4.599999952316284,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 1,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": false,
+      "note": "Gold coin (prices and coin counts in the Shop). 128 x 128, anchor = centre"
+    },
+    "coin-spin": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "coin"
+      ],
+      "files": {
+        "coin": "coin-spin_coin.png"
+      },
+      "groundRect": {
+        "col0": 2.9999999523162844,
+        "row0": -2.6656735929719844e-08,
+        "col1": 4.599999952316284,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 8,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Gold coin spinning (loop, 8 frames at 12 fps): for a coin pop or reward. 128 x 128, anchor = centre"
+    },
+    "star": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "star"
+      ],
+      "files": {
+        "star": "star_star.png"
+      },
+      "groundRect": {
+        "col0": 6.0000001907348635,
+        "row0": -2.6656735929719844e-08,
+        "col1": 7.600000190734863,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Gold star (best time, Mastered, trophies without an icon). 128 x 128, anchor = centre"
+    },
+    "star-grey": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "star-grey"
+      ],
+      "files": {
+        "star-grey": "star-grey_star-grey.png"
+      },
+      "groundRect": {
+        "col0": 9.000000190734863,
+        "row0": -2.6656735929719844e-08,
+        "col1": 10.600000190734864,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Grey star: not earned yet. 128 x 128, anchor = centre"
+    },
+    "stopwatch": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "stopwatch"
+      ],
+      "files": {
+        "stopwatch": "stopwatch_stopwatch.png"
+      },
+      "groundRect": {
+        "col0": 12.000000190734863,
+        "row0": -2.6656735929719844e-08,
+        "col1": 13.600000190734864,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 1,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": false,
+      "note": "Stopwatch (Time Trial switch). 128 x 128, anchor = centre"
+    },
+    "stopwatch-tick": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "stopwatch"
+      ],
+      "files": {
+        "stopwatch": "stopwatch-tick_stopwatch.png"
+      },
+      "groundRect": {
+        "col0": 12.000000190734863,
+        "row0": -2.6656735929719844e-08,
+        "col1": 13.600000190734864,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 12,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Stopwatch with the hand sweeping round (loop, 1 s): while a Time Trial runs. 128 x 128, anchor = centre"
+    },
+    "door": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "door"
+      ],
+      "files": {
+        "door": "door_door.png"
+      },
+      "groundRect": {
+        "col0": 15.000000190734863,
+        "row0": -2.6656735929719844e-08,
+        "col1": 16.600000190734864,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 1,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": false,
+      "note": "Wooden door ('Head home' on the knock-out card). 128 x 128, anchor = centre"
+    },
+    "door-open": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "door"
+      ],
+      "files": {
+        "door": "door-open_door.png"
+      },
+      "groundRect": {
+        "col0": 15.000000190734863,
+        "row0": -2.6656735929719844e-08,
+        "col1": 16.600000190734864,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 10,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": false,
+      "note": "Door swinging open with warm light behind (once, 10 frames at 12 fps). 128 x 128, anchor = centre"
+    },
+    "bag": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "bag"
+      ],
+      "files": {
+        "bag": "bag_bag.png"
+      },
+      "groundRect": {
+        "col0": 17.999999237060546,
+        "row0": -2.6656735929719844e-08,
+        "col1": 19.599999237060548,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Cloth gear bag with a red drawstring (empty Gear / Bag panel). 128 x 128, anchor = centre"
+    },
+    "house": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "house"
+      ],
+      "files": {
+        "house": "house_house.png"
+      },
+      "groundRect": {
+        "col0": 20.999999237060546,
+        "row0": -2.6656735929719844e-08,
+        "col1": 22.599999237060548,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Little home with a blue roof (home, dojo pieces). 128 x 128, anchor = centre"
+    },
+    "dice": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "dice"
+      ],
+      "files": {
+        "dice": "dice_dice.png"
+      },
+      "groundRect": {
+        "col0": 1.1920928910669204e-08,
+        "row0": 1.7207292140207626,
+        "col1": 1.600000011920929,
+        "row1": 3.320729214020763,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Dice ('Surprise me' in the character creator). 128 x 128, anchor = centre"
+    }
+  }
+}
