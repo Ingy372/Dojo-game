@@ -1,0 +1,521 @@
+{
+  "pixelsPerTile": 160,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "facing": "north (the one game view)"
+  },
+  "groundRule": "a ground tile is exactly ppt x ppt px (the scene's depth is stretched by 1/sin(35)); heights show at ppt*cos(35) px per tile",
+  "sprites": {
+    "floor-big": {
+      "size": [
+        160,
+        160
+      ],
+      "layers": [
+        "floor-big"
+      ],
+      "files": {
+        "floor-big": "floor-big_floor-big.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        0,
+        0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Pale flagstone floor. Floor tile, exactly 80 x 80 px; anchorPx = top-left corner of the cell. Joins seamlessly with every floor tile and variant, in any order."
+    },
+    "floor-quad": {
+      "size": [
+        160,
+        160
+      ],
+      "layers": [
+        "floor-quad"
+      ],
+      "files": {
+        "floor-quad": "floor-quad_floor-quad.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        0,
+        0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Flagstones with smaller stones in the middle. Floor tile, exactly 80 x 80 px; anchorPx = top-left corner of the cell. Joins seamlessly with every floor tile and variant, in any order."
+    },
+    "floor-worn": {
+      "size": [
+        160,
+        160
+      ],
+      "layers": [
+        "floor-worn"
+      ],
+      "files": {
+        "floor-worn": "floor-worn_floor-worn.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        0,
+        0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Worn stone: two pale, sunken stones and a little moss in the gaps (the game uses it about 1 tile in 12). Cracks are separate decals (crack-a, crack-b). Floor tile, exactly 80 x 80 px; anchorPx = top-left corner of the cell. Joins seamlessly with every floor tile and variant, in any order."
+    },
+    "floor-big-2": {
+      "size": [
+        160,
+        160
+      ],
+      "layers": [
+        "floor-big-2"
+      ],
+      "files": {
+        "floor-big-2": "floor-big-2_floor-big-2.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        0,
+        0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "EXTRA variant of floor-big. Floor tile, exactly 80 x 80 px; anchorPx = top-left corner of the cell. Joins seamlessly with every floor tile and variant, in any order."
+    },
+    "floor-big-3": {
+      "size": [
+        160,
+        160
+      ],
+      "layers": [
+        "floor-big-3"
+      ],
+      "files": {
+        "floor-big-3": "floor-big-3_floor-big-3.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        0,
+        0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "EXTRA variant of floor-big. Floor tile, exactly 80 x 80 px; anchorPx = top-left corner of the cell. Joins seamlessly with every floor tile and variant, in any order."
+    },
+    "floor-quad-2": {
+      "size": [
+        160,
+        160
+      ],
+      "layers": [
+        "floor-quad-2"
+      ],
+      "files": {
+        "floor-quad-2": "floor-quad-2_floor-quad-2.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        0,
+        0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "EXTRA variant of floor-quad. Floor tile, exactly 80 x 80 px; anchorPx = top-left corner of the cell. Joins seamlessly with every floor tile and variant, in any order."
+    },
+    "wall-face": {
+      "size": [
+        160,
+        234
+      ],
+      "layers": [
+        "wall-face"
+      ],
+      "files": {
+        "wall-face": "wall-face_wall-face.png"
+      },
+      "groundRect": {
+        "col0": 30,
+        "row0": 0,
+        "col1": 31,
+        "row1": 1.16,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.3,
+      "anchorPx": [
+        0,
+        48.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "The outer top wall seen from the front: one per '#' cell in the top row (doors stand in front of it as before). Stone courses on a plinth under a coping; joins its neighbours with no seam. anchorPx = the cell's top-left corner (same spot as before); the picture now reaches 13 px below the cell: its soft contact shadow on the first floor row."
+    },
+    "wall-face-2": {
+      "size": [
+        160,
+        234
+      ],
+      "layers": [
+        "wall-face-2"
+      ],
+      "files": {
+        "wall-face-2": "wall-face-2_wall-face-2.png"
+      },
+      "groundRect": {
+        "col0": 32,
+        "row0": 0,
+        "col1": 33,
+        "row1": 1.16,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.3,
+      "anchorPx": [
+        0,
+        48.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "The outer top wall seen from the front: one per '#' cell in the top row (doors stand in front of it as before). Stone courses on a plinth under a coping; joins its neighbours with no seam. anchorPx = the cell's top-left corner (same spot as before); the picture now reaches 13 px below the cell: its soft contact shadow on the first floor row."
+    },
+    "wall-face-3": {
+      "size": [
+        160,
+        234
+      ],
+      "layers": [
+        "wall-face-3"
+      ],
+      "files": {
+        "wall-face-3": "wall-face-3_wall-face-3.png"
+      },
+      "groundRect": {
+        "col0": 34,
+        "row0": 0,
+        "col1": 35,
+        "row1": 1.16,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.3,
+      "anchorPx": [
+        0,
+        48.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "The outer top wall seen from the front: one per '#' cell in the top row (doors stand in front of it as before). Stone courses on a plinth under a coping; joins its neighbours with no seam. anchorPx = the cell's top-left corner (same spot as before); the picture now reaches 13 px below the cell: its soft contact shadow on the first floor row."
+    },
+    "wall-block": {
+      "size": [
+        224,
+        253
+      ],
+      "layers": [
+        "wall-block"
+      ],
+      "files": {
+        "wall-block": "wall-block_wall-block.png"
+      },
+      "groundRect": {
+        "col0": 40,
+        "row0": 0,
+        "col1": 41.4,
+        "row1": 1.15,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.43,
+      "anchorPx": [
+        0,
+        68.8
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "A wall tile seen from above (side, bottom and inner walls): cap stones on top, a short stone face with a plinth. Joins its neighbours in rows and columns with no seam. anchorPx = the cell's top-left corner (same spot as before); the extra right and bottom parts are its soft shadow on the floor (the next wall piece covers it where they touch)."
+    },
+    "wall-block-2": {
+      "size": [
+        224,
+        253
+      ],
+      "layers": [
+        "wall-block-2"
+      ],
+      "files": {
+        "wall-block-2": "wall-block-2_wall-block-2.png"
+      },
+      "groundRect": {
+        "col0": 42,
+        "row0": 0,
+        "col1": 43.4,
+        "row1": 1.15,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.43,
+      "anchorPx": [
+        0,
+        68.8
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "A wall tile seen from above (side, bottom and inner walls): cap stones on top, a short stone face with a plinth. Joins its neighbours in rows and columns with no seam. anchorPx = the cell's top-left corner (same spot as before); the extra right and bottom parts are its soft shadow on the floor (the next wall piece covers it where they touch)."
+    },
+    "wall-block-3": {
+      "size": [
+        224,
+        253
+      ],
+      "layers": [
+        "wall-block-3"
+      ],
+      "files": {
+        "wall-block-3": "wall-block-3_wall-block-3.png"
+      },
+      "groundRect": {
+        "col0": 44,
+        "row0": 0,
+        "col1": 45.4,
+        "row1": 1.15,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.43,
+      "anchorPx": [
+        0,
+        68.8
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "A wall tile seen from above (side, bottom and inner walls): cap stones on top, a short stone face with a plinth. Joins its neighbours in rows and columns with no seam. anchorPx = the cell's top-left corner (same spot as before); the extra right and bottom parts are its soft shadow on the floor (the next wall piece covers it where they touch)."
+    },
+    "pillar": {
+      "size": [
+        216,
+        448
+      ],
+      "layers": [
+        "pillar"
+      ],
+      "files": {
+        "pillar": "pillar_pillar.png"
+      },
+      "groundRect": {
+        "col0": 49.95,
+        "row0": 0,
+        "col1": 51.3,
+        "row1": 1.05,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.75,
+      "anchorPx": [
+        88.0,
+        440.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Round stone pillar on a square base for a single wall spot inside a room (same anchor as before: bottom-centre of its cell); fluted shaft, capital and a soft shadow at its foot. Sort with the characters."
+    },
+    "torch": {
+      "size": [
+        192,
+        304
+      ],
+      "layers": [
+        "torch",
+        "torch-glow"
+      ],
+      "files": {
+        "torch": "torch_torch.png",
+        "torch-glow": "torch_torch-glow.png"
+      },
+      "groundRect": {
+        "col0": 59.9,
+        "row0": 0.55,
+        "col1": 61.1,
+        "row1": 1.0,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.45,
+      "anchorPx": [
+        96.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 8,
+      "frameWidth": 192,
+      "fps": 12,
+      "loop": true,
+      "note": "Wall torch for the top wall: anchor = bottom-centre of a top-row wall cell (the wall's foot line, like a door). 8-frame flame loop at 12 fps (start each torch on a different frame). Layer 'torch-glow' is a soft warm halo (draw it above the wall; it already pulses with the flame). Draw at depth between the wall (0.5) and the doors (0.6)."
+    },
+    "banner": {
+      "size": [
+        160,
+        280
+      ],
+      "layers": [
+        "banner"
+      ],
+      "files": {
+        "banner": "banner_banner.png"
+      },
+      "groundRect": {
+        "col0": 70,
+        "row0": 0.6,
+        "col1": 71,
+        "row1": 1.0,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.35,
+      "anchorPx": [
+        80.0,
+        280.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 12,
+      "frameWidth": 160,
+      "fps": 10,
+      "loop": true,
+      "note": "A white banner with gold stripes, a black hem and a plain round emblem (no letters) hanging on the top wall. anchor = bottom-centre of a top-row wall cell (the wall's foot line). 12-frame sway loop at 10 fps. Depth like the torch."
+    },
+    "lantern": {
+      "size": [
+        176,
+        336
+      ],
+      "layers": [
+        "lantern",
+        "lantern-glow"
+      ],
+      "files": {
+        "lantern": "lantern_lantern.png",
+        "lantern-glow": "lantern_lantern-glow.png"
+      },
+      "groundRect": {
+        "col0": 79.95,
+        "row0": 0.05,
+        "col1": 81.05,
+        "row1": 1.0,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.15,
+      "anchorPx": [
+        88.0,
+        336.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 8,
+      "frameWidth": 176,
+      "fps": 8,
+      "loop": true,
+      "note": "Stone lantern (toro) with a flickering warm light: 8-frame loop at 8 fps, layer 'lantern-glow' is its soft halo. anchor = bottom-centre of its cell. Stand it in a wall cell's spot or a corner against the wall, never in open floor (it must never hide a warning circle). Sort with the characters."
+    },
+    "door-light": {
+      "size": [
+        320,
+        224
+      ],
+      "layers": [
+        "door-light"
+      ],
+      "files": {
+        "door-light": "door-light_door-light.png"
+      },
+      "groundRect": {
+        "col0": 89.5,
+        "row0": 1.0,
+        "col1": 91.5,
+        "row1": 2.4,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.0,
+      "anchorPx": [
+        160.0,
+        0.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Warm light spilling from a doorway onto the floor. anchor = the door's anchor (bottom-centre on the wall's foot line). Draw it over the floor and under everything else (depth about 0.45): full when the door is open, about half while it is closed. Soft and pale yellow, so warning circles still read on top of it."
+    },
+    "crack-a": {
+      "size": [
+        160,
+        160
+      ],
+      "layers": [
+        "crack-a"
+      ],
+      "files": {
+        "crack-a": "crack-a_crack-a.png"
+      },
+      "groundRect": {
+        "col0": 100,
+        "row0": 0,
+        "col1": 101,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.0,
+      "anchorPx": [
+        80.0,
+        80.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Hairline cracks with a few stone chips, a decal for any floor tile: anchor = the centre of the cell; draw just above the floor."
+    },
+    "crack-b": {
+      "size": [
+        160,
+        160
+      ],
+      "layers": [
+        "crack-b"
+      ],
+      "files": {
+        "crack-b": "crack-b_crack-b.png"
+      },
+      "groundRect": {
+        "col0": 102,
+        "row0": 0,
+        "col1": 103,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.0,
+      "anchorPx": [
+        80.0,
+        80.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Hairline cracks with a few stone chips, a decal for any floor tile: anchor = the centre of the cell; draw just above the floor."
+    }
+  }
+}
