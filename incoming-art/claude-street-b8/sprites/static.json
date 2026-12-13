@@ -1,0 +1,341 @@
+{
+  "pixelsPerTile": 80,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "facing": "north (the one game view)"
+  },
+  "groundRule": "a ground tile is exactly ppt x ppt px (the scene's depth is stretched by 1/sin(35)); heights show at ppt*cos(35) px per tile",
+  "sprites": {
+    "ball": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "ball"
+      ],
+      "files": {
+        "ball": "ball_ball.png"
+      },
+      "groundRect": {
+        "col0": 1.1920928910669204e-08,
+        "row0": -2.6656735929719844e-08,
+        "col1": 1.600000011920929,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Bouncy red ball with a white stripe (Street Smarts 'ball' cue). 128 x 128, anchor = centre"
+    },
+    "ball-bounce": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "ball-bounce-shadow",
+        "ball-bounce"
+      ],
+      "files": {
+        "ball-bounce-shadow": "ball-bounce_ball-bounce-shadow.png",
+        "ball-bounce": "ball-bounce_ball-bounce.png"
+      },
+      "groundRect": {
+        "col0": 1.1920928910669204e-08,
+        "row0": 1.7207292140207626,
+        "col1": 1.600000011920929,
+        "row1": 3.320729214020763,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 8,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Ball bouncing in place (loop, 8 frames at 12 fps): when the ball is thrown or passed. Two layers: draw ball-bounce-shadow first at about 25% alpha (a black ellipse that shrinks as the ball rises), then the ball. 128 x 128, anchor = centre"
+    },
+    "candy": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "candy"
+      ],
+      "files": {
+        "candy": "candy_candy.png"
+      },
+      "groundRect": {
+        "col0": 2.9999999523162844,
+        "row0": -2.6656735929719844e-08,
+        "col1": 4.599999952316284,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Wrapped sweet with pink twists (Street Smarts 'candy' cue). 128 x 128, anchor = centre"
+    },
+    "toy-robot": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "toy-robot"
+      ],
+      "files": {
+        "toy-robot": "toy-robot_toy-robot.png"
+      },
+      "groundRect": {
+        "col0": 6.0000001907348635,
+        "row0": -2.6656735929719844e-08,
+        "col1": 7.600000190734863,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Little toy robot, red body, smiling (Street Smarts 'toy' cue, also inside the speech bubble). 128 x 128, anchor = centre"
+    },
+    "heart": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "heart"
+      ],
+      "files": {
+        "heart": "heart_heart.png"
+      },
+      "groundRect": {
+        "col0": 9.000000190734863,
+        "row0": -2.6656735929719844e-08,
+        "col1": 10.600000190734864,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Puffy pink heart emote (Street Smarts 'hearts' cue: the game floats three of them up). 128 x 128, anchor = centre"
+    },
+    "heart-beat": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "heart-beat"
+      ],
+      "files": {
+        "heart-beat": "heart-beat_heart-beat.png"
+      },
+      "groundRect": {
+        "col0": 2.9999999523162844,
+        "row0": 1.7207292140207626,
+        "col1": 4.599999952316284,
+        "row1": 3.320729214020763,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 8,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Heart beating twice and resting (loop, 8 frames at 12 fps). 128 x 128, anchor = centre"
+    },
+    "music-note": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "music-note"
+      ],
+      "files": {
+        "music-note": "music-note_music-note.png"
+      },
+      "groundRect": {
+        "col0": 12.000000190734863,
+        "row0": -2.6656735929719844e-08,
+        "col1": 13.600000190734864,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Gold music note emote (Street Smarts 'sound' cue: the doorbell). 128 x 128, anchor = centre"
+    },
+    "music-note-bob": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "music-note-bob"
+      ],
+      "files": {
+        "music-note-bob": "music-note-bob_music-note-bob.png"
+      },
+      "groundRect": {
+        "col0": 6.0000001907348635,
+        "row0": 1.7207292140207626,
+        "col1": 7.600000190734863,
+        "row1": 3.320729214020763,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 8,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Music note bobbing and rocking (loop, 8 frames at 12 fps). 128 x 128, anchor = centre"
+    },
+    "badge-none": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "badge-none"
+      ],
+      "files": {
+        "badge-none": "badge-none_badge-none.png"
+      },
+      "groundRect": {
+        "col0": 15.000000190734863,
+        "row0": -2.6656735929719844e-08,
+        "col1": 16.600000190734864,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Street House badge, not earned yet: dim purple medal with a '?'. 128 x 128, anchor = centre"
+    },
+    "badge-earned": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "badge-earned"
+      ],
+      "files": {
+        "badge-earned": "badge-earned_badge-earned.png"
+      },
+      "groundRect": {
+        "col0": 17.999999237060546,
+        "row0": -2.6656735929719844e-08,
+        "col1": 19.599999237060548,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Street House badge, earned (some stars): bronze medal with a white star. 128 x 128, anchor = centre"
+    },
+    "badge-gold": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "badge-gold"
+      ],
+      "files": {
+        "badge-gold": "badge-gold_badge-gold.png"
+      },
+      "groundRect": {
+        "col0": 20.999999237060546,
+        "row0": -2.6656735929719844e-08,
+        "col1": 22.599999237060548,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Street House badge, gold (every star): gold medal with a cream star and a twinkle. 128 x 128, anchor = centre"
+    },
+    "badge-gold-shine": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "badge-gold-shine"
+      ],
+      "files": {
+        "badge-gold-shine": "badge-gold-shine_badge-gold-shine.png"
+      },
+      "groundRect": {
+        "col0": 9.000000190734863,
+        "row0": 1.7207292140207626,
+        "col1": 10.600000190734864,
+        "row1": 3.320729214020763,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 12,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Gold badge with two twinkles (loop, 12 frames at 12 fps): when a badge turns gold, or on the badge wall. 128 x 128, anchor = centre"
+    }
+  }
+}

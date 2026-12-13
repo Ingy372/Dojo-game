@@ -1,0 +1,154 @@
+{
+ "note": "practicePad icon id -> base icon (+ direction tag in the bottom-right corner). Ready-made pictures: sprites/by-id/<id>.png. Unknown ids: use the base named by the id's family (block->forearm, punch/backfist->fist, kick->foot, spear->knife-hand, step->stance, break->escape).",
+ "family": {
+  "block": "forearm",
+  "punch": "fist",
+  "backfist": "fist",
+  "kick": "foot",
+  "spear": "knife-hand",
+  "step": "stance",
+  "break": "escape"
+ },
+ "ids": {
+  "block-low": {
+   "base": "forearm",
+   "tag": "down"
+  },
+  "block-high": {
+   "base": "forearm",
+   "tag": "up"
+  },
+  "block-inside": {
+   "base": "forearm",
+   "tag": "back"
+  },
+  "block-outside": {
+   "base": "forearm",
+   "tag": "forward"
+  },
+  "block-reverse-inside": {
+   "base": "forearm",
+   "tag": "arc"
+  },
+  "block-knife": {
+   "base": "knife-hand"
+  },
+  "block-parry": {
+   "base": "knife-hand",
+   "tag": "back"
+  },
+  "block-strike-low": {
+   "base": "forearm",
+   "tag": "down"
+  },
+  "block-strike-high": {
+   "base": "forearm",
+   "tag": "up"
+  },
+  "punch": {
+   "base": "fist"
+  },
+  "punch-reverse": {
+   "base": "fist",
+   "tag": "arc"
+  },
+  "punch-double": {
+   "base": "fist",
+   "tag": "double"
+  },
+  "punch-double-low": {
+   "base": "fist",
+   "tag": "down"
+  },
+  "punch-high": {
+   "base": "fist",
+   "tag": "up"
+  },
+  "punch-low": {
+   "base": "fist",
+   "tag": "down"
+  },
+  "punch-hook": {
+   "base": "fist",
+   "tag": "arc"
+  },
+  "backfist": {
+   "base": "fist",
+   "tag": "back"
+  },
+  "backfist-elbow": {
+   "base": "elbow"
+  },
+  "kick": {
+   "base": "foot",
+   "tag": "up"
+  },
+  "kick-inside": {
+   "base": "foot",
+   "tag": "back"
+  },
+  "kick-outside": {
+   "base": "foot",
+   "tag": "forward"
+  },
+  "kick-round": {
+   "base": "foot",
+   "tag": "arc"
+  },
+  "kick-side": {
+   "base": "foot",
+   "tag": "forward"
+  },
+  "kick-spin": {
+   "base": "foot",
+   "tag": "spin"
+  },
+  "kick-jump-spin": {
+   "base": "foot",
+   "tag": "spin"
+  },
+  "kick-butterfly": {
+   "base": "foot",
+   "tag": "spin"
+  },
+  "kick-stomp": {
+   "base": "foot",
+   "tag": "down"
+  },
+  "spear-hand": {
+   "base": "knife-hand",
+   "tag": "forward"
+  },
+  "spear-chin": {
+   "base": "knife-hand",
+   "tag": "up"
+  },
+  "spear-palm": {
+   "base": "knife-hand",
+   "tag": "forward"
+  },
+  "step-side": {
+   "base": "stance",
+   "tag": "forward"
+  },
+  "step-spin": {
+   "base": "turn"
+  },
+  "step-stance": {
+   "base": "stance"
+  },
+  "break-hold": {
+   "base": "escape"
+  },
+  "break-wrap": {
+   "base": "escape"
+  },
+  "break-grab": {
+   "base": "escape"
+  },
+  "break-throw": {
+   "base": "escape",
+   "tag": "down"
+  }
+ }
+}

@@ -1,0 +1,625 @@
+{
+  "pixelsPerTile": 80,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "facing": "north (the one game view)"
+  },
+  "groundRule": "a ground tile is exactly ppt x ppt px (the scene's depth is stretched by 1/sin(35)); heights show at ppt*cos(35) px per tile",
+  "sprites": {
+    "fist": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "fist"
+      ],
+      "files": {
+        "fist": "fist_fist.png"
+      },
+      "groundRect": {
+        "col0": 1.1920928910669204e-08,
+        "row0": -2.6656735929719844e-08,
+        "col1": 1.600000011920929,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Fist: punches, back fists (practice step cards). 128 x 128, anchor = centre"
+    },
+    "foot": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "foot"
+      ],
+      "files": {
+        "foot": "foot_foot.png"
+      },
+      "groundRect": {
+        "col0": 2.9999999523162844,
+        "row0": -2.6656735929719844e-08,
+        "col1": 4.599999952316284,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Foot: kicks (practice step cards). 128 x 128, anchor = centre"
+    },
+    "forearm": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "forearm"
+      ],
+      "files": {
+        "forearm": "forearm_forearm.png"
+      },
+      "groundRect": {
+        "col0": 6.0000001907348635,
+        "row0": -2.6656735929719844e-08,
+        "col1": 7.600000190734863,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Forearm with a spark on its edge: blocks (practice step cards). 128 x 128, anchor = centre"
+    },
+    "knife-hand": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "knife-hand"
+      ],
+      "files": {
+        "knife-hand": "knife-hand_knife-hand.png"
+      },
+      "groundRect": {
+        "col0": 9.000000190734863,
+        "row0": -2.6656735929719844e-08,
+        "col1": 10.600000190734864,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Open hand, fingers together: knife-hand blocks, spear hand, palm and chin strikes, parry. 128 x 128, anchor = centre"
+    },
+    "elbow": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "elbow"
+      ],
+      "files": {
+        "elbow": "elbow_elbow.png"
+      },
+      "groundRect": {
+        "col0": 12.000000190734863,
+        "row0": -2.6656735929719844e-08,
+        "col1": 13.600000190734864,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Bent arm with a spark on the elbow: elbow strikes, spin elbow. 128 x 128, anchor = centre"
+    },
+    "knee": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "knee"
+      ],
+      "files": {
+        "knee": "knee_knee.png"
+      },
+      "groundRect": {
+        "col0": 15.000000190734863,
+        "row0": -2.6656735929719844e-08,
+        "col1": 16.600000190734864,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Raised knee with a spark: knee strikes. 128 x 128, anchor = centre"
+    },
+    "stance": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "stance"
+      ],
+      "files": {
+        "stance": "stance_stance.png"
+      },
+      "groundRect": {
+        "col0": 17.999999237060546,
+        "row0": -2.6656735929719844e-08,
+        "col1": 19.599999237060548,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Two footprints on a mat: stances and steps. 128 x 128, anchor = centre"
+    },
+    "turn": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "turn"
+      ],
+      "files": {
+        "turn": "turn_turn.png"
+      },
+      "groundRect": {
+        "col0": 20.999999237060546,
+        "row0": -2.6656735929719844e-08,
+        "col1": 22.599999237060548,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Footprint with a round arrow: turns, spins. 128 x 128, anchor = centre"
+    },
+    "escape": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "escape"
+      ],
+      "files": {
+        "escape": "escape_escape.png"
+      },
+      "groundRect": {
+        "col0": 1.1920928910669204e-08,
+        "row0": 1.7207292140207626,
+        "col1": 1.600000011920929,
+        "row1": 3.320729214020763,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Fist pulling up out of a broken purple ring: escapes and releases from holds and grabs. 128 x 128, anchor = centre"
+    },
+    "bow": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "bow"
+      ],
+      "files": {
+        "bow": "bow_bow.png"
+      },
+      "groundRect": {
+        "col0": 2.9999999523162844,
+        "row0": 1.7207292140207626,
+        "col1": 4.599999952316284,
+        "row1": 3.320729214020763,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "A student bowing on the mat: bows, respect steps. 128 x 128, anchor = centre"
+    },
+    "kiai": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "kiai"
+      ],
+      "files": {
+        "kiai": "kiai_kiai.png"
+      },
+      "groundRect": {
+        "col0": 6.0000001907348635,
+        "row0": 1.7207292140207626,
+        "col1": 7.600000190734863,
+        "row1": 3.320729214020763,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Shout burst with a red '!': kiai. 128 x 128, anchor = centre"
+    },
+    "breath": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "breath"
+      ],
+      "files": {
+        "breath": "breath_breath.png"
+      },
+      "groundRect": {
+        "col0": 9.000000190734863,
+        "row0": 1.7207292140207626,
+        "col1": 10.600000190734864,
+        "row1": 3.320729214020763,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Three air swirls: breathing, calm, ready. 128 x 128, anchor = centre"
+    },
+    "tag-up": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "tag-up"
+      ],
+      "files": {
+        "tag-up": "tag-up_tag-up.png"
+      },
+      "groundRect": {
+        "col0": 1.1920928910669204e-08,
+        "row0": 3.4414585230739014,
+        "col1": 1.600000011920929,
+        "row1": 5.041458523073901,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Direction tag 'up': drawn on top of a base icon, sits in its bottom-right corner. 128 x 128, anchor = centre"
+    },
+    "tag-down": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "tag-down"
+      ],
+      "files": {
+        "tag-down": "tag-down_tag-down.png"
+      },
+      "groundRect": {
+        "col0": 2.9999999523162844,
+        "row0": 3.4414585230739014,
+        "col1": 4.599999952316284,
+        "row1": 5.041458523073901,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Direction tag 'down': drawn on top of a base icon, sits in its bottom-right corner. 128 x 128, anchor = centre"
+    },
+    "tag-forward": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "tag-forward"
+      ],
+      "files": {
+        "tag-forward": "tag-forward_tag-forward.png"
+      },
+      "groundRect": {
+        "col0": 6.0000001907348635,
+        "row0": 3.4414585230739014,
+        "col1": 7.600000190734863,
+        "row1": 5.041458523073901,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Direction tag 'forward': drawn on top of a base icon, sits in its bottom-right corner. 128 x 128, anchor = centre"
+    },
+    "tag-back": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "tag-back"
+      ],
+      "files": {
+        "tag-back": "tag-back_tag-back.png"
+      },
+      "groundRect": {
+        "col0": 9.000000190734863,
+        "row0": 3.4414585230739014,
+        "col1": 10.600000190734864,
+        "row1": 5.041458523073901,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Direction tag 'back': drawn on top of a base icon, sits in its bottom-right corner. 128 x 128, anchor = centre"
+    },
+    "tag-arc": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "tag-arc"
+      ],
+      "files": {
+        "tag-arc": "tag-arc_tag-arc.png"
+      },
+      "groundRect": {
+        "col0": 12.000000190734863,
+        "row0": 3.4414585230739014,
+        "col1": 13.600000190734864,
+        "row1": 5.041458523073901,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Direction tag 'arc': drawn on top of a base icon, sits in its bottom-right corner. 128 x 128, anchor = centre"
+    },
+    "tag-spin": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "tag-spin"
+      ],
+      "files": {
+        "tag-spin": "tag-spin_tag-spin.png"
+      },
+      "groundRect": {
+        "col0": 15.000000190734863,
+        "row0": 3.4414585230739014,
+        "col1": 16.600000190734864,
+        "row1": 5.041458523073901,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Direction tag 'spin': drawn on top of a base icon, sits in its bottom-right corner. 128 x 128, anchor = centre"
+    },
+    "tag-double": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "tag-double"
+      ],
+      "files": {
+        "tag-double": "tag-double_tag-double.png"
+      },
+      "groundRect": {
+        "col0": 17.999999237060546,
+        "row0": 3.4414585230739014,
+        "col1": 19.599999237060548,
+        "row1": 5.041458523073901,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Direction tag 'double': drawn on top of a base icon, sits in its bottom-right corner. 128 x 128, anchor = centre"
+    },
+    "fist-anim": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "fist-anim"
+      ],
+      "files": {
+        "fist-anim": "fist-anim_fist-anim.png"
+      },
+      "groundRect": {
+        "col0": 1.1920928910669204e-08,
+        "row0": 5.16218783212704,
+        "col1": 1.600000011920929,
+        "row1": 6.762187832127039,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 8,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Punch loop: the fist pulls back, thrusts forward with gold speed lines, and returns (8 frames, 12 fps). 128 x 128, anchor = centre"
+    },
+    "foot-anim": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "foot-anim"
+      ],
+      "files": {
+        "foot-anim": "foot-anim_foot-anim.png"
+      },
+      "groundRect": {
+        "col0": 2.9999999523162844,
+        "row0": 5.16218783212704,
+        "col1": 4.599999952316284,
+        "row1": 6.762187832127039,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 8,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Kick loop: the foot swings up from the hip, a spark at the top, and swings back (8 frames, 12 fps). 128 x 128, anchor = centre"
+    },
+    "kiai-anim": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "kiai-anim"
+      ],
+      "files": {
+        "kiai-anim": "kiai-anim_kiai-anim.png"
+      },
+      "groundRect": {
+        "col0": 6.0000001907348635,
+        "row0": 5.16218783212704,
+        "col1": 7.600000190734863,
+        "row1": 6.762187832127039,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 6,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Kiai loop: the shout burst pops and wobbles (6 frames, 12 fps). 128 x 128, anchor = centre"
+    },
+    "breath-anim": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "breath-anim"
+      ],
+      "files": {
+        "breath-anim": "breath-anim_breath-anim.png"
+      },
+      "groundRect": {
+        "col0": 9.000000190734863,
+        "row0": 5.16218783212704,
+        "col1": 10.600000190734864,
+        "row1": 6.762187832127039,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 12,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Breath loop: the air swirls swell and settle, one slow breath per second (12 frames, 12 fps). 128 x 128, anchor = centre"
+    }
+  }
+}

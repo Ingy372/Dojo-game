@@ -1,0 +1,167 @@
+{
+  "pixelsPerTile": 160,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "facing": "north (the one game view)"
+  },
+  "groundRule": "a ground tile is exactly ppt x ppt px (the scene's depth is stretched by 1/sin(35)); heights show at ppt*cos(35) px per tile",
+  "sprites": {
+    "bird-hop": {
+      "size": [
+        102,
+        126
+      ],
+      "layers": [
+        "bird-hop"
+      ],
+      "files": {
+        "bird-hop": "bird-hop_bird-hop.png"
+      },
+      "groundRect": {
+        "col0": 1.68,
+        "row0": 1.78,
+        "col1": 2.32,
+        "row1": 2.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.45,
+      "anchorPx": [
+        51.2,
+        107.2
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 8,
+      "frameWidth": 102,
+      "fps": 12,
+      "loop": true,
+      "note": "Sparrow on the ground, facing right: crouch, hop, land, peck (loop). Anchor = the ground under its feet. The game still moves it between hops"
+    },
+    "bird": {
+      "size": [
+        102,
+        126
+      ],
+      "layers": [
+        "bird-hop"
+      ],
+      "files": {
+        "bird-hop": "bird_bird-hop.png"
+      },
+      "groundRect": {
+        "col0": 1.68,
+        "row0": 1.78,
+        "col1": 2.32,
+        "row1": 2.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.45,
+      "anchorPx": [
+        51.2,
+        107.2
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 1,
+      "frameWidth": 102,
+      "fps": 12,
+      "loop": false,
+      "note": "Sparrow standing, facing right (still)"
+    },
+    "bird-fly": {
+      "size": [
+        102,
+        126
+      ],
+      "layers": [
+        "bird-fly"
+      ],
+      "files": {
+        "bird-fly": "bird-fly_bird-fly.png"
+      },
+      "groundRect": {
+        "col0": 5.68,
+        "row0": 1.78,
+        "col1": 6.32,
+        "row1": 2.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.45,
+      "anchorPx": [
+        51.2,
+        107.2
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 6,
+      "frameWidth": 102,
+      "fps": 16,
+      "loop": true,
+      "note": "Sparrow flying, facing right, wings beating (loop). Anchor = the ground point 0.12 tile below the body, same as bird-hop, so swapping the two keeps the bird in place"
+    },
+    "butterfly-fly": {
+      "size": [
+        70,
+        64
+      ],
+      "layers": [
+        "butterfly-wings",
+        "butterfly-body"
+      ],
+      "files": {
+        "butterfly-wings": "butterfly-fly_butterfly-wings.png",
+        "butterfly-body": "butterfly-fly_butterfly-body.png"
+      },
+      "groundRect": {
+        "col0": 9.78,
+        "row0": 1.76,
+        "col1": 10.22,
+        "row1": 2.16,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.0,
+      "anchorPx": [
+        35.2,
+        38.4
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 6,
+      "frameWidth": 70,
+      "fps": 16,
+      "loop": true,
+      "note": "Butterfly, back to the camera, wings flapping (loop). Draw butterfly-wings tinted (white art, Phaser tint = wing colour), then butterfly-body on top untinted. Anchor = the butterfly's centre"
+    },
+    "sensei-badge": {
+      "size": [
+        256,
+        256
+      ],
+      "files": {
+        "sensei-badge": "sensei-badge.png"
+      },
+      "anchorPx": [
+        128.0,
+        128.0
+      ],
+      "anchorNote": "centre",
+      "note": "Round Sensei portrait badge made from Jay's staff model (the Sensei pack the game already uses): head and shoulders on a sky-blue medallion with a gold rim. Replaces the code-drawn face in ui/senseiCalls.ts senseiBadge(); the 'Sensei' label under it stays text"
+    },
+    "sensei-badge-idle": {
+      "size": [
+        3072,
+        256
+      ],
+      "files": {
+        "sensei-badge-idle": "sensei-badge-idle.png"
+      },
+      "anchorPx": [
+        128.0,
+        128.0
+      ],
+      "anchorNote": "centre of each frame",
+      "frames": 12,
+      "frameWidth": 256,
+      "fps": 6,
+      "loop": true,
+      "note": "Round Sensei portrait badge made from Jay's staff model (the Sensei pack the game already uses): head and shoulders on a sky-blue medallion with a gold rim. Replaces the code-drawn face in ui/senseiCalls.ts senseiBadge(); the 'Sensei' label under it stays text. Idle loop: the Sensei breathes gently (the model's own npc_idle, 2 s)"
+    }
+  }
+}
