@@ -86,3 +86,15 @@ Same layout, same walk paths, every piece in the same place; rebuilt with the Ac
 The square grid is gone: tiles join seamlessly (checked by script), with modelled grass tufts and a few white/yellow/lilac flowers (no red, so warning circles stay clear), an irregular flagstone path with worn grassy edges, pale White-belt flagstones, stone walls with moss and cracks, and a fluted pillar. New props: flickering torches, swaying banners, stone lanterns, warm light in open doorways, floor cracks. Preview: `preview/tutorial-before-after.png`, `t1-door-wall-before-after.png`, the GIFs.
 - The floors and walls switch with an import change only. Extra tile variety (fewer repeats) is a 3-line code change; the torches and banners need a small placement rule in code.
 - Hedges reworked overnight into round leafy clumps with sunlit tops and a pale stone kerb, so they read clearly as walls.
+
+### 12. Sharper hero and a Sensei portrait — `incoming-art/claude-sharp-hero/`
+- **Hero at double resolution** for the character creator, promotion ceremony and Equipment: same model and poses, all faces, hairs and outfits, feet in exactly the same place. Preview: `preview/hero-a-closeup.png` (old vs new at the same size), `hero-a-old-vs-new.png`, `hero-a-skins.png`.
+  - *Catch:* the full set with every outfit is too heavy for a phone (about 130–260 MB of memory). The fix is to load only the outfit/hair the player wears (a small code change), which keeps it to about 1.5–3 MB. The 2x pictures are on this computer (`sprites-*-2x`, not uploaded: 192 MB) and can be rebuilt in about 45 minutes.
+- **Sensei portrait** for Street Smarts: your Sensei model as a head-and-shoulders portrait at 384 px, breathing, with a talking loop (mouth opens and closes). Preview: `preview/portrait-old-vs-new.png`, `portrait-talk.gif`. *The goatee is painted in blocks on the model, so it looks a little stepped up close; fixing it means touching the model.*
+- The 3x hero stand is in `incoming-art/claude-sharp/stage-3x/`.
+
+## Suggested order for the morning
+1. Look at the before/after pictures above; tell me what to tighten.
+2. Quick wins with no code: town, Tower floors, Home Dojo room, Path Tower at full size.
+3. Then the swaps that need small code changes: icons, story characters, Gate, loot, Star Wall, move icons, street props, auras, effects, sharper hero.
+4. Your decision on the sharp test (try `?sharp=1` on your phone).
