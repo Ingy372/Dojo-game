@@ -2378,3 +2378,8 @@ Jay: explain every system through the tutorial so nothing is hidden, with a stor
 ## Dec 12: the rendered title is the real title (Jay)
 
 - Jay: the code-drawn title "is not the proper title screen". The rendered Blender title (art alive, accepted Dec 9) is now on for everyone, beta builds included (`fx/artAlive.ts`). The old title only shows with the test link `?art=old`.
+
+## Dec 12: Blender icons and stage approved (Jay)
+
+- Jay approved the B1 icons and B2 stage ("icons look good, put them in and keep going"). They replace code drawings and emoji across Path, Shop, Create, Board, Equipment, practice and the knock-out card; the drawings stay only as fallbacks while art loads.
+- The Action Zone entrance is added to the art list (Jay: "looks very drawn still ... needs to be animated"), ahead of the Path Tower.
