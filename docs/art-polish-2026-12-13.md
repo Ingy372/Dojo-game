@@ -37,3 +37,12 @@ _Filled in as each batch finishes._
 - **Home screens:** sundial (shadow turns), Sensei's seal stamp with a real 師 (lit / not yet), self-defense power icons (Lightning Slip, Iron Grip, Thunder Throw), kata trophy (gold / grey), gear slots (wrapped fist, gi collar, jade charm).
 - **Character creator tabs** (replace the emoji): body, eyes, hairstyle, skin, hair colour, gi.
 - **Extras:** book, wish star (filled / empty), chapter "!" badge (wiggles), a simple gold cross for the prayer menu.
+
+### 2. Tower pieces and the promotion Gate — `incoming-art/claude-tower-b10/`
+- **Promotion Gate** (the biggest real-achievement moment): a red-and-gold gate with a curved blue roof and lanterns; the doors rumble, light breaks through the seam, and they swing open onto belt-coloured light (1.25 s). Preview: `preview/b10-gate-open.gif`, `b10-gate-belts.png`.
+- **Loot drop:** a cloth pouch with a gold cord that pops, spins, lands and bounces, in the rarity colour (`b10-loot-rarities.gif`).
+- **Twist icons** (lantern sways, ice turns, bell rings), the Loom Keeper's spool (flying tumble + boss-bar icon), the woven bow mat at the Tower door (gold footprints, glowing rim), the bronze hold ring.
+- Warning shapes stay code, so every attack is still clearly telegraphed.
+
+### 3. Star Wall — `incoming-art/claude-starwall-b6/`
+Pine plank wall with grain, knots and nails; plywood practice targets (idle, lit, gold) that rock back on their post when hit; a rounded practice star that spins. Preview: `preview/b6-starwall-mock.png`, `b6-animations.gif`. *Question: the targets are body-shaped silhouettes with a bullseye (like today's drawing). Keep, or switch to round targets?*
