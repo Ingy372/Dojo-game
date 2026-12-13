@@ -1,5 +1,8 @@
 # Progress
 
+## Dec 12–13 overnight (branch claude/art-polish, not on main)
+Full visual review plus new Blender art for Jay's morning review, all in new `incoming-art/claude-*` folders; no game code touched. Review page with before/after pictures: `docs/art-polish-2026-12-13.md`. Batches: icons (town, home, creator), Tower pieces and promotion Gate, Star Wall, Home Dojo room v3, practice move icons, Street Smarts props, birds/butterflies/Sensei badge, story characters, auras and effects, Town v2, Tower floors v2, sharper hero and Sensei portrait, 3x hero stand. Also a low-resolution audit (most world art is blown up about 3.6x on a phone). Next: Jay reviews; import approved batches; decide the sharp test.
+
 ## Milestone 0 — Setup (2026-10-05)
 
 **Done**
