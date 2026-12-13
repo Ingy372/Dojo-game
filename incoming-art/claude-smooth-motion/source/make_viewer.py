@@ -1,5 +1,5 @@
 """One page to review everything: self-defense #1-15 (the drill art as it is now beside the version made from Jay's
-videos) and kick combos 1-3 (the drill art only: no video of them yet). One self-contained HTML file, no video in it.
+videos) and kick combos 1-3 (the same; combo 3 is combo 2 followed by the round kick and butterfly kick). One self-contained HTML file, no video in it.
 
     python make_viewer.py --stills <dir of preview_stills.py pictures> --out preview/all-moves.html [--scale 0.6]
 """
@@ -14,6 +14,7 @@ K1 = ["front-kick", "front-kick-left", "inside-kick", "outside-kick", "spin-kick
 COMBOS = {"1": (K1, "Front kick, front kick, inside kick, outside kick, spinning outside kick (spin kick)."),
           "2": (K1 + ["jump-spin-kick"] * 3, "Same as 1 with an additional 3 jumping spin kicks."),
           "3": (K1 + ["jump-spin-kick"] * 3 + ["round-kick", "butterfly-kick"], "Same as 2 with an additional round kick and tornado kick (butterfly kick).")}
+NEWK = {"1": ["smooth_kick_1"], "2": ["smooth_kick_2"], "3": ["smooth_kick_2", "smooth_kick_3x"]}
 words = {}
 for l in open(os.path.join(ROOT, "docs", "self-defense.md"), encoding="utf-8"):
     m = re.match(r"\| (\d+) \| [^|]+\| ([^|]+)\| ([^|]+)\|", l)
@@ -55,7 +56,7 @@ for k, c in T.items():
     print("defense", k)
 for k, (names, w) in COMBOS.items():
     items.append(dict(id="k" + k, name="Kick Combo " + k, words=w, newFps=30,
-                      views=[dict(label=lab, old=chain(names, d), new=None) for d, lab in (("S", "From the front"), ("SW", "From the corner"))]))
+                      views=[dict(label=lab, old=chain(names, d), new=atlas(sum((frames_of(a, d) for a in NEWK[k]), [])) if all(frames_of(a, "S") for a in NEWK[k]) else None) for d, lab in (("S", "From the front"), ("SW", "From the corner"))]))
     print("combo", k)
 HTML = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dojo Ascent: practice moves review</title>
@@ -83,7 +84,7 @@ function add(title,sub,a,fps){const c=document.createElement('div');c.className=
  const cv=document.createElement('canvas');cv.width=a.w;cv.height=a.h;c.appendChild(cv);const s=document.createElement('small');s.textContent=sub;c.appendChild(s);grid.appendChild(c);
  const im=new Image();im.src=a.src;items.push({cv,ctx:cv.getContext('2d'),im,a,fps});}
 function show(it){grid.innerHTML='';items=[];clock=0;document.getElementById('name').textContent=it.name;document.getElementById('words').textContent=it.words;
- document.getElementById('note').textContent=it.views[0].new?'':'Not remade yet: there is no video of the kick combos, so this is the practice art as it is today.';
+ document.getElementById('note').textContent=it.views[0].new?'':'Not remade yet: this is the practice art as it is today.';
  grid.style.gridTemplateColumns=it.views[0].new?'repeat(2,minmax(0,1fr))':'repeat(2,minmax(0,1fr))';
  it.views.forEach(v=>{add('Now',v.label,v.old,20);if(v.new)add('New, from your video',v.label,v.new,it.newFps);});
  document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('on',b.dataset.id===it.id));}

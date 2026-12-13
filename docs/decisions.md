@@ -2356,3 +2356,9 @@ Jay: explain every system through the tutorial so nothing is hidden, with a stor
 - **The videos are the reference for correcting the drill moves** made in the earlier sessions (self-defense #1-15 and the kick combos). First correction found, #1: left open-hand parry across with a crossing step, RIGHT-arm outside block, turn to the right, left then right punch.
 - **Claude's calls, waiting on Jay:** 30 pictures a second for the new moves (was 20); the sample plays at about 1.6 times Jay's slow demonstration with the pauses cut to a fifth.
 - **Jay (Dec 10): go ahead and map all 15 from the videos.** He does not need to re-record at full force: striking power is tuned in the script (slow start, fast landing, a short stop at full reach, fist from the hip). The head must stay steady and the body upright in strikes.
+
+## Dec 12: kick combos from video
+
+- **Combo 3 is combo 2 plus the round kick and butterfly kick** filmed on their own (Jay, Dec 12).
+- **Combo 1 was made from the first five kicks of the combo 2 video** because its own file arrived empty (Claude; Jay to confirm or re-send).
+- **Jumps and front kicks in the combos are drawn by rule** on top of Jay's tracked motion (Claude; Jay to judge in the viewer).

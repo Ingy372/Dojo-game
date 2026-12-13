@@ -1664,3 +1664,13 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - **Fixed:** the three swinging kicks (#13 inside kick, #14 inside kick and spin kick) hold the leg straight through the fast part and move more evenly; the side kick ends with a straight leg, chambers less tightly and thrusts over more pictures. Details in the smooth-motion README.
 - **Checked** by knee-bend numbers and still pictures of every frame of each kick; playback is Jay's to judge.
 - **Next:** Jay's look at #13 and #14. Then his videos of kick combos 2 and 3 and the first three kata.
+
+## Dec 12: kick combos 1-3 from Jay's videos (branch `claude/drill-anim-fixes-4b598a`)
+
+- **Jay:** sent three videos for kick combos 1-3; for combo 3 he filmed only the new part (round kick and butterfly kick): make 1 and 2, then copy 2 and add those to make 3. He also asked for directions for filming the rest of the system so it tracks cleanly first time.
+- **Found:** the combo 1 file (`IMG_1108.mov`) arrived empty (0 KB). Combo 1 is the first five kicks of combo 2, so it was made from the combo 2 video.
+- **Built (test pictures only, not in the game):** combos 1, 2 and 3 on the hero, body A, two views, in `incoming-art/claude-smooth-motion/preview/all-moves.html` beside the practice art as it is today. Settings in `source/kick_combos.json`.
+- **Drawn by rule, not traced:** the two front kicks (chamber, straight out, back), because a kick at the camera reads as a knee lift; the jumps in the three jumping spin kicks and the butterfly kick, because Jay only hops a few centimetres in his kitchen; the guard is drawn in toward the chest.
+- **Weak spots:** combo 3 has a small jump in place where combo 2's clip ends and the extra kicks begin (two separate videos); combo 2 ends with the hands dropping (Jay was walking to the phone); kick heights are set by hand.
+- **Filming directions** for the rest of the system are at the end of the smooth-motion README.
+- **Next:** Jay's notes on the three combos; his videos of the first three kata.

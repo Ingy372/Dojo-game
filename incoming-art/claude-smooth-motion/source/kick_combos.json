@@ -1,0 +1,6 @@
+{
+  "_note": "Kick combos made from Jay's videos (Dec 12 2026), in the same form as techniques.json. Combo 1 is the first five kicks of the combo 2 video (the combo 1 video arrived empty). Combo 3 is combo 2 followed by 3x, the round kick and butterfly kick Jay filmed on their own. Times were marked by Claude from the videos.",
+  "1": {"video": "kc2", "t0": 0.0, "t1": 11.0, "strikes": "RF:0.43s@0.66>0,LF:2.27s@0.66>0,RF:5.02wk@0.74,RF:6.92wk@0.74,RF:10.09wk@0.74", "open": "", "--tuck": 0.5, "--plant-gate": 0.34, "--foot-bias": 1.3},
+  "2": {"video": "kc2", "t0": 0.0, "t1": 19.75, "strikes": "RF:0.43s@0.66>0,LF:2.27s@0.66>0,RF:5.02wk@0.74,RF:6.92wk@0.74,RF:10.09wk@0.74,RF:15.14wkj@0.78,RF:16.97wkj@0.78,RF:19.0wkj@0.78", "open": "", "--tuck": 0.5, "--plant-gate": 0.34, "--foot-bias": 1.3},
+  "3x": {"video": "kc3", "t0": 0.0, "t1": 6.3, "strikes": "RF:1.77wk@0.74,RF:5.05wkj@0.82", "open": "", "--tuck": 0.5, "--plant-gate": 0.34, "--foot-bias": 1.3}
+}

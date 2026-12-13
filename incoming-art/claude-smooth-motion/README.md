@@ -44,6 +44,14 @@ smoother"; map all 15.)
      path and knee direction smoothed a little more while in the air, and its knee turned steadily through the
      straight part. The knee only ever bends across the leg (a direction along the leg made it flop). The side kick
      now measures from the real hip joint, so it ends with a straight leg, and chambers less tightly.
+   - **Kick combos 1-3** (Dec 12, from Jay's videos `IMG_1109` and `IMG_1111`; `source/kick_combos.json`, built by
+     `source/build_combos.py`): combo 1 is the first five kicks of the combo 2 video, and combo 3 is combo 2 followed
+     by the round kick and butterfly kick filmed on their own (`3x`). New for these: front kicks use the side kick's
+     chamber-and-thrust (`s`, straight ahead), because a kick at the camera reads as a knee lift; a kick marked `j`
+     gets a drawn jump (Jay only hops in his kitchen) and no foot is planted during it; `--tuck` draws a guard held
+     at the camera in toward the chest; `--foot-bias` takes out the false height of the foot further from the
+     camera and starts and ends the clip with both feet down; `--plant-gate` lets a still back foot count as planted.
+     All are off unless asked for, so the 15 self-defense techniques build exactly as before.
 7. `source/build_all.py` builds every technique in `techniques.json`, the test pictures and the pages.
 8. `source/preview_stills.py` renders quick white test pictures; `source/make_compare_page.py` builds the review page
    (`--video` adds Jay's video as a third column: that page stays in `build/`, which is not committed).
@@ -59,3 +67,25 @@ both the parry and the block and never turns.
 Body A only, two test views, plain white test pictures, not split into tap steps, no partner. Open and closed hands and
 strike times were marked by eye. The new moves are about three times the pictures of the drill art, so the download
 size needs deciding before the real renders.
+
+## How to film a move so it tracks cleanly the first time (for Jay)
+
+1. **Phone still, at waist height, upright (tall) picture.** Prop it on a chair or shelf; do not hold it. Waist height
+   matters: a phone looking down from above makes the far foot read as lifted.
+2. **Whole body in the picture the whole time, with room to spare.** Stand far enough back that there is empty floor
+   under your feet and space above your head, even at the top of a kick or jump and at the end of a step. 10 to 12
+   feet back is about right.
+3. **Move side to side across the picture, not toward or away from the phone.** The tracker sees left, right, up and
+   down well, and depth badly. Where a move must go forward, turn so "forward" runs across the picture.
+4. **Kick across the picture too.** A kick straight at the phone looks like a knee lift. For front kicks and side
+   kicks, stand side-on to the phone.
+5. **Clothes that fit and stand out from the wall behind you.** Plain trousers (not a pattern) and bare ankles or
+   socks a different colour from the floor help most. A plain wall or door behind you beats a busy room.
+6. **Bright, even light, and the phone on 60 pictures a second** (Settings > Camera > Record Video > 1080p at 60),
+   so fast kicks blur less.
+7. **Start and finish standing still for a full second,** feet flat, hands where the move starts. Do not walk to the
+   phone until that second is up.
+8. **One move per take, done once, at a steady medium speed.** Power is added afterwards. Pause for a beat between
+   the parts of a combination; the pauses are taken out later.
+9. **Say or show the number first** ("kata one", or fingers), then step back, so each file is known.
+10. **Send the files a second time if one shows as 0 KB;** that is a download that did not finish.

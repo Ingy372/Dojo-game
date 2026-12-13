@@ -35,6 +35,10 @@ ap.add_argument("--depth", type=int, default=1)          # 1 = make the arm bone
 ap.add_argument("--pin", default="")                     # a hand kept in a set place: "R:20.4-22.1:ear,L:3.3-8.1:hold"
 ap.add_argument("--look", default="")                    # the head looks at where a hand is at a moment: "26.9-28.4:R@27.37"
 ap.add_argument("--end-stance", type=float, default=0.0)  # the feet finish at least this far apart (hero metres)
+ap.add_argument("--tuck", type=float, default=1.0)       # a hand that is not striking keeps this share of how far it is out in front
+ap.add_argument("--find-jumps", type=int, default=0)     # 1 = also look for jumps in the picture (can mistake a pivot for one)
+ap.add_argument("--plant-gate", type=float, default=0.24)  # a still foot counts as planted if the tracker reads it under this height (m)
+ap.add_argument("--foot-bias", type=float, default=0.0)  # seconds either side; takes out a foot's false height (see below), 0 = off
 ap.add_argument("--posture", type=float, default=0.10)   # the most the trunk may lean or tip (radians)
 A = ap.parse_args(argv)
 
@@ -145,7 +149,7 @@ for a_, he_, to_ in ((AN_L, HE_L, TO_L), (AN_R, HE_R, TO_R)):
     hgt_ = np.minimum(np.minimum(J[:, he_, 2], J[:, to_, 2]), J[:, a_, 2] - 0.06)
     lowest = np.minimum(low[0], low[1])
     # some part of the foot is still (a foot may pivot on its heel or its ball) and it is not held up high
-    still.append((gauss(np.minimum(np.minimum(ispd(a_), ispd(he_)), ispd(to_)), 0.04 / dt) < 0.22) & (hgt_ < lowest + 0.24))
+    still.append((gauss(np.minimum(np.minimum(ispd(a_), ispd(he_)), ispd(to_)), 0.04 / dt) < 0.22) & (hgt_ < lowest + A.plant_gate))
 sup = np.zeros(n, int)                                   # 0 = left foot carries the body, 1 = right
 cur = 0 if low[0][0] <= low[1][0] else 1
 for i in range(n):
@@ -158,21 +162,62 @@ for i in range(n):
         cur = other
     sup[i] = cur
 AN = (AN_L, AN_R)
+# Jumps: when neither foot is still, the lowest point of either foot is compared in the picture with the floor line
+# running from where the feet left it to where they land. Only a clear rise (5 cm or more) counts as a jump. In the
+# air the body keeps drifting sideways as the picture shows; toward or away from the camera cannot be seen.
+jump = np.zeros(n); lowpx = np.max(np.stack([Pi[:, j, 1] for j in (AN_L, HE_L, TO_L, AN_R, HE_R, TO_R)]), axis=0)
+air_ = ~(still[0] | still[1]) & bool(A.find_jumps); i = 1
+while i < n - 1:
+    if air_[i]:
+        b = i
+        while b < n - 2 and (air_[b + 1] or (b + 3 < n and air_[b + 2:b + 4].any())):
+            b += 1
+        if (b - i) * dt >= 0.12:
+            floor_ = np.interp(np.arange(i, b + 1), [i - 1, b + 1], [lowpx[i - 1], lowpx[b + 1]])
+            h_ = (floor_ - lowpx[i:b + 1]) / ppm[i:b + 1]
+            if h_.max() > 0.05:
+                jump[i:b + 1] = np.clip(h_ - 0.02, 0, None)
+                print("note jump %.2f-%.2f s, %.2f m high" % (t[i], t[b], h_.max()))
+        i = b + 1
+    i += 1
+# A kick marked j is a jumping kick. Jay only hops in his kitchen, and a small hop is easily missed, so the jump is
+# drawn: a clean arc 0.5 s long that tops out just before the kick lands, 0.16 m high on the hero.
+for part in filter(None, A.strikes.split(",")):
+    tm_ = part.split(":")[1].split("@")[0].split(">")[0]
+    if "j" in tm_:
+        tc_ = float(tm_.rstrip("cwefsxkj")) - 0.04
+        jump = np.maximum(jump, (0.16 / S_LEG) * np.clip(1 - ((t - tc_) / 0.25) ** 2, 0, None))
+        print("note jump drawn around %.2f s" % tc_)
+jump = gauss(jump, 0.04 / dt); pim = (Pi[:, HP_L] + Pi[:, HP_R]) / 2
 hip = np.zeros((n, 3))                                   # where the middle of the hips is over the floor
 for i in range(1, n):
     a = AN[sup[i]]
-    hip[i, :2] = hip[i - 1, :2] - (J[i, a, :2] - J[i - 1, a, :2])
+    if jump[i] > 0.01:
+        hip[i, 0] = hip[i - 1, 0] + (pim[i, 0] - pim[i - 1, 0]) / ppm[i]; hip[i, 1] = hip[i - 1, 1]
+    else:
+        hip[i, :2] = hip[i - 1, :2] - (J[i, a, :2] - J[i - 1, a, :2])
 hip[:, 2] = -np.minimum(low[0], low[1])                  # hips above the lowest foot
 hip[:, :2] = gauss(hip[:, :2], 0.10 / dt)
-hip[:, 2] = gauss(hip[:, 2], 0.18 / dt)
+hip[:, 2] = gauss(hip[:, 2], 0.18 / dt) + jump
 W = J + hip[:, None, :]                                  # every joint in the room
 stand_ankle = float(np.median(np.minimum(W[:, AN_L, 2], W[:, AN_R, 2])))
 
 feet = {}
 for side, (a, he, to) in (("L", (AN_L, HE_L, TO_L)), ("R", (AN_R, HE_R, TO_R))):
     p = W[:, a].copy()
+    if A.foot_bias > 0:
+        # The foot further from the camera reads as lifted (up to 0.2 m in a fighting stance), and a fighter bouncing
+        # on his toes is never still enough to be caught as planted. The lowest the foot reads within a couple of
+        # seconds is taken as the floor under it; a kick is over well inside that time.
+        r_ = int(A.foot_bias / dt); z_ = np.pad(p[:, 2] - stand_ankle, r_, mode="edge")
+        base = np.array([z_[i_:i_ + 2 * r_ + 1].min() for i_ in range(n)])
+        p[:, 2] -= np.clip(gauss(base, 0.25 / dt), 0, 0.35)
+        # the clip starts and ends standing: both feet on the floor
+        p[:, 2] = stand_ankle + (p[:, 2] - stand_ankle) * np.clip((t - t[0]) / 0.2, 0, 1) * np.clip((t[-1] - t) / 0.2, 0, 1)
+    free = p.copy()
     sp = np.linalg.norm(np.gradient(p[:, :2], dt, axis=0), axis=1)
     down = ((p[:, 2] < stand_ankle + 0.05) & (gauss(sp, 0.05 / dt) < 0.30)) | (still[0 if side == "L" else 1] & (gauss(sp, 0.05 / dt) < 0.45))
+    down &= jump < 0.02                                  # in a jump no foot is planted
     # close one-frame gaps, drop very short contacts
     i = 0; lock = np.zeros(n)
     while i < n:
@@ -188,7 +233,7 @@ for side, (a, he, to) in (("L", (AN_L, HE_L, TO_L)), ("R", (AN_R, HE_R, TO_R))):
         else:
             i += 1
     w = gauss(lock, 0.05 / dt)[:, None]                  # ease in and out of each plant
-    p = W[:, a] * (1 - w) + p * w
+    p = free * (1 - w) + p * w
     p = gauss(p, 0.04 / dt)
     p[:, 2] = np.maximum(p[:, 2], stand_ankle)
     d = W[:, to] - W[:, he]
@@ -266,7 +311,7 @@ strikes = []                                             # (side, start index, i
 kicks = []                                               # (side, peak index, peak height wanted on the hero or 0)
 for part in filter(None, A.strikes.split(",")):
     s_, tm = part.split(":"); tm, _, kdir = tm.partition(">"); tm, _, high = tm.partition("@"); ch = "c" in tm; swing = "w" in tm
-    fl = "".join(ch_ for ch_ in tm if ch_.isalpha()); tm = float(tm.rstrip("cwefsxk")); rel, v = limb_path(s_)
+    fl = "".join(ch_ for ch_ in tm if ch_.isalpha()); tm = float(tm.rstrip("cwefsxkj")); rel, v = limb_path(s_)
     if s_.endswith("F"):                                 # a kick: w = a swinging kick (no stop), @0.9 = how high it peaks on the hero
         kicks.append((s_[0], int(np.argmin(np.abs(t - tm))), float(high) if high else 0.0, fl, float(kdir or 0)))
         if swing:
@@ -348,7 +393,7 @@ for sd, j, high, fl, kdir in kicks:
             c_ += 1
         q_ = np.clip((t - t[a_s]) / max(t[j] - t[a_s], 1e-6), 0, 1) * np.clip(1 - (t - t[c_]) / 0.34, 0, 1)
         up_ = np.clip((t - (t[a_s] - 0.40)) / 0.32, 0, 1); dn_ = np.clip(1 - (t - (t[c_] + 0.36)) / 0.40, 0, 1)
-        w_ = np.minimum(up_, dn_); w_ = w_ * w_ * (3 - 2 * w_)
+        w_ = np.minimum(np.minimum(up_, dn_), np.clip((t - t[0]) / 0.25, 0, 1)); w_ = w_ * w_ * (3 - 2 * w_)
         side_kick[sd] = dict(w=w_, q=q_, high=high or 0.74, dir=(math.sin(math.radians(kdir)), math.cos(math.radians(kdir))))
         print("note side kick %sF: chamber from %.2f s, out %.2f-%.2f s, held to %.2f s" % (sd, t[a_s] - 0.40, t[a_s], t[j], t[c_]))
     a = j
@@ -416,6 +461,7 @@ g_hip, g_hy, g_sy, g_ey, g_lean, g_tilt = samp(hip), samp(hips_yaw), samp(sh_yaw
 g_env = {s_: samp(env[s_]) for s_ in ("L", "R")}
 g_ch = {s_: samp(chamber[s_]) for s_ in ("L", "R")}
 g_ke = {s_: samp(kenv[s_]) for s_ in ("L", "R")}; g_ks = {s_: samp(kscale[s_]) for s_ in ("L", "R")}
+g_jump = samp(jump)
 g_kw = {s_: samp(kwin[s_]) for s_ in ("L", "R")}
 LEG_FULL = rig.data.bones["thigh.L"].length + rig.data.bones["shin.L"].length
 g_sk = {s_: dict(side_kick[s_], w=samp(side_kick[s_]["w"]), q=samp(side_kick[s_]["q"])) for s_ in side_kick}
@@ -516,7 +562,7 @@ for PASS in (0, 1):
         i = min(f - 1, N - 1)
         # hips: where, how high, turned, leaning
         hx, hy = (g_hip[i, :2] - ankle_mid0) * S_LEG
-        hz = min(H_HIP, H_ANKLE + (g_hip[i, 2] - stand_ankle) * S_LEG)
+        hz = min(H_HIP + g_jump[i] * S_LEG, H_ANKLE + (g_hip[i, 2] - stand_ankle) * S_LEG)
         drop = H_HIP - hz
         ln, tl = g_lean[i], g_tilt[i]
         PB["hips"].location = (hx, -drop, hy)
@@ -572,6 +618,10 @@ for PASS in (0, 1):
             # hand: Jay's wrist from his shoulder, scaled to the hero's arm, from the hero's shoulder
             hs = PB["upper_arm." + s].head
             off = (g_W[i, wr] - g_W[i, sh]) * S_ARM
+            if A.tuck < 1:                                   # a guard held at the camera reads as arms straight out: draw it in
+                bf = np.array([math.sin(g_hy[i] + ct), math.cos(g_hy[i] + ct), 0.0]); fc = float(off @ bf)
+                if fc > 0:
+                    off = off - bf * fc * (1 - A.tuck) * (1 - min(1.0, g_env[s][i] + g_rc[s][i]))
             L = np.linalg.norm(off)
             full = H_ARM * 0.985
             if g_rc[s][i] > 0 and L > 1e-4:                                    # a strike lands with the arm driven right out
