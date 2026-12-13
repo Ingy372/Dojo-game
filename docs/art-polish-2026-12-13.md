@@ -68,3 +68,11 @@ A sparrow that hops and flies, butterflies that flap (tinted yellow, sky, pink, 
 - **Light shard:** a gold crystal that turns and glints.
 - **Tower light:** the gold cage and glowing orb from the intro; it flickers, cracks and dims, then the cracks keep a faint gold glow.
 Preview: `preview/contact-sheet.png`, `phone-size.png`, the GIFs.
+
+### 9. Auras, effects and small badges — `incoming-art/claude-fx-b15/`
+- **10 shop auras** for the hero, modelled and looping (ember ring, frost mist, leaf dance, thunder spark, shadow smoke, golden ki, sakura swirl, rainbow halo, koi ripple, starfall), drawn behind and in front of the hero. Preview: `preview/auras-dark.png`, `auras-dark.gif`.
+- **16 effect shapes** (petal, leaf, ink, star, heart…) that tumble, used for trails, hits and win effects.
+- **Seal medallion** with 4 ring stages and a shine sweep (replaces the placeholder rings).
+- **Missing Seal slot pictures:** Escape, Throw, Advancing. *Advancing has no colour in the existing set: cyan used as a placeholder — your pick.*
+- **Elite enemy star** (replaces dots) and **Fighting Style icons** (Stance, Virtue; replace 👣 and ✦).
+- *Your pick: the medallion rings are bronze (the code's placeholder); an earlier draft used pearl silver.*
