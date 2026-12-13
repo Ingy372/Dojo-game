@@ -1,0 +1,217 @@
+{
+  "pixelsPerTile": 80,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "facing": "north (the one game view)"
+  },
+  "groundRule": "a ground tile is exactly ppt x ppt px (the scene's depth is stretched by 1/sin(35)); heights show at ppt*cos(35) px per tile",
+  "sprites": {
+    "twist-lantern": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "twist-lantern"
+      ],
+      "files": {
+        "twist-lantern": "twist-lantern_twist-lantern.png"
+      },
+      "groundRect": {
+        "col0": 0.0,
+        "row0": 0.0,
+        "col1": 1.6,
+        "row1": 1.6,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 1,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": false,
+      "note": "Twist icon: paper lantern (dark rooms). 128 x 128, anchor = centre"
+    },
+    "twist-lantern-sway": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "twist-lantern"
+      ],
+      "files": {
+        "twist-lantern": "twist-lantern-sway_twist-lantern.png"
+      },
+      "groundRect": {
+        "col0": 0.0,
+        "row0": 0.0,
+        "col1": 1.6,
+        "row1": 1.6,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 12,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Twist icon: lantern swaying gently (loop, 12 frames at 12 fps). 128 x 128, anchor = centre"
+    },
+    "twist-ice": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "twist-ice"
+      ],
+      "files": {
+        "twist-ice": "twist-ice_twist-ice.png"
+      },
+      "groundRect": {
+        "col0": 3.0,
+        "row0": 0.0,
+        "col1": 4.6,
+        "row1": 1.6,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 1,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": false,
+      "note": "Twist icon: snowflake (icy floor rooms). 128 x 128, anchor = centre"
+    },
+    "twist-ice-spin": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "twist-ice"
+      ],
+      "files": {
+        "twist-ice": "twist-ice-spin_twist-ice.png"
+      },
+      "groundRect": {
+        "col0": 3.0,
+        "row0": 0.0,
+        "col1": 4.6,
+        "row1": 1.6,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 12,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Twist icon: snowflake turning slowly (loop, 12 frames at 12 fps). 128 x 128, anchor = centre"
+    },
+    "twist-bell": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "twist-bell"
+      ],
+      "files": {
+        "twist-bell": "twist-bell_twist-bell.png"
+      },
+      "groundRect": {
+        "col0": 6.0,
+        "row0": 0.0,
+        "col1": 7.6,
+        "row1": 1.6,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 1,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": false,
+      "note": "Twist icon: bell (bell rooms). 128 x 128, anchor = centre"
+    },
+    "twist-bell-ring": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "twist-bell"
+      ],
+      "files": {
+        "twist-bell": "twist-bell-ring_twist-bell.png"
+      },
+      "groundRect": {
+        "col0": 6.0,
+        "row0": 0.0,
+        "col1": 7.6,
+        "row1": 1.6,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 12,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Twist icon: bell swinging and ringing (loop, 12 frames at 12 fps). 128 x 128, anchor = centre"
+    },
+    "spool-icon": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "spool-icon"
+      ],
+      "files": {
+        "spool-icon": "spool-icon_spool-icon.png"
+      },
+      "groundRect": {
+        "col0": 9.0,
+        "row0": 0.0,
+        "col1": 10.600000000000001,
+        "row1": 1.6,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Loom Keeper's gold spool for the boss bar (shown at 24 px while its spool pegs keep it safe). 128 x 128, anchor = centre"
+    }
+  }
+}
