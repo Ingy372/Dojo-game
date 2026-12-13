@@ -61,6 +61,7 @@ import { isPlayTimeUp } from '../game/playTime';
 import { KO, homePointer } from '../game/knockout';
 import { addIcon } from '../art/icons';
 import { STAGE_PACK, UI_ICON_PACK, addUiIcon } from '../art/uiIcons';
+import { PATH_TOWER_PACK, drawPathTower, pathTowerIcon } from '../art/pathTower';
 import { addGearIcon } from '../art/gearIcons';
 import { loadBoardArt } from '../art/boardArt';
 import { addSlotIcon } from '../art/slotIcons';
@@ -229,7 +230,7 @@ export class HomeScene extends Phaser.Scene {
   }
 
   preload(): void {
-    loadArt(this, [...playerPacks(), NAMED_PACK, UI_ICON_PACK, STAGE_PACK, ...new Set(CONTENT.dojo.decorations.flatMap((d) => (d.art ? [d.art] : [])))]);
+    loadArt(this, [...playerPacks(), NAMED_PACK, UI_ICON_PACK, STAGE_PACK, PATH_TOWER_PACK, ...new Set(CONTENT.dojo.decorations.flatMap((d) => (d.art ? [d.art] : [])))]);
     loadBoardArt(this);
     // Grok playtest Nov 25 (B3): anything still loading shows a small line instead of a silent black screen.
     if (this.load.list.size > 0) {
@@ -631,9 +632,19 @@ export class HomeScene extends Phaser.Scene {
     const start = this.towerFrom === null ? towerStart(tiers.length, current, visible) : clampStart(this.towerFrom, tiers.length, visible);
     const cx = inner.x + inner.w / 2;
     const tw = inner.w - 16;
+    // Art audit B3 (Jay OK Dec 12): the Blender Tower; the drawing below only if its art isn't loaded.
+    const art = drawPathTower(this, inner, tierH, tiers, start, visible);
+    if (art) {
+      this.ui.add(art.objects);
+      const cur = tiers[current];
+      if (cur && current >= start && current < start + visible) {
+        const bottom = inner.y + inner.h - (current - start) * tierH;
+        this.ui.add(makeStandingCharacter(this, cx - art.tierW * 0.2, bottom - 12, 13, this.training.belt, this.training.stripesThisBelt, loadLook()).container);
+      }
+    }
     const g = this.add.graphics();
     this.ui.add(g);
-    for (let i = start; i < Math.min(tiers.length, start + visible); i++) {
+    for (let i = start; i < (art ? start : Math.min(tiers.length, start + visible)); i++) {
       const tr = tiers[i];
       const bottom = inner.y + inner.h - (i - start) * tierH;
       const top = bottom - tierH;
@@ -802,9 +813,14 @@ export class HomeScene extends Phaser.Scene {
     this.text(x, y, PW.gameLabel, TYPE.label, '#b9ad99', true);
     y += TYPE.label + 8;
     // A small Tower picture first, then the words (LP-L1: a picture before text).
-    const icon = this.add.graphics();
-    for (const [k, c] of [[0, 0xd5713a], [1, 0xf2e9d8], [2, 0xd5713a]] as const) icon.fillStyle(c).fillTriangle(x + 4 + k * 2, y + 30 - k * 10, x + 28 - k * 2, y + 30 - k * 10, x + 16, y + 22 - k * 10);
-    this.ui.add(icon);
+    // Art audit B3: the small Blender Tower; the three drawn roofs if its art isn't loaded.
+    const towerIcon = pathTowerIcon(this, x + 16, y + 17, 40);
+    if (towerIcon) this.ui.add(towerIcon);
+    else {
+      const icon = this.add.graphics();
+      for (const [k, c] of [[0, 0xd5713a], [1, 0xf2e9d8], [2, 0xd5713a]] as const) icon.fillStyle(c).fillTriangle(x + 4 + k * 2, y + 30 - k * 10, x + 28 - k * 2, y + 30 - k * 10, x + 16, y + 22 - k * 10);
+      this.ui.add(icon);
+    }
     const line = game.kind === 'level' ? fill(PW.gameLevel, { n: game.level }) : game.kind === 'combo' ? fill(PW.gameCombo, { n: game.best }) : PW.gameFirstCombo;
     const words = this.text(x + 36, y, line, TYPE.body, '#f2e9d8', true, FONT, w - 36).setMaxLines(2);
     y += Math.max(36, words.height) + 6;

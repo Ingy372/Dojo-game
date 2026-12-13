@@ -2383,3 +2383,7 @@ Jay: explain every system through the tutorial so nothing is hidden, with a stor
 
 - Jay approved the B1 icons and B2 stage ("icons look good, put them in and keep going"). They replace code drawings and emoji across Path, Shop, Create, Board, Equipment, practice and the knock-out card; the drawings stay only as fallbacks while art loads.
 - The Action Zone entrance is added to the art list (Jay: "looks very drawn still ... needs to be animated"), ahead of the Path Tower.
+
+## Dec 12: Path Tower and Action Zone entrance approved (Jay)
+
+- Jay approved the Blender Path Tower and the rebuilt Action Zone entrance ("Yes, put both in"). The entrance keeps ribbed metal walls and roof (the real building) and blank notice boards. The old entrance only shows with `?art=old`.

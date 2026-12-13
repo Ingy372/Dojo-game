@@ -1323,6 +1323,11 @@
       "scale": 1,
       "sources": [{"id": "stage", "type": "static", "json": "incoming-art/claude-icons-b1/sprites-stage/static.json"}]
     },
+    "path-tower": {
+      "note": "Art audit B3 (Claude Code, Dec 12; Jay OK Dec 12): the Path screen's Tower. Belt-tinted tiers (stone, tint, glow layers), the door tier, the spire light, mist and the small Tower icon. Rendered at 120 px per tile, packed at half size (still sharper than drawn: a tier is 228 px wide, shown 94-154).",
+      "scale": 0.5,
+      "sources": [{"id": "path-tower", "type": "static", "json": "incoming-art/claude-path-tower/sprites/static.json"}]
+    },
     "hearth-cook-lid-icon": {
       "note": "B-T3-TUNE-2b (#299, Jay OK'd): the Hearth Cook's boss-bar lid icon. The 24 px icon's @2x file, drawn at 24 px.",
       "scale": 1,
@@ -1502,6 +1507,10 @@
           ]
         }
       ]
+    },
+    "dojo-az-outside-v2": {
+      "note": "Action Zone entrance v2 (Claude Code, Dec 12; Jay OK Dec 12: 'put both in'). Jay: the old entrance 'looks very drawn still ... needs to be animated'. Rebuilt in Blender at entrance detail with cast shadows; same frame and tiles as outside-entrance-day. Moves: palm (16-frame loop), flower beds (12-frame loops), doors (open once on the way in), lamp glows and trees (in code).",
+      "sources": [{"id": "dojo-az-outside-v2", "type": "static", "json": "incoming-art/claude-az-outside/sprites/static.json"}]
     },
     "dojo-az-town": {
       "note": "A4-DOJO-ii: the town square picture Jay confirmed (the Action Zone building in its slot, trees cleared), DAY, one still picture at @2x. There is no layered town art yet.",
