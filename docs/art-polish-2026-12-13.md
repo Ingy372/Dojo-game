@@ -50,7 +50,7 @@ Pine plank wall with grain, knots and nails; plywood practice targets (idle, lit
 ### 4. Home Dojo room — `incoming-art/claude-home-dojo-v3/`
 Same room, grid and decoration spots, rebuilt with shadows: a timber back wall with posts, beams and glowing paper windows (leaf shadows sway on them), a framed empty panel with a brass peg for every wall decoration spot, an alcove for the notice board, a polished honey-wood floor with reflections, timber-capped low walls with a wooden porch outside (fills the dark bars at the screen sides), a door sill and stepping stone with sunlight coming in. Preview: `preview/before-after.png`, `after-decorated-backwall.png` (with earned decorations placed), `after-anim.gif`.
 - No tatami (you said no on Nov 18) and no plants, lanterns or scrolls: those are earned decorations.
-- *The blue square is the starter Training Mat decoration, still flat: being remodelled separately.*
+- *The blue square is the starter Training Mat decoration (already a Blender picture, just very plain): worth a richer mat with a stitched rim — a quick follow-up if you want it.*
 - Switching needs one import change and two small code lines (wall paint size, the two moving layers).
 
 ### 5. Practice move icons — `incoming-art/claude-moves-b5/`
