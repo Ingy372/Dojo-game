@@ -1,0 +1,6 @@
+# 2x hero renders (~192 MB) stay local: rebuild with source/render_sharp_hero.sh (about 45 min)
+sprites-big-2x/
+sprites-turn-2x/
+sprites-big-skins-2x/
+sprites-turn-skins-2x/
+*.blend1
