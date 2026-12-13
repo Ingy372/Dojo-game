@@ -1682,4 +1682,12 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - **Two new tools in `make_from_track.py`:** `--face 90` turns a side-on take so the hero kicks forward; `--unswap 1` puts right the moments the tracker names the left leg the right one (it did this in almost every kick seen from the side). Both off by default, so the 15 self-defense builds are unchanged.
 - **Viewer** (`preview/all-moves.html`): Kicks 1-4, each with a third view from the side, the way Jay filmed it.
 - **Checked** in still pictures kick by kick (not in playback). The hero travels forward about half his height over a combo, as Jay does. Weak spots: the round kick in combo 3 holds its knee up a long time (Jay showed it slowly); combo 2's last jumping spin kick was blurred in the video; kick heights are set by hand.
-- **Next:** self-defense #16-30 from Jay's video (`16-30 SD.mov`); then the kata.
+- **Next:** self-defense #16-30 (below).
+
+## Dec 13 (later): self-defense #16-30, first pass from Jay's video
+
+- **All 15 are mapped onto the hero** from one dojo video (`16-30 SD.mov`, Jay alone, facing the phone) and are in the viewer as #16 to #30 ("New" only: they have no earlier drill art).
+- **First pass:** Claude split the video by the ready stance between techniques and marked only the plain strikes and kicks (#16, 17, 18, 20, 21, 22, 23, 24, 27). Locks, holds, throws and takedowns (#19, 25, 26, 28, 29, 30 and parts of others) are Jay's own motion with nothing sharpened. Times are in `source/techniques.json`.
+- **Checked** only as small still pictures for the overall shape (side-steps, kicks, the kneel in #22, the turns in #25-27). Not checked strike by strike the way #1-15 were, and not in playback.
+- **Not done:** the attacker's side. Jay plans partner takes (together, defender alone, attacker alone) so falls and lock reactions can be mapped.
+- **Next:** Jay's notes on combos 1-4 and on #16-30; then a strike-by-strike pass on #16-30; the kata when filmed.

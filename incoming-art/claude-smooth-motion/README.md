@@ -44,6 +44,8 @@ smoother"; map all 15.)
      path and knee direction smoothed a little more while in the air, and its knee turned steadily through the
      straight part. The knee only ever bends across the leg (a direction along the leg made it flop). The side kick
      now measures from the real hip joint, so it ends with a straight leg, and chambers less tightly.
+   - **Self-defense #16-30, Dec 13:** first pass from `16-30 SD.mov` (entries 16-30 in `source/techniques.json`, built
+     the same way as 1-15). Only plain strikes and kicks are marked; they have no earlier drill art.
    - **Kick combos 1-4, Dec 13:** remade from Jay's dojo videos (side-on, first take of each). `--face 90` turns the
      take so the hero kicks forward; `--unswap 1` puts right the tracker naming the legs the wrong way round. Combo 4's
      side kicks (toward and away from the phone) are drawn by rule. The Dec 12 kitchen notes below are history.

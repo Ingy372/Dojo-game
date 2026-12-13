@@ -2367,3 +2367,4 @@ Jay: explain every system through the tutorial so nothing is hidden, with a stor
 
 - **Kick combos 1-4 come from the dojo videos of Dec 13** (side-on, first take of each); the kitchen takes are no longer used (Claude, following Jay's re-filming).
 - **Kick combos are shown from the side as well** in the review page, because a kick aimed at the game's camera is hard to judge (Claude).
+- **Partner filming for self-defense** (Claude's advice, Jay to try): three short takes per technique (together, defender alone, attacker alone "shadowing"), different coloured tops, side by side to the phone; try #11 and one joint lock first.
