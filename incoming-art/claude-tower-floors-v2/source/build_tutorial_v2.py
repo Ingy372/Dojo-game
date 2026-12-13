@@ -248,49 +248,85 @@ def leafy(X, Y, S, pal, py=1.0, blobs=(), c0=0, r0=0, win=None):
     dome = np.clip(1 - (2 * d1 / (d1 + d2 + 1e-9)) ** 2, 0, 1)
     COL = pick(pal, hash01(i, 5))
     return dome, COL
+# round leaf puffs: a union of overlapping half-spheres, periodic with 1 tile in x (and in y on top), so rows and
+# columns join. Shaded by their own surface direction with the sun from the south-west, dark where puffs meet.
+_rc = np.random.default_rng(93)
+_pt = poisson(_rc, 0, 1, 0, 1, 0.24, tries=6000, px=1.0, py=1.0)
+PUFF_TOP = np.array([(x, y, _rc.uniform(0.15, 0.21)) for x, y in _pt])
+_pf = poisson(_rc, 0, 1, 0.12, HEDGE_H - 0.02, 0.17, tries=6000, px=1.0)
+PUFF_FRONT = np.array([(x, z, _rc.uniform(0.11, 0.15)) for x, z in _pf])
+TOP_DARK, TOP_MID, TOP_LIGHT = "#1b4a2c", "#357f4a", "#6db866"
+FR_DARK, FR_MID, FR_LIGHT = "#143a22", "#29653a", "#4b9651"
+def puffs(U, V, S, pv=1.0):
+    """height of the puff union over (U, V), and which puff is on top"""
+    best = np.zeros_like(U); idx = np.zeros(U.shape, int)
+    for k, (x, y, r) in enumerate(S):
+        du = wrapd(U - x, 1.0); dv = wrapd(V - y, pv) if pv else V - y
+        h = np.sqrt(np.clip(r * r - du * du - dv * dv, 0, None))
+        m = h > best; best = np.where(m, h, best); idx = np.where(m, k, idx)
+    return best, idx
+def puff_shade(Hf, step, L):
+    gu = np.gradient(Hf, step, axis=1); gv = np.gradient(Hf, step, axis=0)
+    n = np.stack([-gu, -gv, np.ones_like(Hf)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    L = np.array(L, float); L /= np.linalg.norm(L)
+    return np.clip((n * L).sum(-1), 0, 1)
+def ramp(t, dark, mid, light):
+    t = t[..., None]; d, m, l = hexlin(dark), hexlin(mid), hexlin(light)
+    return np.where(t < 0.5, d + (m - d) * (t / 0.5), m + (l - m) * ((t - 0.5) / 0.5))
 def hedge(name, c, face, vname, patches=(), flowers=0):
     lay = name
-    # top: a clipped leafy surface over the whole cell (periodic, so blocks join in rows and columns)
     X, Y = ground_grid(c, 0)
-    dome, COL = leafy(X - c, Y, LEAF_TOP, LEAF)
+    Hf, i = puffs(X - c, Y, PUFF_TOP)
+    small = leafy(X - c, Y, LEAF_TOP, LEAF)[0]
+    # raster rows go DOWN (south) the screen; the gradient in v is toward the south, so the sun vector is (west, south, up)
+    lit = puff_shade(Hf + 0.006 * small, 1.0 / RES, (-0.55, 0.55, 0.62))
+    ao = smooth(0.02, 0.1, Hf)
+    t = np.clip(0.12 + 0.88 * lit * ao + 0.08 * (small - 0.5), 0, 1)
+    COL = ramp(t, TOP_DARK, TOP_MID, TOP_LIGHT) * (0.95 + 0.1 * hash01(i, 3))[..., None]
     win = smooth(BAND, BAND + 0.12, tile_inner(X, Y, c, 0))
     for (px_, py_, rad, kind) in patches:      # a soft patch of fresher leaves (a tint, no hard shape)
-        t = np.exp(-((X - c - px_) ** 2 + (Y - py_) ** 2) / rad ** 2) * win
-        COL = COL * (1 - 0.35 * t[..., None]) + hexlin(NEW_GROWTH) * (0.35 * t[..., None])
-    sheet(lay, lay + "_top", ground_P(X, Y, HEDGE_H + 0.06 * np.sqrt(dome)), COL, mat=VC(False))
-    # front: the same leaves on the face toward the camera, darker, and darker still near the ground
+        tt = np.exp(-((X - c - px_) ** 2 + (Y - py_) ** 2) / rad ** 2) * win
+        COL = COL * (1 - 0.3 * tt[..., None]) + hexlin(NEW_GROWTH) * (0.3 * tt[..., None])
+    sheet(lay, lay + "_top", ground_P(X, Y, HEDGE_H - 0.06 + 0.45 * Hf), COL, mat=VC(False))
+    # front: the same puffs, in shade, bulging toward the camera; their tops make a scalloped edge under the top
     xs = c + (np.arange(RES + 2 * MARG + 1) - MARG) / RES
-    zs = np.linspace(0, HEDGE_H, int(HEDGE_H * RES) + 1)
+    zs = np.linspace(0, HEDGE_H + 0.02, int((HEDGE_H + 0.02) * RES) + 1)
     XF, ZF = np.meshgrid(xs, zs[::-1])
-    domeF, COLF = leafy(XF - c, ZF, LEAF_FRONT, LEAF_F, py=None)
-    COLF[ZF < 0.07] *= 0.82
+    HF, iF = puffs(XF - c, ZF, PUFF_FRONT, pv=None)
+    HF = np.maximum(HF, 0.02 * smooth(0.0, 0.05, ZF))      # no holes between puffs: a dark leafy core behind them
+    smallF = leafy(XF - c, ZF, LEAF_FRONT, LEAF_F, py=None)[0]
+    # rows go DOWN the raster (z decreasing), so "up" in z is -v: the light (west, up, toward camera)
+    litF = puff_shade(HF + 0.005 * smallF, 1.0 / RES, (-0.5, -0.6, 0.62))
+    tF = np.clip((0.1 + 0.8 * litF * smooth(0.02, 0.08, HF) + 0.08 * (smallF - 0.5)) * (0.6 + 0.4 * smooth(0.0, 0.18, ZF)), 0, 1)
+    COLF = ramp(tF, FR_DARK, FR_MID, FR_LIGHT) * (0.95 + 0.1 * hash01(iF, 4))[..., None]
     winF = smooth(BAND, BAND + 0.12, np.minimum(XF - c, 1 - (XF - c)))
     for (px_, py_, rad, kind) in patches:
-        t = np.exp(-((XF - c - px_) ** 2 + (ZF - HEDGE_H * 0.55) ** 2) / rad ** 2) * winF
-        COLF = COLF * (1 - 0.3 * t[..., None]) + hexlin(NEW_GROWTH) * 0.85 * (0.3 * t[..., None])
-    YF = -K * 1.0 - 0.05 * np.sqrt(domeF) * smooth(0.0, 0.05, ZF)
+        tt = np.exp(-((XF - c - px_) ** 2 + (ZF - HEDGE_H * 0.55) ** 2) / rad ** 2) * winF
+        COLF = COLF * (1 - 0.25 * tt[..., None]) + hexlin(NEW_GROWTH) * 0.8 * (0.25 * tt[..., None])
+    YF = -K * (1.0 - 0.08) - 0.6 * HF * K
     sheet(lay, lay + "_front", np.stack([XF, YF, ZF], -1), COLF, mat=VC(False))
-    # a low stone kerb along the foot (blocks with joints off the tile line, so rows join)
-    put(lay, gbx(c, c + 1, 1.0, 1.07, 0.0, 0.045), C("#cdbf9c"))
+    # a low pale stone kerb along the foot, standing out in front of the leaves (joints off the tile line, so rows join)
+    put(lay, gbx(c, c + 1, 0.96, 1.1, 0.0, 0.1), C("#d9cba6"))
+    put(lay, gbx(c, c + 1, 0.96, 1.102, 0.09, 0.104), C("#ece2c6"))
     for xj in (0.25, 0.75):
-        put(lay, gbx(c + xj - 0.006, c + xj + 0.006, 0.999, 1.071, 0.0, 0.046), C("#a8987a"))
+        put(lay, gbx(c + xj - 0.007, c + xj + 0.007, 0.959, 1.103, 0.0, 0.105), C("#9c8c6e"))
     # white blossoms on some variants (inside the tile)
     rng = np.random.default_rng(sid("hedge", name))
     for _ in range(flowers):
         if rng.uniform() < 0.55:
             x, y = c + rng.uniform(0.2, 0.8), rng.uniform(0.2, 0.8)
-            p = G(x, y, HEDGE_H + 0.04)
+            p = G(x, y, HEDGE_H + 0.06)
         else:
             x, z = c + rng.uniform(0.2, 0.8), rng.uniform(0.2, HEDGE_H - 0.12)
-            p = Vector((x, -K - 0.045, z))
+            p = Vector((x, -K - 0.08, z))
         for q in range(5):
             a = q * 2 * math.pi / 5
-            put(lay, ellipsoid(p + Vector((0.017 * math.cos(a), 0.0, 0.017 * math.sin(a))) if p.z < HEDGE_H else p + Vector((0.017 * math.cos(a), 0.017 * math.sin(a), 0)),
+            put(lay, ellipsoid(p + Vector((0.017 * math.cos(a), 0.0, 0.017 * math.sin(a))) if p.z < HEDGE_H + 0.05 else p + Vector((0.017 * math.cos(a), 0.017 * math.sin(a), 0)),
                                (0.016, 0.012, 0.016), segs=6, rings=3), C("#fffaf0"))
         put(lay, ellipsoid(p + Vector((0, -0.006, 0.004)), (0.009, 0.009, 0.009), segs=6, rings=3), C("#f2c040"))
     # soft shadow onto the floor: the sun's cast shadow to the east, contact bands along the south and east feet
     XD, YD = ground_grid(c, -0.45, 1.6, 1.65, res=48, marg=0)
-    decal(lay, lay + "_shadow", XD, YD, wall_shadow_alpha(XD, YD, c, 0, HEDGE_H, cast=0.22, contact=0.2))
+    decal(lay, lay + "_shadow", XD, YD, wall_shadow_alpha(XD, YD, c, 0, HEDGE_H, cast=0.28, contact=0.26))
     target(name, [name], [c, 0, c + 1.4, 1.15], 0.4, [c, 1],
            ("Hedge along the room's top edge (one per top-row wall cell). " if face else "Hedge block for the side and bottom edges (one per wall cell). ") +
            "A clipped leafy hedge on a low stone kerb; joins its neighbours with no seam in rows and columns. "
