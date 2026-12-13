@@ -46,3 +46,9 @@ _Filled in as each batch finishes._
 
 ### 3. Star Wall — `incoming-art/claude-starwall-b6/`
 Pine plank wall with grain, knots and nails; plywood practice targets (idle, lit, gold) that rock back on their post when hit; a rounded practice star that spins. Preview: `preview/b6-starwall-mock.png`, `b6-animations.gif`. *Question: the targets are body-shaped silhouettes with a bullseye (like today's drawing). Keep, or switch to round targets?*
+
+### 4. Home Dojo room — `incoming-art/claude-home-dojo-v3/`
+Same room, grid and decoration spots, rebuilt with shadows: a timber back wall with posts, beams and glowing paper windows (leaf shadows sway on them), a framed empty panel with a brass peg for every wall decoration spot, an alcove for the notice board, a polished honey-wood floor with reflections, timber-capped low walls with a wooden porch outside (fills the dark bars at the screen sides), a door sill and stepping stone with sunlight coming in. Preview: `preview/before-after.png`, `after-decorated-backwall.png` (with earned decorations placed), `after-anim.gif`.
+- No tatami (you said no on Nov 18) and no plants, lanterns or scrolls: those are earned decorations.
+- *The blue square is the starter Training Mat decoration, still flat: being remodelled separately.*
+- Switching needs one import change and two small code lines (wall paint size, the two moving layers).
