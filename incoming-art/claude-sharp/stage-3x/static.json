@@ -1,0 +1,37 @@
+{
+  "pixelsPerTile": 360,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "facing": "north (the one game view)"
+  },
+  "groundRule": "a ground tile is exactly ppt x ppt px (the scene's depth is stretched by 1/sin(35)); heights show at ppt*cos(35) px per tile",
+  "sprites": {
+    "stage-pedestal": {
+      "size": [
+        720,
+        612
+      ],
+      "layers": [
+        "pedestal"
+      ],
+      "files": {
+        "pedestal": "stage-pedestal_pedestal.png"
+      },
+      "groundRect": {
+        "col0": 39.0,
+        "row0": 39.3,
+        "col1": 41.0,
+        "row1": 40.7,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.3,
+      "anchorPx": [
+        360.0,
+        360.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Shared round stage for the hero (Create, Shop, Board, Equipment): dark wood drum, gold band, cream top. Anchor = the centre of the top where the hero's feet go is 0.27 tile above the anchor (about 0.22 tile on screen). Spotlight stays code"
+    }
+  }
+}

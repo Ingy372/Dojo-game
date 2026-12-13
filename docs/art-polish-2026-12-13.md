@@ -1,0 +1,32 @@
+# Overnight visual polish (Dec 12–13, 2026): review for Jay
+
+Jay, Dec 12: "do a full search for anything low quality or low res and please give the game a full visual polish ... anything that is drawn needs to be modeled and animated ... be careful not to interfere with [the other branch] ... I will review everything in the morning."
+
+**Where it is:** branch `claude/art-polish`, in its own folder (`Desktop/Dojo-game-artpolish`). Nothing here touches game code, the live link or `main`: every piece is new art in its own `incoming-art/claude-*` folder, with before/after pictures, waiting for Jay's OK. Approved pieces get imported and wired in the morning, as with the icons and the Action Zone front.
+
+## What the review found
+
+Two kinds of problem:
+
+1. **Pictures that are drawn, not modelled** (flat shapes, emoji, flat ground). Listed in `docs/art-audit-2026-12-12.md`, plus what the screen-by-screen sweep added tonight: the town square, the Home Dojo room and the Tower floors all still look flat.
+2. **Art that is blown up on a phone** (soft or pixelated). Most world art is packed at 48 px per tile and drawn about 3.6 device pixels per picture pixel on a phone; the hero is sharper (2.4x), so people, pets and staff look softer next to him. Worst cases:
+
+| Where | How blown up | Fix |
+|---|---|---|
+| Character creator hero (and with a skin worn) | 3.5x (5.3x) | Hero re-rendered at 2x with skins (tonight) |
+| Promotion ceremony hero | 2.6x (4x with a skin) | same |
+| Stand under the hero on the creator | 3x | Re-rendered at 720 px (done: `incoming-art/claude-sharp/stage-3x/`) |
+| Guardians in boss rooms (Hearth Cook, Loom Keeper, Floor Keeper) | 4–4.9x | Re-pack at 96 px per tile (renders exist) — morning |
+| Street Smarts places and people | ~4x | Re-render at 2x, or zoom less — morning decision |
+| Sensei's portrait in Street Smarts | 4.35x | Real Sensei portrait (tonight) |
+| Shop decoration preview, Trophy Case | 3.9–6x, 4.2x | Sharp decoration pack and 128 px trophy icons — morning |
+| New-gear card (96 pt gear icon) | 2.25x | Gear icons at 256 px — later |
+| Path Tower | 2.1x | Import at full size (one setting) — morning |
+
+**Your decision needed — the "sharp test" (Dec 3).** You asked for sharper art ("things look pixelated even on the phone") and a test was built (`?sharp=1`: town, Tower floor 1, hero). It never went live: it needs a check on your phone for memory and load time (the town goes from 39 MB to 169 MB of phone memory). If it runs smoothly on your phone, the same treatment can go to everything else.
+
+Also found (smaller): the hero's shop auras and the 16 shop effect shapes are still drawn in code; the Seal medallion uses placeholder rings; Fighting Style cards use 👣 and ✦; three Seal slots (Escape, Throw, Advancing) have no picture; elite rank "stars" are dots; drill practice still uses kata moves as stand-ins (the drill art exists, waiting to be imported); practice-partner reactions are code wobbles.
+
+## Made tonight (each waiting for your OK)
+
+_Filled in as each batch finishes._
