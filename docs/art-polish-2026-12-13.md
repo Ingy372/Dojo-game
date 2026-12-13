@@ -61,3 +61,10 @@ Ball (bounces), candy, toy robot, heart (beats), music note (bobs), and the badg
 
 ### 7. Town life — `incoming-art/claude-townlife-b13/`
 A sparrow that hops and flies, butterflies that flap (tinted yellow, sky, pink, white), and a Sensei badge (head and shoulders from your Sensei model, breathing gently). Preview: `preview/b13-town-life-grass.png`, the GIFs. *To tighten: the badge's beard renders blocky at full size.*
+
+### 8. Story characters — `incoming-art/claude-story-b7/`
+- **Masked Shade:** a small floating hooded figure in a purple robe, cracked white mask, calm glowing eyes that blink, sleeves folded like a monk. No mouth, teeth or claws: mysterious, not scary. He vanishes into purple puffs and appears the same way. An optional faded white belt hints at who he was.
+- **Little shades:** three cute wisps (curl, ear tufts, flame tip) with big glowing eyes; they bob and poof into sparkles.
+- **Light shard:** a gold crystal that turns and glints.
+- **Tower light:** the gold cage and glowing orb from the intro; it flickers, cracks and dims, then the cracks keep a faint gold glow.
+Preview: `preview/contact-sheet.png`, `phone-size.png`, the GIFs.
