@@ -114,6 +114,7 @@ const TUTORIAL_ROOM_STEPS: Record<string, { from: TutorialStep; until?: Tutorial
   'tutorial-keep': { from: 'tutorial-boss' },
 };
 import { type PackName, addStatic, characterArt, characterTop, frameOf, loadArt, setStaticFrame, staticArt, staticCharacter } from '../art/art';
+import { UI_ICON_PACK } from '../art/uiIcons';
 import { LayeredSprite } from '../art/LayeredSprite';
 import { ICON_PACK } from '../art/icons';
 import { addGearIcon, loadGearIcons } from '../art/gearIcons';
@@ -585,7 +586,7 @@ export class GameScene extends Phaser.Scene {
     // Elite auras (S1 #3): needed once elites can appear (4th belt on), or for the test links.
     const tier = currentTraining().belt.tier;
     const auras = testAura() || testFlags().has('elite') || (this.run && (tier >= 4 || this.run.elites.length > 0));
-    loadArt(this, [...playerPacks(), ...companionPacks(), 'enemies-t1', this.towerPack, ICON_PACK, ...(auras ? ['auras-t1' as const] : []), ...(this.run?.named ? [NAMED_PACK] : []), ...this.enemyPacks(), LID_ICON_PACK, ...(this.run?.tutorial ? [TUTORIAL_PACK] : [])]);
+    loadArt(this, [...playerPacks(), ...companionPacks(), 'enemies-t1', this.towerPack, ICON_PACK, UI_ICON_PACK, ...(auras ? ['auras-t1' as const] : []), ...(this.run?.named ? [NAMED_PACK] : []), ...this.enemyPacks(), LID_ICON_PACK, ...(this.run?.tutorial ? [TUTORIAL_PACK] : [])]);
 
     loadGearIcons(this);
   }

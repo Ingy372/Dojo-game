@@ -60,6 +60,7 @@ import { startTowerRun } from '../game/tower';
 import { isPlayTimeUp } from '../game/playTime';
 import { KO, homePointer } from '../game/knockout';
 import { addIcon } from '../art/icons';
+import { STAGE_PACK, UI_ICON_PACK, addUiIcon } from '../art/uiIcons';
 import { addGearIcon } from '../art/gearIcons';
 import { loadBoardArt } from '../art/boardArt';
 import { addSlotIcon } from '../art/slotIcons';
@@ -228,7 +229,7 @@ export class HomeScene extends Phaser.Scene {
   }
 
   preload(): void {
-    loadArt(this, [...playerPacks(), NAMED_PACK, ...new Set(CONTENT.dojo.decorations.flatMap((d) => (d.art ? [d.art] : [])))]);
+    loadArt(this, [...playerPacks(), NAMED_PACK, UI_ICON_PACK, STAGE_PACK, ...new Set(CONTENT.dojo.decorations.flatMap((d) => (d.art ? [d.art] : [])))]);
     loadBoardArt(this);
     // Grok playtest Nov 25 (B3): anything still loading shows a small line instead of a silent black screen.
     if (this.load.list.size > 0) {
@@ -692,14 +693,14 @@ export class HomeScene extends Phaser.Scene {
       if (lock.signedOff) {
         this.ui.add(this.add.circle(lx, ly, r + 4, 0xffd166, 0.25));
         this.ui.add(this.add.circle(lx, ly, r, 0xffd166).setStrokeStyle(2, 0xffffff, 0.8));
-        this.text(lx, ly, '✓', r, '#14121c', true).setOrigin(0.5);
+        this.lockIcon(lx, ly, r, 'open', () => this.text(lx, ly, '✓', r, '#14121c', true).setOrigin(0.5));
       } else if (lock.id === next) {
         this.ui.add(this.add.circle(lx, ly, r + 4, 0xffd166, 0.3));
         this.ui.add(this.add.circle(lx, ly, r, 0xf2e9d8).setStrokeStyle(3, 0xffd166));
-        this.text(lx, ly, '🔒', r * 0.8, '#8a6a20').setOrigin(0.5);
+        this.lockIcon(lx, ly, r, 'next', () => this.text(lx, ly, '🔒', r * 0.8, '#8a6a20').setOrigin(0.5));
       } else {
         this.ui.add(this.add.circle(lx, ly, r, 0x2a2536).setStrokeStyle(2, 0x6b6478));
-        this.text(lx, ly, '🔒', r * 0.8, '#8a8296').setOrigin(0.5).setAlpha(0.6);
+        this.lockIcon(lx, ly, r, 'later', () => this.text(lx, ly, '🔒', r * 0.8, '#8a8296').setOrigin(0.5).setAlpha(0.6));
       }
       const name = isDefense(lock) ? lock.name.slice('Self-Defense '.length) : shortName(lock);
       this.text(lx, labelY, name, PATH_LABEL.size, lock.signedOff ? '#ffd166' : '#b9ad99', false, FONT, slot - 4).setOrigin(0.5, 0).setAlign('center').setMaxLines(PATH_LABEL.lines);
@@ -778,7 +779,7 @@ export class HomeScene extends Phaser.Scene {
       const ix = x + ir;
       this.ui.add(this.add.circle(ix, midY, ir + 4, 0xffd166, 0.25));
       this.ui.add(this.add.circle(ix, midY, ir, 0xf2e9d8).setStrokeStyle(3, 0xffd166));
-      this.text(ix, midY, '🔒', ir * 0.8, '#8a6a20').setOrigin(0.5);
+      this.lockIcon(ix, midY, ir, 'next', () => this.text(ix, midY, '🔒', ir * 0.8, '#8a6a20').setOrigin(0.5));
       const tx = x + 2 * ir + S3;
       const tw = w - 2 * ir - S3;
       this.oneLine(this.text(tx, midY - 2, step.name, 22, '#ffffff', true).setOrigin(0, 0.5), tw, TYPE.body);
@@ -2692,6 +2693,14 @@ export class HomeScene extends Phaser.Scene {
     }
   }
 
+  /** Art audit B1: the Blender padlock inside a lock disc (open = signed off; later = dimmed). Falls back to the emoji. */
+  private lockIcon(x: number, y: number, r: number, kind: 'open' | 'next' | 'later', fallback: () => void): void {
+    const img = addUiIcon(this, kind === 'open' ? 'padlock-open' : 'padlock-locked', x, y, r * 2.1);
+    if (!img) return fallback();
+    if (kind === 'later') img.setAlpha(0.5).setTint(0xa49cb4);
+    this.ui.add(img);
+  }
+
   private text(x: number, y: number, str: string, size: number, color: string, bold = false, family = FONT, wrap?: number): Phaser.GameObjects.Text {
     const t = this.add
       .text(x, y, str, { fontFamily: family, fontSize: `${size}px`, color, fontStyle: bold ? 'bold' : 'normal', wordWrap: wrap ? { width: wrap } : undefined })
@@ -2781,7 +2790,10 @@ function woodFrame(scene: Phaser.Scene, x: number, y: number, w: number, h: numb
 }
 
 /** P-MENU-d: a faint bag drawn in code (no art file): body, flap and drawstring. */
-function bagIcon(scene: Phaser.Scene, x: number, y: number): Phaser.GameObjects.Graphics {
+function bagIcon(scene: Phaser.Scene, x: number, y: number): Phaser.GameObjects.GameObject {
+  // Art audit B1: the Blender bag, faint like the drawing it replaces.
+  const art = addUiIcon(scene, 'bag', x, y - 4, 64);
+  if (art) return art.setAlpha(0.5);
   const g = scene.add.graphics({ x, y }).setAlpha(0.35);
   g.fillStyle(0x8a7a5c).fillRoundedRect(-18, -10, 36, 30, 10);
   g.fillStyle(0x6b5d45).fillRoundedRect(-12, -18, 24, 12, 5);
@@ -2800,7 +2812,10 @@ function safeStore(): KeyStore | null {
 }
 
 /** P-MENU2-g: a small house drawn in code (a dojo piece in the Found strip). */
-function houseIcon(scene: Phaser.Scene, x: number, y: number, size: number): Phaser.GameObjects.Graphics {
+function houseIcon(scene: Phaser.Scene, x: number, y: number, size: number): Phaser.GameObjects.GameObject {
+  // Art audit B1: the Blender house.
+  const art = addUiIcon(scene, 'house', x, y, size * 1.15);
+  if (art) return art;
   const g = scene.add.graphics({ x, y });
   const h = size / 2;
   g.fillStyle(0xc0392b).fillTriangle(-h, -h * 0.1, h, -h * 0.1, 0, -h);

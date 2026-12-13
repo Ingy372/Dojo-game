@@ -6,6 +6,7 @@ import { hasTouch } from './TouchControls';
 import { ACTION_COLORS as AC, ACTION_LABEL, GREEN } from '../ui/tokens';
 import { virtueFill, virtueLook } from './virtueState';
 import { powerLabel } from './powerLabel';
+import { addUiIcon } from '../art/uiIcons';
 
 /** Q-PREM-COLOR: button faces are solid so white labels keep their contrast over any floor (were 0.9, letting the floor tint through). */
 const FACE_ALPHA = 1;
@@ -343,10 +344,13 @@ export class ActionButtons {
   }
 
   /** Three Powers: a small gold star on a power button whose look is Mastered (practice in Action Zone). */
-  private star(radius: number): Phaser.GameObjects.Graphics {
-    const g = this.scene.add.graphics();
+  private star(radius: number): Phaser.GameObjects.GameObject {
     const cx = radius * 0.72;
     const cy = -radius * 0.72;
+    // Art audit B1: the Blender star; drawn if the art isn't loaded.
+    const art = addUiIcon(this.scene, 'star', cx, cy, 26);
+    if (art) return art;
+    const g = this.scene.add.graphics();
     const pts: Phaser.Math.Vector2[] = [];
     for (let i = 0; i < 10; i++) {
       const a = -Math.PI / 2 + (i * Math.PI) / 5;

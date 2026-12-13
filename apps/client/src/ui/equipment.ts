@@ -8,6 +8,7 @@
 // Equipping flies the icon to its slot, pops the slot and flashes the hero. Reduced motion: plain swaps.
 
 import Phaser from 'phaser';
+import { addStage } from '../art/uiIcons';
 import { GEAR_SLOTS, compareGear, describeItem, equip, gearScore, letGo, rarityRank, unequip, type GearItem, type GearSlot, type Profile, type TrainingState } from '@dojo/sim';
 import { addGearIcon } from '../art/gearIcons';
 import { makeStandingCharacter } from '../art/player';
@@ -215,7 +216,8 @@ export class EquipmentScreen {
     const glow = s.add.circle(cx, footY - r * 0.9, r * 1.5, 0xb9a6ff, 0.1);
     this.heroGlow = glow;
     const ring = s.add.ellipse(cx, footY + r * 1.25, r * 3.6, r * 1.0, 0x000000, 0.35);
-    const ped = s.add.ellipse(cx, footY + r * 1.2, r * 3.2, r * 0.8, 0x4a3f68, 1).setStrokeStyle(2, 0x8f7bd6, 0.8);
+    // Art audit B2: the Blender stage; the drawn one if the art isn't loaded.
+    const ped = addStage(s, cx, footY + r * 1.2, r * 3.3) ?? s.add.ellipse(cx, footY + r * 1.2, r * 3.2, r * 0.8, 0x4a3f68, 1).setStrokeStyle(2, 0x8f7bd6, 0.8);
     this.layer.add([glow, ring, ped]);
     if (!reducedMotion()) s.tweens.add({ targets: glow, alpha: 0.2, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
     const t = this.opts.training;

@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { addStage } from '../art/uiIcons';
 import { reducedMotion } from '../game/motion';
 
 /**
@@ -73,9 +74,14 @@ export function heroPedestal(scene: Phaser.Scene, cx: number, footY: number, r: 
   for (let i = 4; i >= 1; i--) out.push(scene.add.circle(cx, footY - r * 0.9, r * (0.8 + i * 0.38), 0x8f7bd6, 0.04));
   const glow = scene.add.circle(cx, footY - r * 0.9, r * 1.3, glowColor, 0.12);
   out.push(glow);
-  out.push(scene.add.ellipse(cx, footY + r * 0.18, r * 3.1, r * 0.85, 0x000000, 0.4));
-  out.push(scene.add.ellipse(cx, footY + r * 0.1, r * 2.7, r * 0.68, 0x4a3f68, 1).setStrokeStyle(2, 0x8f7bd6, 0.85));
-  out.push(scene.add.ellipse(cx, footY + r * 0.02, r * 1.9, r * 0.38, 0x6a5c94, 0.6));
+  out.push(scene.add.ellipse(cx, footY + r * 0.3, r * 3.1, r * 0.85, 0x000000, 0.4));
+  // Art audit B2: the Blender stage; the drawn one if the art isn't loaded.
+  const stage = addStage(scene, cx, footY, r * 2.9);
+  if (stage) out.push(stage);
+  else {
+    out.push(scene.add.ellipse(cx, footY + r * 0.1, r * 2.7, r * 0.68, 0x4a3f68, 1).setStrokeStyle(2, 0x8f7bd6, 0.85));
+    out.push(scene.add.ellipse(cx, footY + r * 0.02, r * 1.9, r * 0.38, 0x6a5c94, 0.6));
+  }
   if (!reducedMotion()) scene.tweens.add({ targets: glow, alpha: 0.24, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
   return out;
 }

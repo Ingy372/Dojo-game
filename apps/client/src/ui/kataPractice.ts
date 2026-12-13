@@ -31,6 +31,7 @@ import { drawBelt, hex, type BeltColors } from './belt';
 import { closeX } from './boardReader';
 import { GAP, GOLD, INK, MARGIN, PracticePad, text } from './practicePad';
 import { view } from './theme';
+import { addUiIcon, playUiIcon } from '../art/uiIcons';
 
 const TIME_TRIAL_KEY = 'dojo.kataTimeTrial';
 function savedTimeTrial(): boolean {
@@ -155,9 +156,14 @@ export class KataMenu {
     g.lineStyle(2, on ? 0x7fe0a8 : GOLD, on ? 0.9 : 0.55).strokeRoundedRect(-W / 2, -H / 2, W, H, H / 2);
     // Stopwatch.
     const sx = -W / 2 + 26;
-    g.lineStyle(2.5, 0xfff6e0, 1).strokeCircle(sx, 2, 10);
-    g.fillStyle(0xfff6e0, 1).fillRect(sx - 3, -12, 6, 4).fillRect(sx + 7, -9, 3, 3);
-    g.lineStyle(2, on ? 0x7fe0a8 : GOLD, 1).lineBetween(sx, 2, sx, -4).lineBetween(sx, 2, sx + 4, 4);
+    // Art audit B1: the Blender stopwatch (its hand sweeps while the Time Trial is on); drawn if the art isn't loaded.
+    const watch = addUiIcon(s, on ? 'stopwatch-tick' : 'stopwatch', sx, 0, 36);
+    if (watch && on) playUiIcon(s, watch, 'stopwatch-tick');
+    if (!watch) {
+      g.lineStyle(2.5, 0xfff6e0, 1).strokeCircle(sx, 2, 10);
+      g.fillStyle(0xfff6e0, 1).fillRect(sx - 3, -12, 6, 4).fillRect(sx + 7, -9, 3, 3);
+      g.lineStyle(2, on ? 0x7fe0a8 : GOLD, 1).lineBetween(sx, 2, sx, -4).lineBetween(sx, 2, sx + 4, 4);
+    }
     // The slider.
     const tx = W / 2 - 34;
     g.fillStyle(on ? 0x3ad17f : 0x5a5070, 1).fillRoundedRect(tx - 23, -12, 46, 24, 12);
@@ -165,6 +171,7 @@ export class KataMenu {
     g.fillStyle(0x000000, 0.3).fillCircle(tx + (on ? 11 : -11), 2, 10);
     g.fillStyle(0xffffff, 1).fillCircle(tx + (on ? 11 : -11), 0, 10);
     c.add(g);
+    if (watch) c.add(watch);
     c.add(text(s, -W / 2 + 46, 0, 'Time Trial', 17).setOrigin(0, 0.5));
     c.add(text(s, tx - 34, 0, on ? 'ON' : 'OFF', 12, on ? '#7fe0a8' : '#b8acd0').setOrigin(1, 0.5));
     const zone = s.add.zone(cx, cy, W, H + 8).setInteractive({ useHandCursor: true });
@@ -232,9 +239,14 @@ export function practiceRow(
   for (const t of [name, info]) if (t.width > avail) t.setScale(avail / t.width);
   c.add([name, info]);
   if (o.star) {
-    const st = s.add.graphics();
-    star(st, w / 2 - 14, -h / 2 + 12, 6, GOLD);
-    c.add(st);
+    // Art audit B1: the Blender star; drawn if the art isn't loaded.
+    const art = addUiIcon(s, 'star', w / 2 - 14, -h / 2 + 12, 22);
+    if (art) c.add(art);
+    else {
+      const st = s.add.graphics();
+      star(st, w / 2 - 14, -h / 2 + 12, 6, GOLD);
+      c.add(st);
+    }
   }
   const chev = s.add.graphics().lineStyle(3, INK_NUM, 0.9);
   chev.beginPath().moveTo(w / 2 - 22, -6).lineTo(w / 2 - 15, 1).lineTo(w / 2 - 22, 8).strokePath();
@@ -255,12 +267,16 @@ export function practiceRow(
     const rg = s.add.graphics();
     rg.fillStyle(r.on ? 0x1f5e44 : 0x1b1429, 0.9).fillRoundedRect(rx - rw / 2, -wh / 2, rw, wh, wh / 2);
     rg.lineStyle(2, r.unlocked ? (r.on ? 0x7fe0a8 : GOLD) : 0x7a6f90, 0.85).strokeRoundedRect(rx - rw / 2, -wh / 2, rw, wh, wh / 2);
-    if (!r.unlocked) {
-      // A small padlock.
-      rg.fillStyle(0xb8acd0, 1).fillRoundedRect(rx - 7, -2, 14, 10, 2);
-      rg.lineStyle(2, 0xb8acd0, 1).beginPath().arc(rx, -2, 5, Math.PI, 0).strokePath();
-    }
     c.add(rg);
+    if (!r.unlocked) {
+      // A small padlock (art audit B1: the Blender one; drawn if the art isn't loaded).
+      const lock = addUiIcon(s, 'padlock-locked', rx, 1, 30);
+      if (lock) c.add(lock);
+      else {
+        rg.fillStyle(0xb8acd0, 1).fillRoundedRect(rx - 7, -2, 14, 10, 2);
+        rg.lineStyle(2, 0xb8acd0, 1).beginPath().arc(rx, -2, 5, Math.PI, 0).strokePath();
+      }
+    }
     if (r.unlocked) c.add(text(s, rx, 0, r.on ? PRACTICE_WORDS.realOn : PRACTICE_WORDS.realOff, 11, r.on ? '#7fe0a8' : '#ffd166').setOrigin(0.5));
     room -= rw + 8;
   }

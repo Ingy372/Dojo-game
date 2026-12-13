@@ -11,6 +11,7 @@
 
 import SCREENS from '../../../../content/settings/screens.json';
 import Phaser from 'phaser';
+import { STAGE_PACK, UI_ICON_PACK, addStage, addUiIcon } from '../art/uiIcons';
 import { getsTutorialFloor, type TrainingState } from '@dojo/sim';
 import { characterArt, loadArt } from '../art/art';
 import { type StandingCharacter, makeStandingCharacter } from '../art/player';
@@ -74,7 +75,7 @@ export class CreateScene extends Phaser.Scene {
   preload(): void {
     // The full-detail pictures of both bodies hold every face and hairstyle (small), so
     // every choice shows at once without waiting.
-    loadArt(this, ['player-a-big', 'player-b-big']);
+    loadArt(this, ['player-a-big', 'player-b-big', UI_ICON_PACK, STAGE_PACK]);
   }
 
   /** The turn-around art (every direction) loads in the background after the screen shows. */
@@ -175,9 +176,14 @@ export class CreateScene extends Phaser.Scene {
     this.bg.add(light);
     for (let i = 4; i >= 1; i--) this.bg.add(this.add.circle(cx, cy - r * 0.4, r * (0.9 + i * 0.4), 0xb9a6ff, 0.04));
     const footY = cy + r * 1.22;
-    this.bg.add(this.add.ellipse(cx, footY + r * 0.16, r * 3.3, r * 0.95, 0x0c0818, 0.55));
-    this.bg.add(this.add.ellipse(cx, footY + r * 0.08, r * 3.1, r * 0.86, 0x8a6418, 1));
-    this.bg.add(this.add.ellipse(cx, footY, r * 3.1, r * 0.86, 0x2c2350, 1).setStrokeStyle(3, GOLD, 0.9));
+    this.bg.add(this.add.ellipse(cx, footY + r * 0.3, r * 3.4, r * 0.95, 0x0c0818, 0.55));
+    // Art audit B2: the Blender stage; the drawn one if the art isn't loaded.
+    const stage = addStage(this, cx, footY, r * 3.3);
+    if (stage) this.bg.add(stage);
+    else {
+      this.bg.add(this.add.ellipse(cx, footY + r * 0.08, r * 3.1, r * 0.86, 0x8a6418, 1));
+      this.bg.add(this.add.ellipse(cx, footY, r * 3.1, r * 0.86, 0x2c2350, 1).setStrokeStyle(3, GOLD, 0.9));
+    }
     const ring = this.add.ellipse(cx, footY, r * 2.4, r * 0.62, GOLD, 0.0).setStrokeStyle(3, GOLD, 0.6);
     this.bg.add(ring);
     if (!still) this.tweens.add({ targets: ring, scaleX: 1.22, scaleY: 1.22, alpha: 0, duration: 1600, repeat: -1 });
@@ -225,12 +231,12 @@ export class CreateScene extends Phaser.Scene {
       // Playtest Nov 22: on a 667 px phone 40% was ~100 px and "🎲 Surprise me!" ran past its button. It gets at
       // least 130 px, leaving Let's go! at least 110.
       const sw = Math.round(Math.max(Math.min(130, row - 110 - S2), row * 0.4));
-      this.button(pad, by, sw, MIN_TAP, '🎲 Surprise me!', 0x7a4fd1, 15, () => this.surprise());
+      this.diceButton(pad, by, sw, 'Surprise me!', 15);
       this.button(pad + sw + S2, by, row - sw - S2, MIN_TAP, "Let's go!", GREEN, 19, () => this.finish(true));
     } else {
       const bw = (row - 2 * S2) / 3;
       this.button(pad, by, bw, MIN_TAP, '◀ Back', 0x5b4a3c, 15, () => this.finish(false));
-      this.button(pad + bw + S2, by, bw, MIN_TAP, '🎲 Surprise', 0x7a4fd1, 14, () => this.surprise());
+      this.diceButton(pad + bw + S2, by, bw, 'Surprise', 14);
       this.button(pad + 2 * (bw + S2), by, bw, MIN_TAP, 'Done', GREEN, 18, () => this.finish(true));
     }
 
@@ -424,6 +430,17 @@ export class CreateScene extends Phaser.Scene {
   private button(x: number, y: number, w: number, h: number, label: string, color: number, size: number, onTap: () => void, on = false): void {
     // P-MENU-c: the shared rounded button (press feedback, 44 pt tap area); `on` is the picked choice.
     button(this, { x, y, w, h, label, color, size, onTap, selected: on }, this.ui);
+  }
+
+  /** "Surprise me": art audit B1 puts the Blender dice before the words (the 🎲 emoji if the art isn't loaded). */
+  private diceButton(x: number, y: number, w: number, words: string, size: number): void {
+    const dice = addUiIcon(this, 'dice', 0, 0, size * 2.6);
+    if (!dice) return this.button(x, y, w, MIN_TAP, `🎲 ${words}`, 0x7a4fd1, size, () => this.surprise());
+    const shift = size * 0.7;
+    const b = button(this, { x, y, w, h: MIN_TAP, label: words, color: 0x7a4fd1, size, labelDx: shift, onTap: () => this.surprise() }, this.ui);
+    const label = b.visual.list.find((o): o is Phaser.GameObjects.Text => o instanceof Phaser.GameObjects.Text);
+    dice.setPosition(shift - (label?.width ?? 0) / 2 - size * 0.85, -1);
+    b.visual.add(dice);
   }
 
   private text(x: number, y: number, s: string, size: number, color: string, bold = false, family = FONT): Phaser.GameObjects.Text {

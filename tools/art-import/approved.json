@@ -1313,6 +1313,16 @@
         }
       ]
     },
+    "ui-icons": {
+      "note": "Art audit B1 (Claude Code, Dec 12; Jay OK Dec 12: 'icons look good, put them in'): shared menu icons (padlock, coin, stars, stopwatch, door, bag, house, dice) replacing code drawings and emoji. 128 x 128, kept at full size (scale 1) so they stay sharp; some are short animations.",
+      "scale": 1,
+      "sources": [{"id": "ui-icons", "type": "static", "json": "incoming-art/claude-icons-b1/sprites/static.json"}]
+    },
+    "stage": {
+      "note": "Art audit B2 (Claude Code, Dec 12; Jay OK Dec 12): the shared round stage the hero stands on (Create, Shop, Board, Equipment). Full render size (scale 1); drawn scaled to fit each screen.",
+      "scale": 1,
+      "sources": [{"id": "stage", "type": "static", "json": "incoming-art/claude-icons-b1/sprites-stage/static.json"}]
+    },
     "hearth-cook-lid-icon": {
       "note": "B-T3-TUNE-2b (#299, Jay OK'd): the Hearth Cook's boss-bar lid icon. The 24 px icon's @2x file, drawn at 24 px.",
       "scale": 1,

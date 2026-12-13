@@ -59,7 +59,9 @@ describe('B-MASHER-d1 Screen 2 paths', () => {
     const kept = card.slice(card.indexOf('export function keptCard('), card.indexOf('export function choiceCard('));
     expect(kept).toMatch(/const btnH = Math\.max\(48,/);
     expect(kept).toMatch(/KO\.headHome/);
-    expect(kept).toMatch(/const door = scene\.add\.graphics\(\)/);
+    // Art audit B1 (Dec 12): the Blender door, with the drawn one as the fallback.
+    expect(kept).toMatch(/addUiIcon\(scene, 'door'/);
+    expect(kept).toMatch(/const g = scene\.add\.graphics\(\)/);
     expect(kept).toMatch(/bg\.on\(Phaser\.Input\.Events\.GAMEOBJECT_POINTER_DOWN, go\)/);
     expect(kept).toMatch(/shade\.on\(Phaser\.Input\.Events\.GAMEOBJECT_POINTER_DOWN, go\)/);
     expect(kept).not.toMatch(/delayedCall/);
