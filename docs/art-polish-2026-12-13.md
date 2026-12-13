@@ -52,3 +52,12 @@ Same room, grid and decoration spots, rebuilt with shadows: a timber back wall w
 - No tatami (you said no on Nov 18) and no plants, lanterns or scrolls: those are earned decorations.
 - *The blue square is the starter Training Mat decoration, still flat: being remodelled separately.*
 - Switching needs one import change and two small code lines (wall paint size, the two moving layers).
+
+### 5. Practice move icons — `incoming-art/claude-moves-b5/`
+12 move pictures (fist, foot, forearm, knife-hand, elbow, knee, stance, turn, escape, bow, kiai, breath) plus 7 small gold direction tags (up, down, forward, back, arc, spin, double) that sit in the corner, so all 37 practice steps get a picture. Fist, foot, kiai and breath have small loops. Preview: `preview/b5-step-cards.png` (every step on its card), `b5-animations.gif`.
+
+### 6. Street Smarts props and badges — `incoming-art/claude-street-b8/`
+Ball (bounces), candy, toy robot, heart (beats), music note (bobs), and the badge wall: not yet / earned (bronze star) / gold (shines). Friendly only. Preview: `preview/b8-props-dark.png`, `b8-badge-wall.png`.
+
+### 7. Town life — `incoming-art/claude-townlife-b13/`
+A sparrow that hops and flies, butterflies that flap (tinted yellow, sky, pink, white), and a Sensei badge (head and shoulders from your Sensei model, breathing gently). Preview: `preview/b13-town-life-grass.png`, the GIFs. *To tighten: the badge's beard renders blocky at full size.*
