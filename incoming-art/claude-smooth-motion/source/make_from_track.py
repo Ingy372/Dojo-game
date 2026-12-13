@@ -39,6 +39,8 @@ ap.add_argument("--tuck", type=float, default=1.0)       # a hand that is not st
 ap.add_argument("--find-jumps", type=int, default=0)     # 1 = also look for jumps in the picture (can mistake a pivot for one)
 ap.add_argument("--plant-gate", type=float, default=0.24)  # a still foot counts as planted if the tracker reads it under this height (m)
 ap.add_argument("--foot-bias", type=float, default=0.0)  # seconds either side; takes out a foot's false height (see below), 0 = off
+ap.add_argument("--face", type=float, default=0.0)     # degrees the whole take is turned; 999 = turn it so Jay faces forward at the start (a take filmed side-on)
+ap.add_argument("--unswap", type=int, default=0)       # 1 = put right the moments the tracker calls the left leg the right one (takes filmed side-on)
 ap.add_argument("--posture", type=float, default=0.10)   # the most the trunk may lean or tip (radians)
 A = ap.parse_args(argv)
 
@@ -78,6 +80,32 @@ t_raw = t.copy()
 # entirely and it jumps back a moment later. No foot moves half a metre in one picture, so such a stretch is bridged
 # with a smooth curve from where the leg was going before to where it is going after.
 _px = np.median(np.linalg.norm((IMG[:, 11] + IMG[:, 12]) / 2 - (IMG[:, 23] + IMG[:, 24]) / 2, axis=1)) / max(1e-6, np.median(np.linalg.norm((raw[:, 11, :3] + raw[:, 12, :3]) / 2 - (raw[:, 23, :3] + raw[:, 24, :3]) / 2, axis=1)))
+# Seen from the side the tracker sometimes names the legs the wrong way round for a while (most often through a
+# kick). No leg changes places with the other in one picture. Over the whole take the naming is chosen that makes the
+# knees and ankles move the least from picture to picture, leaning toward the tracker's own naming when it is a tie.
+if A.unswap:
+    LEG_L, LEG_R = (25, 27, 29, 31), (26, 28, 30, 32); m_ = len(t)
+    Pk = IMG[:, [25, 26, 27, 28]] / _px; Ps = IMG[:, [26, 25, 28, 27]] / _px; PP = (Pk, Ps)
+    cost = np.zeros((m_, 2)); back = np.zeros((m_, 2), int)
+    for i in range(1, m_):
+        for b_ in (0, 1):
+            c_ = [cost[i - 1, a_] + np.minimum(((PP[b_][i] - PP[a_][i - 1]) ** 2).sum(axis=1), 0.5).sum() for a_ in (0, 1)]
+            back[i, b_] = int(np.argmin(c_)); cost[i, b_] = min(c_) + 0.01 * b_
+    st = np.zeros(m_, int); st[-1] = int(np.argmin(cost[-1]))
+    for i in range(m_ - 1, 0, -1):
+        st[i - 1] = back[i, st[i]]
+    i = 0
+    while i < m_:
+        if st[i]:
+            j = i
+            while j < m_ and st[j]:
+                j += 1
+            print("note legs named the wrong way round %.2f-%.2f s, put right" % (t[i], t[j - 1])); i = j
+        else:
+            i += 1
+    for a_, b_ in zip(LEG_L, LEG_R):
+        sw_ = st.astype(bool); tmp = raw[sw_, a_].copy(); raw[sw_, a_] = raw[sw_, b_]; raw[sw_, b_] = tmp
+        tmp = IMG[sw_, a_].copy(); IMG[sw_, a_] = IMG[sw_, b_]; IMG[sw_, b_] = tmp
 for hp_, js in ((23, (25, 27, 29, 31)), (24, (26, 28, 30, 32))):
     an_ = js[1]; jump = np.concatenate([[0], np.linalg.norm(np.diff(IMG[:, an_], axis=0), axis=1)]) / _px
     idx = [int(i) for i in np.where(jump > 0.42)[0]]; k = 0
@@ -127,6 +155,17 @@ tip = math.atan2(trunk[1], trunk[2])                     # lean toward the camer
 c, s = math.cos(tip), math.sin(tip)
 J = np.stack([J[..., 0], J[..., 1] * c - J[..., 2] * s, J[..., 1] * s + J[..., 2] * c], axis=2)
 J = gauss(J, 0.07 / dt)                                  # takes the tracker's jitter out
+# A take filmed side-on: the whole take is turned about the upright so the hero starts facing forward. Travel across
+# the picture (the tracker's surest reading) then becomes travel forward and back.
+FACE = 0.0
+if A.face:
+    if A.face == 999:
+        d_ = (J[:k0, HP_L] - J[:k0, HP_R]).mean(axis=0); FACE = math.atan2(-d_[1], d_[0])
+    else:
+        FACE = math.radians(A.face)
+    c, s = math.cos(FACE), math.sin(FACE)
+    J = np.stack([J[..., 0] * c - J[..., 1] * s, J[..., 0] * s + J[..., 1] * c, J[..., 2]], axis=2)
+    print("note take turned %.0f deg so the hero starts facing forward" % math.degrees(FACE))
 print("frames", n, "dt %.4f" % dt, "camera tip %.1f deg" % math.degrees(tip))
 
 seg = lambda a, b: float(np.median(np.linalg.norm(J[:, a] - J[:, b], axis=1)))
@@ -193,7 +232,8 @@ hip = np.zeros((n, 3))                                   # where the middle of t
 for i in range(1, n):
     a = AN[sup[i]]
     if jump[i] > 0.01:
-        hip[i, 0] = hip[i - 1, 0] + (pim[i, 0] - pim[i - 1, 0]) / ppm[i]; hip[i, 1] = hip[i - 1, 1]
+        d_ = (pim[i, 0] - pim[i - 1, 0]) / ppm[i]
+        hip[i, 0] = hip[i - 1, 0] + d_ * math.cos(FACE); hip[i, 1] = hip[i - 1, 1] + d_ * math.sin(FACE)
     else:
         hip[i, :2] = hip[i - 1, :2] - (J[i, a, :2] - J[i - 1, a, :2])
 hip[:, 2] = -np.minimum(low[0], low[1])                  # hips above the lowest foot

@@ -44,6 +44,9 @@ smoother"; map all 15.)
      path and knee direction smoothed a little more while in the air, and its knee turned steadily through the
      straight part. The knee only ever bends across the leg (a direction along the leg made it flop). The side kick
      now measures from the real hip joint, so it ends with a straight leg, and chambers less tightly.
+   - **Kick combos 1-4, Dec 13:** remade from Jay's dojo videos (side-on, first take of each). `--face 90` turns the
+     take so the hero kicks forward; `--unswap 1` puts right the tracker naming the legs the wrong way round. Combo 4's
+     side kicks (toward and away from the phone) are drawn by rule. The Dec 12 kitchen notes below are history.
    - **Kick combos 1-3** (Dec 12, from Jay's videos `IMG_1109` and `IMG_1111`; `source/kick_combos.json`, built by
      `source/build_combos.py`): combo 1 is the first five kicks of the combo 2 video, and combo 3 is combo 2 followed
      by the round kick and butterfly kick filmed on their own (`3x`). New for these: front kicks use the side kick's

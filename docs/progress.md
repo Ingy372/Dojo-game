@@ -1674,3 +1674,12 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - **Weak spots:** combo 3 has a small jump in place where combo 2's clip ends and the extra kicks begin (two separate videos); combo 2 ends with the hands dropping (Jay was walking to the phone); kick heights are set by hand.
 - **Filming directions** for the rest of the system are at the end of the smooth-motion README.
 - **Next:** Jay's notes on the three combos; his videos of the first three kata.
+
+## Dec 13: kick combos 1-4 remade from Jay's dojo videos (branch `claude/drill-anim-fixes-4b598a`)
+
+- **Jay re-filmed combos 1-4 in the dojo, side-on, following the filming directions** (`combo 1.mov` to `combo 4.mov`; two takes in each, the first, slower take is used). The kitchen versions of Dec 12 are replaced.
+- **Much more is traced now:** kicks go across the picture, so the front kicks, crescents, spin kicks and round kicks are Jay's own motion. Still drawn by rule: the jumps (three jumping spin kicks, butterfly kick), the guard, and combo 4's two side kicks (they go toward and away from the phone).
+- **Two new tools in `make_from_track.py`:** `--face 90` turns a side-on take so the hero kicks forward; `--unswap 1` puts right the moments the tracker names the left leg the right one (it did this in almost every kick seen from the side). Both off by default, so the 15 self-defense builds are unchanged.
+- **Viewer** (`preview/all-moves.html`): Kicks 1-4, each with a third view from the side, the way Jay filmed it.
+- **Checked** in still pictures kick by kick (not in playback). The hero travels forward about half his height over a combo, as Jay does. Weak spots: the round kick in combo 3 holds its knee up a long time (Jay showed it slowly); combo 2's last jumping spin kick was blurred in the video; kick heights are set by hand.
+- **Next:** self-defense #16-30 from Jay's video (`16-30 SD.mov`); then the kata.

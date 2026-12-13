@@ -32,4 +32,4 @@ for k in ids:
         if f.startswith(name + "__"):
             os.remove(os.path.join(stills, f))
 if not A.no_render:
-    run([A.blender, "-b", blend, "-P", os.path.join(HERE, "preview_stills.py"), "--", "--out", os.path.abspath(stills), "--anims", ",".join("smooth_kick_" + k for k in ids), "--frames", "all", "--dirs", "S,SW"])
+    run([A.blender, "-b", blend, "-P", os.path.join(HERE, "preview_stills.py"), "--", "--out", os.path.abspath(stills), "--anims", ",".join("smooth_kick_" + k for k in ids), "--frames", "all", "--dirs", "S,SW,E"])

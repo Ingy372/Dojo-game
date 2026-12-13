@@ -1,5 +1,5 @@
 """One page to review everything: self-defense #1-15 (the drill art as it is now beside the version made from Jay's
-videos) and kick combos 1-3 (the same; combo 3 is combo 2 followed by the round kick and butterfly kick). One self-contained HTML file, no video in it.
+videos) and kick combos 1-4 (the same, with a third view from the side, the way Jay filmed them). One self-contained HTML file, no video in it.
 
     python make_viewer.py --stills <dir of preview_stills.py pictures> --out preview/all-moves.html [--scale 0.6]
 """
@@ -14,7 +14,8 @@ K1 = ["front-kick", "front-kick-left", "inside-kick", "outside-kick", "spin-kick
 COMBOS = {"1": (K1, "Front kick, front kick, inside kick, outside kick, spinning outside kick (spin kick)."),
           "2": (K1 + ["jump-spin-kick"] * 3, "Same as 1 with an additional 3 jumping spin kicks."),
           "3": (K1 + ["jump-spin-kick"] * 3 + ["round-kick", "butterfly-kick"], "Same as 2 with an additional round kick and tornado kick (butterfly kick).")}
-NEWK = {"1": ["smooth_kick_1"], "2": ["smooth_kick_2"], "3": ["smooth_kick_2", "smooth_kick_3x"]}
+COMBOS["4"] = (["side-kick", "side-kick", "round-kick", "spin-kick-planted", "round-kick", "spin-kick-planted"], "Look right, step behind side kick; look left, step behind side kick; left leg round house; right leg spin kick; right leg round kick; left leg spin kick.")
+NEWK = {k: ["smooth_kick_" + k] for k in "1234"}
 words = {}
 for l in open(os.path.join(ROOT, "docs", "self-defense.md"), encoding="utf-8"):
     m = re.match(r"\| (\d+) \| [^|]+\| ([^|]+)\| ([^|]+)\|", l)
@@ -56,7 +57,7 @@ for k, c in T.items():
     print("defense", k)
 for k, (names, w) in COMBOS.items():
     items.append(dict(id="k" + k, name="Kick Combo " + k, words=w, newFps=30,
-                      views=[dict(label=lab, old=chain(names, d), new=atlas(sum((frames_of(a, d) for a in NEWK[k]), [])) if all(frames_of(a, "S") for a in NEWK[k]) else None) for d, lab in (("S", "From the front"), ("SW", "From the corner"))]))
+                      views=[dict(label=lab, old=chain(names, d) if frames_of(KEY(names[0]), d) else None, new=atlas(sum((frames_of(a, d) for a in NEWK[k]), [])) if all(frames_of(a, "S") for a in NEWK[k]) else None) for d, lab in (("E", "From the side, as you filmed it"), ("S", "From the front"), ("SW", "From the corner"))]))
     print("combo", k)
 HTML = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dojo Ascent: practice moves review</title>
@@ -71,7 +72,7 @@ button.on{background:#e8b84a;border-color:#e8b84a;color:#1b1722;font-weight:700}
 canvas{width:100%;height:auto;display:block;border-radius:8px;background:#3a3350}
 #words{font-style:italic} .note{color:#e8b84a}
 </style></head><body>
-<h1>Practice moves: self-defense 1-15 and kick combos 1-3</h1>
+<h1>Practice moves: self-defense 1-15 and kick combos 1-4</h1>
 <p>Tap a move. "Now" is the practice art as it is today. "New" is made from your video. Quick white test pictures, not the finished art.</p>
 <div class="bar" id="menu"></div>
 <h1 id="name"></h1><p id="words"></p><p class="note" id="note"></p>
@@ -86,7 +87,7 @@ function add(title,sub,a,fps){const c=document.createElement('div');c.className=
 function show(it){grid.innerHTML='';items=[];clock=0;document.getElementById('name').textContent=it.name;document.getElementById('words').textContent=it.words;
  document.getElementById('note').textContent=it.views[0].new?'':'Not remade yet: this is the practice art as it is today.';
  grid.style.gridTemplateColumns=it.views[0].new?'repeat(2,minmax(0,1fr))':'repeat(2,minmax(0,1fr))';
- it.views.forEach(v=>{add('Now',v.label,v.old,20);if(v.new)add('New, from your video',v.label,v.new,it.newFps);});
+ it.views.forEach(v=>{if(v.old)add('Now',v.label,v.old,20);if(v.new){add('New, from your video',v.label,v.new,it.newFps);if(!v.old){const c=grid.lastChild;c.style.gridColumn='1/-1';const cv=c.querySelector('canvas');cv.style.maxWidth='50%';cv.style.margin='0 auto';}}});
  document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('on',b.dataset.id===it.id));}
 D.forEach(it=>{const b=document.createElement('button');b.textContent=it.name.replace('Self-Defense ','').replace('Kick Combo ','Kicks ');b.dataset.id=it.id;b.onclick=()=>show(it);menu.appendChild(b);});
 function tick(now){if(!paused)clock+=(now-last)/1000*speed;last=now;
