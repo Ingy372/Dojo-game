@@ -76,3 +76,8 @@ Preview: `preview/contact-sheet.png`, `phone-size.png`, the GIFs.
 - **Missing Seal slot pictures:** Escape, Throw, Advancing. *Advancing has no colour in the existing set: cyan used as a placeholder — your pick.*
 - **Elite enemy star** (replaces dots) and **Fighting Style icons** (Stance, Virtue; replace 👣 and ✦).
 - *Your pick: the medallion rings are bronze (the code's placeholder); an earlier draft used pearl silver.*
+
+### 10. Town square — `incoming-art/claude-town-v2/`
+Same layout, same walk paths, every piece in the same place; rebuilt with the Action Zone front's light and shadow. Varied stone paving with moss and a few cracks, a round plaza of curved stones, a lawn with tufts, clover and tiny flowers, real raked sand, a pond with a stone rim, reeds and lily pads, tiled roofs with upturned corners, the approved Action Zone building and the new Tower model. The Hall's windows now light up at night. Preview: `preview/before-after-day.png`, `before-after-night.png`, `crop-cma.png`, `crop-statue.png`.
+- Switching is an import change only (no code). The phone download goes from about 0.6 MB to 1.1 MB.
+- Also delivered at 2x for the sharp test.
