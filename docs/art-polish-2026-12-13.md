@@ -85,4 +85,4 @@ Same layout, same walk paths, every piece in the same place; rebuilt with the Ac
 ### 11. Tower floors (tutorial and White belt) — `incoming-art/claude-tower-floors-v2/`
 The square grid is gone: tiles join seamlessly (checked by script), with modelled grass tufts and a few white/yellow/lilac flowers (no red, so warning circles stay clear), an irregular flagstone path with worn grassy edges, pale White-belt flagstones, stone walls with moss and cracks, and a fluted pillar. New props: flickering torches, swaying banners, stone lanterns, warm light in open doorways, floor cracks. Preview: `preview/tutorial-before-after.png`, `t1-door-wall-before-after.png`, the GIFs.
 - The floors and walls switch with an import change only. Extra tile variety (fewer repeats) is a 3-line code change; the torches and banners need a small placement rule in code.
-- *To tighten: the new hedges read as a flat dark-green band — less clearly a wall than today's. They need more leafy shape and a lighter top.*
+- Hedges reworked overnight into round leafy clumps with sunlit tops and a pale stone kerb, so they read clearly as walls.
