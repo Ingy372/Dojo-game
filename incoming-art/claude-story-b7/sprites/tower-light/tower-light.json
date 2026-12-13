@@ -1,0 +1,110 @@
+{
+  "character": "tower-light",
+  "frameWidth": 384,
+  "frameHeight": 416,
+  "anchor": {
+    "x": 192.0,
+    "y": 234.21,
+    "note": "the centre of the light, from the frame's top-left"
+  },
+  "pixelsPerTile": 160,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "orthoScaleTiles": 2.4,
+    "note": "the house camera; front view only (the story shows these facing the camera)"
+  },
+  "directions": [
+    "S"
+  ],
+  "directionVectors": {
+    "S": [
+      0,
+      1
+    ]
+  },
+  "sheetLayout": "one row (facing the camera), columns = frames, no padding",
+  "layers": [
+    {
+      "name": "halo",
+      "order": 0,
+      "tint": false,
+      "optional": false,
+      "blend": "add-or-normal (soft halo, drawn first; pulse it in code)"
+    },
+    {
+      "name": "orb",
+      "order": 1,
+      "tint": false,
+      "optional": false
+    },
+    {
+      "name": "cage",
+      "order": 2,
+      "tint": false,
+      "optional": false
+    },
+    {
+      "name": "glow",
+      "order": 3,
+      "tint": false,
+      "optional": false
+    }
+  ],
+  "animations": {
+    "lit": {
+      "frames": 16,
+      "fps": 10,
+      "durationSec": 1.6,
+      "loop": true,
+      "tags": {},
+      "sheets": {
+        "halo": "tower-light_halo_lit.png",
+        "orb": "tower-light_orb_lit.png",
+        "cage": "tower-light_cage_lit.png",
+        "glow": "tower-light_glow_lit.png"
+      }
+    },
+    "crack": {
+      "frames": 16,
+      "fps": 16,
+      "durationSec": 1.0,
+      "loop": false,
+      "tags": {},
+      "sheets": {
+        "halo": "tower-light_halo_crack.png",
+        "orb": "tower-light_orb_crack.png",
+        "cage": "tower-light_cage_crack.png",
+        "glow": "tower-light_glow_crack.png"
+      },
+      "holdLastFrame": true,
+      "then": "cracked",
+      "keyFrames": {
+        "flicker": 1,
+        "firstCrack": 4,
+        "burst": 9
+      }
+    },
+    "cracked": {
+      "frames": 16,
+      "fps": 8,
+      "durationSec": 2.0,
+      "loop": true,
+      "tags": {},
+      "sheets": {
+        "halo": "tower-light_halo_cracked.png",
+        "orb": "tower-light_orb_cracked.png",
+        "cage": "tower-light_cage_cracked.png",
+        "glow": "tower-light_glow_cracked.png"
+      }
+    }
+  },
+  "story": {
+    "replaces": [
+      "apps/client/src/ui/introCutscene.ts:148-156 (the dim cracked orb drawn over the town picture's light)",
+      "and the plain light/core circles at ui/introCutscene.ts:84-85 while the light is whole"
+    ],
+    "use": "Anchor = the light's centre: put it on LIGHT (the town picture's light). Play 'lit' until the light breaks, 'crack' at the 7300 ms beat (holdLastFrame), then 'cracked'. The cage layer is optional: skip it if the town picture's own cage shows. Halo and glow are separate so the code can keep pulsing them (ADD blend).",
+    "draftNote": "DRAFT, waiting for Jay's OK"
+  }
+}

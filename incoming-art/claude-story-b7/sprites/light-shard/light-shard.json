@@ -1,0 +1,73 @@
+{
+  "character": "light-shard",
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "anchor": {
+    "x": 64.0,
+    "y": 64.0,
+    "note": "the shard's centre, from the frame's top-left"
+  },
+  "pixelsPerTile": 160,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "orthoScaleTiles": 0.8,
+    "note": "the house camera; front view only (the story shows these facing the camera)"
+  },
+  "directions": [
+    "S"
+  ],
+  "directionVectors": {
+    "S": [
+      0,
+      1
+    ]
+  },
+  "sheetLayout": "one row (facing the camera), columns = frames, no padding",
+  "layers": [
+    {
+      "name": "halo",
+      "order": 0,
+      "tint": false,
+      "optional": false,
+      "blend": "add-or-normal (soft halo, drawn first; pulse it in code)"
+    },
+    {
+      "name": "shard",
+      "order": 1,
+      "tint": false,
+      "optional": false
+    },
+    {
+      "name": "glint",
+      "order": 2,
+      "tint": false,
+      "optional": false
+    }
+  ],
+  "animations": {
+    "spin": {
+      "frames": 20,
+      "fps": 10,
+      "durationSec": 2.0,
+      "loop": true,
+      "tags": {},
+      "sheets": {
+        "halo": "light-shard_halo_spin.png",
+        "shard": "light-shard_shard_spin.png",
+        "glint": "light-shard_glint_spin.png"
+      },
+      "keyFrames": {
+        "glint": 6,
+        "glint2": 15
+      }
+    }
+  },
+  "story": {
+    "replaces": [
+      "apps/client/src/ui/chapterOneEnd.ts lightShard (also used by ui/introCutscene.ts:329-337)"
+    ],
+    "use": "Anchor = the shard's centre (the code's container 0,0). Keep the code's bob and the halo pulse tween on the halo layer (it is soft, drawn first; ADD blend looks good). Spin loops.",
+    "draftNote": "DRAFT, waiting for Jay's OK"
+  }
+}
