@@ -81,3 +81,8 @@ Preview: `preview/contact-sheet.png`, `phone-size.png`, the GIFs.
 Same layout, same walk paths, every piece in the same place; rebuilt with the Action Zone front's light and shadow. Varied stone paving with moss and a few cracks, a round plaza of curved stones, a lawn with tufts, clover and tiny flowers, real raked sand, a pond with a stone rim, reeds and lily pads, tiled roofs with upturned corners, the approved Action Zone building and the new Tower model. The Hall's windows now light up at night. Preview: `preview/before-after-day.png`, `before-after-night.png`, `crop-cma.png`, `crop-statue.png`.
 - Switching is an import change only (no code). The phone download goes from about 0.6 MB to 1.1 MB.
 - Also delivered at 2x for the sharp test.
+
+### 11. Tower floors (tutorial and White belt) — `incoming-art/claude-tower-floors-v2/`
+The square grid is gone: tiles join seamlessly (checked by script), with modelled grass tufts and a few white/yellow/lilac flowers (no red, so warning circles stay clear), an irregular flagstone path with worn grassy edges, pale White-belt flagstones, stone walls with moss and cracks, and a fluted pillar. New props: flickering torches, swaying banners, stone lanterns, warm light in open doorways, floor cracks. Preview: `preview/tutorial-before-after.png`, `t1-door-wall-before-after.png`, the GIFs.
+- The floors and walls switch with an import change only. Extra tile variety (fewer repeats) is a 3-line code change; the torches and banners need a small placement rule in code.
+- *To tighten: the new hedges read as a flat dark-green band — less clearly a wall than today's. They need more leafy shape and a lighter top.*
