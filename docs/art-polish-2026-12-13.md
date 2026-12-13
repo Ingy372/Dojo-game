@@ -30,3 +30,10 @@ Also found (smaller): the hero's shop auras and the 16 shop effect shapes are st
 ## Made tonight (each waiting for your OK)
 
 _Filled in as each batch finishes._
+
+### 1. Icons: town map, home screens, character creator, extras — `incoming-art/claude-icons-b4/`
+27 icons + 6 small animations, same look as the approved B1 icons. Preview: `preview/b4-icons-dark.png`, `preview/b4-animations.gif`.
+- **Town map:** home cottage (chimney smoke), dojo belt knot (tails sway), Street Smarts shield (glint), Tower (light pulses). *Note: the little Tower reads as stacked trays; the small Tower already made for the Path screen could be used instead.*
+- **Home screens:** sundial (shadow turns), Sensei's seal stamp with a real 師 (lit / not yet), self-defense power icons (Lightning Slip, Iron Grip, Thunder Throw), kata trophy (gold / grey), gear slots (wrapped fist, gi collar, jade charm).
+- **Character creator tabs** (replace the emoji): body, eyes, hairstyle, skin, hair colour, gi.
+- **Extras:** book, wish star (filled / empty), chapter "!" badge (wiggles), a simple gold cross for the prayer menu.
