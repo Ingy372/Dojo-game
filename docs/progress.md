@@ -1865,3 +1865,13 @@ Dec 13 (later): self-defense #16-30, first pass from Jay's video
 - **Waiting on Jay:** OK on the draft words listed in decisions; OK on the spin kick look; his Cloudflare steps for the report page (`docs/beta-tracking.md`); the go-ahead to put this on `main`.
 - **Next:** Jay's phone test of the branch preview, fixes from it, then `main`.
 - **Spin kick joined (later, Dec 14):** today's `main` and the two spin kick commits from `claude/drill-anim-fixes-4b598a` were joined into `claude/beta-tutorial`. The Spin Kick button now plays the filmed `spinkick` animation (seen in the test browser: the game reports `spinkick` playing in the kick lesson; the hit glow covers the body in still pictures, so the look itself is for Jay to judge on his phone). All tests, type checks and the beta build pass after joining. The look still waits on Jay's OK; picture: `incoming-art/claude-hero-v2/preview/spinkick-sheet.png`.
+
+## Dec 14 (afternoon): the beta list is on `main` (Jay: "yes everything is approved")
+
+- **On the live link now:** the one-guide tutorial, the new opening, the setup screen, Chapter 2 story only, the game fixes, the spin kick, mixed Street Smarts answers and the tracking server. `main` = `claude/beta-tutorial` at `8f7af0c9`.
+- **Jay approved:** all draft words (guide lines, Chapter 2 lines, setup screen, feedback box, saved-on-this-phone card, tester note) and the spin kick's look. The placeholder marks were taken off those files.
+- **Checked before going live:** the COUNTER room, the dash lesson and the treasure room (two cards, one at a time) were replayed in the test browser; all tests, type checks and both builds pass; GitHub's checks and Cloudflare's build were green.
+- **Checked on the live link:** it serves the new build. The tracking server answers and has its database (an empty note is refused as badly formed, not as "no database"). The report page says "not set up yet" until Jay adds the report code.
+- **Not checked:** anything on a real phone; a real play note arriving in the report (needs Jay's report code first).
+- **Waiting on Jay:** add `REPORT_CODE` in Cloudflare (steps in `docs/beta-tracking.md`), then open the report page; send the tester note (`drafts/planning/BETA-tester-note.md`).
+- **Left for later:** a gentler first real Tower room (2 waves for the first climbs) was not built.

@@ -2487,3 +2487,4 @@ Dec 13: kick combos re-filmed
   - **Street Smarts:** answers show in a fixed mixed order, so the best answer is not always on top.
   - **Treasure cards** show one at a time, and the Chapter 1 ending waits for them.
   - **Words that still need Jay's OK (drafts):** Sensei's guide lines and Chapter 2's two lines (`content/tutorial/chapters.json`), the setup screen (`content/settings/setup.json`), the feedback box (`content/settings/feedback.json`), the saved-on-this-phone card (`content/settings/safety.json`), the tester note (`drafts/planning/BETA-tester-note.md`).
+- **Jay, Dec 14 (afternoon): "yes everything is approved."** The beta list above went onto `main` for the Dec 15 beta: all its draft words are approved as written (guide lines, Chapter 2 lines, setup screen, feedback box, saved-on-this-phone card, tester note), and so is the spin kick's look.
