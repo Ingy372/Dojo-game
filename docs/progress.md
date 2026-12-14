@@ -1723,7 +1723,7 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 ### Dec 13 (overnight, part 5): combat hit light and the dojo weapons
 
 - Jay's brief before bed: make the game look better, combat and the Tower first; then more Home Dojo objects, starting with the full set of the school's weapons. He also asked for the computer to be put to sleep when the usage reaches about 95%.
-- Done: painted light on ordinary hits, heavy hits and the Perfect Counter (seen in the practice room in the running game). Seven weapon displays modelled and added to the shop. Tests and build pass. Preview: incoming-art/claude-decor-v3/preview/decor-v3-weapons.png.
+- Done: painted light on ordinary hits, heavy hits and the Perfect Counter, and a ring and burst of light when an enemy is beaten (both seen in the practice room in the running game, fired by hand). Seven weapon displays modelled and added to the shop. Tests and build pass. Preview: incoming-art/claude-decor-v3/preview/decor-v3-weapons.png.
 - Not checked: the weapon pieces and their shop cards were not looked at in the running game. The hit light was only seen in the practice room, fired by hand, not in a real fight on a phone.
 - Waiting on Jay: his look at the hit light; OK on the seven weapons (look, names, prices).
 - Next: more combat and Tower visuals (enemy knockouts, room clear, chest and door moments), then the Tower trophies, the certified trophies, and the blurry list (Guardians first).

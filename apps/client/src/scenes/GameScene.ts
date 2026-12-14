@@ -2012,6 +2012,8 @@ export class GameScene extends Phaser.Scene {
             if (ev.defeated && by) {
               const pid = ev.playerId;
               const where = () => this.world?.players[pid]?.pos ?? null;
+              // Dec 13: the beaten Shade lets its light go in a ring and a burst, before the motes fly to the hero.
+              this.fx().release(e.pos.x, e.pos.y, !!e.def.boss);
               this.fx().motes(e.pos.x, e.pos.y, e.def.boss ? 14 : 5, where, () => {
                 const h = where();
                 if (h) this.fx().pulse(h.x, h.y, 0xffe9a0);
