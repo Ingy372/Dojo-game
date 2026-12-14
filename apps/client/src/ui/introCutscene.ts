@@ -1,16 +1,17 @@
 // The opening cutscene (Jay, Nov 23; storyboard approved): the town is bright and happy, the Tower's great light
 // flickers and breaks, small Shades slip into the Tower, the colours fade, and the hero steps out of the dojo and
 // walks off to find out what happened. Played in the real town with its own art; effects are drawn in code.
-// About 25 seconds, Skip any time. Shades stay small and cute: nothing jumps at the player, nothing is frightening.
+// About 28 seconds, Skip any time. Shades stay small and cute: nothing jumps at the player, nothing is frightening.
 import Phaser from 'phaser';
 import type { Vec2 } from '@dojo/sim';
 import { characterArt } from '../art/art';
 import { LayeredSprite } from '../art/LayeredSprite';
-import { playStory, storySprite } from '../art/storyArt';
+import { playStory, storyOf, storySprite } from '../art/storyArt';
 import { sfx } from '../audio/Sfx';
 import { reducedMotion } from '../game/motion';
 import { FONT, crisp } from './theme';
 import { cutsceneFrame } from './cutscene';
+import { addMaskedShade } from './maskedShade';
 import STORY from '../../../../content/tutorial/chapters.json';
 import WORDS from '../../../../content/tutorial/intro-cutscene.json';
 
@@ -137,20 +138,54 @@ export function playIntro(h: IntroHost): void {
   h.heroVisible(false);
   look(YARD, 7);
   at(600, () => say(WORDS.lines.safe));
-  at(3800, () => {
+  at(3400, () => {
     hush();
     look({ x: LIGHT.x, y: -2.2 }, 15);
   });
-  at(5600, () => say(WORDS.lines.broke));
+  // Dec 14 (Jay): the light at its best, shining out over the town, before it breaks.
+  at(4300, () => {
+    say(WORDS.lines.gift);
+    if (still) return;
+    s.tweens.killTweensOf(light);
+    s.tweens.add({ targets: light, scale: 4.2, duration: 1500, ease: 'Sine.Out', yoyo: true, hold: 500 });
+    for (let i = 0; i < 3; i++) {
+      const ring = s.add.circle(LIGHT.x * T, LIGHT.y * T, T * 0.6).setStrokeStyle(4, 0xfff1b8, 0.7).setDepth(-1e5 + 2).setBlendMode(Phaser.BlendModes.ADD);
+      h.world.add(ring);
+      s.tweens.add({ targets: ring, scale: 14, alpha: 0, duration: 2200, delay: i * 520, ease: 'Sine.Out', onComplete: () => ring.destroy() });
+    }
+  });
+  // The hook (Jay, Dec 14): for about a second, a small hooded figure stands at the top of the Tower, dark against
+  // the light. Nobody says who it is. It is gone in the flash.
+  const figure = addMaskedShade(s, T).setPosition((LIGHT.x + 0.85) * T, (LIGHT.y + 0.75) * T).setScale(0.62).setDepth(-1e5 + 3).setAlpha(0);
+  h.world.add(figure);
+  for (const o of figure.getAll()) (o as unknown as { setTint?: (c: number) => void }).setTint?.(0x1a1428);
+  storyOf(figure)?.images.forEach((im) => im.setTint(0x1a1428));
+  at(7950, () => s.tweens.add({ targets: figure, alpha: 1, duration: still ? 10 : 220 }));
+  at(9100, () => s.tweens.add({ targets: figure, alpha: 0, duration: still ? 10 : 160, onComplete: () => figure.destroy() }));
+  // The camera pushes in on the top of the Tower for the break, then pulls back as the pieces fall.
+  at(7400, () => {
+    say(WORDS.lines.broke);
+    look({ x: LIGHT.x, y: LIGHT.y + 2.6 }, 9);
+  });
+  at(10000, () => look({ x: LIGHT.x, y: -2.2 }, 15));
   // the light flickers... then breaks into sparks
-  at(6000, () => {
+  at(7800, () => {
     if (still) return;
     s.tweens.add({ targets: [light, core], alpha: 0.25, duration: 120, yoyo: true, repeat: 4 });
   });
-  at(7300, () => {
+  at(9100, () => {
     sfx.shieldBreak();
-    cam.flash(still ? 0 : 260, 255, 250, 230);
-    if (!still) cam.shake(320, 0.006);
+    cam.flash(still ? 0 : 650, 255, 252, 240);
+    if (!still) cam.shake(520, 0.009);
+    // The pieces streak away over the town like falling stars (Dec 14).
+    for (let i = 0; i < (still ? 0 : 11); i++) {
+      const dir = i % 2 ? 1 : -1;
+      const dx = dir * T * Phaser.Math.Between(5, 17);
+      const dy = T * Phaser.Math.Between(7, 15);
+      const star = s.add.ellipse(LIGHT.x * T, LIGHT.y * T, T * 1.5, 5, i % 3 ? 0xffe9a8 : 0xffffff, 1).setDepth(1e6).setBlendMode(Phaser.BlendModes.ADD).setRotation(Math.atan2(dy, dx));
+      h.world.add(star);
+      s.tweens.add({ targets: star, x: star.x + dx, y: star.y + dy, alpha: 0, scaleX: 0.3, duration: Phaser.Math.Between(1500, 2600), delay: 120 + i * 90, ease: 'Quad.In', onComplete: () => star.destroy() });
+    }
     s.tweens.killTweensOf(light);
     s.tweens.add({ targets: light, alpha: 0.12, scale: 1.2, duration: 700 });
     s.tweens.add({ targets: core, alpha: 0.1, scale: 0.4, duration: 500 });
@@ -176,7 +211,7 @@ export function playIntro(h: IntroHost): void {
     }
   });
   // small Shades slip over the back wall and into the Tower
-  at(8600, () => {
+  at(10400, () => {
     say(WORDS.lines.shadows);
     const art = characterArt(s, 'enemies-t1', 'swarmer');
     if (!art) return;
@@ -243,14 +278,14 @@ export function playIntro(h: IntroHost): void {
     };
   });
   // the colours fade and the petals stop
-  at(11400, () => {
+  at(13200, () => {
     hush();
     petalsOn = false;
     const o = { k: 0 };
     s.tweens.add({ targets: o, k: 1, duration: still ? 10 : 2200, onUpdate: () => bleak(o.k) });
   });
   // Story Chapters (Nov 24): one piece of the light falls toward the hero's dojo (the hook).
-  at(12300, () => {
+  at(14100, () => {
     say(STORY.intro.piece);
     const sp = s.add.circle(LIGHT.x * T, LIGHT.y * T, T * 0.18, 0xffd166, 1).setDepth(1e6).setBlendMode(Phaser.BlendModes.ADD);
     h.world.add(sp);
@@ -258,12 +293,12 @@ export function playIntro(h: IntroHost): void {
     s.tweens.add({ targets: sp, y: DOJO_DOOR.y * T, duration: still ? 10 : 1600, ease: 'Quad.In', onComplete: () => sp.destroy() });
   });
   // the hero steps out of the dojo and looks up at the Tower
-  at(14200, () => {
+  at(16000, () => {
     h.placeHero(DOJO_DOOR, { x: 0, y: 1 });
     h.heroVisible(true);
     look({ x: DOJO_DOOR.x + 1.5, y: DOJO_DOOR.y - 1.2 }, 7);
   });
-  at(14800, () => say(WORDS.lines.brave));
+  at(16600, () => say(WORDS.lines.brave));
   // The piece floats down into the hero's hands, and the hero tucks it into the gi (Jay, Nov 27: option A, drawn in
   // Blender as the hero's own 'tuck' animation, with the shard as a prop layer), then sets off for the Tower.
   // The camera follows the hero as drawn, every frame, so the walk to the Tower glides.
@@ -274,7 +309,7 @@ export function playIntro(h: IntroHost): void {
     look({ x: b.x / T, y: b.y / T - 2.2 }, 10);
   };
   s.events.once(Phaser.Scenes.Events.SHUTDOWN, () => s.events.off(Phaser.Scenes.Events.POST_UPDATE, follow));
-  at(16200, () => {
+  at(18000, () => {
     say(STORY.intro.chosen);
     h.heroAct('tuck', () => {
       if (over) return;
@@ -288,8 +323,8 @@ export function playIntro(h: IntroHost): void {
   // comes back to the town (Jay, Nov 27: "light up everything around the hero and restore color"). The bloom stays
   // bright while the hero looks at it, then draws in to the chest as it's tucked away (frame 26) and leaves a warm
   // glow on the hero.
-  const CATCH = 16200 + 920;
-  const frameMs = (n: number) => 16200 + (n * 1000) / 12;
+  const CATCH = 18000 + 920;
+  const frameMs = (n: number) => 18000 + (n * 1000) / 12;
   let bloom: Phaser.GameObjects.Image | null = null;
   let warm: Phaser.GameObjects.Image | null = null;
   const chest = () => {
@@ -324,11 +359,11 @@ export function playIntro(h: IntroHost): void {
     if (!still) s.tweens.add({ targets: warm, scale: (1.7 * T) / 64, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.InOut', delay: 500 });
   });
   s.events.once(Phaser.Scenes.Events.SHUTDOWN, () => warm?.destroy());
-  at(22600, () => {
+  at(24400, () => {
     s.tweens.add({ targets: title, alpha: 1, duration: 700 });
     s.tweens.add({ targets: subtitle, alpha: 1, duration: 700, delay: 500 });
   });
-  at(26000, () => finish());
+  at(27800, () => finish());
 
   function finish(): void {
     if (over) return;

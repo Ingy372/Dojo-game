@@ -1,7 +1,8 @@
 {
-  "_note": "The opening cutscene before the tutorial (Jay approved the storyboard, Nov 23). Change any line here. Shadows stay small and cute; nothing frightening. Times are in milliseconds from the start.",
+  "_note": "The opening cutscene before the tutorial (Jay approved the storyboard, Nov 23). Change any line here. Shadows stay small and cute; nothing frightening. Times are in milliseconds from the start. Dec 14 (Jay): new opening words ('A light once shone over our town.' / 'It was a gift, meant to be shared.' / 'Last winter, it broke.'), a bigger break (flare, white flash, pieces fall like stars) and a one-second glimpse of a small hooded figure at the top of the Tower.",
   "lines": {
-    "safe": "God gave this town a light.",
+    "safe": "A light once shone over our town.",
+    "gift": "It was a gift, meant to be shared.",
     "broke": "Last winter, it broke.",
     "shadows": "Shadows slipped into the Tower.",
     "brave": "But one student wasn't afraid.",
