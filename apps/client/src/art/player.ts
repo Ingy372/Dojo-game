@@ -109,8 +109,8 @@ export function addKataMoves(scene: Phaser.Scene, sprite: LayeredSprite, look: P
  * Dec 3: adds the drill moves (from `drillPacks`) to the hero, like addKataMoves. False if a pack isn't loaded yet.
  * With no drill packs (the art isn't imported yet) there is nothing to add: drills play their stand-in kata motions.
  */
-export function addDrillMoves(scene: Phaser.Scene, sprite: LayeredSprite, look: PlayerLook): boolean {
-  const packs = drillPacks(look);
+export function addDrillMoves(scene: Phaser.Scene, sprite: LayeredSprite, look: PlayerLook, belts: readonly string[]): boolean {
+  const packs = drillPacks(look, belts);
   if (packs.length === 0) return true;
   const parts = packs.map((pack) => characterArt(scene, pack, 'player'));
   if (!parts.every((p): p is CharacterArt => !!p)) return false;

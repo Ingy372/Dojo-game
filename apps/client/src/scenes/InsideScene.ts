@@ -627,6 +627,11 @@ export class InsideScene extends WalkScene {
     return testFlags().get('drills') === 'all';
   }
 
+  /** The belts whose filmed techniques this student can play: one art pack each (see drillPacks). */
+  private filmedBelts(): string[] {
+    return [...new Set(this.drillsFor('defense').filter(drillFilmed).map((d) => d.belt))];
+  }
+
   private drillsFor(kind: DrillKind, training = currentTraining()): DrillDef[] {
     return practiceDrills(DRILLS, kind, training.belts.map((b) => b.id), training.belt.id, DRILL_MOVES, this.drillsTesting());
   }
@@ -676,11 +681,11 @@ export class InsideScene extends WalkScene {
     const profile = loadSave();
     // The drill animation pack, when the art exists (else the kata motions stand in). Fetched the first time.
     const look = loadLook();
-    if (!addDrillMoves(this, this.hero, look)) {
+    if (!addDrillMoves(this, this.hero, look, this.filmedBelts())) {
       this.say(PRACTICE_WORDS.gettingReady);
-      loadArt(this, drillPacks(look));
+      loadArt(this, drillPacks(look, this.filmedBelts()));
       this.load.once(Phaser.Loader.Events.COMPLETE, () => {
-        addDrillMoves(this, this.hero, look);
+        addDrillMoves(this, this.hero, look, this.filmedBelts());
         if (this.mode === 'game') this.openDrillMenu(kind);
       });
       this.load.start();
@@ -697,7 +702,9 @@ export class InsideScene extends WalkScene {
         this.mode = 'walk';
       },
       // Make it real is for self-defense (and kata), not kick combos.
-      kind === 'defense' ? (d) => this.realRow(drillCleanKey(d)) : undefined,
+      // Make it real is for self-defense (and kata), not kick combos. Dec 14: not for a technique played from Jay's
+      // video either, until the partner's side is filmed too (the partner art stands side on, the filmed hero does not).
+      kind === 'defense' ? (d) => (drillFilmed(d) ? undefined : this.realRow(drillCleanKey(d))) : undefined,
     );
   }
 
@@ -789,10 +796,10 @@ export class InsideScene extends WalkScene {
       return;
     }
     const look = loadLook();
-    if (!addDrillMoves(this, this.hero, look)) {
-      loadArt(this, drillPacks(look));
+    if (!addDrillMoves(this, this.hero, look, this.filmedBelts())) {
+      loadArt(this, drillPacks(look, this.filmedBelts()));
       this.load.once(Phaser.Loader.Events.COMPLETE, () => {
-        addDrillMoves(this, this.hero, look);
+        addDrillMoves(this, this.hero, look, this.filmedBelts());
         this.startCalls();
       });
       this.load.start();
@@ -836,7 +843,7 @@ export class InsideScene extends WalkScene {
 
   /** A self-defense technique or kick combo on the drill pad (Watch first plays it). */
   private startDrill(drill: DrillDef, watch = false): void {
-    const real = drill.kind === 'defense' && this.realOn(drillCleanKey(drill));
+    const real = drill.kind === 'defense' && !drillFilmed(drill) && this.realOn(drillCleanKey(drill));
     const pad: DrillPad = new DrillPad(this, drill, drillButtons(drill, DRILL_MOVES), {
       beat: (beat, move, index) => this.drillBeat(beat, move, index),
       done: (wrong) => this.finishDrill(drill, wrong),
@@ -907,7 +914,7 @@ export class InsideScene extends WalkScene {
     this.hero.face(v.x, v.y);
     const name = filmed ? beat.art! : this.hero.has(move.art) ? move.art : move.anim;
     const travel = this.hero.art.animations[name]?.travel;
-    this.hero.setMirrored(!!beat.mirror);
+    this.hero.setMirrored(!filmed && !!beat.mirror); // filmed art is already the side Jay did it on
     this.heroDo(name);
     this.kataTarget = { ...INSIDE.kataSpot!.center };
     if (travel) {

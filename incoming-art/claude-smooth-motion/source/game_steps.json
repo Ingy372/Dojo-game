@@ -1,0 +1,257 @@
+{
+ "_note": "Where each filmed self-defense technique divides into the game's tap steps (Claude, Dec 14 2026; drafts, Jay checks them on the phone). cuts = frames of the 20-pictures-a-second technique (build/hero_smooth20_x.blend, smooth_defense_<N>), counted from 1; a step starts on the picture the one before ended on. moves = the step button each one is tapped with (content/dojo/drill-moves.json). Marked from the movement's still points, the strike times in techniques.json and quick test pictures of every frame. slice_steps.py cuts the whole renders with this file. Pictures after the last step (the walk back to ready) are not used.",
+ "1": {
+  "moves": [
+   "parry",
+   "outside-block",
+   "side-step",
+   "double-punch"
+  ],
+  "cuts": "1-22,22-37,37-57,57-80"
+ },
+ "2": {
+  "moves": [
+   "parry",
+   "outside-block",
+   "side-step",
+   "double-punch"
+  ],
+  "cuts": "1-23,23-37,37-48,48-74"
+ },
+ "3": {
+  "moves": [
+   "inside-block",
+   "spin",
+   "back-fist"
+  ],
+  "cuts": "1-44,44-62,62-78"
+ },
+ "4": {
+  "moves": [
+   "outside-block",
+   "double-punch-low",
+   "punch-high"
+  ],
+  "cuts": "1-21,21-49,49-60"
+ },
+ "5": {
+  "moves": [
+   "inside-block",
+   "spin-elbow",
+   "back-fist"
+  ],
+  "cuts": "1-25,25-67,67-98"
+ },
+ "6": {
+  "moves": [
+   "outside-block",
+   "arm-wrap",
+   "chin-strike",
+   "hook-punch",
+   "elbow"
+  ],
+  "cuts": "1-19,19-39,39-55,55-83,83-97"
+ },
+ "7": {
+  "moves": [
+   "outside-block",
+   "arm-wrap",
+   "palm-heel"
+  ],
+  "cuts": "1-21,21-36,36-57"
+ },
+ "8": {
+  "moves": [
+   "block-strike-low"
+  ],
+  "cuts": "1-24"
+ },
+ "9": {
+  "moves": [
+   "block-strike-high"
+  ],
+  "cuts": "1-25"
+ },
+ "10": {
+  "moves": [
+   "knifehand-block",
+   "grab",
+   "back-fist"
+  ],
+  "cuts": "1-20,20-30,30-40"
+ },
+ "11": {
+  "moves": [
+   "outside-block",
+   "osotogari",
+   "rib-punch"
+  ],
+  "cuts": "1-20,20-67,67-81"
+ },
+ "12": {
+  "moves": [
+   "outside-block",
+   "osotogari",
+   "rib-punch",
+   "stomp"
+  ],
+  "cuts": "1-21,21-56,56-73,73-90"
+ },
+ "13": {
+  "moves": [
+   "fighting-stance",
+   "inside-kick",
+   "spin",
+   "side-kick"
+  ],
+  "cuts": "1-22,22-47,47-70,70-84"
+ },
+ "14": {
+  "moves": [
+   "fighting-stance",
+   "inside-kick",
+   "spin",
+   "spin-kick"
+  ],
+  "cuts": "1-12,12-27,27-41,41-56"
+ },
+ "15": {
+  "moves": [
+   "side-step",
+   "parry",
+   "outside-block",
+   "double-punch"
+  ],
+  "cuts": "1-25,25-41,41-55,55-78"
+ },
+ "16": {
+  "moves": [
+   "knifehand-block",
+   "grab",
+   "strike-low",
+   "strike-high"
+  ],
+  "cuts": "1-29,29-48,48-60,60-69"
+ },
+ "17": {
+  "moves": [
+   "outside-block",
+   "step-between",
+   "arm-bar",
+   "elbow"
+  ],
+  "cuts": "1-17,17-31,31-71,71-113"
+ },
+ "18": {
+  "moves": [
+   "slide-step",
+   "parry",
+   "ridge-hand-throat"
+  ],
+  "cuts": "1-18,18-24,24-32"
+ },
+ "19": {
+  "moves": [
+   "slide-step",
+   "parry",
+   "wrist-lock"
+  ],
+  "cuts": "1-18,18-24,24-36"
+ },
+ "20": {
+  "moves": [
+   "outside-block",
+   "punch-high",
+   "elbow",
+   "grab-head",
+   "knee"
+  ],
+  "cuts": "1-7,7-18,18-37,37-53,53-69"
+ },
+ "21": {
+  "moves": [
+   "x-block",
+   "wrist-lock",
+   "kick-high"
+  ],
+  "cuts": "1-22,22-51,51-70"
+ },
+ "22": {
+  "moves": [
+   "x-block",
+   "wrist-lock",
+   "kick-high",
+   "stomp",
+   "push-down",
+   "knee-pin"
+  ],
+  "cuts": "1-16,16-45,45-58,58-88,88-104,104-118"
+ },
+ "23": {
+  "moves": [
+   "step-45",
+   "grab",
+   "redirect"
+  ],
+  "cuts": "1-10,10-18,18-29"
+ },
+ "24": {
+  "moves": [
+   "jump-side",
+   "outside-kick"
+  ],
+  "cuts": "1-8,8-27"
+ },
+ "25": {
+  "moves": [
+   "reach-back",
+   "step-around",
+   "arm-strike"
+  ],
+  "cuts": "1-20,20-33,33-42"
+ },
+ "26": {
+  "moves": [
+   "reach-across",
+   "trap-elbow",
+   "shoulder-crank",
+   "neck-control"
+  ],
+  "cuts": "1-9,9-24,24-45,45-70"
+ },
+ "27": {
+  "moves": [
+   "reach-across",
+   "trap-elbow",
+   "shoulder-crank",
+   "headlock",
+   "leg-sweep",
+   "slam"
+  ],
+  "cuts": "1-7,7-17,17-40,40-62,62-77,77-88"
+ },
+ "28": {
+  "moves": [
+   "high-block",
+   "reach-behind",
+   "shoulder-lock"
+  ],
+  "cuts": "1-14,14-25,25-39"
+ },
+ "29": {
+  "moves": [
+   "hands-up",
+   "chin-and-head",
+   "throw"
+  ],
+  "cuts": "1-6,6-14,14-32"
+ },
+ "30": {
+  "moves": [
+   "hands-up",
+   "palms-head",
+   "thumbs-eyes"
+  ],
+  "cuts": "1-12,12-24,24-37"
+ }
+}
