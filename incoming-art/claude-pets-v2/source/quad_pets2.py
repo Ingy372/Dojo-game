@@ -92,9 +92,16 @@ def baby_dragon():
     P.drop(ex2 + Vector((0, 0, 0.015)), ex2 + Vector((0, 0.01, 0.075)), 0.022, HOT, "tail.4", outline=False, flat=True)
     P.halo(ex2 + Vector((0, 0, 0.04)), 0.1, FIRE, "tail.4", 0.5)
     f = Vector(Q.bones["fire"][0])                                                                    # the fire breath (hidden until the trick)
-    for dx, dz, ln, r, col, o in ((0, 0, 0.22, 0.06, FIRE, True), (0.04, 0.02, 0.15, 0.04, FIRE, True), (-0.04, -0.02, 0.15, 0.04, FIRE, True), (0, 0, 0.14, 0.032, HOT, False)):
-        P.drop(f + Vector((dx, -0.03, dz)), f + Vector((dx * 2, -ln, dz * 2)), r, col, "fire", glow=0.9, outline=o, flat=not o)
-    P.halo(f + Vector((0, -0.09, 0)), 0.13, FIRE, "fire", 0.55)
+    # one clean jet: a bright yellow flame (narrow at the mouth, swelling, then a pointed tip) inside a soft orange glow of the same shape
+    def jet(k, col, soft=None):
+        obs = [P.T(f + Vector((0, -0.015, 0)), f + Vector((0, -0.14, 0)), 0.012 * k, 0.05 * k, col, "fire", outline=False, flat=True),
+               P.E(f + Vector((0, -0.16, 0)), (0.054 * k, 0.07, 0.054 * k), col, "fire", outline=False, flat=True),
+               P.drop(f + Vector((0, -0.19, 0)), f + Vector((0, -0.2 - 0.11 * k, 0)), 0.04 * k, col, "fire", outline=False, flat=True)]
+        if soft:
+            P.halo(f, 0.001, col, "fire", soft); m = bpy.data.materials[f"HALO_{col}_{soft}"]
+            for ob in obs: ob.data.materials.clear(); ob.data.materials.append(m)
+    jet(0.7, HOT); jet(1.05, FIRE, 0.5); jet(1.5, FIRE, 0.3)
+    P.halo(f + Vector((0, -0.16, 0)), 0.12, FIRE, "fire", 0.35)
     Q.rest_curl = 0.1; Q.ear_twitch = 0
     def extra(u, mode, k):
         fl = {"idle": 0.12, "walk": 0.3, "sit": 0.1, "happy": 0.9, "trick": 0.2}[mode]; sp = 4 if mode in ("happy", "walk") else 1
@@ -113,8 +120,7 @@ def baby_dragon():
         for n, sx in (("FL", 1), ("FR", -1)): pb[f"leg.{n}"].rotation_euler = (-0.5 * k, sx * -0.4 * k, 0)
         Q.tail(u, wave=0.12, speed=3, lift=0.5 * k); extra(u, "trick", k)
         pb["tail.4"].scale = (1 + 0.6 * breath, 1 + 0.6 * breath, 1.4 + 0.9 * breath)
-        fs = max(0.01, breath * (1.0 + 0.16 * math.sin(TAU * 11 * u))); pb["fire"].scale = (fs * 2.0, fs * 2.7 * (1 + 0.1 * math.sin(TAU * 7 * u)), fs * 2.0)
-        pb["fire"].rotation_euler = (0, TAU * 2 * u, 0)
+        fs = max(0.01, breath); pb["fire"].scale = (fs * 2.0, fs * 1.85 * (1 + 0.07 * math.sin(TAU * 8 * u)), fs * 2.0 * (1 + 0.04 * math.sin(TAU * 8 * u + 1)))
         P.eyes_open(1 - 0.85 * smooth(breath * 2))
     trick.n = 44
     return Q, trick
