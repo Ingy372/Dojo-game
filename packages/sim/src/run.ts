@@ -179,6 +179,8 @@ export const TUTORIAL_FLOOR = {
   },
   /** The boss has this share of its health and calls in no helpers. */
   bossHealth: 0.35,
+  /** Dec 14: tutorial enemies hit with half their Power (the first fights come before COUNTER is taught). */
+  enemyPower: 0.5,
 };
 
 export function startRun(content: Content, options: RunOptions): RunState {
@@ -243,6 +245,16 @@ export function startRun(content: Content, options: RunOptions): RunState {
   return run;
 }
 
+/**
+ * Testing aid (the ?tutroom= test link, never in a beta build): puts a tutorial run straight into
+ * its room number `depth` (0 = the Tower Path). Does nothing on a normal run.
+ */
+export function jumpTutorialRoom(content: Content, run: RunState, depth: number): void {
+  if (!run.tutorial) return;
+  run.depth = Math.max(0, Math.min(TUTORIAL_FLOOR.rooms.length - 1, Math.floor(depth)));
+  enterRoom(content, run, pickRoom(content, run, 'battle'));
+}
+
 export function currentRoom(content: Content, run: RunState): Room {
   const room = content.rooms.find((r) => r.id === run.roomId);
   if (!room) throw new Error(`Room "${run.roomId}" is missing`);
@@ -289,7 +301,7 @@ export function createRunWorld(
     enemyScale: byTier(ENEMY_TRAINING_SCALE, run.tier),
     // R-CHALLENGE P2: tutorial floors never get Challenge patterns.
     challengeAt: run.tutorial ? null : { belt: run.tier, room: run.depth + 1 },
-    ...(run.tutorial ? { minHealth: TUTORIAL_FLOOR.minHealth, easyBossHealth: TUTORIAL_FLOOR.bossHealth } : {}),
+    ...(run.tutorial ? { minHealth: TUTORIAL_FLOOR.minHealth, easyBossHealth: TUTORIAL_FLOOR.bossHealth, gentlePower: TUTORIAL_FLOOR.enemyPower } : {}),
     player: {
       ...player,
       health: run.health ?? undefined,

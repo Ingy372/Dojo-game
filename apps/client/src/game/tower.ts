@@ -1,6 +1,6 @@
 // Starting a Tower run (from the dojo's door or the training board).
 
-import { firstFloorOfTier, getsTutorialFloor, noteRunDay, runDifficulty, ownedDecorations, startRun, useBlessing, type EliteKind, useCalmMind, type Profile, type RunState, type TrainingState } from '@dojo/sim';
+import { firstFloorOfTier, getsTutorialFloor, noteRunDay, runDifficulty, ownedDecorations, startRun, useBlessing, type EliteKind, useCalmMind, type Profile, type RunState, type TrainingState, jumpTutorialRoom } from '@dojo/sim';
 import { CONTENT } from './content';
 import { ensureDifficulty } from './difficulty';
 import { homeDojo, setBowDue } from './dojo';
@@ -70,6 +70,9 @@ export function startTowerRun(profile: Profile, training: TrainingState, opts: {
     forcedNamed,
     tutorial,
   });
+  // For testing: ?tutroom=1 starts the tutorial floor in its second room (2 = third, and so on).
+  const tutRoom = Number(params.get('tutroom'));
+  if (run.tutorial && Number.isFinite(tutRoom) && tutRoom > 0) jumpTutorialRoom(CONTENT, run, tutRoom);
   trackRunStart(run);
   return run;
 }

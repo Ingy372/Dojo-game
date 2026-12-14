@@ -403,6 +403,8 @@ export interface WorldOptions {
   minHealth?: number;
   /** The tutorial floor's easy boss (M7-P2): bosses have this share of their health and call in no helpers. */
   easyBossHealth?: number;
+  /** The tutorial floor (Dec 14): every enemy hits with this share of its Power, so a first fight never looks scary. Default 1. */
+  gentlePower?: number;
   /** R-CHALLENGE P2: the belt and room number, for enemy Challenge blocks. Missing (practice rooms) = no patterns. */
   challengeAt?: ChallengeAt | null;
   /** R-BAL-12: multiply enemy Health and Power (then round) for the run's belt. Default: none. */
@@ -577,7 +579,7 @@ export function createWorld(room: Room, playerIds: PlayerId[], options: WorldOpt
       // B-TUNE-GUIDED: the setting's enemyPowerScale also multiplies Power, in every fight.
       // Scaled Power rounds to a whole number, at least 1 (a 0-Power enemy stays 0).
       const sc = options.enemyScale;
-      const ps = (sc?.power ?? 1) * DIFFICULTY[options.difficulty ?? COMBAT.defaultDifficulty].enemyPowerScale;
+      const ps = (sc?.power ?? 1) * DIFFICULTY[options.difficulty ?? COMBAT.defaultDifficulty].enemyPowerScale * (options.gentlePower ?? 1);
       const pow = (v: number) => (v > 0 ? Math.max(1, Math.round(v * ps)) : v);
       const scaled = sc || ps !== 1;
       const def = scaled ? { ...base, maxHealth: sc ? Math.max(1, Math.round(base.maxHealth * sc.maxHealth)) : base.maxHealth, power: pow(base.power), weapon: base.weapon ? { ...base.weapon, disarmedPower: pow(base.weapon.disarmedPower) } : base.weapon } : base;

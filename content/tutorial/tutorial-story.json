@@ -1,8 +1,9 @@
 {
-  "notes": "TUT-P1 beats 0 and 11: the story opening and close. PLACEHOLDER wording from TUT-C1 (C3 lore, chapter-1 draft) until Jay checks the tone (TUT-P1 DECIDE 1). Nov 25: the cards follow the approved Story of the Light v2 and the intro cut scene. Swap the lines here; nothing else needs to change. The kid can tap through the cards; play beats are never skipped. Every line is 8 words or fewer.",
+  "notes": "TUT-P1 beats 0 and 11: the story opening and close. PLACEHOLDER wording from TUT-C1 (C3 lore, chapter-1 draft) until Jay checks the tone (TUT-P1 DECIDE 1). Nov 25: the cards follow the approved Story of the Light v2 and the intro cut scene. Swap the lines here; nothing else needs to change. The kid can tap through the cards; play beats are never skipped. Every line is 8 words or fewer. Dec 14 (Jay): the first card no longer says God gave the town a light; it is now 'A light once shone over our town.' / 'It was a gift, meant to be shared.'",
   "opening": {
     "cards": [
-      "God gave this town a light.",
+      "A light once shone over our town.",
+      "It was a gift, meant to be shared.",
       "Last winter, it broke.",
       "Shadows slipped into the Tower."
     ],
