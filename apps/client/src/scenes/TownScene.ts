@@ -256,7 +256,7 @@ export class TownScene extends WalkScene {
     const stops: Array<{ line: string; door?: TownDoor }> = [
       { line: GUIDE.town },
       { line: tourLine(GUIDE.realDojo, { dojo: WALK.dojoDoor.label }), door: WALK.dojoDoor },
-      { line: GUIDE.shop },
+      { line: GUIDE.shop, door: WALK.dojoDoor },
       ...(WALK.streetDoor ? [{ line: GUIDE.street, door: WALK.streetDoor }] : []),
     ];
     const say = (i: number, glow?: Phaser.GameObjects.Container): void => {

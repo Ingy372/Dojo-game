@@ -45,7 +45,7 @@
   "senseiAfter": "We're going to bring him home."
  },
  "ch1Home": {
-  "welcome": "Welcome home, {player}! This dojo is yours."
+  "welcome": "This dojo is yours, {player}."
  },
  "ch2": {
   "mess1": "When the light is missing,",
@@ -54,7 +54,7 @@
   "done": "Keep climbing. We'll bring him home."
  },
  "guide": {
-  "welcome": "Welcome home, {player}! This dojo is yours.",
+  "welcome": "This dojo is yours, {player}.",
   "sweep": "Walk over a dust pile to sweep it.",
   "swept": "Dust is only for looks. It never hurts.",
   "decorate": "Tap Decorate. Put your trophy somewhere.",
@@ -62,7 +62,7 @@
   "toTown": "Come see the town. Walk out the door.",
   "town": "This is our town.",
   "realDojo": "That's {dojo}. Train there, grow strong here.",
-  "shop": "The Shop sells looks for coins you earn.",
+  "shop": "Inside is the Pro Shop. Coins buy looks.",
   "street": "The Street Smarts house teaches staying safe.",
   "goHome": "Let's go home. Walk to your door.",
   "toStation": "Now walk to your Training Station.",

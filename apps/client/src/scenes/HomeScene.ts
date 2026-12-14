@@ -294,7 +294,7 @@ export class HomeScene extends Phaser.Scene {
       const lines = [G.gear, G.wearBest, G.path, G.style, G.climb, G.done.replace('{player}', name)];
       const say = (i: number): void => {
         if (i >= lines.length) return this.tutorialComplete();
-        senseiBubble(this, lines[i], () => say(i + 1), i === lines.length - 1 ? TOUR.ok : TOUR.next);
+        senseiBubble(this, lines[i], () => say(i + 1), i === lines.length - 1 ? TOUR.ok : TOUR.next, 'bottom');
       };
       trackTutorial('board');
       const wait = this.time.addEvent({ delay: 300, loop: true, callback: () => {
@@ -310,7 +310,7 @@ export class HomeScene extends Phaser.Scene {
   private tutorialComplete(): void {
     trackTutorial('complete');
     const { width, height } = this.scale;
-    const t = this.add.text(width / 2, height * 0.3, STORY.guide.complete, { fontFamily: FONT, fontSize: '30px', color: '#ffd166', fontStyle: 'bold', stroke: '#14121c', strokeThickness: 6 }).setOrigin(0.5).setDepth(5000).setAlpha(0).setScale(0.8);
+    const t = this.add.text(width / 2, height * 0.45, STORY.guide.complete, { fontFamily: FONT, fontSize: '30px', color: '#ffd166', fontStyle: 'bold', backgroundColor: '#14121c', padding: { x: 26, y: 14 } }).setOrigin(0.5).setDepth(5000).setAlpha(0).setScale(0.8);
     this.tweens.add({ targets: t, alpha: 1, scale: 1, duration: 300, ease: 'Back.Out' });
     this.tweens.add({ targets: t, alpha: 0, delay: 2400, duration: 500, onComplete: () => t.destroy() });
     sfx.doors();

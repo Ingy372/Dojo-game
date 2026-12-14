@@ -472,7 +472,8 @@ export class DojoScene extends Phaser.Scene {
       const deco = [...(s?.decorations ?? []), ...(this.profile.lastRun?.earned ?? [])][0];
       const best = s?.items[0];
       const reward = best ? `You found: ${best.name}` : deco ? `For your dojo: ${decorationDef(CONTENT.dojo, deco).name}` : '';
-      steps.push(() => this.card(TOUR.floorCleared, reward ? [reward] : ['Well done!'], 'Continue', next));
+      // Once only: coming back mid-guide (the app was closed) goes straight on with the guide.
+      if (!this.profile.story.step?.startsWith('tour-')) steps.push(() => this.card(TOUR.floorCleared, reward ? [reward] : ['Well done!'], 'Continue', next));
       // The old first-visit card and Sensei's "Welcome home" line are covered by the tour.
       noteLessonSeen('line-welcome-home', null);
       this.profile.lessons = loadSave().lessons;
@@ -765,6 +766,13 @@ export class DojoScene extends Phaser.Scene {
       this.tourBits.push(senseiBubble(this, STORY.guide.toStation, undefined, TOUR.next, 'bottom'));
       return;
     }
+    if (stop === 'town') {
+      // The app was closed during the town walk: Sensei points at the door again.
+      const door = CONTENT.dojo.room.doors[0];
+      this.storyBits.push(this.tourGlowAt(door.x, door.y - 0.3));
+      this.tourDoorWait = true;
+      return this.storyWait(STORY.guide.toTown, 'top');
+    }
     if (stop !== 'dojo') return;
     // Dec 14 (Jay): one guide. A step already under way (the app was closed) picks up where it was.
     if (this.profile.story.step?.startsWith('tour-')) return this.tourStep();
@@ -789,7 +797,7 @@ export class DojoScene extends Phaser.Scene {
     if (step === 'tour-sweep') {
       // A little dust to sweep: looks only, capped like all dust.
       if (this.dojo.spots.length === 0) {
-        const want = hoursForMess(0.6);
+        const want = hoursForMess(0.25);
         if (this.dojo.messHours < want) ageDojo(this.dojo, CONTENT.dojo, want - this.dojo.messHours);
         this.redrawSpots();
         this.redrawDecorations();
@@ -807,9 +815,9 @@ export class DojoScene extends Phaser.Scene {
     if (step === 'tour-town') {
       trackTutorial('home-to-town');
       const door = CONTENT.dojo.room.doors[0];
-      this.storyBits.push(this.tourGlowAt(door.x, door.y - 0.6));
+      this.storyBits.push(this.tourGlowAt(door.x, door.y - 0.3));
       this.tourDoorWait = true;
-      return this.storyWait(STORY.guide.toTown);
+      return this.storyWait(STORY.guide.toTown, 'top');
     }
   }
 
@@ -870,8 +878,8 @@ export class DojoScene extends Phaser.Scene {
   }
 
   /** A line that stays until the player does the thing (no button). */
-  private storyWait(line: string): void {
-    this.storyBits.push(senseiBubble(this, line, undefined, TOUR.next, 'bottom'));
+  private storyWait(line: string, at: 'top' | 'bottom' = 'bottom'): void {
+    this.storyBits.push(senseiBubble(this, line, undefined, TOUR.next, at));
     this.controls.reset();
     this.quietUntil = this.time.now + ARRIVAL_QUIET_MS;
     this.mode = 'play';
