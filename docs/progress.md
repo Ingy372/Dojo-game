@@ -1691,7 +1691,8 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - **Still drafts for Jay:** the step names "Strike Low" and "Strike High" (two new buttons, borrowed icons), the step split, and the renders themselves. #1-15 stay hidden as before.
 - **Not done in this test:** the training partner (Make it real) has not been looked at with the new motion; 30 pictures a second was kept (the other art is 20); the other 29 techniques.
 - **Checked:** tests (1907), type checks and the build pass. Played in the browser at 844 x 390 as the green-belt test student: Watch first, then the four taps, clean run counted. Not yet on a phone.
-- **Next:** Jay's OK to put the branch on GitHub for a phone link, then his verdict on #16 in the game.
+- **Branch pushed (Jay: "Yes, put it up"); checks green; preview link built. Jay played #16 on it: "Looks good".**
+- **Next:** with Jay's OK, the other 29 techniques the same way (trim the download size first: about 8 MB each as built), and #16 onto `main` when he says.
 
 ## Dec 13 (late): Jay approved self-defense #16-30 motion. Kick combos 1-3 to be re-recorded by Jay (even pace, no pauses); front view is the open problem. Next: his new combo videos, katas, partner takes.
 

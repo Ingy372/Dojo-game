@@ -2363,6 +2363,10 @@ Jay: explain every system through the tutorial so nothing is hidden, with a stor
 - **Combo 1 was made from the first five kicks of the combo 2 video** because its own file arrived empty (Claude; Jay to confirm or re-send).
 - **Jumps and front kicks in the combos are drawn by rule** on top of Jay's tracked motion (Claude; Jay to judge in the viewer).
 
+## Dec 13 (after the phone test): Jay played self-defense #16 on the preview link and said "Looks good"
+
+- Taken as his OK for #16 as built: his motion cut into tap steps, facing the camera, the step names Strike Low and Strike High, and the renders. Not yet on `main`; the other 29 techniques are not rendered yet.
+
 ## Dec 13 (latest): how a filmed technique goes into the game (Claude, for the #16 test; Jay to confirm)
 
 - A technique from Jay's video is cut into its tap steps; each step plays its own part of the video and holds its last picture. It is drawn one way only, the way it was filmed (toward the camera), not side-on like the older drill art.
