@@ -18,8 +18,8 @@ import numpy as np
 from mathutils import Vector, Euler, Matrix
 from bpy_extras.object_utils import world_to_camera_view
 
-YAW_STEP = 6; YAWS = 360 // YAW_STEP
-PITCH0, PITCH_STEP, PITCHES = 14, 8, 6            # tips 14..54 degrees (measured range in the filmed moves: 19..52)
+YAW_STEP = 3; YAWS = 360 // YAW_STEP
+PITCH0, PITCH_STEP, PITCHES = 14, 4, 11           # tips 14..54 degrees; steps this fine so the hair never visibly jumps (Jay, Dec 13: 6 x 8 degree steps were "a little jumpy") (measured range in the filmed moves: 19..52)
 PIN = 144; PIN_H = 192; PIN_AX, PIN_AY = 72, 100  # atlas frame (tall: long hair hangs low) and the head pivot's pixel in it
 PPT = 120.0                                       # pixels per tile, as the drill renders (192 / 1.6)
 ELEV = 35.0
@@ -134,7 +134,7 @@ if A.job == "atlas":
             aim(cam, pos, PIN_AX, PIN_AY, PIN, PIN_H)
             for l in hairs:
                 activate(allL, l)
-                scene.render.filepath = os.path.join(tmp, l["name"], "p%d_%02d.png" % (pi, yi))
+                scene.render.filepath = os.path.join(tmp, l["name"], "p%d_%03d.png" % (pi, yi))
                 bpy.ops.render.render(write_still=True)
         print("[hair_pin] tip", pi, "done", flush=True)
     for pi in pitches:
@@ -142,7 +142,7 @@ if A.job == "atlas":
         for l in hairs:
             sheet = np.zeros((PIN_H, PIN * len(yaws), 4), dtype=np.float32)
             for k, yi in enumerate(yaws):
-                px = load_rgba(os.path.join(tmp, l["name"], "p%d_%02d.png" % (pi, yi))); px[px[..., 3] < 0.5 / 255] = 0
+                px = load_rgba(os.path.join(tmp, l["name"], "p%d_%03d.png" % (pi, yi))); px[px[..., 3] < 0.5 / 255] = 0
                 a = px[..., 3]; edge = max(edge, float(max(a[0].max(), a[-1].max(), a[:, 0].max(), a[:, -1].max())))
                 sheet[:, k * PIN:(k + 1) * PIN] = px
             fn = "%s_%s_pin_p%d.png" % (A.name, l["name"], pi); save_rgba(sheet, os.path.join(out, fn)); sheets[l["name"]] = fn

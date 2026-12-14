@@ -107,7 +107,7 @@ export function drillPacks(look: PlayerLook): PackName[] {
   // Dec 13: the techniques cut from Jay's own videos (self-defense #16 is the first, as a test).
   // Pinned hair (Dec 13 test): the hair drawn once per head angle (`-hairpin-`), put on the head by the game.
   // `?hair=baked` loads the hair drawn into every picture of the move instead, for a side-by-side check.
-  const hair = testFlags().get('hair') === 'baked' ? `player-${look.body}-defense-${look.hair}` : `player-${look.body}-hairpin-${look.hair}`;
+  const hair = testFlags().get('hair') === 'baked' ? `player-${look.body}-defense-${look.hair}` : `player-hairpin-${look.hair}`;
   return [`player-${look.body}-defense`, `player-${look.body}-defense-faces`, hair];
 }
 
