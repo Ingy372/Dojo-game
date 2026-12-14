@@ -16,6 +16,11 @@ describe('Home Dojo decorations v3, batch 1 (Dec 13)', () => {
     expect(inSet('gear')).toHaveLength(6);
     for (const d of inSet('gear')) expect(d.source).toBe('class');
     for (const d of v3) expect(d.description && d.setName).toBeTruthy();
+    // Batch 2: 24 shop pieces in three groups of eight.
+    for (const key of ['furniture', 'walls', 'garden']) {
+      expect(inSet(key)).toHaveLength(8);
+      for (const d of inSet(key)) expect([d.source, d.art]).toEqual(['shop', 'decor-v3']);
+    }
   });
 
   it("a floor's chests hold only its own belt's set, and the pieces still missing come first", () => {

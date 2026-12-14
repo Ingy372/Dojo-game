@@ -50,7 +50,9 @@ const TABS = [...new Set(SHOP.groups.map((g) => g.tab))];
 const WOOD = 0x8a5a35;
 const PAPER = 0xede3c0;
 /** Decorations sold here are drawn from this art pack (content/dojo/decorations.json). */
-const DECOR_PACK = 'decor-v2';
+const DECOR_PACKS = ['decor-v2', 'decor-v3'] as const;
+/** The art pack a shop decoration is drawn from (decor v3 pieces from Dec 13 have their own, sharper pack). */
+const decorPack = (id: string) => (id.startsWith('decor-v3-') ? 'decor-v3' : 'decor-v2');
 /** Skin card icons (rendered from the skins); a card falls back to a colour swatch until the pack is in. */
 const ICON_PACK = 'shop-icons';
 const TRIED = new Set<string>();
@@ -149,7 +151,7 @@ export function openShop(
 
   // Everything the cards and the stage can show: pets, skin icons, decorations. Fetched once, in the background.
   // Nov 22 (Jay: the big preview looked pixelated): the stage draws skins and pets from full-detail packs.
-  const wanted = [ICON_PACK, UI_ICON_PACK, ICONS_B4_PACK, FX_SHAPES_PACK, STAGE_PACK, DECOR_PACK, PETS_BIG_PACK, stagePack(body), stageSkinPack(body)];
+  const wanted = [ICON_PACK, UI_ICON_PACK, ICONS_B4_PACK, FX_SHAPES_PACK, STAGE_PACK, ...DECOR_PACKS, PETS_BIG_PACK, stagePack(body), stageSkinPack(body)];
   const missing = wanted.filter((p) => !scene.cache.json.exists(`art:${p}`) && !TRIED.has(p));
   for (const p of missing) TRIED.add(p);
   if (missing.length) {
@@ -314,10 +316,10 @@ export function openShop(
       }
       layer.add(wall);
     }
-    if (slot === 'decor' && item?.decor && staticArt(scene, DECOR_PACK, item.decor)) {
-      const st = staticArt(scene, DECOR_PACK, item.decor)!;
+    if (slot === 'decor' && item?.decor && staticArt(scene, decorPack(item.decor), item.decor)) {
+      const st = staticArt(scene, decorPack(item.decor), item.decor)!;
       const s = Math.min((r * 3) / st.frameWidth, (r * 3) / st.frameHeight) * 1.4;
-      const c = scene.add.container(cx, feet + 4, addStatic(scene, DECOR_PACK, item.decor, 0, 0)).setScale(s);
+      const c = scene.add.container(cx, feet + 4, addStatic(scene, decorPack(item.decor), item.decor, 0, 0)).setScale(s);
       layer.add(c);
     } else {
       if (item?.aura) {
@@ -740,10 +742,10 @@ export function openShop(
         pet.setDirection(5);
         parent.add(pet.container);
       } else g.fillStyle(hex(it.color)).fillCircle(ix, iy, ir * 0.7);
-    } else if (it?.decor && staticArt(scene, DECOR_PACK, it.decor)) {
-      const st = staticArt(scene, DECOR_PACK, it.decor)!;
+    } else if (it?.decor && staticArt(scene, decorPack(it.decor), it.decor)) {
+      const st = staticArt(scene, decorPack(it.decor), it.decor)!;
       const s = Math.min((ir * 2.9) / st.frameWidth, (ir * 2.6) / st.frameHeight);
-      const c = scene.add.container(ix, iy + ir * 1.0, addStatic(scene, DECOR_PACK, it.decor, 0, 0)).setScale(s);
+      const c = scene.add.container(ix, iy + ir * 1.0, addStatic(scene, decorPack(it.decor), it.decor, 0, 0)).setScale(s);
       parent.add(c);
     } else if (it?.layer && staticArt(scene, ICON_PACK, it.layer)) {
       const st = staticArt(scene, ICON_PACK, it.layer)!;

@@ -1,6 +1,6 @@
 # Home Dojo: big list of trophies and decorations (draft for Jay, Dec 13, 2026)
 
-**Status: ideas, being built in batches.** Built so far (Dec 13, Jay OK): section 3 (Tower Path, Sunrise Garden, Ember Kitchens) and six pieces from section 4 (Heavy Bag Stand, Speed Bag, Kicking Shield, Bo Staff Rack, Breaking Board Stack, Nunchaku Stand). Jay picks; names and words are drafts. Each picked item then gets a Blender model (for Jay's OK) before it goes in.
+**Status: ideas, being built in batches.** Built so far (Dec 13, Jay OK): section 3 (Tower Path, Sunrise Garden, Ember Kitchens) and six pieces from section 4 (Heavy Bag Stand, Speed Bag, Kicking Shield, Bo Staff Rack, Breaking Board Stack, Nunchaku Stand). Batch 2 (Dec 13, waiting on Jay's OK): 8 pieces of furniture from section 5, 8 from section 6 (paintings, fans, kites, pennants, two windows) and 8 from section 7 (Koi Barrel, Bird Perch, Sunflower Pot, Rock Garden, Wind Chimes, Fish Tank, Firefly Jar, Paper Crane Mobile). Jay picks; names and words are drafts. Each picked item then gets a Blender model (for Jay's OK) before it goes in.
 
 **What the game has today:** 16 shop decorations, 10 game-achievement trophies, 3 Guardian statues, 5 monster trophies, 13 class items, about 16 Tower finds and 3 stickers. This list adds about 150 more.
 
