@@ -1706,4 +1706,11 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - Done: seven tricks reworked as Jay asked (dragon's longer, bigger fire; koi's winding river; panda eats bamboo; tiger cub and the yarn; crane's jumping front kick; rabbit over the full moon; phoenix burns up and bursts from its ashes). Re-rendered, re-imported; checks pass. The new pets' prices and belts are approved.
 - Not checked: the new tricks were seen as rendered pictures only. In the running game the koi's trick ran and ended with no errors, but I did not capture it on screen.
 - Open: the crane's kick is small on screen (thin legs); Jay may want the crane reworked.
+### Dec 13 (late night, part 3): dragon fire, and the first new decorations
+
+- Done: the Baby Dragon's fire is one clean glowing jet (Jay: it looked messy). Home Dojo decorations v3, batch 1: 24 modelled pieces (three Tower find sets, six pieces of training gear), in the game on the branch with their drop rules; tests added and passing (1910), build passes.
+- Checked in the running game: 13 of the new pieces were placed in the Home Dojo and drew at the right sizes with no errors. I could not take a picture of the room (the preview window was hidden), so how they look in the room is not yet seen. Preview sheet: incoming-art/claude-decor-v3/preview/decor-v3-batch1.png.
+- Waiting on Jay: OK on the 24 pieces' look, names and one-line descriptions.
+- Next: more batches from docs/dojo-trophies-decor-ideas.md (furniture, wall art and windows, garden pieces, Tower trophies), then the blurry list (Guardians first, then the Home Dojo room and older decorations).
+- A stray folder C:\sprites-2x was made by mistake by a render and can be deleted by hand.
 

@@ -3859,6 +3859,13 @@
         }
       ]
     },
+    "decor-v3": {
+      "note": "Home Dojo decorations v3, batch 1 (Claude, Dec 13, waiting on Jay's OK): the three Tower find sets (Tower Path, Sunrise Garden, Ember Kitchens) and six pieces of training gear. Rendered at 160 px per tile and stored sharp (3x the room's art).",
+      "scale": 0.3,
+      "mul": 3,
+      "webpQuality": 92,
+      "sources": [{"id": "decor-v3", "type": "static", "json": "incoming-art/claude-decor-v3/sprites-2x/static.json"}]
+    },
     "decor-v2": {
       "note": "Home Dojo decorations v2 (Claude, Nov 22, waiting on Jay's OK): 16 shop pieces (bought with earned coins) and 10 achievement trophies.",
       "sources": [

@@ -331,6 +331,9 @@ def main() -> None:
         scale = pack.get('scale', cfg['scale'])
         packer = Packer()
         packer.extrude = bool(pack.get('extrude'))
+        # "mul" (decor v3, Dec 13): this pack is always stored sharp, up to mul times its normal size (never larger
+        # than the source); each frame carries its "res" and the game draws it at 1/res, so nothing else changes.
+        packer.mul = pack.get('mul', 1.0)
         if sharp:
             packer.mul = sharp['mul']
             pack = {**pack, **({'webpQuality': sharp['webpQuality']} if sharp.get('webpQuality') else {})}

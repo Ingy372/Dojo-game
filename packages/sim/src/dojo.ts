@@ -62,6 +62,11 @@ export interface DecorationDef {
   keeperFloor?: number;
   /** Achievement pieces: what earns it. */
   achievement?: AchievementRule;
+  /** Dec 13: the set it belongs to (e.g. "sunrise"), with the set's name for the player. */
+  set?: string;
+  setName?: string;
+  /** Tower finds: found only on the floors of this belt tier (1 = White). Missing = on any floor. */
+  foundTier?: number;
 }
 
 export interface DojoContent {
@@ -201,6 +206,11 @@ export function loadDojoContent(roomData: unknown, decorationsData: unknown): Do
     if (jt !== undefined) def.journalTier = jt;
     const kf = tierNum('keeperFloor');
     if (kf !== undefined) def.keeperFloor = kf;
+    const ft = tierNum('foundTier');
+    if (ft !== undefined) def.foundTier = ft;
+    if (typeof it.set === 'string') def.set = it.set;
+    if (typeof it.setName === 'string') def.setName = it.setName;
+    if (def.foundTier !== undefined && source !== 'tower') throw new DojoError(`${where} has a "foundTier", so its source must be "tower"`);
     if (source === 'trophy' && (!def.monster || def.journalTier === undefined)) throw new DojoError(`${where} is a trophy, so it needs a "monster" and a "journalTier"`);
     if (source === 'achievement') {
       const a = it.achievement as Partial<AchievementRule> | undefined;

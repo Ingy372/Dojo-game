@@ -50,6 +50,8 @@ describe('Class Chests (S7, LP-B3)', () => {
       'class-scroll-bow', 'class-scroll-form1', 'class-scroll-form2', 'class-scroll-key-on',
       'class-scroll-kicks', 'class-scroll-defense', 'class-scroll-kindness',
       'kick-pad', 'focus-mitt', 'belt-rack', 'sparring-helmet', 'water-bottle', 'bow-mat',
+      // Dec 13 (decor v3): six more pieces of training gear, after the earlier ones.
+      'decor-v3-heavy-bag', 'decor-v3-speed-bag', 'decor-v3-kicking-shield', 'decor-v3-bo-rack', 'decor-v3-board-stack', 'decor-v3-nunchaku-stand',
     ]);
   });
 
@@ -160,7 +162,8 @@ describe('surprise pieces from chests and elites (S7)', () => {
 
   const sure: Content = { ...content, dojo: { ...content.dojo, dropChance: { boss: 1, treasure: 1, challenge: 1 } } };
   function openChest(seed: number, owned: Record<string, number>, test = false) {
-    const run = startRun(sure, { seed, dryRuns: 0, firstRoomId: 'keepers-hall', ownedDecorations: owned });
+    // Belt tier 4 has no find set of its own (Dec 13), so these chests hold the pieces found on any floor.
+    const run = startRun(sure, { seed, dryRuns: 0, firstRoomId: 'keepers-hall', ownedDecorations: owned, tier: 4 });
     run.test = test;
     const world = createRunWorld(sure, run, { maxHealth: 100, power: 10, guard: 0 });
     world.progress.cleared = true;
@@ -168,7 +171,7 @@ describe('surprise pieces from chests and elites (S7)', () => {
     updateRun(sure, run, world);
     return run;
   }
-  const pool = content.dojo.decorations.filter((d) => d.source === 'tower' || d.source === 'random').map((d) => d.id);
+  const pool = content.dojo.decorations.filter((d) => (d.source === 'tower' || d.source === 'random') && d.foundTier === undefined).map((d) => d.id);
 
   it('the pool is the random pieces plus the old tower pieces, new pieces before repeats', () => {
     const seen = new Set<string>();
