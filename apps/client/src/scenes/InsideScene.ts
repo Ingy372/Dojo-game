@@ -14,6 +14,7 @@ import {
   kataPartnerCues,
   realUnlocked,
   drillButtons,
+  drillFilmed,
   newCallRound,
   recordCallRound,
   type CallRound,
@@ -338,7 +339,8 @@ export class InsideScene extends WalkScene {
         this.kataQueuedAt = this.time.now;
         this.kataQueued.shift()!();
       }
-      const holds = this.heroAction?.startsWith('kata_') || this.heroAction?.startsWith('drill_');
+      // Dec 13: the steps cut from Jay's video (smooth_...) hold their last picture too: the next step starts from it.
+      const holds = this.heroAction?.startsWith('kata_') || this.heroAction?.startsWith('drill_') || this.heroAction?.startsWith('smooth_');
       if (this.heroAction && (this.hero.current !== this.heroAction || (this.hero.finished && !holds))) this.heroAction = null;
       if (!this.heroAction && this.kataReady && this.readyAnim) this.hero.play(this.hero.has(this.readyAnim) ? this.readyAnim : 'idle');
       else if (!this.heroAction && this.kataReady) this.hero.play(this.hero.has(KATA_READY_ANIM) ? KATA_READY_ANIM : this.hero.has(KATA_READY_FALLBACK) ? KATA_READY_FALLBACK : 'idle');
@@ -829,6 +831,8 @@ export class InsideScene extends WalkScene {
 
   /** The way the hero faces for a drill (side on, so kicks and strikes read clearly). */
   private static readonly DRILL_FACE: KataFacing = 'R';
+  /** Dec 13: a technique cut from Jay's video is drawn one way only, as filmed: he starts facing the camera. */
+  private static readonly FILMED_FACE: KataFacing = 'B';
 
   /** A self-defense technique or kick combo on the drill pad (Watch first plays it). */
   private startDrill(drill: DrillDef, watch = false): void {
@@ -848,11 +852,11 @@ export class InsideScene extends WalkScene {
           }),
         ),
     }, watch);
-    this.beginDrillPad(pad, real ? this.makePartner(drillPartnerCues(drill), drill) : null);
+    this.beginDrillPad(pad, real ? this.makePartner(drillPartnerCues(drill), drill) : null, drillFilmed(drill) ? InsideScene.FILMED_FACE : InsideScene.DRILL_FACE);
   }
 
   /** Like kata: the hero steps to the logo's middle and bows in; then turns side on in a fighting stance and the pad shows. */
-  private beginDrillPad(pad: DrillPad, partner: PracticePartner | null = null): void {
+  private beginDrillPad(pad: DrillPad, partner: PracticePartner | null = null, face: KataFacing = InsideScene.DRILL_FACE): void {
     const k = INSIDE.kataSpot!;
     const me = this.world.players.p1;
     this.mode = 'kata';
@@ -880,7 +884,7 @@ export class InsideScene extends WalkScene {
         () => {
           if (this.kataPad !== pad) return;
           this.heroAction = null;
-          me.facing = { ...KATA_VEC[InsideScene.DRILL_FACE] };
+          me.facing = { ...KATA_VEC[face] };
           this.hero.face(me.facing.x, me.facing.y);
           this.kataReady = true;
           // The partner steps in as the pad shows.
@@ -896,10 +900,12 @@ export class InsideScene extends WalkScene {
   private drillBeat(beat: DrillBeat, move: DrillMoveDef, index: number): void {
     const me = this.world.players.p1;
     this.kataSettleStep();
-    const v = KATA_VEC[InsideScene.DRILL_FACE];
+    // Dec 13: a step cut from Jay's own video plays as he filmed it, starting toward the camera.
+    const filmed = !!beat.art && this.hero.has(beat.art);
+    const v = KATA_VEC[filmed ? InsideScene.FILMED_FACE : InsideScene.DRILL_FACE];
     me.facing = { ...v };
     this.hero.face(v.x, v.y);
-    const name = this.hero.has(move.art) ? move.art : move.anim;
+    const name = filmed ? beat.art! : this.hero.has(move.art) ? move.art : move.anim;
     const travel = this.hero.art.animations[name]?.travel;
     this.hero.setMirrored(!!beat.mirror);
     this.heroDo(name);

@@ -1,5 +1,5 @@
 {
-  "note": "Dec 3 (Action Zone practice): the step buttons for self-defense and kick-combo practice, in the order they sit on the pad (blocks, punches, open-hand strikes, kicks, steps, grabs and throws), never the answer order. Same shape as kata-moves.json plus art: the real animation key the art session makes (incoming-art/claude-drill-moves). While standIn is true, anim is the closest existing kata motion and the drill is hidden from players (testing flag ?drills=all shows it). When Jay approves a move and it is imported, set anim to its art key and standIn to false. Names are drafts waiting on Jay.",
+  "note": "Dec 3 (Action Zone practice): the step buttons for self-defense and kick-combo practice, in the order they sit on the pad (blocks, punches, open-hand strikes, kicks, steps, grabs and throws), never the answer order. Same shape as kata-moves.json plus art: the real animation key the art session makes (incoming-art/claude-drill-moves). While standIn is true, anim is the closest existing kata motion and the drill is hidden from players (testing flag ?drills=all shows it). When Jay approves a move and it is imported, set anim to its art key and standIn to false. Names are drafts waiting on Jay. Dec 13: Strike Low and Strike High were added for self-defense #16 (draft names waiting on Jay); #16's steps carry their own art (see self-defense.json), so these two stay standIn for any other use.",
   "moves": [
     {
       "id": "parry",
@@ -127,6 +127,22 @@
       "icon": "spear-palm",
       "anim": "kata_spear_hand",
       "art": "drill_palm_heel",
+      "standIn": true
+    },
+    {
+      "id": "strike-low",
+      "name": "Strike Low",
+      "icon": "punch-low",
+      "anim": "kata_reverse_punch",
+      "art": "drill_strike_low",
+      "standIn": true
+    },
+    {
+      "id": "strike-high",
+      "name": "Strike High",
+      "icon": "punch-high",
+      "anim": "kata_reverse_punch",
+      "art": "drill_strike_high",
       "standIn": true
     },
     {

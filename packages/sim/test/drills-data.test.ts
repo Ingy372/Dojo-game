@@ -1,6 +1,6 @@
 // Action Zone practice G1: self-defense and kick-combo drill data.
 import { describe, expect, it } from 'vitest';
-import { drillButtons, drillReady, parseDrillMoves, parseDrills, type DrillDef } from '../src/drills';
+import { drillButtons, drillFilmed, drillReady, parseDrillMoves, parseDrills, type DrillDef } from '../src/drills';
 import movesJson from '../../../content/dojo/drill-moves.json';
 import kicksJson from '../../../content/drills/kick-combos.json';
 import defenseJson from '../../../content/drills/self-defense.json';
@@ -12,10 +12,10 @@ const all = [...kicks, ...defense];
 const byId = (id: string): DrillDef => all.find((d) => d.id === id)!;
 
 describe('drill data', () => {
-  it('loads 3 kick combos and 15 self-defense techniques', () => {
+  it('loads 3 kick combos and 16 self-defense techniques', () => {
     expect(kicks.map((d) => d.id)).toEqual(['kick-1', 'kick-2', 'kick-3']);
     expect(kicks.every((d) => d.kind === 'kick' && d.attack === null)).toBe(true);
-    expect(defense.map((d) => d.number)).toEqual(Array.from({ length: 15 }, (_, i) => i + 1));
+    expect(defense.map((d) => d.number)).toEqual(Array.from({ length: 16 }, (_, i) => i + 1));
     expect(defense.every((d) => d.kind === 'defense' && typeof d.attack === 'string')).toBe(true);
   });
 
@@ -55,11 +55,13 @@ describe('drill data', () => {
 
   it('a drill with any stand-in move is not ready', () => {
     for (const d of all) {
-      const anyStandIn = d.beats.some((b) => moves.find((m) => m.id === b.move)!.standIn);
+      const anyStandIn = d.beats.some((b) => !b.art && moves.find((m) => m.id === b.move)!.standIn);
       expect(drillReady(d, moves)).toBe(!anyStandIn);
     }
-    // Today every drill still waits on art.
-    expect(all.some((d) => drillReady(d, moves))).toBe(false);
+    // Dec 13: #16 is the first with real art (each step cut from Jay's video); every other drill still waits.
+    expect(all.filter((d) => drillReady(d, moves)).map((d) => d.id)).toEqual(['defense-16']);
+    expect(drillFilmed(byId('defense-16'))).toBe(true);
+    expect(drillFilmed(byId('defense-3'))).toBe(false);
     const allReal = moves.map((m) => ({ ...m, standIn: false }));
     expect(drillReady(byId('defense-3'), allReal)).toBe(true);
   });

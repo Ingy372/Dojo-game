@@ -23,6 +23,11 @@ export interface DrillBeat {
   mirror?: boolean;
   /** How the training partner answers this step in Make it real (none: the attack is turned aside, or they stay down). */
   react?: DrillReact;
+  /**
+   * Dec 13: this step's own animation, cut from the whole technique as Jay performs it on video (the smooth motion).
+   * When set, the hero plays it in place of the move's shared animation, and the step counts as having its real art.
+   */
+  art?: string;
 }
 
 export interface DrillDef {
@@ -74,7 +79,8 @@ export function parseDrills(raw: unknown, moves: readonly DrillMoveDef[]): Drill
     const beats = d.beats.map((b: Partial<DrillBeat>, j) => {
       if (typeof b?.move !== 'string' || !known.has(b.move)) throw new Error(`${where}: beat ${j + 1} names an unknown move "${String(b?.move)}"`);
       if (b.react !== undefined && !REACTS.includes(b.react)) throw new Error(`${where}: beat ${j + 1} has a bad react`);
-      return { move: b.move, ...(b.mirror === true ? { mirror: true } : {}), ...(b.react ? { react: b.react } : {}) };
+      if (b.art !== undefined && (typeof b.art !== 'string' || !b.art)) throw new Error(`${where}: beat ${j + 1} has a bad art key`);
+      return { move: b.move, ...(b.mirror === true ? { mirror: true } : {}), ...(b.react ? { react: b.react } : {}), ...(b.art ? { art: b.art } : {}) };
     });
     const decoys = Array.isArray(d.decoys) ? d.decoys : [];
     for (const x of decoys) {
@@ -85,10 +91,10 @@ export function parseDrills(raw: unknown, moves: readonly DrillMoveDef[]): Drill
   });
 }
 
-/** True when every step's move has its real animation (no stand-in). Unready drills are hidden from players. */
+/** True when every step has its real animation: its own (`art`), or its move's (no stand-in). Unready drills are hidden from players. */
 export function drillReady(d: DrillDef, moves: readonly DrillMoveDef[]): boolean {
   const byId = new Map(moves.map((m) => [m.id, m]));
-  return d.beats.every((b) => byId.get(b.move)?.standIn === false);
+  return d.beats.every((b) => !!b.art || byId.get(b.move)?.standIn === false);
 }
 
 /** The drill's buttons: its own moves plus decoys, in drill-moves.json order (never the answer order), no repeats. */
@@ -98,6 +104,9 @@ export function drillButtons(d: DrillDef, moves: readonly DrillMoveDef[]): Drill
 }
 
 // ---------------------------------------------------------------- playing a drill
+
+/** True when the drill's steps are cut from one filmed performance (every step has its own `art`). */
+export const drillFilmed = (d: DrillDef): boolean => d.beats.every((b) => !!b.art);
 
 /** A drill being played. Works exactly like a kata run (kataPractice.ts), without the arrows. */
 export interface DrillRun {

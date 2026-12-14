@@ -102,8 +102,9 @@ export function kataPacks(look: PlayerLook): PackName[] {
  * session's drill animations are approved by Jay and imported (incoming-art/claude-drill-moves); until then the kata
  * motions stand in. When they are imported, list the packs here, like kataPacks.
  */
-export function drillPacks(_look: PlayerLook): PackName[] {
-  return [];
+export function drillPacks(look: PlayerLook): PackName[] {
+  // Dec 13: the techniques cut from Jay's own videos (self-defense #16 is the first, as a test).
+  return [`player-${look.body}-defense`, `player-${look.body}-defense-faces`, `player-${look.body}-defense-${look.hair}`];
 }
 
 /** The shop's big preview (Nov 22): the idle facing the camera at twice the game's resolution, and its skins. */

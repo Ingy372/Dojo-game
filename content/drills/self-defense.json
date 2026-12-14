@@ -1,5 +1,5 @@
 {
-  "note": "Dec 3: self-defense #1-15 as tap-the-steps drills, Claude's reading of docs/self-defense.md (drafts waiting on Jay). Steps that happen by themselves (stepping across the center line, stepping out) are not tapped. #1 and #2: the block is an outside block (Jay, Dec 3). #2 is #1 to the other side (mirror). react is how the training partner answers each step in Make it real (none = the attack is turned aside, or the partner stays down after a throw). #13 and #14 use a padded training stick.",
+  "note": "Dec 3: self-defense #1-15 as tap-the-steps drills, Claude's reading of docs/self-defense.md (drafts waiting on Jay). Steps that happen by themselves (stepping across the center line, stepping out) are not tapped. #1 and #2: the block is an outside block (Jay, Dec 3). #2 is #1 to the other side (mirror). react is how the training partner answers each step in Make it real (none = the attack is turned aside, or the partner stays down after a throw). #13 and #14 use a padded training stick. Dec 13: #16 is the first technique played from Jay's own video (the smooth motion he approved Dec 13): each step has `art`, its span of the filmed technique, and the side step is part of the first step. Its step names are Claude's draft from docs/self-defense.md, waiting on Jay.",
   "drills": [
     {
       "id": "defense-1",
@@ -384,6 +384,38 @@
       "decoys": [
         "inside-block",
         "back-fist"
+      ]
+    },
+    {
+      "id": "defense-16",
+      "kind": "defense",
+      "number": 16,
+      "name": "Self-Defense #16",
+      "belt": "green",
+      "attack": "partner_hook_punch",
+      "beats": [
+        {
+          "move": "knifehand-block",
+          "art": "smooth_defense_16_s1"
+        },
+        {
+          "move": "grab",
+          "art": "smooth_defense_16_s2"
+        },
+        {
+          "move": "strike-low",
+          "react": "flinch",
+          "art": "smooth_defense_16_s3"
+        },
+        {
+          "move": "strike-high",
+          "react": "stagger",
+          "art": "smooth_defense_16_s4"
+        }
+      ],
+      "decoys": [
+        "back-fist",
+        "palm-heel"
       ]
     }
   ]
