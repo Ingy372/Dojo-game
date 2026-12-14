@@ -1990,6 +1990,46 @@
       "rarity": "epic",
       "color": "#d2a878",
       "decor": "decor-v3-lion-head"
+    },
+    {
+      "id": "decor-jump-rope",
+      "group": "dojo-decor",
+      "name": "Jump Rope",
+      "price": 400,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-jump-rope"
+    },
+    {
+      "id": "decor-agility-ladder",
+      "group": "dojo-decor",
+      "name": "Agility Ladder",
+      "price": 500,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-agility-ladder"
+    },
+    {
+      "id": "decor-chest-guard",
+      "group": "dojo-decor",
+      "name": "Sparring Chest Guard",
+      "price": 900,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-chest-guard"
+    },
+    {
+      "id": "decor-fan-display",
+      "group": "dojo-decor",
+      "name": "Kung Fu Fan",
+      "price": 1200,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-fan-display"
     }
   ],
   "_noteWords": "words: the Shop screen. {n}, {name}, {before}, {after} are filled in by the game. Kid lines 8 words or fewer. PLACEHOLDERS for Content.",

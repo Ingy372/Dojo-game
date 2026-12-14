@@ -1731,3 +1731,4 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - The computer was put to sleep at about 95% of the usage limit, as Jay asked. Everything is saved on the branch claude/pets-auras; nothing is on the live link.
 - Added last: painted light on the doors when they open. The checks pass, but this one was not seen in the running game.
 - Also done (part 5): five kung fu hall pieces modelled and in the shop (batch 5). Preview: incoming-art/claude-decor-v3/preview/decor-v3-kungfu.png. Not looked at in the running game. Waiting on Jay's OK.
+- Also done (part 5): four class gear pieces modelled and in the shop (batch 6). Preview: incoming-art/claude-decor-v3/preview/decor-v3-classgear.png. Not looked at in the running game. Waiting on Jay's OK. The shop now sells 62 decorations; 70 new models were made on Dec 13 in all.

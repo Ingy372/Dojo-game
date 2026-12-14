@@ -708,6 +708,7 @@ exec(compile(open(os.path.join(HERE, "batch2.py"), encoding="utf8").read(), "bat
 exec(compile(open(os.path.join(HERE, "batch3.py"), encoding="utf8").read(), "batch3.py", "exec"))     # batch 3: the dojo weapons
 exec(compile(open(os.path.join(HERE, "batch4.py"), encoding="utf8").read(), "batch4.py", "exec"))     # batch 4: more training gear
 exec(compile(open(os.path.join(HERE, "batch5.py"), encoding="utf8").read(), "batch5.py", "exec"))     # batch 5: kung fu hall
+exec(compile(open(os.path.join(HERE, "batch6.py"), encoding="utf8").read(), "batch6.py", "exec"))     # batch 6: class gear
 for key, title, pieces in SETS:
     for name, fn, w, h, place, top in pieces:
         full = f"decor-v3-{name}"

@@ -2316,6 +2316,146 @@
         "set": "kungfu",
         "setName": "Kung fu hall"
       }
+    },
+    "decor-v3-fan-display": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-fan-display"
+      ],
+      "files": {
+        "decor-v3-fan-display": "decor-v3-fan-display_decor-v3-fan-display.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "classgear",
+        "setName": "Class gear"
+      }
+    },
+    "decor-v3-chest-guard": {
+      "size": [
+        208,
+        275
+      ],
+      "layers": [
+        "decor-v3-chest-guard"
+      ],
+      "files": {
+        "decor-v3-chest-guard": "decor-v3-chest-guard_decor-v3-chest-guard.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.6,
+      "anchorPx": [
+        104.0,
+        256.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "classgear",
+        "setName": "Class gear"
+      }
+    },
+    "decor-v3-agility-ladder": {
+      "size": [
+        368,
+        211
+      ],
+      "layers": [
+        "decor-v3-agility-ladder"
+      ],
+      "files": {
+        "decor-v3-agility-ladder": "decor-v3-agility-ladder_decor-v3-agility-ladder.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 2.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.2,
+      "anchorPx": [
+        184.0,
+        192.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        2,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "classgear",
+        "setName": "Class gear"
+      }
+    },
+    "decor-v3-jump-rope": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-jump-rope"
+      ],
+      "files": {
+        "decor-v3-jump-rope": "decor-v3-jump-rope_decor-v3-jump-rope.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "classgear",
+        "setName": "Class gear"
+      }
     }
   }
 }

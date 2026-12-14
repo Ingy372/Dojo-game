@@ -78,7 +78,7 @@ describe('decorations from the shop and from achievements', () => {
   it('every decoration sold in the shop exists, is a shop piece, and arrives in storage once', () => {
     const ids = new Set(content.dojo.decorations.map((d) => d.id));
     const sold = CATALOG.items.filter((i) => i.decor);
-    expect(sold).toHaveLength(58); // 16, plus the 24 decor v3 shop pieces, the 7 dojo weapons, 6 training pieces and 5 kung fu hall pieces (Dec 13)
+    expect(sold).toHaveLength(62); // 16, plus the 24 decor v3 shop pieces, the 7 dojo weapons, 6 training, 5 kung fu hall and 4 class gear pieces (Dec 13)
     for (const i of sold) {
       expect(ids.has(i.decor!)).toBe(true);
       expect(content.dojo.decorations.find((d) => d.id === i.decor)!.source).toBe('shop');
