@@ -1728,3 +1728,4 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - Waiting on Jay: his look at the hit light; OK on the seven weapons (look, names, prices).
 - Next: more combat and Tower visuals (enemy knockouts, room clear, chest and door moments), then the Tower trophies, the certified trophies, and the blurry list (Guardians first).
 - Also done (part 5): six more training pieces modelled and in the shop (batch 4). Preview: incoming-art/claude-decor-v3/preview/decor-v3-training.png. Waiting on Jay's OK with the weapons.
+- The computer was put to sleep at about 95% of the usage limit, as Jay asked. Everything is saved on the branch claude/pets-auras; nothing is on the live link.
