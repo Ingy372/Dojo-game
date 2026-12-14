@@ -313,6 +313,19 @@ export class ImpactFx {
     }
   }
 
+  /** A door opens: a ring of light in the door's own colour, and a few glints drifting up from it. */
+  door(x: number, y: number, colour: number): void {
+    const T = this.tile;
+    const px = x * T;
+    const py = y * T;
+    this.painted('pw-ring', px, py, (1.5 * T) / 120, { tint: colour, alpha: 0.85 });
+    for (let i = 0; i < 4; i++) {
+      const gx = px + (Math.random() - 0.5) * T * 1.1;
+      const gy = py - T * (0.2 + Math.random() * 0.9);
+      this.scene.time.delayedCall(120 + i * 80, () => this.painted('pw-glint', gx, gy, (T / 90) * (0.7 + Math.random() * 0.5), { tint: colour }));
+    }
+  }
+
   /** A soft pulse on the hero as the light arrives. */
   pulse(x: number, y: number, colour: number): void {
     const g = this.take(GLOW);

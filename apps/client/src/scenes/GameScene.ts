@@ -2447,6 +2447,8 @@ export class GameScene extends Phaser.Scene {
         case 'doorsOpen': {
           sfx.doors();
           for (const d of this.doorViews) this.ring(d.at, DOOR_LOOK[d.kind].color, 1.2);
+          // Dec 13: painted light in each door's own colour as it opens.
+          if (!reducedMotion()) for (const d of this.doorViews) this.fx().door(d.at.x, d.at.y, DOOR_LOOK[d.kind].color);
           const one = this.doorViews.length === 1;
           if (this.run?.tutorial && this.room.kind === 'boss') {
             // Story Chapters (Nov 24): the first time, Chapter 1's ending plays before the door tip.
