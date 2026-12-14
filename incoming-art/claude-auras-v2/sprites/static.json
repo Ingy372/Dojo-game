@@ -1,0 +1,60 @@
+{
+ "sprites": {
+  "aura-thunder-spark": {
+   "size": [
+    320,
+    352
+   ],
+   "frameWidth": 320,
+   "frames": 32,
+   "fps": 16,
+   "loop": true,
+   "anchorPx": [
+    160,
+    280
+   ],
+   "layers": [
+    "back-glow",
+    "front-glow"
+   ],
+   "add": [
+    "back-glow",
+    "front-glow"
+   ],
+   "files": {
+    "back-glow": "aura-thunder-spark_back-glow.png",
+    "front-glow": "aura-thunder-spark_front-glow.png"
+   }
+  },
+  "aura-shadow-smoke": {
+   "size": [
+    320,
+    352
+   ],
+   "frameWidth": 320,
+   "frames": 32,
+   "fps": 16,
+   "loop": true,
+   "anchorPx": [
+    160,
+    280
+   ],
+   "layers": [
+    "back",
+    "back-glow",
+    "front",
+    "front-glow"
+   ],
+   "add": [
+    "back-glow",
+    "front-glow"
+   ],
+   "files": {
+    "back": "aura-shadow-smoke_back.png",
+    "back-glow": "aura-shadow-smoke_back-glow.png",
+    "front": "aura-shadow-smoke_front.png",
+    "front-glow": "aura-shadow-smoke_front-glow.png"
+   }
+  }
+ }
+}
