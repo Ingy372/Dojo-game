@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { classPieceOrder, decorationDropPool, DECOR_MAX_COPIES } from '../src';
 import { testContent } from './load-content';
+import CATALOG from '../../../content/shop/catalog.json';
 
 const content = testContent();
 const decor = content.dojo.decorations;
@@ -54,7 +55,7 @@ describe('Home Dojo decorations v3, batch 3: the dojo weapons (Dec 13)', () => {
     expect(weapons.map((d) => d.id.replace('decor-v3-', '')).sort()).toEqual(['bo-display', 'escrima-holder', 'jian-stand', 'kama-display', 'nunchaku-display', 'sai-display', 'tonfa-stand']);
     for (const d of weapons) {
       expect([d.source, d.art]).toEqual(['shop', 'decor-v3']);
-      expect(content.shop.items.filter((i) => i.decor === d.id)).toHaveLength(1);
+      expect((CATALOG.items as { decor?: string }[]).filter((i) => i.decor === d.id)).toHaveLength(1);
     }
   });
 });
