@@ -11,11 +11,11 @@
 
 import SCREENS from '../../../../content/settings/screens.json';
 import Phaser from 'phaser';
-import { STAGE_PACK, UI_ICON_PACK, addPackIcon, addStage, addUiIcon } from '../art/uiIcons';
+import { STAGE_3X_PACK, UI_ICON_PACK, addPackIcon, addStage, addUiIcon } from '../art/uiIcons';
 import { ICONS_B4_PACK, type IconB4Id } from '../art/iconsB4';
 import { getsTutorialFloor, type TrainingState } from '@dojo/sim';
 import { characterArt, loadArt } from '../art/art';
-import { type StandingCharacter, makeStandingCharacter } from '../art/player';
+import { type StandingCharacter, loadSharpHero, makeStandingCharacter } from '../art/player';
 import { sfx } from '../audio/Sfx';
 import { FACES, HAIRS, SWATCHES, type PlayerLook, loadLook, saveLook } from '../game/look';
 import { reducedMotion } from '../game/motion';
@@ -77,7 +77,7 @@ export class CreateScene extends Phaser.Scene {
   preload(): void {
     // The full-detail pictures of both bodies hold every face and hairstyle (small), so
     // every choice shows at once without waiting.
-    loadArt(this, ['player-a-big', 'player-b-big', UI_ICON_PACK, ICONS_B4_PACK, STAGE_PACK]);
+    loadArt(this, ['player-a-big', 'player-b-big', UI_ICON_PACK, ICONS_B4_PACK, STAGE_3X_PACK]);
   }
 
   /** The turn-around art (every direction) loads in the background after the screen shows. */
@@ -179,8 +179,8 @@ export class CreateScene extends Phaser.Scene {
     for (let i = 4; i >= 1; i--) this.bg.add(this.add.circle(cx, cy - r * 0.4, r * (0.9 + i * 0.4), 0xb9a6ff, 0.04));
     const footY = cy + r * 1.22;
     this.bg.add(this.add.ellipse(cx, footY + r * 0.3, r * 3.4, r * 0.95, 0x0c0818, 0.55));
-    // Art audit B2: the Blender stage; the drawn one if the art isn't loaded.
-    const stage = addStage(this, cx, footY, r * 3.3);
+    // Art audit B2: the Blender stage (Dec 13: the 3x one, under the sharp hero); the drawn one if the art isn't loaded.
+    const stage = addStage(this, cx, footY, r * 3.3, STAGE_3X_PACK);
     if (stage) this.bg.add(stage);
     else {
       this.bg.add(this.add.ellipse(cx, footY + r * 0.08, r * 3.1, r * 0.86, 0x8a6418, 1));
@@ -213,9 +213,14 @@ export class CreateScene extends Phaser.Scene {
 
     const { x: cx, y: cy, r } = this.heroAt;
     const turnPack = `player-${this.look.body}-turn`;
+    // Dec 13 (Jay OK): the sharp hero, its packs fetched as the look changes (the hair tapped, a turn); the normal
+    // hero stands in until they arrive, then the screen is drawn again. Facing the camera it's the 'big' set (it
+    // carries the skins); turned, the 8-direction set.
+    const kind = this.dir !== 4 ? 'turn' : 'big';
+    loadSharpHero(this, this.look, kind, () => this.render());
     const turned = this.dir !== 4 && !!characterArt(this, turnPack, 'player');
-    this.character = makeStandingCharacter(this, cx, cy, r, this.training.belt, this.training.stripesThisBelt, this.look, false, turned ? turnPack : undefined);
-    if (turned) this.character.sprite?.setDirection(this.dir);
+    this.character = makeStandingCharacter(this, cx, cy, r, this.training.belt, this.training.stripesThisBelt, this.look, false, turned ? turnPack : undefined, kind);
+    this.character.sprite?.setDirection(this.dir);
     this.ui.add(this.character.container);
     this.addTurning();
     // Name plate: a little banner on the pedestal's front.

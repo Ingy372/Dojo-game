@@ -11,7 +11,7 @@ import Phaser from 'phaser';
 import { addStage } from '../art/uiIcons';
 import { GEAR_SLOTS, compareGear, describeItem, equip, gearScore, letGo, rarityRank, unequip, type GearItem, type GearSlot, type Profile, type TrainingState } from '@dojo/sim';
 import { addGearIcon } from '../art/gearIcons';
-import { makeStandingCharacter } from '../art/player';
+import { loadSharpHero, makeStandingCharacter } from '../art/player';
 import { sfx } from '../audio/Sfx';
 import { loadLook } from '../game/look';
 import { reducedMotion } from '../game/motion';
@@ -221,8 +221,16 @@ export class EquipmentScreen {
     this.layer.add([glow, ring, ped]);
     if (!reducedMotion()) s.tweens.add({ targets: glow, alpha: 0.2, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
     const t = this.opts.training;
-    const hero = makeStandingCharacter(s, cx, footY, r, t.belt, t.stripesThisBelt, loadLook()).container;
+    // Dec 13 (Jay OK): the sharp hero, fetched the first time Equipment opens; the normal one stands in meanwhile.
+    const look = loadLook();
+    const hero = makeStandingCharacter(s, cx, footY, r, t.belt, t.stripesThisBelt, look, false, undefined, 'big').container;
     this.layer.add(hero);
+    loadSharpHero(s, look, 'big', () => {
+      if (!hero.active || !this.layer.active) return;
+      const sharp = makeStandingCharacter(s, cx, footY, r, t.belt, t.stripesThisBelt, look, false, undefined, 'big').container;
+      this.layer.addAt(sharp, this.layer.getIndex(hero));
+      hero.destroy();
+    });
     const name = this.text(cx, y + 10, t.displayName, 15).setOrigin(0.5, 0);
     const belt = this.text(cx, y + 28, t.belt.name, 12, SOFT, false).setOrigin(0.5, 0);
     this.layer.add([name, belt]);

@@ -12,7 +12,7 @@ import STYLE from '../../../../content/abilities/fighting-style.json';
 import EVO from '../../../../content/abilities/seal-evolution.json';
 import { sfx } from '../audio/Sfx';
 import { shortDate } from '../game/student';
-import { makeStandingCharacter } from '../art/player';
+import { loadSharpHero, makeStandingCharacter } from '../art/player';
 import { addSealMedallion } from '../art/slotIcons';
 import { CONTENT } from '../game/content';
 import { drawStageRings } from '../art/stageRings';
@@ -89,6 +89,8 @@ export class Celebrations {
     // Stripes, sign-offs and Sensei's Seal that arrive with it join that last screen;
     // the details stay on the Board's Abilities tab and the Path screen.
     const promotion = moments.find((m) => m.kind === 'promotion');
+    // Dec 13 (Jay OK): the ceremony's hero is the sharp one; fetch it now (the normal hero bows if it isn't here yet).
+    if (promotion) loadSharpHero(scene, loadLook(), 'big', () => undefined);
     const extras: Extra[] = promotion ? moments.filter((m): m is Extra => m.kind !== 'promotion' && m.kind !== 'welcome') : [];
     for (const m of moments) {
       if (m.kind === 'promotion') {
@@ -182,7 +184,7 @@ export class Celebrations {
     this.text(width / 2, height * 0.13, 'PROMOTION', 18, '#ffd166', true).setOrigin(0.5);
     const title = this.text(width / 2, height * 0.24, `${this.training.firstName} earned the ${to.name}!`, 30, '#ffffff', true, 'Georgia, serif').setOrigin(0.5).setAlpha(0);
     const r = Math.min(56, height * 0.14);
-    const ch = makeStandingCharacter(this.scene, width / 2, height * 0.58, r, from, 0, loadLook());
+    const ch = makeStandingCharacter(this.scene, width / 2, height * 0.58, r, from, 0, loadLook(), false, undefined, 'big');
     this.layer.add(ch.container);
     // Bow: the real bow with the art, or lean forward and back.
     if (ch.sprite) ch.sprite.play('bow', { restart: true });

@@ -9,6 +9,8 @@ import { reducedMotion } from '../game/motion';
 export const UI_ICON_PACK = 'ui-icons';
 /** The round stage the hero stands on. */
 export const STAGE_PACK = 'stage';
+/** Dec 13 (Jay OK): the same stage at 3x, for the character creator's sharp hero. */
+export const STAGE_3X_PACK = 'stage-3x';
 
 export type UiIconId =
   | 'padlock-locked'
@@ -104,10 +106,10 @@ const STAGE_FEET = [0.5, 0.4] as const;
  * Draws the round stage so the centre of its top lands on (x, feetY), `width` pixels across.
  * Returns null if the art isn't loaded.
  */
-export function addStage(scene: Phaser.Scene, x: number, feetY: number, width: number): Phaser.GameObjects.Image | null {
-  const s = staticArt(scene, STAGE_PACK, 'stage-pedestal');
+export function addStage(scene: Phaser.Scene, x: number, feetY: number, width: number, pack = STAGE_PACK): Phaser.GameObjects.Image | null {
+  const s = staticArt(scene, pack, 'stage-pedestal');
   const ids = s && Object.values(s.layers)[0];
-  const f = ids ? frameOf(scene, STAGE_PACK, ids[0]) : null;
+  const f = ids ? frameOf(scene, pack, ids[0]) : null;
   if (!s || !f) return null;
   return scene.add
     .image(x, feetY, f[0], f[1])
