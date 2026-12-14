@@ -295,6 +295,8 @@ interface DoorView {
   art: string;
   /** The boss door's gold glow, pulsing while the room is being fought (empty for other doors). */
   glow: Phaser.GameObjects.Image[];
+  /** Tower floors v2: warm light on the floor in front of the door (dim while closed; empty without the art). */
+  light: Phaser.GameObjects.Image[];
   label: Phaser.GameObjects.Text;
   at: Vec2;
 }
@@ -414,6 +416,8 @@ export class GameScene extends Phaser.Scene {
   private leaving = false;
   private picker: InsightPicker | null = null;
   private doorViews: DoorView[] = [];
+  /** Tower floors v2: the room's looping props (torches, banners, stone lanterns), animated in update. */
+  private roomProps: { id: string; images: Phaser.GameObjects.Image[]; offset: number }[] = [];
   /** K31: world box of the boss's name + small bar, for the '!' cue to avoid. */
   private bossTagWorld: { left: number; right: number; top: number; bottom: number } | null = null;
   private chestImgs: Phaser.GameObjects.Image[] = [];
@@ -677,6 +681,7 @@ export class GameScene extends Phaser.Scene {
     this.picker = null;
     this.doorHintOn = false;
     this.doorViews = [];
+    this.roomProps = [];
     this.toastY = 0;
     this.lootToasts.clear();
     this.decoToasts = [];
@@ -883,6 +888,7 @@ export class GameScene extends Phaser.Scene {
     this.placeCounterTip();
     this.drawHud();
     this.drawRunHud(now);
+    this.animateRoomProps(now);
   }
 
   /** Guarding elites (S1 #3): a soft blue line to each enemy they protect, and a glow at its feet. */
@@ -1516,24 +1522,100 @@ export class GameScene extends Phaser.Scene {
         const y = row * TILE;
         const inside = row > 0 && col > 0 && row < height - 1 && col < width - 1;
         const pillar = walls[row][col] && inside && !wall(row - 1, col) && !wall(row + 1, col) && !wall(row, col - 1) && !wall(row, col + 1);
+        // A mix of floor tiles, the same every visit (picked from the tile's position).
+        const h = ((col * 73856093) ^ (row * 19349663)) >>> 0;
         if (!walls[row][col] || pillar) {
-          // A mix of floor tiles, the same every visit (picked from the tile's position).
-          const h = ((col * 73856093) ^ (row * 19349663)) >>> 0;
           const pick = h % 100;
-          put(pick < 8 ? 'floor-worn' : pick < 30 ? 'floor-quad' : 'floor-big', x, y, 0);
+          put(this.variant(this.towerPack, pick < 8 ? 'floor-worn' : pick < 30 ? 'floor-quad' : 'floor-big', h), x, y, 0);
         }
         if (!walls[row][col]) continue;
         if (row === 0) {
           // The top wall. Door slots in use get a door on top (drawn by the run); unused ones stay plain wall.
-          put('wall-face', x, y, 0.5);
+          put(this.variant(this.towerPack, 'wall-face', h), x, y, 0.5);
         } else {
           // A single wall spot inside the room is a round pillar; other walls are stone blocks.
           if (pillar) put('pillar', x + TILE / 2, y + TILE, depthAt(y + TILE / 2));
-          else put('wall-block', x, y, depthAt(y + 1));
+          else put(this.variant(this.towerPack, 'wall-block', h), x, y, depthAt(y + 1));
         }
       }
     }
+    out.push(...this.roomDressing());
     return out;
+  }
+
+  /**
+   * Tower floors v2 (Jay OK Dec 13): one of a tile's pictures (id, id-2, id-3 ...) from the tile's position hash.
+   * Packs without variants (tower-t2, tower-t3 today) keep drawing exactly what they drew before.
+   */
+  private variant(pack: PackName, id: string, h: number): string {
+    let n = 1;
+    while (staticArt(this, pack, `${id}-${n + 1}`)) n++;
+    const i = (h >>> 7) % n;
+    return i === 0 ? id : `${id}-${i + 1}`;
+  }
+
+  /**
+   * Tower floors v2: torches and banners on the top wall, stone lanterns in the top corners and faint cracks in the
+   * floor, placed by a fixed rule from the room's walls and doors (the same every visit; drawing only, never rules).
+   * Nothing stands in open floor, and the cracks are pale grey hairlines, never red, so warning circles stay clear.
+   * Packs without these pictures (tower-t2, tower-t3) get nothing.
+   */
+  private roomDressing(): Phaser.GameObjects.GameObject[] {
+    const out: Phaser.GameObjects.GameObject[] = [];
+    const pack = this.towerPack;
+    if (!staticArt(this, pack, 'torch')) return out;
+    const { walls, width, height } = this.room;
+    // The doors this run actually shows (unused slots are plain wall), or every slot outside a run.
+    const slots = this.run ? activeDoorSlots(this.room, this.run.doors.length).map((i) => this.room.doors[i]) : this.room.doors;
+    const doorCols = slots.filter((d) => d.y < 1).map((d) => Math.floor(d.x)).sort((a, b) => a - b);
+    const prop = (id: string, x: number, y: number, depth: number, offset: number) => {
+      const images = addStatic(this, pack, id, x, y).map((img) => img.setDepth(depth));
+      if (!images.length) return;
+      out.push(...images);
+      this.roomProps.push({ id, images, offset });
+    };
+    const plainTop = (col: number) => col > 0 && col < width - 1 && walls[0][col] && !doorCols.includes(col);
+    // Torches: every plain top-wall cell exactly two cells from its nearest door.
+    for (let col = 1; col < width - 1; col++) {
+      if (!plainTop(col) || !doorCols.length) continue;
+      const near = Math.min(...doorCols.map((d) => Math.abs(d - col)));
+      if (near === 2) prop('torch', (col + 0.5) * TILE, TILE, 0.58, col * 3);
+    }
+    // Banners: midway between two neighbouring doors 5 or more cells apart.
+    for (let i = 1; i < doorCols.length; i++) {
+      const a = doorCols[i - 1];
+      const b = doorCols[i];
+      const col = Math.floor((a + b) / 2);
+      if (b - a >= 5 && plainTop(col)) prop('banner', (col + 0.5) * TILE, TILE, 0.58, col * 5);
+    }
+    // Stone lanterns: in the two top corners, against the walls, when the corner is plain floor away from doors.
+    const busy = [this.room.chest, this.room.shrine, this.room.goal, this.room.playerStart].filter((v): v is Vec2 => !!v).map((v) => `${Math.floor(v.x)},${Math.floor(v.y)}`);
+    for (const col of [1, width - 2]) {
+      const row = 1;
+      const corner = !walls[row][col] && walls[row - 1][col] && (walls[row][col - 1] || walls[row][col + 1]);
+      const nearDoor = doorCols.some((d) => Math.abs(d - col) < 2);
+      if (corner && !nearDoor && !busy.includes(`${col},${row}`) && width >= 8) prop('lantern', (col + 0.5) * TILE, (row + 0.85) * TILE, depthAt((row + 0.85) * TILE), col);
+    }
+    // Floor cracks: about 3 % of floor cells (from the position hash), never in the first two rows.
+    for (let row = 2; row < height; row++) {
+      for (let col = 0; col < width; col++) {
+        if (walls[row][col]) continue;
+        const h = ((col * 2654435761) ^ (row * 40503) ^ 0x5bd1e995) >>> 0;
+        if (h % 100 >= 3) continue;
+        out.push(...addStatic(this, pack, h & 1024 ? 'crack-b' : 'crack-a', (col + 0.5) * TILE, (row + 0.5) * TILE).map((img) => img.setDepth(0.01)));
+      }
+    }
+    return out;
+  }
+
+  /** Steps the room's looping props; with reduced motion they hold their first frame. */
+  private animateRoomProps(now: number): void {
+    if (!this.roomProps.length || reducedMotion()) return;
+    for (const pr of this.roomProps) {
+      const art = staticArt(this, this.towerPack, pr.id);
+      if (!art || art.frames < 2) continue;
+      setStaticFrame(this, this.towerPack, pr.id, pr.images, (Math.floor((now / 1000) * (art.fps ?? 8)) + pr.offset) % art.frames);
+    }
   }
 
   /**
@@ -1549,13 +1631,13 @@ export class GameScene extends Phaser.Scene {
       for (let col = 0; col < width; col++) {
         const x = col * TILE;
         const y = row * TILE;
+        const h = ((col * 73856093) ^ (row * 19349663)) >>> 0;
         if (walls[row][col]) {
-          put(row === 0 ? 'hedge-face' : 'hedge-block', x, y + TILE, row === 0 ? 0.5 : depthAt(y + 1));
+          put(this.variant(TUTORIAL_PACK, row === 0 ? 'hedge-face' : 'hedge-block', h), x, y + TILE, row === 0 ? 0.5 : depthAt(y + 1));
           continue;
         }
-        const h = ((col * 73856093) ^ (row * 19349663)) >>> 0;
         const ground = col === mid ? 'path' : col === mid - 1 ? 'path-edge-w' : col === mid + 1 ? 'path-edge-e' : h % 100 < 15 ? 'grass-flowers' : 'grass';
-        put(ground, x, y, 0);
+        put(ground === 'grass-flowers' ? ground : this.variant(TUTORIAL_PACK, ground, h), x, y, 0);
       }
     }
     put('tower-foot', (mid + 0.5) * TILE, 2 * TILE, 0.55);
@@ -3275,6 +3357,8 @@ export class GameScene extends Phaser.Scene {
         const tower = this.room.id === 'tutorial-path' && !!staticArt(this, TUTORIAL_PACK, 'tower-foot');
         const images = tower ? [] : addStatic(this, this.towerPack, art, at.x * TILE, (at.y + 0.5) * TILE).map((img) => img.setDepth(0.6));
         const glow = kind === 'boss' ? addStatic(this, this.towerPack, 'door-boss-glow', at.x * TILE, (at.y + 0.5) * TILE).map((img) => img.setDepth(0.61)) : [];
+        // Tower floors v2: warm light on the floor in front of the door, over the floor and under everything else.
+        const light = tower ? [] : addStatic(this, this.towerPack, 'door-light', at.x * TILE, (at.y + 0.5) * TILE).map((img) => img.setDepth(0.45).setAlpha(0.55));
         const look = DOOR_LOOK[kind];
         // TUT-B4: the tutorial's doors lead one way, so only the Keep's BOSS door carries a room-type word.
         const label = this.add
@@ -3282,8 +3366,8 @@ export class GameScene extends Phaser.Scene {
           .setOrigin(0.5, 0)
           .setResolution(crisp())
           .setDepth(6);
-        this.doorViews.push({ kind, images, art, glow, label, at });
-        objs.push(...images, ...glow, label);
+        this.doorViews.push({ kind, images, art, glow, light, label, at });
+        objs.push(...images, ...glow, ...light, label);
       });
     }
     // The chest and the shrine stand on their tile, drawn front-to-back with the characters.
@@ -3333,6 +3417,7 @@ export class GameScene extends Phaser.Scene {
     for (const d of this.doorViews) {
       // Closed until the room is cleared, then the doors slide open and the doorway glows.
       setStaticFrame(this, this.towerPack, d.art, d.images, prog.doorsOpen ? 1 : 0);
+      d.light.forEach((img) => img.setAlpha(prog.doorsOpen ? 1 : 0.55));
       if (d.glow.length) {
         d.glow.forEach((img) => img.setVisible(!prog.doorsOpen));
         if (!prog.doorsOpen) this.animateStatic('door-boss-glow', d.glow, now / 1000);

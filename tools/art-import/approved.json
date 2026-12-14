@@ -1049,7 +1049,8 @@
       ]
     },
     "tower-t1": {
-      "sharp": {"note": "Sharp test (Jay, Dec 3): the stone kit at 160 px per tile; the chest and other pieces at their full render size.", "mul": 3.3334, "hires": {"tower": {"json": "incoming-art/tower-rooms/sprites-2x/static.json", "k": 2}}},
+      "extrude": true,
+      "sharp": {"note": "Sharp test (Jay, Dec 3): the stone kit at 160 px per tile; the chest and other pieces at their full render size.", "mul": 3.3334, "hires": {"tower": {"json": "incoming-art/tower-rooms/sprites-2x/static.json", "k": 2}, "tower-v2": {"json": "incoming-art/claude-tower-floors-v2/sprites/t1-2x/static.json", "k": 2}}},
       "sources": [
         {
           "id": "chest-v2",
@@ -1058,13 +1059,25 @@
           "note": "Treasure chest v2 (Claude Code, Nov 18; Jay asked for the chest redo). Replaces the bot's chest in every Tower pack."
         },
         {
+          "id": "tower-v2",
+          "type": "static",
+          "json": "incoming-art/claude-tower-floors-v2/sprites/t1/static.json",
+          "note": "Tower floors v2 (Dec 13, Jay OK): seamless White-belt floor, walls and pillar with variants, plus torches, banners, stone lantern, door light and floor cracks."
+        },
+        {
           "id": "tower",
           "type": "static",
           "json": "incoming-art/tower-rooms/sprites/static.json",
           "except": [
             "chest-closed",
             "chest-open",
-            "chest-opened"
+            "chest-opened",
+            "floor-big",
+            "floor-quad",
+            "floor-worn",
+            "wall-face",
+            "wall-block",
+            "pillar"
           ]
         },
         {
@@ -1541,12 +1554,20 @@
       ]
     },
     "tutorial-path": {
-      "note": "TUT-A1 Tower Path and Training Hall art (grass, path, hedges, Tower foot, decor, falling stone, practice dummies, stumble stars). Named for TUT-B3 by the Manager (Nov 17, 2026).",
+      "note": "TUT-A1 Tower Path and Training Hall art (grass, path, hedges, Tower foot, decor, falling stone, practice dummies, stumble stars). Named for TUT-B3 by the Manager (Nov 17, 2026). Tower floors v2 (Dec 13): extrude on, so the seamless tiles show no lines between them.",
+      "extrude": true,
       "sources": [
+        {
+          "id": "tutorial-v2",
+          "type": "static",
+          "json": "incoming-art/claude-tower-floors-v2/sprites/tutorial/static.json",
+          "note": "Tower floors v2 (Dec 13, Jay OK): seamless modelled grass, path, path edges and hedges, with extra variants (id-2, id-3...)."
+        },
         {
           "id": "tutorial-path",
           "type": "static",
-          "json": "incoming-art/tutorial-path/sprites/static.json"
+          "json": "incoming-art/tutorial-path/sprites/static.json",
+          "except": ["grass", "grass-flowers", "path", "path-edge-w", "path-edge-e", "hedge-face", "hedge-block"]
         }
       ]
     },

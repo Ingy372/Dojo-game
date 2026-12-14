@@ -55,6 +55,10 @@ class Packer:
         self.by_hash: dict[str, int] = {}
         # Sharp packs (Dec 3): store pictures up to `mul` times larger than the pack's normal size.
         self.mul = 1.0
+        # "extrude" packs (tower floors v2, Dec 13): each frame's edge pixels are copied one pixel out into the gap,
+        # so seamless ground tiles drawn side by side never show a thin see-through line where the phone's
+        # smoothing reads past the frame's edge.
+        self.extrude = False
 
     def add_scaled(self, im: Image.Image, scale: float) -> int:
         """Adds a source picture that the pack normally stores at `scale`. A sharp pack stores it up to `mul`
@@ -119,6 +123,20 @@ class Packer:
             out.append(Image.new('RGBA', (PAGE, min(PAGE, -(-height // 64) * 64)), (0, 0, 0, 0)))
         for i, f in enumerate(self.frames):
             out[f[0]].paste(self.images[i], (f[1], f[2]))
+        if self.extrude:
+            for i, f in enumerate(self.frames):
+                im, page, x, y = self.images[i], out[f[0]], f[1], f[2]
+                w, h = im.width, im.height
+                if x + w < PAGE:
+                    page.paste(im.crop((w - 1, 0, w, h)), (x + w, y))
+                if x > 0:
+                    page.paste(im.crop((0, 0, 1, h)), (x - 1, y))
+                if y + h < page.height:
+                    page.paste(im.crop((0, h - 1, w, h)), (x, y + h))
+                    if x + w < PAGE:
+                        page.paste(im.crop((w - 1, h - 1, w, h)), (x + w, y + h))
+                if y > 0:
+                    page.paste(im.crop((0, 0, w, 1)), (x, y - 1))
         return out
 
 
@@ -309,6 +327,7 @@ def main() -> None:
             continue
         scale = pack.get('scale', cfg['scale'])
         packer = Packer()
+        packer.extrude = bool(pack.get('extrude'))
         if sharp:
             packer.mul = sharp['mul']
             pack = {**pack, **({'webpQuality': sharp['webpQuality']} if sharp.get('webpQuality') else {})}
