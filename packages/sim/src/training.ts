@@ -258,7 +258,7 @@ export function buildTraining(feed: StudentFeed, abilities: AbilityContent, now:
     studentId: feed.student.id,
     firstName: feed.student.firstName,
     ageBand: feed.student.ageBand,
-    displayName: `${feed.student.firstName} ${feed.student.lastInitial}.`,
+    displayName: feed.student.lastInitial ? `${feed.student.firstName} ${feed.student.lastInitial}.` : feed.student.firstName,
     schoolName: feed.school.name,
     belts,
     belt,

@@ -2,7 +2,7 @@
 // from the fake profiles in fixtures/, picked on the hidden testing screen. Their dates
 // are moved so each profile looks "fresh" (its last update is now).
 
-import { applyBeltEntry, buildTraining, earnedPicks, loadFeed, seedInputFor, seedLoadoutV2, seedDefenseSlot, seedStrikeSlot, shiftFeedDates, type StudentFeed, type TrainingState } from '@dojo/sim';
+import { applyBeltEntry, applyNameEntry, buildTraining, earnedPicks, loadFeed, seedInputFor, seedLoadoutV2, seedDefenseSlot, seedStrikeSlot, shiftFeedDates, type StudentFeed, type TrainingState } from '@dojo/sim';
 import { CONTENT } from './content';
 import { loadSave, writeSave } from './save';
 
@@ -61,7 +61,8 @@ export function currentTraining(): TrainingState {
   const asOf = Date.parse(fake.feed.asOf);
   const feed = shiftFeedDates(fake.feed, new Date(asOf + Math.floor((now.getTime() - asOf) / DAY) * DAY).toISOString());
   // B-BELT: the grown-up's belt entry, when it is above the feed (it never lowers anything).
-  return buildTraining(applyBeltEntry(feed, loadSave().beltEntry), CONTENT.abilities, { ms: now.getTime(), weekday: now.getDay() });
+  const save = loadSave();
+  return buildTraining(applyNameEntry(applyBeltEntry(feed, save.beltEntry), save.nameEntry), CONTENT.abilities, { ms: now.getTime(), weekday: now.getDay() });
 }
 
 /**

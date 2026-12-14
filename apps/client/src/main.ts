@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { CreateScene } from './scenes/CreateScene';
+import { SetupScene } from './scenes/SetupScene';
 import { DojoScene } from './scenes/DojoScene';
 import { GameScene } from './scenes/GameScene';
 import { HomeScene } from './scenes/HomeScene';
@@ -55,7 +56,7 @@ const game = new Phaser.Game({
     mouse: true,
     touch: true,
   },
-  scene: [TitleScene, CreateScene, DojoScene, HomeScene, GameScene, StreetSmartsScene, InsideScene, OutsideScene, TownScene, StreetHouseScene, WipeScene],
+  scene: [TitleScene, SetupScene, CreateScene, DojoScene, HomeScene, GameScene, StreetSmartsScene, InsideScene, OutsideScene, TownScene, StreetHouseScene, WipeScene],
 });
 
 // Nov 17 (desktop): a right click never opens the browser's menu over the game.

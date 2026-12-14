@@ -1,0 +1,18 @@
+{
+  "_note": "Beta setup (Jay, Dec 14): the first screen a new player sees. They type their own first name and last initial and pick their real belt and stripes, until the DojoForge feed sends them. Saved only on this phone. DRAFT words by Claude; Jay OKs them. 'change' is the Settings button that opens the name step again.",
+  "placeholder": true,
+  "nameTitle": "Who's playing?",
+  "nameHelp": "Type your first name and the first letter of your last name.",
+  "firstName": "First name",
+  "lastInitial": "Last initial",
+  "nameMissing": "Type your first name to go on.",
+  "next": "Next",
+  "beltTitle": "What belt are you in class?",
+  "beltHelp": "Pick the belt and stripes you wear at the dojo today. You can fix it later in Settings.",
+  "stripes": "Stripes",
+  "back": "Back",
+  "start": "Start",
+  "save": "Save",
+  "change": "Name",
+  "hello": "{name} · {belt}"
+}

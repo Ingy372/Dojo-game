@@ -126,7 +126,8 @@ export class TitleScene extends Phaser.Scene {
       // Test link: ?street=store-separated opens a Street Smarts scenario straight away.
       else if (params.get('street')) this.scene.start('StreetSmarts', { id: params.get('street') });
       // A new student makes their character first.
-      else if (!hasLook()) this.scene.start('Create', { first: true });
+      // Beta setup (Dec 14): before that, they type their name and pick their real belt, once.
+      else if (!hasLook()) this.scene.start(loadSave().nameEntry ? 'Create' : 'Setup', { first: true });
       else this.scene.start('Dojo');
     });
 

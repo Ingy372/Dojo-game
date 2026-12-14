@@ -52,6 +52,7 @@ export * from './unlocks';
 export * from './audio';
 export * from './bossTag';
 export * from './beltEntry';
+export * from './nameEntry';
 export * from './safety';
 export * from './shop';
 export * from './stones';

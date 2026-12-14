@@ -69,6 +69,7 @@ import MOTION_TEXT from '../../../../content/settings/motion.json';
 import streetUi from '../../../../content/street-smarts/ui.json';
 import { baseFeed, currentTraining } from '../game/student';
 import BELT_TEXT from '../../../../content/settings/belt-entry.json';
+import SETUP_TEXT from '../../../../content/settings/setup.json';
 import { ageDojo, chapterReady, hoursForMess, applyBeltEntry, finishChapter, entryRank, feedEntry, fixBeltEntry, pickBelt, recordBeltEntry, type BeltEntry } from '@dojo/sim';
 import { button as roundButton } from '../ui/button';
 import { GREEN, MIN_TAP, RADIUS } from '../ui/tokens';
@@ -1641,11 +1642,16 @@ export class DojoScene extends Phaser.Scene {
     draw();
     const dw = 140;
     const dy = Math.min(height - 12 - 44, by + bh + 22);
-    roundButton(this, { x: width / 2 - dw - 8, y: dy, w: dw, h: 44, label: BELT_TEXT.open, color: 0x2a2536, size: 16, stroke: 0xffd166, labelColor: '#ffd166', onTap: () => {
+    // Beta setup (Dec 14): "Name" opens the name step again, beside the belt button.
+    roundButton(this, { x: width / 2 - dw * 1.5 - 12, y: dy, w: dw, h: 44, label: SETUP_TEXT.change, color: 0x2a2536, size: 16, stroke: 0xffd166, labelColor: '#ffd166', onTap: () => {
+      box.destroy();
+      this.scene.start('Setup', { edit: true });
+    } }, box);
+    roundButton(this, { x: width / 2 - dw / 2, y: dy, w: dw, h: 44, label: BELT_TEXT.open, color: 0x2a2536, size: 16, stroke: 0xffd166, labelColor: '#ffd166', onTap: () => {
       box.destroy();
       this.openBeltEntry(back);
     } }, box);
-    roundButton(this, { x: width / 2 + 8, y: dy, w: dw, h: 44, label: pt.done, color: GREEN, size: 16, onTap: close }, box);
+    roundButton(this, { x: width / 2 + dw / 2 + 12, y: dy, w: dw, h: 44, label: pt.done, color: GREEN, size: 16, onTap: close }, box);
   }
 
   /** Q-LOCK-CARD: tapping the locked Challenge card: a soft sound, a small shake (not with reduced motion), and a pulse of the unlock line. */
