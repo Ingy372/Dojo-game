@@ -1684,6 +1684,15 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - **Checked** in still pictures kick by kick (not in playback). The hero travels forward about half his height over a combo, as Jay does. Weak spots: the round kick in combo 3 holds its knee up a long time (Jay showed it slowly); combo 2's last jumping spin kick was blurred in the video; kick heights are set by hand.
 - **Next:** self-defense #16-30 (below).
 
+## Dec 13 (latest): self-defense #16 is in the game as a test (branch `claude/drill-anim-fixes-4b598a`, not pushed, not on `main`)
+
+- **What plays:** in Action Zone practice, a green belt sees Self-Defense #16. Watch first and tapping both play Jay's own motion, facing the camera as he filmed it. Four tap steps: Double Knifehand Block (the side step is part of it), Grab the Arm, Strike Low, Strike High. Each step holds its last picture; the next starts from it.
+- **How:** a drill step can now carry its own animation (`art` on a beat in `content/drills/self-defense.json`; `packages/sim/src/drills.ts`: `drillReady` counts it, `drillFilmed`). The whole clip is cut into steps by `incoming-art/claude-smooth-motion/source/make_game_clips.py` (frames 1-43, 43-72, 72-86, 86-98 of 129), rendered one way only (toward the camera), all layers, both bodies (body B built from `hero_drill_b.blend`). Packs `player-a/b-defense`, `-defense-faces`, `-defense-hair-NN` (40 packs, 7.7 MB in all); `drillPacks` in `apps/client/src/game/look.ts` loads them.
+- **Still drafts for Jay:** the step names "Strike Low" and "Strike High" (two new buttons, borrowed icons), the step split, and the renders themselves. #1-15 stay hidden as before.
+- **Not done in this test:** the training partner (Make it real) has not been looked at with the new motion; 30 pictures a second was kept (the other art is 20); the other 29 techniques.
+- **Checked:** tests (1907), type checks and the build pass. Played in the browser at 844 x 390 as the green-belt test student: Watch first, then the four taps, clean run counted. Not yet on a phone.
+- **Next:** Jay's OK to put the branch on GitHub for a phone link, then his verdict on #16 in the game.
+
 ## Dec 13 (late): Jay approved self-defense #16-30 motion. Kick combos 1-3 to be re-recorded by Jay (even pace, no pauses); front view is the open problem. Next: his new combo videos, katas, partner takes.
 
 Dec 13 (night): Jay's second notes. Side view of combos 1-3 good; front view had got worse since the dojo (side-on) videos: fixed by working out each leg's left/right from its bone length (`--leg-depth`), so the hero stands upright and the feet no longer cross. Self-defense: #16, 19, 21-23, 29, 30 good; #26, 27 ok for now. Fixed this pass: #17 and #20 elbows (pinned elbow pose), #18 fist drawn back first, #24 toes up on crescent/spin kicks, #25 left hand held while the right strikes, #28 high block (new `high` pin; the hero's arms are too short to go over his big head, so the hands sit beside the top of it). Awaiting Jay's look.

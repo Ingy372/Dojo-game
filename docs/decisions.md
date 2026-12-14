@@ -2363,6 +2363,12 @@ Jay: explain every system through the tutorial so nothing is hidden, with a stor
 - **Combo 1 was made from the first five kicks of the combo 2 video** because its own file arrived empty (Claude; Jay to confirm or re-send).
 - **Jumps and front kicks in the combos are drawn by rule** on top of Jay's tracked motion (Claude; Jay to judge in the viewer).
 
+## Dec 13 (latest): how a filmed technique goes into the game (Claude, for the #16 test; Jay to confirm)
+
+- A technique from Jay's video is cut into its tap steps; each step plays its own part of the video and holds its last picture. It is drawn one way only, the way it was filmed (toward the camera), not side-on like the older drill art.
+- A drill counts as ready for players when every step has its own filmed art, even if its buttons are also used by drills that still wait.
+- Draft, waiting on Jay: #16's steps (Double Knifehand Block, Grab the Arm, Strike Low, Strike High) and the two new button names.
+
 ## Dec 13 (late): Jay approved the smooth motion for all of self-defense #1-30 ("1-30 are approved") and OK'd taking #16 all the way into the game as a test (tap steps, real renders, hook-up, phone preview) before the other 29 are rendered. Real renders still need his OK.
 
 Dec 13 (night): Jay approved the self-defense motion for #16-30 as shown in the review page ("the self defense look good and are approved"). This approves the motion only; it is not in the game until the real renders are made and approved. Kick combos 1-3: side view good, front view not; Jay will re-record them at a slightly faster, even pace without pauses.
