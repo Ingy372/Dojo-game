@@ -61,6 +61,7 @@ describe('Home Dojo decorations v3, batch 3: the dojo weapons (Dec 13)', () => {
 
   it('batch 4 adds six more training pieces, each sold once in the shop', () => {
     const training = v3.filter((d) => d.set === 'training');
+    expect(v3.filter((d) => d.set === 'kungfu' && d.source === 'shop')).toHaveLength(5); // batch 5
     expect(training).toHaveLength(6);
     for (const d of training) {
       expect([d.source, d.art]).toEqual(['shop', 'decor-v3']);

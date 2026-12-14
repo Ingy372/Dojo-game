@@ -1940,6 +1940,56 @@
       "rarity": "rare",
       "color": "#d2a878",
       "decor": "decor-v3-balance-beam"
+    },
+    {
+      "id": "decor-training-rings",
+      "group": "dojo-decor",
+      "name": "Training Rings",
+      "price": 600,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-training-rings"
+    },
+    {
+      "id": "decor-board-holder",
+      "group": "dojo-decor",
+      "name": "Broken Board Stand",
+      "price": 800,
+      "belt": 1,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-board-holder"
+    },
+    {
+      "id": "decor-plum-poles",
+      "group": "dojo-decor",
+      "name": "Plum Blossom Poles",
+      "price": 900,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-plum-poles"
+    },
+    {
+      "id": "decor-meditation-set",
+      "group": "dojo-decor",
+      "name": "Quiet Corner",
+      "price": 1000,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-meditation-set"
+    },
+    {
+      "id": "decor-lion-head",
+      "group": "dojo-decor",
+      "name": "Lion Dance Head",
+      "price": 2200,
+      "belt": 3,
+      "rarity": "epic",
+      "color": "#d2a878",
+      "decor": "decor-v3-lion-head"
     }
   ],
   "_noteWords": "words: the Shop screen. {n}, {name}, {before}, {after} are filled in by the game. Kid lines 8 words or fewer. PLACEHOLDERS for Content.",

@@ -2141,6 +2141,181 @@
         "set": "training",
         "setName": "Training hall"
       }
+    },
+    "decor-v3-lion-head": {
+      "size": [
+        208,
+        275
+      ],
+      "layers": [
+        "decor-v3-lion-head"
+      ],
+      "files": {
+        "decor-v3-lion-head": "decor-v3-lion-head_decor-v3-lion-head.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.6,
+      "anchorPx": [
+        104.0,
+        256.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "kungfu",
+        "setName": "Kung fu hall"
+      }
+    },
+    "decor-v3-plum-poles": {
+      "size": [
+        208,
+        259
+      ],
+      "layers": [
+        "decor-v3-plum-poles"
+      ],
+      "files": {
+        "decor-v3-plum-poles": "decor-v3-plum-poles_decor-v3-plum-poles.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.5,
+      "anchorPx": [
+        104.0,
+        240.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "kungfu",
+        "setName": "Kung fu hall"
+      }
+    },
+    "decor-v3-board-holder": {
+      "size": [
+        208,
+        259
+      ],
+      "layers": [
+        "decor-v3-board-holder"
+      ],
+      "files": {
+        "decor-v3-board-holder": "decor-v3-board-holder_decor-v3-board-holder.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.5,
+      "anchorPx": [
+        104.0,
+        240.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "kungfu",
+        "setName": "Kung fu hall"
+      }
+    },
+    "decor-v3-meditation-set": {
+      "size": [
+        208,
+        243
+      ],
+      "layers": [
+        "decor-v3-meditation-set"
+      ],
+      "files": {
+        "decor-v3-meditation-set": "decor-v3-meditation-set_decor-v3-meditation-set.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.4,
+      "anchorPx": [
+        104.0,
+        224.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "kungfu",
+        "setName": "Kung fu hall"
+      }
+    },
+    "decor-v3-training-rings": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-training-rings"
+      ],
+      "files": {
+        "decor-v3-training-rings": "decor-v3-training-rings_decor-v3-training-rings.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "kungfu",
+        "setName": "Kung fu hall"
+      }
     }
   }
 }
