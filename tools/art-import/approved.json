@@ -3843,6 +3843,510 @@
         }
       ],
       "res": 1.5
+    },
+    "player-a-hairpin-hair-01": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-a/player-a.json",
+          "layers": [
+            "hair-01"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-hairpin-hair-02": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-a/player-a.json",
+          "layers": [
+            "hair-02"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-hairpin-hair-03": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-a/player-a.json",
+          "layers": [
+            "hair-03"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-hairpin-hair-04": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-a/player-a.json",
+          "layers": [
+            "hair-04"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-hairpin-hair-05": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-a/player-a.json",
+          "layers": [
+            "hair-05"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-hairpin-hair-06": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-a/player-a.json",
+          "layers": [
+            "hair-06"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-hairpin-hair-07": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-a/player-a.json",
+          "layers": [
+            "hair-07"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-hairpin-hair-08": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-a/player-a.json",
+          "layers": [
+            "hair-08"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-hairpin-hair-09": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-a/player-a.json",
+          "layers": [
+            "hair-09"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-hairpin-hair-10": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-a/player-a.json",
+          "layers": [
+            "hair-10"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-hairpin-hair-11": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-a/player-a.json",
+          "layers": [
+            "hair-11"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-hairpin-hair-12": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-a/player-a.json",
+          "layers": [
+            "hair-12"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-hairpin-hair-13": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-a/player-a.json",
+          "layers": [
+            "hair-13"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-hairpin-hair-14": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-a/player-a.json",
+          "layers": [
+            "hair-14"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-hairpin-hair-15": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-a/player-a.json",
+          "layers": [
+            "hair-15"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-hairpin-hair-16": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-a/player-a.json",
+          "layers": [
+            "hair-16"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-hairpin-hair-17": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-a/player-a.json",
+          "layers": [
+            "hair-17"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-hairpin-hair-18": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-a/player-a.json",
+          "layers": [
+            "hair-18"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-hairpin-hair-01": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-b/player-b.json",
+          "layers": [
+            "hair-01"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-hairpin-hair-02": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-b/player-b.json",
+          "layers": [
+            "hair-02"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-hairpin-hair-03": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-b/player-b.json",
+          "layers": [
+            "hair-03"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-hairpin-hair-04": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-b/player-b.json",
+          "layers": [
+            "hair-04"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-hairpin-hair-05": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-b/player-b.json",
+          "layers": [
+            "hair-05"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-hairpin-hair-06": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-b/player-b.json",
+          "layers": [
+            "hair-06"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-hairpin-hair-07": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-b/player-b.json",
+          "layers": [
+            "hair-07"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-hairpin-hair-08": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-b/player-b.json",
+          "layers": [
+            "hair-08"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-hairpin-hair-09": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-b/player-b.json",
+          "layers": [
+            "hair-09"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-hairpin-hair-10": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-b/player-b.json",
+          "layers": [
+            "hair-10"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-hairpin-hair-11": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-b/player-b.json",
+          "layers": [
+            "hair-11"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-hairpin-hair-12": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-b/player-b.json",
+          "layers": [
+            "hair-12"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-hairpin-hair-13": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-b/player-b.json",
+          "layers": [
+            "hair-13"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-hairpin-hair-14": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-b/player-b.json",
+          "layers": [
+            "hair-14"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-hairpin-hair-15": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-b/player-b.json",
+          "layers": [
+            "hair-15"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-hairpin-hair-16": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-b/player-b.json",
+          "layers": [
+            "hair-16"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-hairpin-hair-17": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-b/player-b.json",
+          "layers": [
+            "hair-17"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-hairpin-hair-18": {
+      "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-pin/body-b/player-b.json",
+          "layers": [
+            "hair-18"
+          ]
+        }
+      ],
+      "res": 1.5
     }
   }
 }

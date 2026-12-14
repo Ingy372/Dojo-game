@@ -12,6 +12,14 @@ export interface ArtAnimation {
   fps: number;
   loop: boolean;
   holdLastFrame?: boolean;
+  /**
+   * Pinned hair (Dec 13): per direction row, per frame: the head's pivot [x, y] in pack pixels from the feet point,
+   * the head's roll in degrees, and which hair picture to use (turn index, tip index: animation `pin_p<tip>`).
+   * An animation with a track and no hair pictures of its own gets its hair from the pin animations.
+   */
+  headTrack?: number[][][];
+  /** On a `pin_p<tip>` animation: where the head's pivot is in its pictures, as a share of the frame. */
+  pinOrigin?: [number, number];
   /** A Stance idle: the Stance id (content/abilities) this animation replaces `idle` for. */
   stance?: string;
   keyFrames?: Record<string, number | string>;

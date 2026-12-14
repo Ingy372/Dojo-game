@@ -33,6 +33,8 @@ export class LayeredSprite {
   private flashing: string | null = null;
   /** A light over the whole character (the town at night), multiplied into each layer's own colour. */
   private shade: number | null = null;
+  /** Hair layers now drawn pinned to the head (moved off the frame's own origin). */
+  private pinned = new Set<string>();
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -201,11 +203,28 @@ export class LayeredSprite {
     const key = frame * 8 + dir;
     if (key === this.shown) return;
     this.shown = key;
+    const track = this.anim.headTrack;
+    const head = track?.[track.length === 1 ? 0 : dir]?.[frame];
+    const res = this.art.res ?? 1;
     for (const [name, img] of this.images) {
-      const ids = this.anim.layers[name];
+      let ids = this.anim.layers[name];
+      let pack = this.anim.layerPack?.[name];
+      let col = frame;
+      // Pinned hair (Dec 13): this animation has no hair pictures of its own, so the hair drawn once for this head
+      // angle is put on the head's pivot and turned with it.
+      const pin = !ids && head && name.startsWith('hair-') ? this.art.animations[`pin_p${head[4]}`] : undefined;
+      if (pin?.layers[name] && pin.pinOrigin) {
+        ids = pin.layers[name];
+        pack = pin.layerPack?.[name];
+        col = head![3];
+        img.setOrigin(pin.pinOrigin[0], pin.pinOrigin[1]).setPosition(head![0] / res, head![1] / res).setRotation(Phaser.Math.DegToRad(-head![2]));
+        this.pinned.add(name);
+      } else if (this.pinned.delete(name)) {
+        img.setOrigin(this.art.anchor.x / this.art.frameWidth, this.art.anchor.y / this.art.frameHeight).setPosition(0, 0).setRotation(0);
+      }
       // Art rendered facing one way only (the shop's sharp preview) has one row, used for every direction.
-      const id = ids && !this.hidden.has(name) ? ids[ids.length === 1 ? 0 : dir]?.[frame] ?? -1 : -1;
-      const f = frameOf(this.scene, this.anim.layerPack?.[name] ?? this.art.layerPack?.[name] ?? this.art.pack, id);
+      const id = ids && !this.hidden.has(name) ? ids[ids.length === 1 ? 0 : dir]?.[col] ?? -1 : -1;
+      const f = frameOf(this.scene, pack ?? this.art.layerPack?.[name] ?? this.art.pack, id);
       if (f) img.setTexture(f[0], f[1]);
       img.setVisible(!!f);
     }

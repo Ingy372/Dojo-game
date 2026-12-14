@@ -2363,6 +2363,11 @@ Jay: explain every system through the tutorial so nothing is hidden, with a stor
 - **Combo 1 was made from the first five kicks of the combo 2 video** because its own file arrived empty (Claude; Jay to confirm or re-send).
 - **Jumps and front kicks in the combos are drawn by rule** on top of Jay's tracked motion (Claude; Jay to judge in the viewer).
 
+## Dec 13: download as needed, draw shared parts once, no phone-only picture format (Jay)
+
+- Jay: make "download art as needed" happen (its own job, after hair); "do the draw shared parts once"; phone-native picture formats are out because people will play on desktop too.
+- Hair pinned to the head is built as a test on self-defense #16 for Jay to judge against the old hair (`?hair=baked`). Not approved yet.
+
 ## Dec 13: size budget for the whole game (Jay)
 
 - **Raised the same day (Jay): the limit is 1.2-1.4 GB.** Another branch is doing more visual passes that will keep adding size. Compression, and how premium games keep nice art without filling the phone, is to be worked out later.
