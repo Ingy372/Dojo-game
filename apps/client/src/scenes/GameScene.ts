@@ -148,7 +148,7 @@ import { bankRun, saveRunInProgress } from '../game/runSave';
 import { FONT, GRADE_COLOR, RARITY_COLOR, rarityName, clock, crisp, css, view, DPR, hiDpi } from '../ui/theme';
 import { ActionButtons } from '../input/ActionButtons';
 import { buttonSetup, powerStyle } from '../game/powerButtons';
-import { playPowerFx } from '../fx/powerFx';
+import { playPowerFx, POWER_FX_PACK } from '../fx/powerFx';
 import { TouchControls } from '../input/TouchControls';
 import { twistBanner, twistIcon } from '../ui/twist';
 import { TOWER_BITS_PACK, WORLD_BIT_SCALE, playBit, towerBit } from '../art/towerBits';
@@ -601,7 +601,7 @@ export class GameScene extends Phaser.Scene {
     // Elite auras (S1 #3): needed once elites can appear (4th belt on), or for the test links.
     const tier = currentTraining().belt.tier;
     const auras = testAura() || testFlags().has('elite') || (this.run && (tier >= 4 || this.run.elites.length > 0));
-    loadArt(this, [...playerPacks(), ...companionPacks(), 'enemies-t1', this.towerPack, ICON_PACK, UI_ICON_PACK, ...(auras ? ['auras-t1' as const] : []), ...(this.run?.named ? [NAMED_PACK] : []), ...this.enemyPacks(), LID_ICON_PACK, TOWER_BITS_PACK, FX_ICONS_PACK, FX_SHAPES_PACK, ...(this.run?.tutorial ? [TUTORIAL_PACK, STORY_PACK] : [])]);
+    loadArt(this, [...playerPacks(), ...companionPacks(), 'enemies-t1', this.towerPack, ICON_PACK, UI_ICON_PACK, ...(auras ? ['auras-t1' as const] : []), ...(this.run?.named ? [NAMED_PACK] : []), ...this.enemyPacks(), LID_ICON_PACK, TOWER_BITS_PACK, FX_ICONS_PACK, FX_SHAPES_PACK, POWER_FX_PACK, ...(this.run?.tutorial ? [TUTORIAL_PACK, STORY_PACK] : [])]);
 
     loadGearIcons(this);
   }

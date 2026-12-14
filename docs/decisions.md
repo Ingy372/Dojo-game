@@ -2395,3 +2395,12 @@ Jay: explain every system through the tutorial so nothing is hidden, with a stor
 - The sharper hero loads only the hair and outfit the player wears (one pack per hair and per skin). The normal hero shows until it arrives. It adds about 48 MB to the repository, but a player only downloads a few MB.
 - The sharp test (`?sharp=1`) is still undecided. It needs a check on Jay's phone.
 - Fable takes over after this (Jay, Dec 13).
+
+## Dec 13 (later): effects v2, pets v2 and the Home Dojo list (Jay)
+
+- Jay on the new auras: "YES those visual effects are much better... the lighting is amazing. Please redo all of the effects in the game to this standard." Shadow Smoke was "a bit too dramatic, almost evil feeling", so it was made smaller, more violet than black, with twinkles. All ten shop auras are now the v2 painted loops (32 frames, four layers; the glow layers are drawn as added light).
+- Aura layers over the hero are drawn at 70% in the Tower, so every warning stays easy to read.
+- The six power effects (Lightning Slip, Iron Grip, Thunder Throw, Kiai!, Kick Rush, Breaker Punch) play painted light from the new `power-fx` pack. The glow is tinted the belt colour and drawn normally (so the colour stays true on a pale floor); only the white core is added light. Polished adds a gold edge, Mastered ends with gold twinkles, as before. The old code drawing stays as the fallback. Jay has not yet seen these in the game.
+- Pets v2: pets are rebuilt as real models at hero sharpness with sit, happy jump and a trick. Six new pets are planned: panda cub, tiger cub, shiba pup, crane, moon rabbit and a rare phoenix chick, all bought with earned coins. Only the Spirit Fox is rebuilt so far (preview only, not in the game).
+- Home Dojo trophies and decorations (`docs/dojo-trophies-decor-ideas.md`): any order, all of it gets made. Board breaking, tournament team, demo team, summer camp and Student of the Month are real at Action Zone (their trophies wait on Nic's feed). Seasons are OK and return every year. No Dojo Cat walking around the room. The Nunchaku Stand stays.
+

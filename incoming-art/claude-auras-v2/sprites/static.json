@@ -233,6 +233,62 @@
     "back-glow": "aura-koi-ripple_back-glow.png",
     "front-glow": "aura-koi-ripple_front-glow.png"
    }
+  },
+  "aura-sakura-swirl": {
+   "size": [
+    320,
+    352
+   ],
+   "frameWidth": 320,
+   "frames": 32,
+   "fps": 16,
+   "loop": true,
+   "anchorPx": [
+    160,
+    280
+   ],
+   "layers": [
+    "back",
+    "back-glow",
+    "front",
+    "front-glow"
+   ],
+   "add": [
+    "back-glow",
+    "front-glow"
+   ],
+   "files": {
+    "back": "aura-sakura-swirl_back.png",
+    "back-glow": "aura-sakura-swirl_back-glow.png",
+    "front": "aura-sakura-swirl_front.png",
+    "front-glow": "aura-sakura-swirl_front-glow.png"
+   }
+  },
+  "aura-rainbow-halo": {
+   "size": [
+    320,
+    352
+   ],
+   "frameWidth": 320,
+   "frames": 32,
+   "fps": 16,
+   "loop": true,
+   "anchorPx": [
+    160,
+    280
+   ],
+   "layers": [
+    "back-glow",
+    "front-glow"
+   ],
+   "add": [
+    "back-glow",
+    "front-glow"
+   ],
+   "files": {
+    "back-glow": "aura-rainbow-halo_back-glow.png",
+    "front-glow": "aura-rainbow-halo_front-glow.png"
+   }
   }
  }
 }

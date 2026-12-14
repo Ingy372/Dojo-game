@@ -157,7 +157,7 @@ Low Table, Floor Cushions (5 colours), Reading Nook, Bookshelf, Tall Bookshelf, 
 
 - **Garden corner:** Koi Barrel, Turtle Pond, Bird Perch (a sparrow visits), Butterfly Planter, Bonsai Shelf, Herb Box, Sunflower Pot, Rock Garden, Lily Bowl, Moss Ball.
 - **Sound and motion:** Wind Chimes, Music Box, Water Wheel, Rain Chain, Singing Bowl, Kite on the Ceiling, Spinning Pinwheels, Paper Crane Mobile, Pendulum Clock, Train on a Shelf.
-- **Friends:** Dojo Cat (sleeps in sunbeams, moves around the room), Fish Tank, Firefly Jar (glows at night), Hedgehog House, Snail Terrarium.
+- **Friends:** Fish Tank, Firefly Jar (glows at night), Hedgehog House, Snail Terrarium.
 
 ## 8. Seasons (return every year; earned by playing in that season)
 
@@ -182,10 +182,10 @@ Low Table, Floor Cushions (5 colours), Reading Nook, Bookshelf, Tall Bookshelf, 
 
 ---
 
-## Questions for Jay
+## Jay's answers (Dec 13)
 
-1. Which sections do you want first? I'd start with section 1 (certified trophies) and section 2, because they reward real training and skill.
-2. Section 1 items marked **(Nic)**: which of these does Action Zone really do (board breaks, tournaments, demo team, camp, Student of the Month)?
-3. Seasons: OK as long as they return every year and are never "last chance"?
-4. A Dojo Cat that walks around the room: yes or no?
-5. Is a Nunchaku Stand right for your school, or leave it out?
+1. **Order:** any order. All of it will get made.
+2. **Real events at Action Zone:** board breaking, a tournament team (just starting), a demo team, summer camp and Student of the Month are all real. Their certified trophies stay on the list. Each one needs the school's records to say it happened, so they wait on Nic's feed.
+3. **Seasons:** yes. A seasonal piece comes back every year, so a student who misses it this year can earn it next year. Nothing is ever gone for good.
+4. **Dojo Cat walking around the room:** no. Removed from the list.
+5. **Nunchaku Stand:** yes, keep it.

@@ -1685,3 +1685,11 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - **List:** `docs/dojo-trophies-decor-ideas.md` (about 150 ideas, 5 questions for Jay).
 - **Still to do from the plan Jay approved:** the other 8 auras; rebuild the other 5 pets and add 6 (panda cub, tiger cub, shiba pup, crane, moon rabbit, phoenix chick); wire both into the game (auras need the two glow layers and the new frame size; pets need the new animations played: sit when idle a while, happy on a room win, trick now and then); then the blurry list (Guardians first) and the last code-drawn pictures.
 - **Next:** Jay's verdict on the three previews.
+
+### Dec 13 (night): auras v2 and power effects v2 in the game (branch `claude/pets-auras`, not on main)
+
+- Done: all ten shop auras repainted and in the game; the six power effects repainted and in the game (`incoming-art/claude-auras-v2/source/power_fx.py`, pack `power-fx`). Type checks, 1,907 tests and the build pass. Checked in the running game (practice room).
+- Jay's answers on the Home Dojo list are written into the list and `docs/decisions.md`.
+- Next: Jay looks at the Spirit Fox and the power effects; then the other five pets and the six new ones; then trophies and decorations; then the blurry list (Guardians first) and the last code-drawn pictures.
+- Not done yet: no phone preview link for this branch; the shop preview screen was not opened with the new auras (the world view was).
+
