@@ -3870,62 +3870,158 @@
       ]
     },
     "pet-red-panda": {
-      "note": "Shop pet (Claude, Nov 22, waiting on Jay's OK): idle and walk, 8 directions. Loaded only when worn or previewed.",
+      "note": "Pets v2 (Claude Code, Dec 13; Jay: 'love the pet', build the rest the same way): a real model at the hero's sharpness, with idle, walk, sit, happy jump and trick, 8 directions. Loaded only when worn or previewed.",
+      "scale": 0.4,
+      "res": 1.5,
+      "webpQuality": 90,
       "sources": [
         {
           "id": "pet",
           "type": "character",
-          "json": "incoming-art/claude-pets/sprites/red-panda/pet-red-panda.json"
+          "json": "incoming-art/claude-pets-v2/sprites/red-panda/pet-red-panda.json"
         }
       ]
     },
     "pet-baby-dragon": {
-      "note": "Shop pet (Claude, Nov 22, waiting on Jay's OK): idle and walk, 8 directions. Loaded only when worn or previewed.",
+      "note": "Pets v2 (Claude Code, Dec 13; Jay: 'love the pet', build the rest the same way): a real model at the hero's sharpness, with idle, walk, sit, happy jump and trick, 8 directions. Loaded only when worn or previewed.",
+      "scale": 0.4,
+      "res": 1.5,
+      "webpQuality": 90,
       "sources": [
         {
           "id": "pet",
           "type": "character",
-          "json": "incoming-art/claude-pets/sprites/baby-dragon/pet-baby-dragon.json"
+          "json": "incoming-art/claude-pets-v2/sprites/baby-dragon/pet-baby-dragon.json"
+        }
+      ]
+    },
+    "pet-panda-cub": {
+      "note": "New pet, pets v2 (Claude Code, Dec 13; Jay: 'love the pet', build the rest the same way): a real model at the hero's sharpness, with idle, walk, sit, happy jump and trick, 8 directions. Loaded only when worn or previewed.",
+      "scale": 0.4,
+      "res": 1.5,
+      "webpQuality": 90,
+      "sources": [
+        {
+          "id": "pet",
+          "type": "character",
+          "json": "incoming-art/claude-pets-v2/sprites/panda-cub/pet-panda-cub.json"
+        }
+      ]
+    },
+    "pet-tiger-cub": {
+      "note": "New pet, pets v2 (Claude Code, Dec 13; Jay: 'love the pet', build the rest the same way): a real model at the hero's sharpness, with idle, walk, sit, happy jump and trick, 8 directions. Loaded only when worn or previewed.",
+      "scale": 0.4,
+      "res": 1.5,
+      "webpQuality": 90,
+      "sources": [
+        {
+          "id": "pet",
+          "type": "character",
+          "json": "incoming-art/claude-pets-v2/sprites/tiger-cub/pet-tiger-cub.json"
+        }
+      ]
+    },
+    "pet-shiba-pup": {
+      "note": "New pet, pets v2 (Claude Code, Dec 13; Jay: 'love the pet', build the rest the same way): a real model at the hero's sharpness, with idle, walk, sit, happy jump and trick, 8 directions. Loaded only when worn or previewed.",
+      "scale": 0.4,
+      "res": 1.5,
+      "webpQuality": 90,
+      "sources": [
+        {
+          "id": "pet",
+          "type": "character",
+          "json": "incoming-art/claude-pets-v2/sprites/shiba-pup/pet-shiba-pup.json"
+        }
+      ]
+    },
+    "pet-crane": {
+      "note": "New pet, pets v2 (Claude Code, Dec 13; Jay: 'love the pet', build the rest the same way): a real model at the hero's sharpness, with idle, walk, sit, happy jump and trick, 8 directions. Loaded only when worn or previewed.",
+      "scale": 0.4,
+      "res": 1.5,
+      "webpQuality": 90,
+      "sources": [
+        {
+          "id": "pet",
+          "type": "character",
+          "json": "incoming-art/claude-pets-v2/sprites/crane/pet-crane.json"
+        }
+      ]
+    },
+    "pet-moon-rabbit": {
+      "note": "New pet, pets v2 (Claude Code, Dec 13; Jay: 'love the pet', build the rest the same way): a real model at the hero's sharpness, with idle, walk, sit, happy jump and trick, 8 directions. Loaded only when worn or previewed.",
+      "scale": 0.4,
+      "res": 1.5,
+      "webpQuality": 90,
+      "sources": [
+        {
+          "id": "pet",
+          "type": "character",
+          "json": "incoming-art/claude-pets-v2/sprites/moon-rabbit/pet-moon-rabbit.json"
+        }
+      ]
+    },
+    "pet-phoenix-chick": {
+      "note": "New pet, pets v2 (Claude Code, Dec 13; Jay: 'love the pet', build the rest the same way): a real model at the hero's sharpness, with idle, walk, sit, happy jump and trick, 8 directions. Loaded only when worn or previewed.",
+      "scale": 0.4,
+      "res": 1.5,
+      "webpQuality": 90,
+      "sources": [
+        {
+          "id": "pet",
+          "type": "character",
+          "json": "incoming-art/claude-pets-v2/sprites/phoenix-chick/pet-phoenix-chick.json"
         }
       ]
     },
     "pet-spirit-fox": {
-      "note": "Shop pet (Claude, Nov 22, waiting on Jay's OK): idle and walk, 8 directions. Loaded only when worn or previewed.",
+      "note": "Pets v2 (Claude Code, Dec 13; Jay: 'love the pet'): a real model at the hero's sharpness, with idle, walk, sit, happy jump and trick, 8 directions. Loaded only when worn or previewed.",
+      "scale": 0.4,
+      "res": 1.5,
+      "webpQuality": 90,
       "sources": [
         {
           "id": "pet",
           "type": "character",
-          "json": "incoming-art/claude-pets/sprites/spirit-fox/pet-spirit-fox.json"
+          "json": "incoming-art/claude-pets-v2/sprites/spirit-fox/pet-spirit-fox.json"
         }
       ]
     },
     "pet-lucky-koi": {
-      "note": "Shop pet (Claude, Nov 22, waiting on Jay's OK): idle and walk, 8 directions. Loaded only when worn or previewed.",
+      "note": "Pets v2 (Claude Code, Dec 13; Jay: 'love the pet', build the rest the same way): a real model at the hero's sharpness, with idle, walk, sit, happy jump and trick, 8 directions. Loaded only when worn or previewed.",
+      "scale": 0.4,
+      "res": 1.5,
+      "webpQuality": 90,
       "sources": [
         {
           "id": "pet",
           "type": "character",
-          "json": "incoming-art/claude-pets/sprites/lucky-koi/pet-lucky-koi.json"
+          "json": "incoming-art/claude-pets-v2/sprites/lucky-koi/pet-lucky-koi.json"
         }
       ]
     },
     "pet-wise-owl": {
-      "note": "Shop pet (Claude, Nov 22, waiting on Jay's OK): idle and walk, 8 directions. Loaded only when worn or previewed.",
+      "note": "Pets v2 (Claude Code, Dec 13; Jay: 'love the pet', build the rest the same way): a real model at the hero's sharpness, with idle, walk, sit, happy jump and trick, 8 directions. Loaded only when worn or previewed.",
+      "scale": 0.4,
+      "res": 1.5,
+      "webpQuality": 90,
       "sources": [
         {
           "id": "pet",
           "type": "character",
-          "json": "incoming-art/claude-pets/sprites/wise-owl/pet-wise-owl.json"
+          "json": "incoming-art/claude-pets-v2/sprites/wise-owl/pet-wise-owl.json"
         }
       ]
     },
     "pet-little-turtle": {
-      "note": "Shop pet (Claude, Nov 22, waiting on Jay's OK): idle and walk, 8 directions. Loaded only when worn or previewed.",
+      "note": "Pets v2 (Claude Code, Dec 13; Jay: 'love the pet', build the rest the same way): a real model at the hero's sharpness, with idle, walk, sit, happy jump and trick, 8 directions. Loaded only when worn or previewed.",
+      "scale": 0.4,
+      "res": 1.5,
+      "webpQuality": 90,
       "sources": [
         {
           "id": "pet",
           "type": "character",
-          "json": "incoming-art/claude-pets/sprites/little-turtle/pet-little-turtle.json"
+          "json": "incoming-art/claude-pets-v2/sprites/little-turtle/pet-little-turtle.json"
         }
       ]
     },
@@ -4800,38 +4896,93 @@
       "res": 1.5
     },
     "pets-big": {
-      "scale": 1,
-      "note": "Shop preview pets: idle facing down-left at twice the game's resolution (Nov 22, Jay: the pets looked pixelated). Loaded only by the shop.",
+      "scale": 0.7,
+      "webpQuality": 92,
+      "note": "Shop preview pets, pets v2 (Dec 13): idle and trick facing down-left at 126 px per tile. Loaded only by the shop.",
       "sources": [
         {
-          "id": "pet-baby-dragon",
+          "id": "pet-spirit-fox",
           "type": "character",
-          "json": "incoming-art/claude-pets/sprites-stage/baby-dragon/pet-baby-dragon.json"
-        },
-        {
-          "id": "pet-little-turtle",
-          "type": "character",
-          "json": "incoming-art/claude-pets/sprites-stage/little-turtle/pet-little-turtle.json"
-        },
-        {
-          "id": "pet-lucky-koi",
-          "type": "character",
-          "json": "incoming-art/claude-pets/sprites-stage/lucky-koi/pet-lucky-koi.json"
+          "json": "incoming-art/claude-pets-v2/sprites/spirit-fox/pet-spirit-fox.json",
+          "animations": ["idle", "trick"],
+          "directions": ["SW"]
         },
         {
           "id": "pet-red-panda",
           "type": "character",
-          "json": "incoming-art/claude-pets/sprites-stage/red-panda/pet-red-panda.json"
+          "json": "incoming-art/claude-pets-v2/sprites/red-panda/pet-red-panda.json",
+          "animations": ["idle", "trick"],
+          "directions": ["SW"]
         },
         {
-          "id": "pet-spirit-fox",
+          "id": "pet-baby-dragon",
           "type": "character",
-          "json": "incoming-art/claude-pets/sprites-stage/spirit-fox/pet-spirit-fox.json"
+          "json": "incoming-art/claude-pets-v2/sprites/baby-dragon/pet-baby-dragon.json",
+          "animations": ["idle", "trick"],
+          "directions": ["SW"]
+        },
+        {
+          "id": "pet-lucky-koi",
+          "type": "character",
+          "json": "incoming-art/claude-pets-v2/sprites/lucky-koi/pet-lucky-koi.json",
+          "animations": ["idle", "trick"],
+          "directions": ["SW"]
         },
         {
           "id": "pet-wise-owl",
           "type": "character",
-          "json": "incoming-art/claude-pets/sprites-stage/wise-owl/pet-wise-owl.json"
+          "json": "incoming-art/claude-pets-v2/sprites/wise-owl/pet-wise-owl.json",
+          "animations": ["idle", "trick"],
+          "directions": ["SW"]
+        },
+        {
+          "id": "pet-little-turtle",
+          "type": "character",
+          "json": "incoming-art/claude-pets-v2/sprites/little-turtle/pet-little-turtle.json",
+          "animations": ["idle", "trick"],
+          "directions": ["SW"]
+        },
+        {
+          "id": "pet-panda-cub",
+          "type": "character",
+          "json": "incoming-art/claude-pets-v2/sprites/panda-cub/pet-panda-cub.json",
+          "animations": ["idle", "trick"],
+          "directions": ["SW"]
+        },
+        {
+          "id": "pet-tiger-cub",
+          "type": "character",
+          "json": "incoming-art/claude-pets-v2/sprites/tiger-cub/pet-tiger-cub.json",
+          "animations": ["idle", "trick"],
+          "directions": ["SW"]
+        },
+        {
+          "id": "pet-shiba-pup",
+          "type": "character",
+          "json": "incoming-art/claude-pets-v2/sprites/shiba-pup/pet-shiba-pup.json",
+          "animations": ["idle", "trick"],
+          "directions": ["SW"]
+        },
+        {
+          "id": "pet-crane",
+          "type": "character",
+          "json": "incoming-art/claude-pets-v2/sprites/crane/pet-crane.json",
+          "animations": ["idle", "trick"],
+          "directions": ["SW"]
+        },
+        {
+          "id": "pet-moon-rabbit",
+          "type": "character",
+          "json": "incoming-art/claude-pets-v2/sprites/moon-rabbit/pet-moon-rabbit.json",
+          "animations": ["idle", "trick"],
+          "directions": ["SW"]
+        },
+        {
+          "id": "pet-phoenix-chick",
+          "type": "character",
+          "json": "incoming-art/claude-pets-v2/sprites/phoenix-chick/pet-phoenix-chick.json",
+          "animations": ["idle", "trick"],
+          "directions": ["SW"]
         }
       ]
     },

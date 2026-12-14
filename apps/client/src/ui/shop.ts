@@ -34,7 +34,7 @@ import { makeStandingCharacter, ownColor } from '../art/player';
 import { AuraFx, auraArtPack } from '../fx/aura';
 import { FX_SHAPES_PACK } from '../fx/shopFx';
 import { drawShape, playFx } from '../fx/shopFx';
-import { PETS_BIG_PACK, makePetSprite } from '../game/companion';
+import { PETS_BIG_PACK, makePetSprite, petShowOff } from '../game/companion';
 import { loadLook, skinPack, stagePack, stageSkinPack, type PlayerLook } from '../game/look';
 import { reducedMotion } from '../game/motion';
 import { writeSave } from '../game/save';
@@ -342,9 +342,10 @@ export function openShop(
       if (item?.pet) {
         const pet = makePetSprite(scene, item.pet, true);
         if (pet) {
-          pet.container.setScale((r * 3.84) / pet.art.frameWidth).setPosition(cx + r * 1.6, feet + 4);
+          pet.container.setScale((r * 5.12) / pet.art.frameWidth).setPosition(cx + r * 1.6, feet + 4);
           pet.setDirection(5);
           layer.add(pet.container);
+          loops.push(petShowOff(scene, pet));
         }
       }
       if (item?.fx) previewFx(item.fx, slot, cx, feet, r, leftW);
@@ -735,7 +736,7 @@ export function openShop(
     } else if (it?.pet) {
       const pet = makePetSprite(scene, it.pet, true);
       if (pet) {
-        pet.container.setScale((ir * 4.8) / pet.art.frameWidth).setPosition(ix, iy + ir * 0.8);
+        pet.container.setScale((ir * 6.4) / pet.art.frameWidth).setPosition(ix, iy + ir * 0.8);
         pet.setDirection(5);
         parent.add(pet.container);
       } else g.fillStyle(hex(it.color)).fillCircle(ix, iy, ir * 0.7);

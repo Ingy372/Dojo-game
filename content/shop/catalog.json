@@ -573,6 +573,66 @@
       "pet": "pet-little-turtle"
     },
     {
+      "id": "pet-shiba-pup",
+      "group": "pet",
+      "name": "Shiba Pup",
+      "price": 1500,
+      "belt": 1,
+      "rarity": "rare",
+      "color": "#f0a04a",
+      "pet": "pet-shiba-pup"
+    },
+    {
+      "id": "pet-panda-cub",
+      "group": "pet",
+      "name": "Panda Cub",
+      "price": 2000,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#f2f2f2",
+      "pet": "pet-panda-cub"
+    },
+    {
+      "id": "pet-tiger-cub",
+      "group": "pet",
+      "name": "Tiger Cub",
+      "price": 2500,
+      "belt": 3,
+      "rarity": "epic",
+      "color": "#ff9a3c",
+      "pet": "pet-tiger-cub"
+    },
+    {
+      "id": "pet-moon-rabbit",
+      "group": "pet",
+      "name": "Moon Rabbit",
+      "price": 3000,
+      "belt": 3,
+      "rarity": "epic",
+      "color": "#dfe4ff",
+      "pet": "pet-moon-rabbit"
+    },
+    {
+      "id": "pet-crane",
+      "group": "pet",
+      "name": "Crane",
+      "price": 3500,
+      "belt": 4,
+      "rarity": "epic",
+      "color": "#ffffff",
+      "pet": "pet-crane"
+    },
+    {
+      "id": "pet-phoenix-chick",
+      "group": "pet",
+      "name": "Phoenix Chick",
+      "price": 6000,
+      "belt": 5,
+      "rarity": "legendary",
+      "color": "#ff8a2a",
+      "pet": "pet-phoenix-chick"
+    },
+    {
       "id": "gi-rose",
       "group": "gi-dye",
       "name": "Rose",

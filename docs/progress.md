@@ -1693,3 +1693,11 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - Next: Jay looks at the Spirit Fox and the power effects; then the other five pets and the six new ones; then trophies and decorations; then the blurry list (Guardians first) and the last code-drawn pictures.
 - Not done yet: no phone preview link for this branch; the shop preview screen was not opened with the new auras (the world view was).
 
+### Dec 13 (late night): pets v2, all twelve, in the game (branch `claude/pets-auras`, not on main)
+
+- Done: the six first pets rebuilt and six new ones made (`incoming-art/claude-pets-v2`: `petkit.py`, `quad.py`, `quad_pets.py`, `quad_pets2.py`, `other_pets.py`, `spirit_fox.py`; build one with `bash source/build_pet.sh <pet> <script>`). All imported; the pet sits, cheers on a room win and does its trick when tapped. The shop shows all twelve. Type checks, 1,907 tests and the build pass. Checked in the running game: Red Panda in the practice room (size, trick, sitting) and the shop's Pets tab.
+- Also done: labelled power-effects picture and one picture of all ten auras for Jay.
+- Waiting on Jay: the new pets' names, prices and belts (see `docs/decisions.md`); a look at the pets on his phone.
+- Not checked yet: the other eleven pets in the running game (only their rendered pictures), the tap itself on a touch screen, and the happy jump on a real room win.
+- Next: trophies and decorations for the Home Dojo, then the blurry list (Guardians first) and the last code-drawn pictures.
+

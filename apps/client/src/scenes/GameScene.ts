@@ -2325,7 +2325,11 @@ export class GameScene extends Phaser.Scene {
           break;
         }
         case 'roomCleared':
-          if (this.room.kind !== 'treasure' && this.room.kind !== 'rest') sfx.roomClear();
+          if (this.room.kind !== 'treasure' && this.room.kind !== 'rest') {
+            sfx.roomClear();
+            // Pets v2: the pet jumps for joy when the hero wins a room.
+            this.companions?.cheer();
+          }
           // Playtest Nov 22: after the boss, the doors stay shut until the chest is opened, and the chest can be off
           // screen; a kid stood at the HOME door with nothing happening. The treasure room's line says what to do.
           if (!this.run?.tutorial && this.room.chest && this.room.kind !== 'treasure') {

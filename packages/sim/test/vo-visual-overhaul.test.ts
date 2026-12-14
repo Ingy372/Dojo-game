@@ -31,7 +31,8 @@ describe('skins, auras and pets in the catalog', () => {
     expect(CATALOG.items.filter((i) => i.layer?.startsWith('hat-'))).toHaveLength(9);
     expect(CATALOG.items.filter((i) => i.layer?.startsWith('back-'))).toHaveLength(5);
     expect(CATALOG.items.filter((i) => i.aura)).toHaveLength(10);
-    expect(CATALOG.items.filter((i) => i.pet)).toHaveLength(6);
+    // Pets v2 (Dec 13): six new pets joined the first six.
+    expect(CATALOG.items.filter((i) => i.pet)).toHaveLength(12);
   });
 
   it('nothing for sale touches the belt, and rarity is only a label (fixed prices, never random)', () => {

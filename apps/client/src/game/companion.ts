@@ -6,6 +6,7 @@ import { wornExtras, type AuraRecipe } from '@dojo/sim';
 import { characterArt } from '../art/art';
 import { LayeredSprite } from '../art/LayeredSprite';
 import { addShadow } from '../art/player';
+import { reducedMotion } from './motion';
 import { AuraFx, auraArtPack, type AuraPlace } from '../fx/aura';
 import { loadSave } from './save';
 import { SHOP } from './shop';
@@ -39,9 +40,30 @@ export function makePetSprite(scene: Phaser.Scene, pet: string, big = false): La
   const art = big ? characterArt(scene, PETS_BIG_PACK, pet) : characterArt(scene, petPack(pet), 'pet');
   if (!art) return null;
   const s = new LayeredSprite(scene, art);
-  s.container.addAt(addShadow(scene, art.frameWidth * 0.5), 0);
+  // Pets v2 frames are 1.6 tiles wide and the pet stands in the middle third, so the shadow is 0.28 of the frame.
+  s.container.addAt(addShadow(scene, art.frameWidth * 0.28), 0);
   s.autoUpdate();
   return s;
+}
+
+/** The shop's big preview: the pet shows its trick soon after it appears, then every few seconds. */
+export function petShowOff(scene: Phaser.Scene, pet: LayeredSprite): Phaser.Time.TimerEvent {
+  let waitMs = 1200;
+  return scene.time.addEvent({
+    delay: 200,
+    loop: true,
+    callback: () => {
+      if (pet.current === 'trick') {
+        if (pet.finished) pet.play('idle');
+        return;
+      }
+      waitMs -= 200;
+      if (waitMs <= 0 && pet.has('trick') && !reducedMotion()) {
+        waitMs = 4500;
+        pet.play('trick', { restart: true });
+      }
+    },
+  });
 }
 
 export class Companions {
@@ -49,6 +71,11 @@ export class Companions {
   readonly aura: AuraFx | null;
   private px: number;
   private py: number;
+  /** Pets v2 (Dec 13): how long the pet has stood still (it sits down after a while), and its next trick by itself. */
+  private stillMs = 0;
+  private nextTrickMs = 20000 + Math.random() * 20000;
+  /** A one-shot animation being played (happy jump or trick), until it ends. */
+  private oneShot: string | null = null;
 
   /**
    * @param tile pixels per tile in this scene
@@ -71,7 +98,27 @@ export class Companions {
     if (this.pet) {
       this.pet.container.setScale(scale).setPosition(this.px, this.py);
       addToWorld?.(this.pet.container);
+      // Jay, Dec 13: tapping your pet makes it do its trick.
+      const art = this.pet.art;
+      this.pet.container.setInteractive(new Phaser.Geom.Circle(0, -art.frameWidth * 0.14, art.frameWidth * 0.26), Phaser.Geom.Circle.Contains);
+      this.pet.container.on('pointerdown', () => this.trick());
     }
+  }
+
+  /** The pet's own trick (a tap, or now and then by itself). Nothing happens if this pet has no trick. */
+  trick(): void {
+    this.playOnce('trick');
+  }
+
+  /** The pet's happy jump (the hero won a room). */
+  cheer(): void {
+    this.playOnce('happy');
+  }
+
+  private playOnce(name: string): void {
+    if (!this.pet || !this.pet.has(name) || this.oneShot) return;
+    this.oneShot = name;
+    this.pet.play(name, { restart: true });
   }
 
   /** Call every frame with the hero's feet (pixels); depthOf gives the depth a thing standing at y should have. */
@@ -98,7 +145,20 @@ export class Companions {
       this.px = x + this.tile * 0.6;
       this.py = y + this.tile * 0.2;
     }
-    pet.play(moving ? 'walk' : 'idle');
+    if (this.oneShot && (pet.finished || pet.current !== this.oneShot)) {
+      this.oneShot = null;
+      this.stillMs = 0;
+    }
+    this.stillMs = moving ? 0 : this.stillMs + dtMs;
+    if (!this.oneShot) {
+      // Standing still for a while: it sits down. Now and then it does its trick by itself.
+      pet.play(moving ? 'walk' : this.stillMs > 6000 && pet.has('sit') ? 'sit' : 'idle');
+      this.nextTrickMs -= moving ? 0 : dtMs;
+      if (this.nextTrickMs <= 0) {
+        this.nextTrickMs = 25000 + Math.random() * 25000;
+        if (!reducedMotion()) this.trick();
+      }
+    }
     pet.container.setPosition(this.px, this.py);
     if (depthOf) pet.container.setDepth(depthOf(this.py));
   }
