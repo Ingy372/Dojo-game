@@ -1732,3 +1732,10 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - Added last: painted light on the doors when they open. The checks pass, but this one was not seen in the running game.
 - Also done (part 5): five kung fu hall pieces modelled and in the shop (batch 5). Preview: incoming-art/claude-decor-v3/preview/decor-v3-kungfu.png. Not looked at in the running game. Waiting on Jay's OK.
 - Also done (part 5): four class gear pieces modelled and in the shop (batch 6). Preview: incoming-art/claude-decor-v3/preview/decor-v3-classgear.png. Not looked at in the running game. Waiting on Jay's OK. The shop now sells 62 decorations; 70 new models were made on Dec 13 in all.
+
+### Dec 14: Jay's notes on the preview link
+
+- Preview link made (branch pushed): https://claude-pets-auras-dojo-ascent.jay-lindemuth.workers.dev/
+- Done from Jay's notes: Shinan Lowery; no question under the Creed; blunt "pow" for basic hits; calmer Perfect Counter; end steps beside the seats removed (inside room re-rendered); the school inside, outside and staff stored about 1.5 to 1.7 times sharper.
+- Seen in the running game: the pow and the calmer counter (practice room, fired by hand); the outside; the seats without end steps. Not seen: the pro shop wall, shirts, Hannah and the handprint wall at the new sharpness (the test camera could not be moved there).
+- Still open: if the school is still soft on Jay's computer, re-render it larger (160 pixels per tile) and cut the room into tiles. Jay's OK on the 22 new dojo pieces.

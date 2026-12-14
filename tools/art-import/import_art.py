@@ -350,7 +350,7 @@ def main() -> None:
             else:
                 hi = (sharp or {}).get('hires', {}).get(src['id'])
                 entries[src['id']] = load_static(packer, path, scale, src.get('only'), src.get('sprites'), src.get('onlyLayers'), src.get('except'),
-                                                 (rel(hi['json']), hi['k']) if hi else None, (sharp or {}).get('mulFor'))
+                                                 (rel(hi['json']), hi['k']) if hi else None, (sharp or {}).get('mulFor') or pack.get('mulFor'))
         pages = packer.pack()
         names = []
         for old in os.listdir(out_dir):

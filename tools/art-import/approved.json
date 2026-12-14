@@ -3713,6 +3713,9 @@
       ]
     },
     "dojo-az-inside": {
+      "mul": 1.6667,
+      "mulFor": {"inside-main-floor": 1.49},
+      "sharpNote": "Jay, Dec 14: the school looked low quality on a computer. Stored at the full render size (80 px per tile) instead of 48; the room's four big layers stop at 71 so each still fits one 2048 page.",
       "note": "A4-DOJO-i: the Action Zone dojo inside room (floor, walls, props, front wall, structures, props, wall decals, seat-back and bag-top foreground sprites). The outside entrance is the dojo-az-outside pack (A4-DOJO-ii). Nov 19 2026: replaced by the detailed v2 room (incoming-art/claude-az-inside, Jay OK); the lobby bench is gone.",
       "sources": [
         {
@@ -3778,6 +3781,7 @@
       ]
     },
     "dojo-az-outside-v2": {
+      "mul": 1.6667,
       "note": "Action Zone entrance v2 (Claude Code, Dec 12; Jay OK Dec 12: 'put both in'). Jay: the old entrance 'looks very drawn still ... needs to be animated'. Rebuilt in Blender at entrance detail with cast shadows; same frame and tiles as outside-entrance-day. Moves: palm (16-frame loop), flower beds (12-frame loops), doors (open once on the way in), lamp glows and trees (in code).",
       "sources": [{"id": "dojo-az-outside-v2", "type": "static", "json": "incoming-art/claude-az-outside/sprites/static.json"}]
     },
@@ -5046,6 +5050,7 @@
       ]
     },
     "staff-jay": {
+      "mul": 1.6667,
       "note": "Action Zone staff NPC (Claude, Nov 23, from Jay's photos, waiting on Jay's OK): npc_idle, npc_wave and bow, 8 directions, one flattened layer.",
       "sources": [
         {
@@ -5056,6 +5061,7 @@
       ]
     },
     "staff-hannah": {
+      "mul": 1.6667,
       "note": "Action Zone staff NPC (Claude, Nov 23, from Jay's photos, waiting on Jay's OK): npc_idle, npc_wave and bow, 8 directions, one flattened layer.",
       "sources": [
         {
@@ -5066,6 +5072,7 @@
       ]
     },
     "staff-michael": {
+      "mul": 1.6667,
       "note": "Action Zone staff NPC (Claude, Nov 23, from Jay's photos, waiting on Jay's OK): npc_idle, npc_wave and bow, 8 directions, one flattened layer.",
       "sources": [
         {
