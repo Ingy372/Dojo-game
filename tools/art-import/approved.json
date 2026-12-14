@@ -1551,13 +1551,14 @@
       ]
     },
     "town": {
-      "sharp": {"note": "Sharp test (Jay, Dec 3): pieces at 160 px per tile, the big ground a step lower so each quarter fits a page and phone memory stays sane. Near-exact WebP: exact pixels made the ground 10x bigger.", "mul": 3.3334, "mulFor": {"town-ground": 1.85}, "webpQuality": 92, "hires": {"town": {"json": "incoming-art/claude-town/sprites-2x/static.json", "k": 2}}},
-      "note": "The redesigned town (Claude Code, Nov 18 2026, Jay: bigger, martial artsy, sakura, grows with each real belt). Ground in 4 pieces plus every standing piece with its stage. Made by incoming-art/claude-town/source/build_town.py and pack_town.py. DRAFT until Jay OKs it on the preview.",
+      "sharp": {"note": "Sharp test (Jay, Dec 3): pieces at 160 px per tile, the big ground a step lower so each quarter fits a page and phone memory stays sane. Near-exact WebP: exact pixels made the ground 10x bigger.", "mul": 3.3334, "mulFor": {"town-ground": 1.85}, "webpQuality": 92, "hires": {"town": {"json": "incoming-art/claude-town-v2/sprites-2x/static.json", "k": 2}}},
+      "note": "The redesigned town (Claude Code, Nov 18 2026, Jay: bigger, martial artsy, sakura, grows with each real belt). Ground in 4 pieces plus every standing piece with its stage. Town v2 (Dec 13, Jay OK): rebuilt with light and shadow (incoming-art/claude-town-v2), same layout; adds flat town-<id>-shadow sprites and the Hall's night windows (town-hall-lit). Lossy WebP q90 (alpha exact): the detailed v2 ground doubled the lossless size; q90 keeps the phone download near 1 MB as the review said.",
+      "webpQuality": 90,
       "sources": [
         {
           "id": "town",
           "type": "static",
-          "json": "incoming-art/claude-town/sprites/static.json"
+          "json": "incoming-art/claude-town-v2/sprites/static.json"
         }
       ]
     },
