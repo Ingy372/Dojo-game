@@ -1931,6 +1931,216 @@
         "set": "weapons",
         "setName": "Dojo weapons"
       }
+    },
+    "decor-v3-makiwara": {
+      "size": [
+        208,
+        275
+      ],
+      "layers": [
+        "decor-v3-makiwara"
+      ],
+      "files": {
+        "decor-v3-makiwara": "decor-v3-makiwara_decor-v3-makiwara.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.6,
+      "anchorPx": [
+        104.0,
+        256.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "training",
+        "setName": "Training hall"
+      }
+    },
+    "decor-v3-gi-stand": {
+      "size": [
+        208,
+        275
+      ],
+      "layers": [
+        "decor-v3-gi-stand"
+      ],
+      "files": {
+        "decor-v3-gi-stand": "decor-v3-gi-stand_decor-v3-gi-stand.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.6,
+      "anchorPx": [
+        104.0,
+        256.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "training",
+        "setName": "Training hall"
+      }
+    },
+    "decor-v3-sparring-gloves": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-sparring-gloves"
+      ],
+      "files": {
+        "decor-v3-sparring-gloves": "decor-v3-sparring-gloves_decor-v3-sparring-gloves.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "training",
+        "setName": "Training hall"
+      }
+    },
+    "decor-v3-target-paddles": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-target-paddles"
+      ],
+      "files": {
+        "decor-v3-target-paddles": "decor-v3-target-paddles_decor-v3-target-paddles.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "training",
+        "setName": "Training hall"
+      }
+    },
+    "decor-v3-balance-beam": {
+      "size": [
+        368,
+        227
+      ],
+      "layers": [
+        "decor-v3-balance-beam"
+      ],
+      "files": {
+        "decor-v3-balance-beam": "decor-v3-balance-beam_decor-v3-balance-beam.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 2.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.3,
+      "anchorPx": [
+        184.0,
+        208.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        2,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "training",
+        "setName": "Training hall"
+      }
+    },
+    "decor-v3-strength-stones": {
+      "size": [
+        208,
+        259
+      ],
+      "layers": [
+        "decor-v3-strength-stones"
+      ],
+      "files": {
+        "decor-v3-strength-stones": "decor-v3-strength-stones_decor-v3-strength-stones.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.5,
+      "anchorPx": [
+        104.0,
+        240.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "training",
+        "setName": "Training hall"
+      }
     }
   }
 }

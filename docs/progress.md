@@ -1727,3 +1727,4 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - Not checked: the weapon pieces and their shop cards were not looked at in the running game. The hit light was only seen in the practice room, fired by hand, not in a real fight on a phone.
 - Waiting on Jay: his look at the hit light; OK on the seven weapons (look, names, prices).
 - Next: more combat and Tower visuals (enemy knockouts, room clear, chest and door moments), then the Tower trophies, the certified trophies, and the blurry list (Guardians first).
+- Also done (part 5): six more training pieces modelled and in the shop (batch 4). Preview: incoming-art/claude-decor-v3/preview/decor-v3-training.png. Not looked at in the running game. Waiting on Jay's OK with the weapons.

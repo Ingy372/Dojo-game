@@ -58,4 +58,13 @@ describe('Home Dojo decorations v3, batch 3: the dojo weapons (Dec 13)', () => {
       expect((CATALOG.items as { decor?: string }[]).filter((i) => i.decor === d.id)).toHaveLength(1);
     }
   });
+
+  it('batch 4 adds six more training pieces, each sold once in the shop', () => {
+    const training = v3.filter((d) => d.set === 'training');
+    expect(training).toHaveLength(6);
+    for (const d of training) {
+      expect([d.source, d.art]).toEqual(['shop', 'decor-v3']);
+      expect((CATALOG.items as { decor?: string }[]).filter((i) => i.decor === d.id)).toHaveLength(1);
+    }
+  });
 });

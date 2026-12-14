@@ -1880,6 +1880,66 @@
       "rarity": "legendary",
       "color": "#d2a878",
       "decor": "decor-v3-jian-stand"
+    },
+    {
+      "id": "decor-target-paddles",
+      "group": "dojo-decor",
+      "name": "Target Paddles",
+      "price": 500,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-target-paddles"
+    },
+    {
+      "id": "decor-sparring-gloves",
+      "group": "dojo-decor",
+      "name": "Sparring Gloves",
+      "price": 600,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-sparring-gloves"
+    },
+    {
+      "id": "decor-makiwara",
+      "group": "dojo-decor",
+      "name": "Striking Post",
+      "price": 700,
+      "belt": 1,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-makiwara"
+    },
+    {
+      "id": "decor-strength-stones",
+      "group": "dojo-decor",
+      "name": "Strength Stones",
+      "price": 900,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-strength-stones"
+    },
+    {
+      "id": "decor-gi-stand",
+      "group": "dojo-decor",
+      "name": "Gi Stand",
+      "price": 1000,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-gi-stand"
+    },
+    {
+      "id": "decor-balance-beam",
+      "group": "dojo-decor",
+      "name": "Balance Beam",
+      "price": 1300,
+      "belt": 3,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-balance-beam"
     }
   ],
   "_noteWords": "words: the Shop screen. {n}, {name}, {before}, {after} are filled in by the game. Kid lines 8 words or fewer. PLACEHOLDERS for Content.",
