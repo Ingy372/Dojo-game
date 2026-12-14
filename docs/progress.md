@@ -1697,6 +1697,13 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - **Filming directions** for the rest of the system are at the end of the smooth-motion README.
 - **Next:** Jay's notes on the three combos; his videos of the first three kata.
 
+## Dec 14: a real spin kick for the Tower hero (branch `claude/drill-anim-fixes-4b598a`, NOT on `main`; waits on Jay's OK of the look)
+
+- **Asked by the `claude/beta-tutorial` session for Jay:** the Tower's SPIN KICK button plays `strike` (a reverse punch); Jay wants a real spin kick. That session wires it in `GameScene`; this one made the art only.
+- **Animation `spinkick`** on the fight hero: 12 frames at 24 a second (0.5 s, as long as `strike`), 8 directions, **the hit is frame 7** (counting from 0, tag `impact`), starts and ends on the guard. Cut from Jay's filmed kick combo 1 (frames 213-262 of `smooth_kick_1`): the turn is played fast, the kick slower, the filmed drift is taken out. Script: `incoming-art/claude-hero-v2/source/add_spinkick.py` (body B uses body A's filmed motion on its own skeleton; the built blends stay in the uncommitted `claude-smooth-motion/build/`).
+- **Every layer, both bodies** (63 layers: bodies, belt parts, 6 faces, 18 hairs, 10 outfits, 9 hats, 5 back items), sheets in `incoming-art/claude-hero-v2/sprites-spinkick/`, merged into the 88 existing hero packs (`mergeAnimations`), so no new loading code. The three sharp-test copies (`assets/art/sharp/player-a*`) were repacked too.
+- **Checked:** type checks, tests and build pass; in the game every frame of every direction tested (E, S, N) has all its layers; seen as still pictures (`incoming-art/claude-hero-v2/preview/spinkick-sheet.png`). **Not checked:** playing at speed in a Tower fight (not wired yet), outfits and hats in the game, a real phone.
+
 ## Dec 14: self-defense #1-30 all play Jay's filmed motion in Action Zone practice (on `main` Dec 14, Jay's OK)
 
 - **Jay, Dec 14:** "excellent! the hair is smooth now. lets do the rest of 1-30"; later: the beta releases Dec 15, finish what is unfinished; icons go to another session.
