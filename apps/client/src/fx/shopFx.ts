@@ -1,16 +1,31 @@
-// LP-B4b: draws the shop effects from their recipes, with shapes drawn in code (no art files).
+// LP-B4b: draws the shop effects from their recipes. B15 (Jay OK Dec 13): the shapes are Blender pictures (white, tinted
+// with the recipe colour, which also gives the 45% edge) when the fx-shapes pack is loaded; drawn in code otherwise.
 // Every particle fades once (no flashing) and is removed when it ends.
 import Phaser from 'phaser';
 import type { FxRecipe, FxShape } from '@dojo/sim';
 import { reducedMotion } from '../game/motion';
 import { planFx, type FxParticle } from './plan';
+import { frameOf, staticArt } from '../art/art';
+
+/** B15: the 16 effect shapes (64 x 64, radius 26 px, 8 frames each). */
+export const FX_SHAPES_PACK = 'fx-shapes';
+const SHAPE_R = 26;
+
+/** One effect shape as a tinted image (frame `frame` of its loop), about r pixels from middle to edge; null if not loaded. */
+function shapeImage(scene: Phaser.Scene, shape: FxShape, r: number, color: number, frame: number): Phaser.GameObjects.Image | null {
+  const s = staticArt(scene, FX_SHAPES_PACK, `fx-${shape}`);
+  const ids = s && Object.values(s.layers)[0];
+  const f = ids ? frameOf(scene, FX_SHAPES_PACK, ids[frame % ids.length]) : null;
+  if (!s || !f) return null;
+  return scene.add.image(0, 0, f[0], f[1]).setOrigin(s.anchor[0] / s.frameWidth, s.anchor[1] / s.frameHeight).setScale(r / SHAPE_R).setTint(color);
+}
 
 export interface FxPlace {
   /** Pixels per tile where it plays. */
   tile: number;
   depth: number;
   /** Puts a new object where it belongs (for example, only on the world camera). */
-  add?: (o: Phaser.GameObjects.Graphics) => void;
+  add?: (o: Phaser.GameObjects.GameObject) => void;
 }
 
 const hex = (c: string) => parseInt(c.slice(1), 16);
@@ -96,10 +111,15 @@ export function drawShape(g: Phaser.GameObjects.Graphics, shape: FxShape, r: num
 }
 
 function spawn(scene: Phaser.Scene, f: FxRecipe, p: FxParticle, x: number, y: number, at: FxPlace, done?: () => void): void {
-  const g = scene.add.graphics({ x: x + p.x0 * at.tile, y: y + p.y0 * at.tile }).setDepth(at.depth).setName('fx');
   const r = f.size * at.tile;
-  drawShape(g, f.shape, r + EDGE, edgeOf(hex(p.color)));
-  drawShape(g, f.shape, r, hex(p.color));
+  // Each particle shows its own frame of the shape's tumble (picked from where it starts), so a burst isn't uniform.
+  const art = shapeImage(scene, f.shape, r, hex(p.color), Math.floor(Math.abs(p.x0 * 7 + p.y0 * 13) * 10));
+  const g: Phaser.GameObjects.Graphics | Phaser.GameObjects.Image = art ?? scene.add.graphics();
+  g.setPosition(x + p.x0 * at.tile, y + p.y0 * at.tile).setDepth(at.depth).setName('fx');
+  if (g instanceof Phaser.GameObjects.Graphics) {
+    drawShape(g, f.shape, r + EDGE, edgeOf(hex(p.color)));
+    drawShape(g, f.shape, r, hex(p.color));
+  }
   at.add?.(g);
   const end = () => {
     g.destroy();
@@ -115,7 +135,7 @@ function spawn(scene: Phaser.Scene, f: FxRecipe, p: FxParticle, x: number, y: nu
     x: x + p.x1 * at.tile,
     y: y + p.y1 * at.tile,
     rotation: p.spin,
-    scale: f.motion === 'burst' ? 0.6 : 0.85,
+    scale: g.scale * (f.motion === 'burst' ? 0.6 : 0.85),
     delay: p.delayMs,
     duration: p.lifeMs,
     ease: f.motion === 'burst' ? 'Cubic.Out' : 'Sine.InOut',

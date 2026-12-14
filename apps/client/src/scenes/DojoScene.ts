@@ -60,6 +60,7 @@ import STORY from '../../../../content/tutorial/chapters.json';
 import { showChapterCard } from '../ui/chapterCard';
 import { cutsceneFrame } from '../ui/cutscene';
 import { addLittleShade } from '../ui/maskedShade';
+import { playStory } from '../art/storyArt';
 import { DIFFICULTY_TEXT, ensureDifficulty } from '../game/difficulty';
 import { PLAY_TIME_TEXT, touchPlayClock } from '../game/playTime';
 import { bankRun, savedRun } from '../game/runSave';
@@ -74,6 +75,9 @@ import { GREEN, MIN_TAP, RADIUS } from '../ui/tokens';
 import { addDevDays, devDayOffset, localDay, noteLessonSeen, takeLesson } from '../game/lessons';
 import { TouchControls } from '../input/TouchControls';
 import { addStatic, addTinted, loadArt, setStaticFrame, staticArt } from '../art/art';
+import { ICONS_B4_PACK } from '../art/iconsB4';
+import { STORY_PACK } from '../art/storyArt';
+import { FX_ICONS_PACK } from '../art/fxIcons';
 import { prefetchBoardArt } from '../art/boardArt';
 import type { LayeredSprite } from '../art/LayeredSprite';
 import { makePlayerSprite, playLocomotion } from '../art/player';
@@ -226,7 +230,10 @@ export class DojoScene extends Phaser.Scene {
   }
 
   preload(): void {
-    loadArt(this, [...playerPacks(), ...companionPacks(), 'dojo', NAMED_PACK, ...new Set(CONTENT.dojo.decorations.flatMap((d) => (d.art ? [d.art] : [])))]);
+    // B7: the little shades' art only when Chapter 2's visit is coming.
+    const story = loadSave().story;
+    const shades = chapterReady(story) === 2 || story.step === 'ch2-mess' ? [STORY_PACK] : [];
+    loadArt(this, [...playerPacks(), ...companionPacks(), 'dojo', NAMED_PACK, ICONS_B4_PACK, FX_ICONS_PACK, ...shades, ...new Set(CONTENT.dojo.decorations.flatMap((d) => (d.art ? [d.art] : [])))]);
   }
 
   create(): void {
@@ -898,7 +905,7 @@ export class DojoScene extends Phaser.Scene {
     const door = CONTENT.dojo.room.doors[0];
     const hero = this.world.players.p1.pos;
     const shades = [0, 1, 2].map((i) => {
-      const sh = addLittleShade(this, TILE);
+      const sh = addLittleShade(this, TILE, i);
       sh.setPosition((hero.x + (i - 1) * 1.6) * TILE, (hero.y - 2 - (i % 2)) * TILE).setAlpha(0);
       this.worldLayer.add(sh);
       return sh;
@@ -930,7 +937,8 @@ export class DojoScene extends Phaser.Scene {
           duration: reducedMotion() ? 10 : 1100,
           delay: i * 160,
           ease: 'Sine.In',
-          onComplete: () => this.tweens.add({ targets: sh, alpha: 0, duration: 200 }),
+          // B7: the wisp bursts into a little poof at the door (the code blob just fades).
+          onComplete: () => (reducedMotion() || !playStory(sh, 'poof') ? this.tweens.add({ targets: sh, alpha: 0, duration: 200 }) : undefined),
         }),
       );
     });

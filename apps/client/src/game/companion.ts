@@ -6,13 +6,16 @@ import { wornExtras, type AuraRecipe } from '@dojo/sim';
 import { characterArt } from '../art/art';
 import { LayeredSprite } from '../art/LayeredSprite';
 import { addShadow } from '../art/player';
-import { AuraFx, type AuraPlace } from '../fx/aura';
+import { AuraFx, auraArtPack, type AuraPlace } from '../fx/aura';
 import { loadSave } from './save';
 import { SHOP } from './shop';
 
 /** What the hero wears now (read fresh, so a purchase shows in the next scene). */
-export function wornCompanions(): { aura: AuraRecipe | null; pet: string | null } {
-  return wornExtras(loadSave(), SHOP);
+export function wornCompanions(): { aura: AuraRecipe | null; pet: string | null; auraId: string | null } {
+  const worn = wornExtras(loadSave(), SHOP);
+  // B15: the worn aura's shop item, for its Blender art.
+  const auraId = worn.aura ? SHOP.items.find((i) => i.aura === worn.aura)?.id ?? null : null;
+  return { ...worn, auraId };
 }
 
 /** The art pack a pet needs (each pet is its own small pack). */
@@ -20,8 +23,9 @@ export const petPack = (pet: string) => pet;
 
 /** Packs to load for what the hero wears. */
 export function companionPacks(): string[] {
-  const { pet } = wornCompanions();
-  return pet ? [petPack(pet)] : [];
+  const { pet, auraId } = wornCompanions();
+  const aura = auraArtPack(auraId);
+  return [...(pet ? [petPack(pet)] : []), ...(aura ? [aura] : [])];
 }
 
 /** Every pet in full detail, idle and facing down-left: the shop's cards and big preview only (Nov 22). */
@@ -62,7 +66,7 @@ export class Companions {
     const worn = wornCompanions();
     this.px = x + tile * 0.6;
     this.py = y + tile * 0.2;
-    this.aura = worn.aura ? new AuraFx(scene, worn.aura, place) : null;
+    this.aura = worn.aura ? new AuraFx(scene, worn.aura, { addFront: addToWorld, ...place }, worn.auraId) : null;
     this.pet = worn.pet ? makePetSprite(scene, worn.pet) : null;
     if (this.pet) {
       this.pet.container.setScale(scale).setPosition(this.px, this.py);
@@ -71,8 +75,9 @@ export class Companions {
   }
 
   /** Call every frame with the hero's feet (pixels); depthOf gives the depth a thing standing at y should have. */
-  update(x: number, y: number, dtMs: number, depthOf?: (y: number) => number): void {
-    this.aura?.draw(x, y);
+  update(x: number, y: number, dtMs: number, depthOf?: (y: number) => number, heroDepth?: number): void {
+    // The aura's front layer sits just over the hero.
+    this.aura?.draw(x, y, undefined, heroDepth !== undefined ? heroDepth + 0.01 : undefined);
     const pet = this.pet;
     if (!pet) return;
     // Stay about 0.7 tiles from the hero, a little behind; ease toward that spot.

@@ -1343,6 +1343,2250 @@
       "scale": 1,
       "sources": [{"id": "stage", "type": "static", "json": "incoming-art/claude-icons-b1/sprites-stage/static.json"}]
     },
+    "stage-3x": {
+      "note": "Sharp stage (Jay OK Dec 13): the same Blender stage at three times the size (720 x 612), for the character creator, where the sharp hero stands on it.",
+      "scale": 1,
+      "sources": [{"id": "stage", "type": "static", "json": "incoming-art/claude-sharp/stage-3x/static.json"}]
+    },
+    "ui-icons-b4": {
+      "note": "Art audit B4/B9/B11/B14 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): town place icons, Home screen icons (sundial, Seal, self-defense, kata trophy, gear slots), creator tabs, book, wish star, chapter badge, cross. 128 x 128 at full size. The B4 Tower is left out: the small Path Tower icon is used instead (Jay's review: it reads as stacked trays).",
+      "scale": 1,
+      "sources": [{"id": "ui-icons-b4", "type": "static", "json": "incoming-art/claude-icons-b4/sprites/static.json", "except": ["place-tower", "place-tower-anim"]}]
+    },
+    "moves-b5": {
+      "note": "Art audit B5 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): practice-pad step pictures. 12 base icons, 7 gold direction tags (drawn on top, same size and anchor) and 4 small loops. 128 x 128 at full size; the game stacks base + tag per step id (apps/client/src/art/moveIcons.ts).",
+      "scale": 1,
+      "sources": [{"id": "moves-b5", "type": "static", "json": "incoming-art/claude-moves-b5/sprites/static.json"}]
+    },
+    "street-b8": {
+      "note": "Art audit B8 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): Street Smarts props (ball, candy, toy robot, heart, music note, with small loops) and the badge wall's three states. 128 x 128 at full size.",
+      "scale": 1,
+      "sources": [{"id": "street-b8", "type": "static", "json": "incoming-art/claude-street-b8/sprites/static.json"}]
+    },
+    "townlife-b13": {
+      "note": "Art audit B13 (Claude Code, Dec 12; Jay OK Dec 13): the town's sparrow (still, hop, fly) and butterfly (white wings tinted in the game, body on top), from the 2x renders packed at 0.3 (48 px per tile, sharper than the 1x), and the Sensei Calls badge (128 x 128, breathing loop) at 0.5 of its 2x render.",
+      "scale": 0.3,
+      "sources": [
+        {"id": "townlife-b13", "type": "static", "json": "incoming-art/claude-townlife-b13/sprites-2x/static.json", "only": ["bird", "bird-hop", "bird-fly", "butterfly-fly"]}
+      ]
+    },
+    "sensei-badge": {
+      "note": "Art audit B13 (Jay OK Dec 13): the Sensei Calls badge, head and shoulders of the staff-jay model on a sky-blue medallion (256 x 256 render packed at half size; shown about 52 px).",
+      "scale": 0.5,
+      "sources": [{"id": "sensei-badge", "type": "static", "json": "incoming-art/claude-townlife-b13/sprites-2x/static.json", "only": ["sensei-badge", "sensei-badge-idle"]}]
+    },
+    "story-b7": {
+      "note": "Art audit B7 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the story characters. The Masked Shade (idle, vanish, appear; optional faded belt layer), three little shades (idle, poof), the light shard (spin) and the Tower's light (lit, crack, cracked). Rendered at 160 px per tile, facing the camera only; packed at 0.3 (the game's 48 px per tile).",
+      "scale": 0.3,
+      "sources": [
+        {"id": "masked-shade", "type": "character", "json": "incoming-art/claude-story-b7/sprites/masked-shade/masked-shade.json"},
+        {"id": "little-shade-a", "type": "character", "json": "incoming-art/claude-story-b7/sprites/little-shade-a/little-shade-a.json"},
+        {"id": "little-shade-b", "type": "character", "json": "incoming-art/claude-story-b7/sprites/little-shade-b/little-shade-b.json"},
+        {"id": "little-shade-c", "type": "character", "json": "incoming-art/claude-story-b7/sprites/little-shade-c/little-shade-c.json"},
+        {"id": "light-shard", "type": "character", "json": "incoming-art/claude-story-b7/sprites/light-shard/light-shard.json"},
+        {"id": "tower-light", "type": "character", "json": "incoming-art/claude-story-b7/sprites/tower-light/tower-light.json"}
+      ]
+    },
+    "aura-ember-ring": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-ember-ring", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-ember-ring": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-ember-ring_back.png", "front": "aura-ember-ring_front.png"}}}}]
+    },
+    "aura-frost-mist": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-frost-mist", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-frost-mist": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-frost-mist_back.png", "front": "aura-frost-mist_front.png"}}}}]
+    },
+    "aura-leaf-dance": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-leaf-dance", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-leaf-dance": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-leaf-dance_back.png", "front": "aura-leaf-dance_front.png"}}}}]
+    },
+    "aura-thunder-spark": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-thunder-spark", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-thunder-spark": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-thunder-spark_back.png", "front": "aura-thunder-spark_front.png"}}}}]
+    },
+    "aura-shadow-smoke": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-shadow-smoke", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-shadow-smoke": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-shadow-smoke_back.png", "front": "aura-shadow-smoke_front.png"}}}}]
+    },
+    "aura-golden-ki": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-golden-ki", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-golden-ki": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-golden-ki_back.png", "front": "aura-golden-ki_front.png"}}}}]
+    },
+    "aura-sakura-swirl": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-sakura-swirl", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-sakura-swirl": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-sakura-swirl_back.png", "front": "aura-sakura-swirl_front.png"}}}}]
+    },
+    "aura-rainbow-halo": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-rainbow-halo", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-rainbow-halo": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-rainbow-halo_back.png", "front": "aura-rainbow-halo_front.png"}}}}]
+    },
+    "aura-koi-ripple": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-koi-ripple", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-koi-ripple": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-koi-ripple_back.png", "front": "aura-koi-ripple_front.png"}}}}]
+    },
+    "aura-starfall": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-starfall", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-starfall": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-starfall_back.png", "front": "aura-starfall_front.png"}}}}]
+    },
+    "fx-shapes": {
+      "note": "Art audit B15 (Jay OK Dec 13): the 16 shop effect shapes (white with a 45% grey edge, tinted in the game), 8-frame tumble loops, 64 x 64 at full size. Shape radius 26 px.",
+      "scale": 1,
+      "sources": [{"id": "fx-shapes", "type": "static", "json": "incoming-art/claude-fx-b15/sprites", "sprites": {"fx-petal": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 0, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-leaf": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 1, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-ink": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 2, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-star": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 3, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-bubble": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 4, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-confetti": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 5, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-dot": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 6, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-sparkle": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 7, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-ribbon": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 8, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-heart": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 9, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-puff": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 10, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-blob": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 11, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-ring": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 12, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-spark": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 13, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-lantern": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 14, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-firework": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 15, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}}}]
+    },
+    "fx-b15-icons": {
+      "note": "Art audit B15 (Jay OK Dec 13; rings bronze, the default as delivered): the Seal medallion's four ring stages and its shine sweep (16 frames, 12 fps, @2x renders: disc radius 88 px) and the gold star over a dizzy enemy (@2x, 24 px).",
+      "scale": 1,
+      "sources": [{"id": "fx-b15-icons", "type": "static", "json": "incoming-art/claude-fx-b15/sprites", "sprites": {"seal-medallion-1": {"size": [256, 256], "frameWidth": 256, "frames": 16, "fps": 12, "loop": true, "anchorPx": [128, 128], "layers": ["medallion"], "files": {"medallion": "seal-medallion-1@2x.png"}}, "seal-medallion-2": {"size": [256, 256], "frameWidth": 256, "frames": 16, "fps": 12, "loop": true, "anchorPx": [128, 128], "layers": ["medallion"], "files": {"medallion": "seal-medallion-2@2x.png"}}, "seal-medallion-3": {"size": [256, 256], "frameWidth": 256, "frames": 16, "fps": 12, "loop": true, "anchorPx": [128, 128], "layers": ["medallion"], "files": {"medallion": "seal-medallion-3@2x.png"}}, "seal-medallion-4": {"size": [256, 256], "frameWidth": 256, "frames": 16, "fps": 12, "loop": true, "anchorPx": [128, 128], "layers": ["medallion"], "files": {"medallion": "seal-medallion-4@2x.png"}}, "seal-medallion-shine": {"size": [256, 256], "frameWidth": 256, "frames": 16, "fps": 12, "loop": true, "anchorPx": [128, 128], "layers": ["medallion"], "files": {"medallion": "seal-medallion-shine@2x.png"}}, "elite-star": {"size": [24, 24], "frames": 1, "anchorPx": [12, 12], "layers": ["star"], "files": {"star": "elite-star@2x.png"}}}}]
+    },
+    "player-a-sharp-big": {
+      "note": "Sharp hero (Jay OK Dec 13): the idle, bow and celebrate facing the camera at twice the resolution, core only (body, skin, gi, belt, faces). Hair and skins are their own small packs, loaded when chosen.",
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "skipLayers": [
+            "belt-center-edge",
+            "prop-broom",
+            "prop-rag",
+            "prop-shard",
+            "hair-01",
+            "hair-02",
+            "hair-03",
+            "hair-04",
+            "hair-05",
+            "hair-06",
+            "hair-07",
+            "hair-08",
+            "hair-09",
+            "hair-10",
+            "hair-11",
+            "hair-12",
+            "hair-13",
+            "hair-14",
+            "hair-15",
+            "hair-16",
+            "hair-17",
+            "hair-18"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hair-01": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-01"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hair-02": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-02"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hair-03": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-03"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hair-04": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-04"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hair-05": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-05"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hair-06": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-06"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hair-07": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-07"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hair-08": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-08"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hair-09": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-09"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hair-10": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-10"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hair-11": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-11"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hair-12": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-12"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hair-13": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-13"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hair-14": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-14"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hair-15": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-15"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hair-16": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-16"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hair-17": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-17"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hair-18": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-a/player-a.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-18"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn": {
+      "note": "Sharp hero (Jay OK Dec 13): the idle in all 8 directions at twice the resolution, core only (body, skin, gi, belt, faces). Hair and skins are their own small packs, loaded when chosen.",
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "skipLayers": [
+            "belt-center-edge",
+            "prop-broom",
+            "prop-rag",
+            "prop-shard",
+            "hair-01",
+            "hair-02",
+            "hair-03",
+            "hair-04",
+            "hair-05",
+            "hair-06",
+            "hair-07",
+            "hair-08",
+            "hair-09",
+            "hair-10",
+            "hair-11",
+            "hair-12",
+            "hair-13",
+            "hair-14",
+            "hair-15",
+            "hair-16",
+            "hair-17",
+            "hair-18"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn-hair-01": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-01"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn-hair-02": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-02"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn-hair-03": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-03"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn-hair-04": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-04"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn-hair-05": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-05"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn-hair-06": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-06"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn-hair-07": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-07"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn-hair-08": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-08"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn-hair-09": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-09"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn-hair-10": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-10"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn-hair-11": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-11"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn-hair-12": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-12"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn-hair-13": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-13"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn-hair-14": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-14"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn-hair-15": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-15"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn-hair-16": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-16"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn-hair-17": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-17"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-turn-hair-18": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-a/player-a.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-18"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-outfit-crimson-dragon": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "outfit-crimson-dragon"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-outfit-shadow-ninja": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "outfit-shadow-ninja"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-outfit-frost-guardian": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "outfit-frost-guardian"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-outfit-iron-samurai": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "outfit-iron-samurai"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-outfit-temple-monk": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "outfit-temple-monk"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-outfit-thunder-tiger": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "outfit-thunder-tiger"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-outfit-panda-pal": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "outfit-panda-pal"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-outfit-phoenix-flame": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "outfit-phoenix-flame"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-outfit-starlight": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "outfit-starlight"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-outfit-jade-guardian": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "outfit-jade-guardian"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hat-red-headband": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "hat-red-headband"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hat-tiger-hood": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "hat-tiger-hood"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hat-panda-hood": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "hat-panda-hood"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hat-ninja-hood": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "hat-ninja-hood"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hat-samurai-helmet": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "hat-samurai-helmet"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hat-straw-hat": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "hat-straw-hat"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hat-dragon-horns": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "hat-dragon-horns"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hat-frost-crown": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "hat-frost-crown"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-hat-fox-mask": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "hat-fox-mask"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-back-hero-cape": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "back-hero-cape"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-back-phoenix-wings": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "back-phoenix-wings"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-back-dragon-tail": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "back-dragon-tail"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-back-master-scroll": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "back-master-scroll"
+          ]
+        }
+      ]
+    },
+    "player-a-sharp-big-back-bo-staff": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-a/player-a.json",
+          "layers": [
+            "back-bo-staff"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big": {
+      "note": "Sharp hero (Jay OK Dec 13): the idle, bow and celebrate facing the camera at twice the resolution, core only (body, skin, gi, belt, faces). Hair and skins are their own small packs, loaded when chosen.",
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "skipLayers": [
+            "belt-center-edge",
+            "prop-broom",
+            "prop-rag",
+            "prop-shard",
+            "hair-01",
+            "hair-02",
+            "hair-03",
+            "hair-04",
+            "hair-05",
+            "hair-06",
+            "hair-07",
+            "hair-08",
+            "hair-09",
+            "hair-10",
+            "hair-11",
+            "hair-12",
+            "hair-13",
+            "hair-14",
+            "hair-15",
+            "hair-16",
+            "hair-17",
+            "hair-18"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hair-01": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-01"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hair-02": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-02"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hair-03": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-03"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hair-04": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-04"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hair-05": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-05"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hair-06": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-06"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hair-07": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-07"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hair-08": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-08"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hair-09": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-09"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hair-10": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-10"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hair-11": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-11"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hair-12": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-12"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hair-13": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-13"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hair-14": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-14"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hair-15": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-15"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hair-16": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-16"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hair-17": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-17"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hair-18": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-2x/body-b/player-b.json",
+          "animations": [
+            "idle",
+            "bow",
+            "celebrate"
+          ],
+          "layers": [
+            "hair-18"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn": {
+      "note": "Sharp hero (Jay OK Dec 13): the idle in all 8 directions at twice the resolution, core only (body, skin, gi, belt, faces). Hair and skins are their own small packs, loaded when chosen.",
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "skipLayers": [
+            "belt-center-edge",
+            "prop-broom",
+            "prop-rag",
+            "prop-shard",
+            "hair-01",
+            "hair-02",
+            "hair-03",
+            "hair-04",
+            "hair-05",
+            "hair-06",
+            "hair-07",
+            "hair-08",
+            "hair-09",
+            "hair-10",
+            "hair-11",
+            "hair-12",
+            "hair-13",
+            "hair-14",
+            "hair-15",
+            "hair-16",
+            "hair-17",
+            "hair-18"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn-hair-01": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-01"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn-hair-02": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-02"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn-hair-03": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-03"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn-hair-04": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-04"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn-hair-05": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-05"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn-hair-06": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-06"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn-hair-07": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-07"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn-hair-08": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-08"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn-hair-09": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-09"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn-hair-10": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-10"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn-hair-11": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-11"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn-hair-12": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-12"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn-hair-13": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-13"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn-hair-14": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-14"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn-hair-15": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-15"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn-hair-16": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-16"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn-hair-17": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-17"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-turn-hair-18": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-turn-2x/body-b/player-b.json",
+          "animations": [
+            "idle"
+          ],
+          "layers": [
+            "hair-18"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-outfit-crimson-dragon": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "outfit-crimson-dragon"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-outfit-shadow-ninja": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "outfit-shadow-ninja"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-outfit-frost-guardian": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "outfit-frost-guardian"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-outfit-iron-samurai": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "outfit-iron-samurai"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-outfit-temple-monk": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "outfit-temple-monk"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-outfit-thunder-tiger": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "outfit-thunder-tiger"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-outfit-panda-pal": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "outfit-panda-pal"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-outfit-phoenix-flame": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "outfit-phoenix-flame"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-outfit-starlight": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "outfit-starlight"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-outfit-jade-guardian": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "outfit-jade-guardian"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hat-red-headband": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "hat-red-headband"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hat-tiger-hood": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "hat-tiger-hood"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hat-panda-hood": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "hat-panda-hood"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hat-ninja-hood": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "hat-ninja-hood"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hat-samurai-helmet": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "hat-samurai-helmet"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hat-straw-hat": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "hat-straw-hat"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hat-dragon-horns": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "hat-dragon-horns"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hat-frost-crown": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "hat-frost-crown"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-hat-fox-mask": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "hat-fox-mask"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-back-hero-cape": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "back-hero-cape"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-back-phoenix-wings": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "back-phoenix-wings"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-back-dragon-tail": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "back-dragon-tail"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-back-master-scroll": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "back-master-scroll"
+          ]
+        }
+      ]
+    },
+    "player-b-sharp-big-back-bo-staff": {
+      "scale": 1,
+      "res": 2,
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/sprites-big-skins-2x/body-b/player-b.json",
+          "layers": [
+            "back-bo-staff"
+          ]
+        }
+      ]
+    },
+    "sensei-portrait": {
+      "note": "Sensei's Street Smarts portrait (Jay OK Dec 13): head and shoulders at 384 px, breathing idle and a talking loop. res 5 draws it at about the game sprite's pixels per tile, so the scene's 1.45 scale stays about right (README: 1.45 x 80 / 404).",
+      "scale": 1,
+      "res": 5,
+      "sources": [
+        {
+          "id": "staff",
+          "type": "character",
+          "json": "incoming-art/claude-sharp-hero/portrait-jay/sensei-jay.json"
+        }
+      ]
+    },
     "path-tower": {
       "note": "Art audit B3 (Claude Code, Dec 12; Jay OK Dec 12): the Path screen's Tower. Belt-tinted tiers (stone, tint, glow layers), the door tier, the spire light, mist and the small Tower icon. Rendered at 120 px per tile, packed at half size (still sharper than drawn: a tier is 228 px wide, shown 94-154).",
       "scale": 0.5,

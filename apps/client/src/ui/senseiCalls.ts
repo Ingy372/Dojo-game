@@ -4,6 +4,7 @@
 // in packages/sim/src/senseiCalls.ts.
 
 import Phaser from 'phaser';
+import { addPackIcon, playPackIcon } from '../art/uiIcons';
 import { SENSEI_CALLS, callButtons, tapCall, type CallRound, type DrillBeat, type DrillDef, type DrillMoveDef } from '@dojo/sim';
 import { sfx } from '../audio/Sfx';
 import { speak } from '../audio/voice';
@@ -124,8 +125,19 @@ export class CallPad extends DrillPad {
   }
 }
 
-/** A round gold badge with a simple code-drawn Sensei (placeholder until real art): face, hair, a black belt's collar. */
+/** B13 (Jay OK Dec 13): the Sensei Calls badge, head and shoulders of the staff-jay model, breathing. */
+export const SENSEI_BADGE_PACK = 'sensei-badge';
+
+/**
+ * The Sensei badge: the Blender portrait (B13) with "Sensei" under it. A round gold badge with a simple code-drawn
+ * Sensei (face, hair, a black belt's collar) is the fallback when the art isn't loaded.
+ */
 function senseiBadge(scene: Phaser.Scene, x: number, y: number): Phaser.GameObjects.Container {
+  const art = addPackIcon(scene, SENSEI_BADGE_PACK, 'sensei-badge', 0, 0, 56);
+  if (art) {
+    playPackIcon(scene, art, SENSEI_BADGE_PACK, 'sensei-badge-idle');
+    return scene.add.container(x, y, [art, text(scene, 0, 30, WORDS.sensei, 10, '#ffd166').setOrigin(0.5, 0)]);
+  }
   const g = scene.add.graphics();
   g.fillStyle(0x000000, 0.35).fillCircle(0, 3, 24);
   g.fillStyle(0x2d2245, 1).fillCircle(0, 0, 24).lineStyle(3, GOLD, 0.95).strokeCircle(0, 0, 24);

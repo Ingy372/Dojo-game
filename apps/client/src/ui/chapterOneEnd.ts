@@ -7,6 +7,7 @@ import { reducedMotion } from '../game/motion';
 import { cutsceneFrame } from './cutscene';
 import { lightShard } from './introCutscene';
 import { addMaskedShade, smokePuff } from './maskedShade';
+import { playStory, storyOf } from '../art/storyArt';
 import STORY from '../../../../content/tutorial/chapters.json';
 
 export interface ChapterOneEndHost {
@@ -56,9 +57,16 @@ export function playChapterOneEnd(h: ChapterOneEndHost): void {
   });
   const shade = world(addMaskedShade(s, T));
   shade.setPosition(spot.x + T * 2.2, spot.y - T * 7).setDepth(1e6).setAlpha(0);
+  // B7: the modelled Shade appears out of purple puffs where he lands (the code stand-in drops in).
+  const modelled = !!storyOf(shade);
   f.at(2300, () => {
     f.say(L.who);
     shade.setAlpha(1);
+    if (modelled) {
+      shade.setY(spot.y - T * 0.2);
+      if (!still) playStory(shade, 'appear', 'idle');
+      return;
+    }
     s.tweens.add({
       targets: shade,
       y: spot.y - T * 0.2,
@@ -78,6 +86,13 @@ export function playChapterOneEnd(h: ChapterOneEndHost): void {
   });
   f.at(6900, () => {
     sfx.doors();
+    if (modelled && !still) {
+      // He dissolves upward into smoke (the shard goes with him).
+      playStory(shade, 'vanish');
+      s.tweens.add({ targets: shade, alpha: 0, duration: 200, delay: 1000 });
+      s.tweens.add({ targets: shard, alpha: 0, scale: 0.4, duration: 400 });
+      return;
+    }
     smokePuff(s, null, shade.x, shade.y, T, (o) => world(o));
     s.tweens.add({ targets: [shade, shard], alpha: 0, duration: still ? 10 : 250 });
   });

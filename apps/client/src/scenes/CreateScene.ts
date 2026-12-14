@@ -11,10 +11,11 @@
 
 import SCREENS from '../../../../content/settings/screens.json';
 import Phaser from 'phaser';
-import { STAGE_PACK, UI_ICON_PACK, addStage, addUiIcon } from '../art/uiIcons';
+import { STAGE_3X_PACK, UI_ICON_PACK, addPackIcon, addStage, addUiIcon } from '../art/uiIcons';
+import { ICONS_B4_PACK, type IconB4Id } from '../art/iconsB4';
 import { getsTutorialFloor, type TrainingState } from '@dojo/sim';
 import { characterArt, loadArt } from '../art/art';
-import { type StandingCharacter, makeStandingCharacter } from '../art/player';
+import { type StandingCharacter, loadSharpHero, makeStandingCharacter } from '../art/player';
 import { sfx } from '../audio/Sfx';
 import { FACES, HAIRS, SWATCHES, type PlayerLook, loadLook, saveLook } from '../game/look';
 import { reducedMotion } from '../game/motion';
@@ -41,13 +42,14 @@ const SOFT = '#c9bfe0';
 const BOKEH = [0xffd166, 0xff8ad8, 0x7fd4ff, 0x8af0c0];
 
 type Tab = 'body' | 'face' | 'hair' | 'skin' | 'hairColor' | 'gi';
-const TABS: { id: Tab; icon: string; label: string }[] = [
-  { id: 'body', icon: '🧒', label: 'Body' },
-  { id: 'face', icon: '👀', label: 'Eyes' },
-  { id: 'hair', icon: '💇', label: 'Hairstyle' },
-  { id: 'skin', icon: '✋', label: 'Skin' },
-  { id: 'hairColor', icon: '🎨', label: 'Hair color' },
-  { id: 'gi', icon: '🥋', label: 'Gi' },
+/** `art`: the tab's B9 Blender icon (Jay OK Dec 13); the emoji is the fallback if the pack isn't loaded. */
+const TABS: { id: Tab; icon: string; art: IconB4Id; label: string }[] = [
+  { id: 'body', icon: '🧒', art: 'tab-body', label: 'Body' },
+  { id: 'face', icon: '👀', art: 'tab-eyes', label: 'Eyes' },
+  { id: 'hair', icon: '💇', art: 'tab-hair', label: 'Hairstyle' },
+  { id: 'skin', icon: '✋', art: 'tab-skin', label: 'Skin' },
+  { id: 'hairColor', icon: '🎨', art: 'tab-haircolor', label: 'Hair color' },
+  { id: 'gi', icon: '🥋', art: 'tab-gi', label: 'Gi' },
 ];
 
 export class CreateScene extends Phaser.Scene {
@@ -75,7 +77,7 @@ export class CreateScene extends Phaser.Scene {
   preload(): void {
     // The full-detail pictures of both bodies hold every face and hairstyle (small), so
     // every choice shows at once without waiting.
-    loadArt(this, ['player-a-big', 'player-b-big', UI_ICON_PACK, STAGE_PACK]);
+    loadArt(this, ['player-a-big', 'player-b-big', UI_ICON_PACK, ICONS_B4_PACK, STAGE_3X_PACK]);
   }
 
   /** The turn-around art (every direction) loads in the background after the screen shows. */
@@ -177,8 +179,8 @@ export class CreateScene extends Phaser.Scene {
     for (let i = 4; i >= 1; i--) this.bg.add(this.add.circle(cx, cy - r * 0.4, r * (0.9 + i * 0.4), 0xb9a6ff, 0.04));
     const footY = cy + r * 1.22;
     this.bg.add(this.add.ellipse(cx, footY + r * 0.3, r * 3.4, r * 0.95, 0x0c0818, 0.55));
-    // Art audit B2: the Blender stage; the drawn one if the art isn't loaded.
-    const stage = addStage(this, cx, footY, r * 3.3);
+    // Art audit B2: the Blender stage (Dec 13: the 3x one, under the sharp hero); the drawn one if the art isn't loaded.
+    const stage = addStage(this, cx, footY, r * 3.3, STAGE_3X_PACK);
     if (stage) this.bg.add(stage);
     else {
       this.bg.add(this.add.ellipse(cx, footY + r * 0.08, r * 3.1, r * 0.86, 0x8a6418, 1));
@@ -211,9 +213,14 @@ export class CreateScene extends Phaser.Scene {
 
     const { x: cx, y: cy, r } = this.heroAt;
     const turnPack = `player-${this.look.body}-turn`;
+    // Dec 13 (Jay OK): the sharp hero, its packs fetched as the look changes (the hair tapped, a turn); the normal
+    // hero stands in until they arrive, then the screen is drawn again. Facing the camera it's the 'big' set (it
+    // carries the skins); turned, the 8-direction set.
+    const kind = this.dir !== 4 ? 'turn' : 'big';
+    loadSharpHero(this, this.look, kind, () => this.render());
     const turned = this.dir !== 4 && !!characterArt(this, turnPack, 'player');
-    this.character = makeStandingCharacter(this, cx, cy, r, this.training.belt, this.training.stripesThisBelt, this.look, false, turned ? turnPack : undefined);
-    if (turned) this.character.sprite?.setDirection(this.dir);
+    this.character = makeStandingCharacter(this, cx, cy, r, this.training.belt, this.training.stripesThisBelt, this.look, false, turned ? turnPack : undefined, kind);
+    this.character.sprite?.setDirection(this.dir);
     this.ui.add(this.character.container);
     this.addTurning();
     // Name plate: a little banner on the pedestal's front.
@@ -277,7 +284,9 @@ export class CreateScene extends Phaser.Scene {
       if (on) g.fillStyle(0xffffff, 0.1).fillRoundedRect(tx + 2, y + 2, cw - 4, h * 0.45, 10);
       g.lineStyle(on ? 3 : 1.5, on ? GOLD : PANEL_EDGE, on ? 1 : 0.9).strokeRoundedRect(tx, y, cw, h, 12);
       this.ui.add(g);
-      this.text(tx + cw / 2, y + h * 0.38, t.icon, Math.round(h * 0.36), '#ffffff').setOrigin(0.5);
+      const art = addPackIcon(this, ICONS_B4_PACK, t.art, tx + cw / 2, y + h * 0.37, Math.min(cw - 4, h * 0.78));
+      if (art) this.ui.add(art.setAlpha(on ? 1 : 0.85));
+      else this.text(tx + cw / 2, y + h * 0.38, t.icon, Math.round(h * 0.36), '#ffffff').setOrigin(0.5);
       this.text(tx + cw / 2, y + h * 0.78, t.label, cw < 64 ? 9 : 11, on ? '#ffd166' : SOFT, true).setOrigin(0.5).setWordWrapWidth(cw - 4, true).setAlign('center');
       const hit = this.add.zone(tx + cw / 2, y + h / 2, cw, Math.max(h, MIN_TAP)).setInteractive({ useHandCursor: true });
       hit.on(Phaser.Input.Events.GAMEOBJECT_POINTER_UP, () => {

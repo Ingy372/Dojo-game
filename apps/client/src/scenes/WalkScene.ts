@@ -5,6 +5,7 @@ import { reducedMotion } from '../game/motion';
 import { touchPlayClock } from '../game/playTime';
 import { currentTraining } from '../game/student';
 import { loadLook, playerPacks } from '../game/look';
+import { FX_SHAPES_PACK } from '../fx/shopFx';
 import { loadArt } from '../art/art';
 import type { LayeredSprite } from '../art/LayeredSprite';
 import { makePlayerSprite, playLocomotion } from '../art/player';
@@ -88,7 +89,7 @@ export abstract class WalkScene extends Phaser.Scene {
   }
 
   preload(): void {
-    loadArt(this, [...playerPacks(), ...companionPacks(), ...this.roomPacks()]);
+    loadArt(this, [...playerPacks(), ...companionPacks(), FX_SHAPES_PACK, ...this.roomPacks()]);
   }
 
   create(data?: unknown): void {
@@ -202,7 +203,7 @@ export abstract class WalkScene extends Phaser.Scene {
     this.onDraw(y);
     if (p.moving) this.trail?.step(x * TILE, (y + 0.15) * TILE);
     if (this.companions) {
-      this.companions.update(x * TILE, y * TILE, this.game.loop.delta, (py) => py);
+      this.companions.update(x * TILE, y * TILE, this.game.loop.delta, (py) => py, y * TILE);
       if (this.companions.pet) this.standLayer.sort('depth');
     }
 

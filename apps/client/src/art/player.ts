@@ -2,9 +2,9 @@
 
 import Phaser from 'phaser';
 import { MOVEMENT, type BeltInfo } from '@dojo/sim';
-import { DEFAULT_LOOK, FACES, HAIRS, bigLookPack, drillPacks, stagePack, stageSkinPack, kataPacks, lookPacks, skinLayers, type PlayerLook } from '../game/look';
+import { DEFAULT_LOOK, FACES, HAIRS, bigLookPack, drillPacks, sharpPacks, stagePack, stageSkinPack, kataPacks, lookPacks, skinLayers, type PlayerLook } from '../game/look';
 import { drawBelt, makeCharacter } from '../ui/belt';
-import { type CharacterArt, addAnimations, characterArt, characterTop, combineArt } from './art';
+import { type CharacterArt, addAnimations, characterArt, characterTop, combineArt, loadArt } from './art';
 import { LayeredSprite } from './LayeredSprite';
 
 function rgb(color: string): number {
@@ -131,6 +131,32 @@ export function playLocomotion(sprite: LayeredSprite, tilesPerSecond: number, st
   else sprite.play(idleFor(sprite, stanceId));
 }
 
+/** The sharp hero (look.ts sharpPacks), or null until every one of its packs is loaded. */
+function sharpArt(scene: Phaser.Scene, look: PlayerLook, kind: 'big' | 'turn'): CharacterArt | null {
+  const parts = sharpPacks(look, kind).map((pack) => characterArt(scene, pack, 'player'));
+  return parts.every((p): p is CharacterArt => !!p) ? combineArt(parts) : null;
+}
+
+/** Sharp packs already asked for in this game: one that is missing or failed is never fetched again. */
+const SHARP_TRIED = new Set<string>();
+
+/**
+ * Dec 13: fetches the sharp hero in the background. True if it's already here; otherwise `onReady` runs once it has
+ * loaded (not if a pack fails: the normal hero simply stays). Redraw the character in `onReady`.
+ */
+export function loadSharpHero(scene: Phaser.Scene, look: PlayerLook, kind: 'big' | 'turn', onReady: () => void): boolean {
+  if (sharpArt(scene, look, kind)) return true;
+  const missing = sharpPacks(look, kind).filter((p) => !SHARP_TRIED.has(p));
+  if (missing.length === 0) return false;
+  for (const p of missing) SHARP_TRIED.add(p);
+  loadArt(scene, missing);
+  scene.load.once(Phaser.Loader.Events.COMPLETE, () => {
+    if (scene.sys.isActive() && sharpArt(scene, look, kind)) onReady();
+  });
+  scene.load.start();
+  return false;
+}
+
 /** A character shown standing in a menu or celebration (not walking around a room). */
 export interface StandingCharacter {
   container: Phaser.GameObjects.Container;
@@ -156,6 +182,8 @@ export function makeStandingCharacter(
   stage = false,
   /** Nov 23: draw from this pack instead (the character screen's turn-around art, all 8 directions). */
   pack?: string,
+  /** Dec 13: the sharp hero ('big' or 'turn') when it's loaded (loadSharpHero); else as before. */
+  sharpKind?: 'big' | 'turn',
 ): StandingCharacter {
   // The shop's stage uses its own sharp art (Nov 22, Jay: the preview looked pixelated). Elsewhere: the full-detail
   // pack, which has no skins, so a hero wearing one is drawn from the room packs (which carry every skin).
@@ -163,7 +191,7 @@ export function makeStandingCharacter(
   const sharp = stage ? characterArt(scene, stagePack(look.body), 'player') : null;
   const sharpSkins = stage && worn ? characterArt(scene, stageSkinPack(look.body), 'player') : null;
   const staged = sharp && (!worn || sharpSkins) ? (sharpSkins ? combineArt([sharp, sharpSkins]) : sharp) : null;
-  const chosen = pack ? characterArt(scene, pack, 'player') : null;
+  const chosen = (sharpKind ? sharpArt(scene, look, sharpKind) : null) ?? (pack ? characterArt(scene, pack, 'player') : null);
   const art = chosen ?? staged ?? (worn ? roomArt(scene, look) : null) ?? characterArt(scene, bigLookPack(look), 'player') ?? roomArt(scene, look);
   if (!art) {
     const ch = makeCharacter(scene, x, y, r, belt, stripes);

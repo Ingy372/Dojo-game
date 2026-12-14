@@ -6,6 +6,7 @@ import Phaser from 'phaser';
 import type { Vec2 } from '@dojo/sim';
 import { characterArt } from '../art/art';
 import { LayeredSprite } from '../art/LayeredSprite';
+import { playStory, storySprite } from '../art/storyArt';
 import { sfx } from '../audio/Sfx';
 import { reducedMotion } from '../game/motion';
 import { FONT, crisp } from './theme';
@@ -85,6 +86,15 @@ export function playIntro(h: IntroHost): void {
   const core = s.add.circle(LIGHT.x * T, LIGHT.y * T, T * 0.35, 0xfff6d0, 0.9).setDepth(-1e5).setBlendMode(Phaser.BlendModes.ADD);
   h.world.add([light, core]);
   if (!still) s.tweens.add({ targets: light, scale: 2.5, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+  // B7 (Jay OK Dec 13): the modelled light in its gold cage (lit, then cracking, then cracked with a faint gold glow).
+  // The town picture's own cage shows round it, so the art's cage layer is left off. Code circles are the fallback.
+  const towerSprite = storySprite(s, 'tower-light', 'lit', T);
+  const tower = towerSprite ? s.add.container(LIGHT.x * T, LIGHT.y * T, [towerSprite.container]).setDepth(-1e5 + 1).setData('story', towerSprite) : null;
+  if (tower) {
+    towerSprite!.setLayer('cage', false);
+    core.setVisible(false);
+    h.world.add(tower);
+  }
 
   let petalsOn = true;
   const petals: Phaser.GameObjects.Ellipse[] = [];
@@ -144,6 +154,8 @@ export function playIntro(h: IntroHost): void {
     s.tweens.killTweensOf(light);
     s.tweens.add({ targets: light, alpha: 0.12, scale: 1.2, duration: 700 });
     s.tweens.add({ targets: core, alpha: 0.1, scale: 0.4, duration: 500 });
+    // B7: the light cracks (flicker, cracks spread, a burst of sparks, it dims) and keeps a faint gold glow.
+    if (tower && playStory(tower, still ? 'cracked' : 'crack', still ? undefined : 'cracked')) return;
     // the town picture's own light is covered by a dim, cracked orb
     const orb = s.add.graphics().setDepth(-1e5 + 1);
     const ox = LIGHT.x * T;
@@ -329,6 +341,17 @@ export function playIntro(h: IntroHost): void {
 /** The light piece (Story Chapters): a small glowing gold shard with a soft halo that bobs. */
 export function lightShard(s: Phaser.Scene, T: number, bob = true): Phaser.GameObjects.Container {
   const c = s.add.container(0, 0).setDepth(1e6);
+  // B7 (Jay OK Dec 13): the turning gold crystal; the code's bob and halo pulse stay (on the halo layer).
+  const sp = storySprite(s, 'light-shard', 'spin', T);
+  if (sp) {
+    c.add(sp.container).setData('story', sp);
+    const halo = sp.images.get('halo');
+    if (!reducedMotion()) {
+      if (halo) s.tweens.add({ targets: halo, alpha: 0.55, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+      s.tweens.add({ targets: sp.container, y: bob ? -4 : -1.5, duration: 650, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+    }
+    return c;
+  }
   const halo = s.add.circle(0, 0, T * 0.32, 0xfff1b8, 0.35).setBlendMode(Phaser.BlendModes.ADD);
   const g = s.add.graphics();
   const r = T * 0.16;

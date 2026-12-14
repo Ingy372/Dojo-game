@@ -12,10 +12,11 @@ import STYLE from '../../../../content/abilities/fighting-style.json';
 import EVO from '../../../../content/abilities/seal-evolution.json';
 import { sfx } from '../audio/Sfx';
 import { shortDate } from '../game/student';
-import { makeStandingCharacter } from '../art/player';
+import { loadSharpHero, makeStandingCharacter } from '../art/player';
 import { addSealMedallion } from '../art/slotIcons';
 import { CONTENT } from '../game/content';
 import { drawStageRings } from '../art/stageRings';
+import { addMedallion, addMedallionShine } from '../art/fxIcons';
 import { loadLook } from '../game/look';
 import { reducedMotion } from '../game/motion';
 import { GATE_PACK, playBit, prefetchGate, towerBit } from '../art/towerBits';
@@ -91,7 +92,11 @@ export class Celebrations {
     // the details stay on the Board's Abilities tab and the Path screen.
     const promotion = moments.find((m) => m.kind === 'promotion');
     // B10 (Jay OK Dec 13): the Gate's art is fetched only now, while the bow plays (the code Gate is the fallback).
-    if (promotion) prefetchGate(scene);
+    // Dec 13 (Jay OK): the ceremony's hero is the sharp one; fetch it now too (the normal hero bows if it isn't here yet).
+    if (promotion) {
+      prefetchGate(scene);
+      loadSharpHero(scene, loadLook(), 'big', () => undefined);
+    }
     const extras: Extra[] = promotion ? moments.filter((m): m is Extra => m.kind !== 'promotion' && m.kind !== 'welcome') : [];
     for (const m of moments) {
       if (m.kind === 'promotion') {
@@ -185,7 +190,7 @@ export class Celebrations {
     this.text(width / 2, height * 0.13, 'PROMOTION', 18, '#ffd166', true).setOrigin(0.5);
     const title = this.text(width / 2, height * 0.24, `${this.training.firstName} earned the ${to.name}!`, 30, '#ffffff', true, 'Georgia, serif').setOrigin(0.5).setAlpha(0);
     const r = Math.min(56, height * 0.14);
-    const ch = makeStandingCharacter(this.scene, width / 2, height * 0.58, r, from, 0, loadLook());
+    const ch = makeStandingCharacter(this.scene, width / 2, height * 0.58, r, from, 0, loadLook(), false, undefined, 'big');
     this.layer.add(ch.container);
     // Bow: the real bow with the art, or lean forward and back.
     if (ch.sprite) ch.sprite.play('bow', { restart: true });
@@ -366,7 +371,8 @@ export class Celebrations {
         break;
       }
       case 'evolved': {
-        // L8-B3: the medallion turns and gains a ring (placeholder rings, L8-SPEC section 4). Reduced motion: a fade, no turn.
+        // L8-B3: the medallion turns and gains a ring. Reduced motion: a fade, no turn. B15 (Jay OK Dec 13): the Blender
+        // medallion (the last stage's rings, then the new stage fades in with its rings and a shine); code rings as fallback.
         const e = m.evolution;
         sfx.seal();
         const my = height * 0.44;
@@ -374,14 +380,25 @@ export class Celebrations {
         this.text(cx, height * 0.12, fill(EVO.title, { family: e.name }), 24, '#ffd166', true, 'Georgia, serif', width - 40).setOrigin(0.5).setAlign('center');
         this.text(cx, height * 0.12 + 30, fill(EVO.stageLabel, { stage: e.stage }), 16, '#e0a060', true).setOrigin(0.5);
         const medal = this.scene.add.container(cx, my);
-        const disc = this.scene.add.circle(0, 0, r, 0x2a2238).setStrokeStyle(3, 0x6a5a80);
+        const before = addMedallion(this.scene, e.stage - 1, 0, 0, r);
+        const after = before ? addMedallion(this.scene, e.stage, 0, 0, r) : null;
+        const disc = before ?? this.scene.add.circle(0, 0, r, 0x2a2238).setStrokeStyle(3, 0x6a5a80);
         medal.add(disc);
         const family = CONTENT.abilities.families.find((f) => f.id === e.family);
         const icon = family ? addSealMedallion(this.scene, family, this.training.abilities, 0, 0, r * 1.6) : null;
+        if (after) medal.addAt(after, 1);
         if (icon) medal.add(icon);
-        const rings = this.scene.add.graphics();
-        drawStageRings(rings, 0, 0, r, e.stage);
-        medal.add(rings);
+        const shine = after ? addMedallionShine(this.scene, after, e.stage, r) : null;
+        if (shine) medal.add(shine);
+        // With the art, the new stage's picture is what fades in; the code draws its rings.
+        const rings: Phaser.GameObjects.Image | Phaser.GameObjects.Graphics = after ?? this.scene.add.graphics();
+        if (!after) {
+          drawStageRings(rings as Phaser.GameObjects.Graphics, 0, 0, r, e.stage);
+          medal.add(rings);
+        }
+        const k = rings.scale;
+        if (after && icon) medal.bringToTop(icon);
+        if (shine) medal.bringToTop(shine);
         this.layer.add(medal);
         if (reducedMotion()) {
           medal.setAlpha(0);
@@ -389,9 +406,9 @@ export class Celebrations {
           this.scene.tweens.add({ targets: medal, alpha: 1, duration: 400 });
           this.scene.tweens.add({ targets: rings, alpha: 1, delay: 400, duration: 500 });
         } else {
-          rings.setAlpha(0).setScale(1.3);
+          rings.setAlpha(0).setScale(1.3 * k);
           this.scene.tweens.add({ targets: medal, scaleX: 0, duration: 220, yoyo: true, repeat: 1, ease: 'Sine.InOut' });
-          this.scene.tweens.add({ targets: rings, alpha: 1, scale: 1, delay: 880, duration: 350, ease: 'Back.Out' });
+          this.scene.tweens.add({ targets: rings, alpha: 1, scale: k, delay: 880, duration: 350, ease: 'Back.Out' });
           this.scene.time.delayedCall(880, () => this.burst(cx, my, [0xe0a060, GOLD], 30));
         }
         this.text(cx, my + r + 30, fill(EVO.callout, { n: e.technique }), 18, '#5cd65c', true).setOrigin(0.5);

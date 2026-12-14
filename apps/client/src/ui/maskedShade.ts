@@ -1,12 +1,20 @@
-// The Masked Shade (Story Chapters, Nov 24): a CODE STAND-IN until the Blender model is made and Jay OKs it.
+// The Masked Shade (Story Chapters, Nov 24). The Blender model (B7, Jay OK Dec 13) is drawn when its pack is loaded;
+// the code drawing below is the fallback.
 // Small, cloaked, a cracked white mask; sneaky, never scary. `belt` shows the faded white belt end (the long
 // mystery: he was a student who quit), used only where the story hints at it.
 import Phaser from 'phaser';
 import { reducedMotion } from '../game/motion';
+import { storySprite } from '../art/storyArt';
 
 /** Draws the Masked Shade at (0, 0) = his feet; `T` is the tile size in pixels. */
 export function addMaskedShade(s: Phaser.Scene, T: number, opts: { belt?: boolean } = {}): Phaser.GameObjects.Container {
   const c = s.add.container(0, 0);
+  // B7: the floating hooded figure (his idle loop floats, so no bob tween); the belt layer only where asked.
+  const sp = storySprite(s, 'masked-shade', 'idle', T);
+  if (sp) {
+    if (!opts.belt) sp.setLayer('belt', false);
+    return c.add(sp.container).setData('story', sp);
+  }
   const g = s.add.graphics();
   const w = T * 0.55;
   const h = T * 1.25;
@@ -47,9 +55,17 @@ export function smokePuff(s: Phaser.Scene, parent: Phaser.GameObjects.Container 
   }
 }
 
-/** A little Shade (code drawing, for cut scenes outside the Tower): a dark round blob with two purple eyes. */
-export function addLittleShade(s: Phaser.Scene, T: number): Phaser.GameObjects.Container {
+/**
+ * A little Shade for cut scenes outside the Tower: the B7 wisp (variant 0-2: curl, ear tufts, flame tip; each
+ * starts on a different frame), or a code-drawn dark round blob with two purple eyes as the fallback.
+ */
+export function addLittleShade(s: Phaser.Scene, T: number, variant = 0): Phaser.GameObjects.Container {
   const c = s.add.container(0, 0);
+  const sp = storySprite(s, `little-shade-${'abc'[variant % 3]}`, 'idle', T);
+  if (sp) {
+    sp.play('idle', { speed: 0.9 + (variant % 3) * 0.1 }); // each wisp bobs on its own beat
+    return c.add(sp.container).setData('story', sp);
+  }
   const g = s.add.graphics();
   const r = T * 0.28;
   g.fillStyle(0x000000, 0.25).fillEllipse(0, 0, r * 2.2, r * 0.6);
