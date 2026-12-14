@@ -74,6 +74,7 @@ import { GREEN, MIN_TAP, RADIUS } from '../ui/tokens';
 import { addDevDays, devDayOffset, localDay, noteLessonSeen, takeLesson } from '../game/lessons';
 import { TouchControls } from '../input/TouchControls';
 import { addStatic, addTinted, loadArt } from '../art/art';
+import { ICONS_B4_PACK } from '../art/iconsB4';
 import { prefetchBoardArt } from '../art/boardArt';
 import type { LayeredSprite } from '../art/LayeredSprite';
 import { makePlayerSprite, playLocomotion } from '../art/player';
@@ -226,7 +227,7 @@ export class DojoScene extends Phaser.Scene {
   }
 
   preload(): void {
-    loadArt(this, [...playerPacks(), ...companionPacks(), 'dojo', NAMED_PACK, ...new Set(CONTENT.dojo.decorations.flatMap((d) => (d.art ? [d.art] : [])))]);
+    loadArt(this, [...playerPacks(), ...companionPacks(), 'dojo', NAMED_PACK, ICONS_B4_PACK, ...new Set(CONTENT.dojo.decorations.flatMap((d) => (d.art ? [d.art] : [])))]);
   }
 
   create(): void {

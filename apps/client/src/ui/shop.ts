@@ -28,7 +28,8 @@ import {
 import { addGearIcon, loadGearIcons } from '../art/gearIcons';
 import { sfx } from '../audio/Sfx';
 import { addStatic, loadArt, staticArt } from '../art/art';
-import { STAGE_PACK, UI_ICON_PACK, addStage, addUiIcon, playUiIcon } from '../art/uiIcons';
+import { STAGE_PACK, UI_ICON_PACK, addPackIcon, addStage, addUiIcon, playUiIcon } from '../art/uiIcons';
+import { ICONS_B4_PACK } from '../art/iconsB4';
 import { makeStandingCharacter, ownColor } from '../art/player';
 import { AuraFx } from '../fx/aura';
 import { drawShape, playFx } from '../fx/shopFx';
@@ -37,7 +38,7 @@ import { loadLook, skinPack, stagePack, stageSkinPack, type PlayerLook } from '.
 import { reducedMotion } from '../game/motion';
 import { writeSave } from '../game/save';
 import { SHOP, SHOP_WORDS as W } from '../game/shop';
-import { button } from './button';
+import { button, buttonIcon } from './button';
 import { fill } from './pathScreen';
 import { FONT, crisp } from './theme';
 import { GREEN, MIN_TAP, S1, S2, S3, TYPE } from './tokens';
@@ -147,7 +148,7 @@ export function openShop(
 
   // Everything the cards and the stage can show: pets, skin icons, decorations. Fetched once, in the background.
   // Nov 22 (Jay: the big preview looked pixelated): the stage draws skins and pets from full-detail packs.
-  const wanted = [ICON_PACK, UI_ICON_PACK, STAGE_PACK, DECOR_PACK, PETS_BIG_PACK, stagePack(body), stageSkinPack(body)];
+  const wanted = [ICON_PACK, UI_ICON_PACK, ICONS_B4_PACK, STAGE_PACK, DECOR_PACK, PETS_BIG_PACK, stagePack(body), stageSkinPack(body)];
   const missing = wanted.filter((p) => !scene.cache.json.exists(`art:${p}`) && !TRIED.has(p));
   for (const p of missing) TRIED.add(p);
   if (missing.length) {
@@ -370,12 +371,13 @@ export function openShop(
     // Nov 23: tap the star to make this look your Wish (one at a time) and watch the bar fill as you earn coins
     if (item && !profile.shop.owned.includes(item.id)) {
       const wished = profile.shop.wish === item.id;
-      button(scene, { x: x0 + leftW - 92, y: top + 8, w: 84, h: 32, label: wished ? W.wished : W.wish, color: wished ? 0xd99a1e : 0x4a3a7a, size: TYPE.label + 1, selected: wished, onTap: () => {
+      const wishB = button(scene, { x: x0 + leftW - 92, y: top + 8, w: 84, h: 32, label: wished ? W.wished : W.wish, color: wished ? 0xd99a1e : 0x4a3a7a, size: TYPE.label + 1, selected: wished, onTap: () => {
         profile.shop.wish = wished ? null : item.id;
         writeSave(profile);
         sfx.tap();
         draw();
       } }, layer);
+      buttonIcon(wishB, addPackIcon(scene, ICONS_B4_PACK, wished ? 'wish-star' : 'wish-star-empty', 0, 0, 24), 3);
     }
     if (slot === 'decor' && item) {
       if (profile.shop.owned.includes(item.id)) {

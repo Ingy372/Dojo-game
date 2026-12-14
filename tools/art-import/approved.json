@@ -1323,6 +1323,11 @@
       "scale": 1,
       "sources": [{"id": "stage", "type": "static", "json": "incoming-art/claude-icons-b1/sprites-stage/static.json"}]
     },
+    "ui-icons-b4": {
+      "note": "Art audit B4/B9/B11/B14 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): town place icons, Home screen icons (sundial, Seal, self-defense, kata trophy, gear slots), creator tabs, book, wish star, chapter badge, cross. 128 x 128 at full size. The B4 Tower is left out: the small Path Tower icon is used instead (Jay's review: it reads as stacked trays).",
+      "scale": 1,
+      "sources": [{"id": "ui-icons-b4", "type": "static", "json": "incoming-art/claude-icons-b4/sprites/static.json", "except": ["place-tower", "place-tower-anim"]}]
+    },
     "path-tower": {
       "note": "Art audit B3 (Claude Code, Dec 12; Jay OK Dec 12): the Path screen's Tower. Belt-tinted tiers (stone, tint, glow layers), the door tier, the spire light, mist and the small Tower icon. Rendered at 120 px per tile, packed at half size (still sharper than drawn: a tier is 228 px wide, shown 94-154).",
       "scale": 0.5,

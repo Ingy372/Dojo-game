@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { button } from '../ui/button';
+import { button, buttonIcon } from '../ui/button';
 import { GOLD, GREEN, GEAR, MOTION, RADIUS, S1, S2, S3, TYPE, XP_FILL, pageDots, panelSwap, xpFillFrom, BOARD, type PanelChange } from '../ui/tokens';
 import { reducedMotion } from '../game/motion';
 import playTimeText from '../../../../content/settings/play-time.json';
@@ -60,7 +60,8 @@ import { startTowerRun } from '../game/tower';
 import { isPlayTimeUp } from '../game/playTime';
 import { KO, homePointer } from '../game/knockout';
 import { addIcon } from '../art/icons';
-import { STAGE_PACK, UI_ICON_PACK, addUiIcon } from '../art/uiIcons';
+import { STAGE_PACK, UI_ICON_PACK, addPackIcon, addUiIcon } from '../art/uiIcons';
+import { ICONS_B4_PACK } from '../art/iconsB4';
 import { PATH_TOWER_PACK, drawPathTower, pathTowerIcon } from '../art/pathTower';
 import { addGearIcon } from '../art/gearIcons';
 import { loadBoardArt } from '../art/boardArt';
@@ -230,7 +231,7 @@ export class HomeScene extends Phaser.Scene {
   }
 
   preload(): void {
-    loadArt(this, [...playerPacks(), NAMED_PACK, UI_ICON_PACK, STAGE_PACK, PATH_TOWER_PACK, ...new Set(CONTENT.dojo.decorations.flatMap((d) => (d.art ? [d.art] : [])))]);
+    loadArt(this, [...playerPacks(), NAMED_PACK, UI_ICON_PACK, ICONS_B4_PACK, STAGE_PACK, PATH_TOWER_PACK, ...new Set(CONTENT.dojo.decorations.flatMap((d) => (d.art ? [d.art] : [])))]);
     loadBoardArt(this);
     // Grok playtest Nov 25 (B3): anything still loading shows a small line instead of a silent black screen.
     if (this.load.list.size > 0) {
@@ -557,7 +558,8 @@ export class HomeScene extends Phaser.Scene {
     this.button(bx(0), bar.y, bw[0], bar.h, PW.back, 0x8a5a35, TYPE.body, () => this.backToDojo());
     this.button(bx(1), bar.y, bw[1], bar.h, PW.board, 0x3a3a4a, TYPE.body, () => this.setView('board'));
     this.button(bx(2), bar.y, bw[2], bar.h, SHOP_WORDS.button, GOLD, TYPE.body, () => this.openShop());
-    this.button(bx(3), bar.y, bw[3], bar.h, BOOK_WORDS.button, 0x6b5a2a, TYPE.body, () => this.openBook('moves'));
+    const book = this.button(bx(3), bar.y, bw[3], bar.h, BOOK_WORDS.button, 0x6b5a2a, TYPE.body, () => this.openBook('moves'));
+    buttonIcon(book, addPackIcon(this, ICONS_B4_PACK, 'book', 0, 0, bar.h * 0.72));
     const chipW = Math.min(220, Math.round(bar.w * 0.26));
     const chipX = bar.x + bar.w - chipW;
     const titleL = bx(4);
@@ -736,10 +738,18 @@ export class HomeScene extends Phaser.Scene {
     const half = sideW / 2;
     const dx = sx0 + half / 2;
     const dial = this.add.graphics();
-    dial.fillStyle(0x2a2536).fillCircle(dx, ly, r);
-    if (g.sundial > 0) dial.fillStyle(0xffd166, 0.9).slice(dx, ly, r, -Math.PI / 2, -Math.PI / 2 + g.sundial * Math.PI * 2).fillPath();
-    dial.lineStyle(2, 0x6b6478).strokeCircle(dx, ly, r);
+    // B11 (Jay OK Dec 13): the Blender sundial, with the classes so far as a gold ring round it (code).
+    const dialArt = addPackIcon(this, ICONS_B4_PACK, 'sundial', dx, ly, r * 2.3);
+    if (dialArt) {
+      dial.lineStyle(3, 0x2a2536, 0.9).strokeCircle(dx, ly, r + 3);
+      if (g.sundial > 0) dial.lineStyle(3, 0xffd166, 1).beginPath().arc(dx, ly, r + 3, -Math.PI / 2, -Math.PI / 2 + g.sundial * Math.PI * 2).strokePath();
+    } else {
+      dial.fillStyle(0x2a2536).fillCircle(dx, ly, r);
+      if (g.sundial > 0) dial.fillStyle(0xffd166, 0.9).slice(dx, ly, r, -Math.PI / 2, -Math.PI / 2 + g.sundial * Math.PI * 2).fillPath();
+      dial.lineStyle(2, 0x6b6478).strokeCircle(dx, ly, r);
+    }
     this.ui.add(dial);
+    if (dialArt) this.ui.add(dialArt);
     const classes = fill(PW.classes, { n: Math.min(g.classesInRank, g.classesBeforeTest), m: g.classesBeforeTest });
     const classesT = this.text(dx, labelY, classes, PATH_LABEL.size, '#b9ad99', false, FONT, half - 2).setOrigin(0.5, 0).setAlign('center').setMaxLines(PATH_LABEL.lines);
     // Playtest Nov 22: on a small phone "Classes 1 of 24" wrapped onto two lines. A size or two smaller keeps it on
@@ -749,8 +759,13 @@ export class HomeScene extends Phaser.Scene {
     const kx = sx0 + half * 1.5;
     const seal = this.add.container(kx, ly);
     if (g.sealLit) seal.add(this.add.circle(0, 0, r + 4, 0xffd166, 0.35));
-    seal.add(this.add.circle(0, 0, r, g.sealLit ? 0xe0533d : 0x2a2536).setStrokeStyle(2, g.sealLit ? 0xffd166 : 0x6b6478));
-    seal.add(this.add.text(0, 0, '師', { fontFamily: FONT, fontSize: `${Math.round(r)}px`, color: g.sealLit ? '#ffffff' : '#6b6478', fontStyle: 'bold' }).setResolution(crisp()).setOrigin(0.5));
+    // B11 (Jay OK Dec 13): the modelled stamp (lit or not yet); the code disc and 師 are the fallback.
+    const stamp = addPackIcon(this, ICONS_B4_PACK, g.sealLit ? 'seal-lit' : 'seal-dim', 0, 0, r * 2.5);
+    if (stamp) seal.add(stamp);
+    else {
+      seal.add(this.add.circle(0, 0, r, g.sealLit ? 0xe0533d : 0x2a2536).setStrokeStyle(2, g.sealLit ? 0xffd166 : 0x6b6478));
+      seal.add(this.add.text(0, 0, '師', { fontFamily: FONT, fontSize: `${Math.round(r)}px`, color: g.sealLit ? '#ffffff' : '#6b6478', fontStyle: 'bold' }).setResolution(crisp()).setOrigin(0.5));
+    }
     this.ui.add(seal);
     // First time this Seal is seen lit: one pop (skipped in reduced motion) and one soft bell.
     const migrating = this.profile.sealsSeen === null;
@@ -1596,9 +1611,9 @@ export class HomeScene extends Phaser.Scene {
       const top = -box.h / 2;
       const icon = Math.max(24, Math.min(L.icon, box.h - TYPE.label * 2 - 14));
       const iy = top + 4 + icon / 2;
-      // Three Powers: the self-defense card has no picture yet (a plain disc with level pips; placeholder).
+      // Three Powers: the self-defense card shows its power's B11 picture (Jay OK Dec 13) with the level pips.
       const iconId = card.locked ? 'lock' : card.slot === 'defense' ? '' : card.slot === 'kata' ? 'kata' : card.pick?.id ?? '';
-      const img = iconId ? addSlotIcon(this, iconId, 0, iy, icon) : null;
+      const img = iconId ? addSlotIcon(this, iconId, 0, iy, icon) : card.slot === 'defense' ? addPackIcon(this, ICONS_B4_PACK, DEFENSE_ICON[card.pick?.id ?? ''] ?? 'defense', 0, iy, icon) : null;
       if (img) v.add(img);
       else if (card.slot === 'stance' || card.slot === 'virtue') {
         const glyphR = Math.min(16, icon / 2);
@@ -2899,8 +2914,16 @@ function drawArrow(g: Phaser.GameObjects.Graphics, cx: number, cy: number, d: 'u
   g.fillStyle(color, 1).fillTriangle(cx + dx * r, cy + dy * r, cx + dx * (r - 6) + px * 5, cy + dy * (r - 6) + py * 5, cx + dx * (r - 6) - px * 5, cy + dy * (r - 6) - py * 5);
 }
 
-/** P-MENU2-f: a placeholder slot shape drawn in code: a fist (hands), a gi collar (gi) or a charm. */
-function slotGlyph(scene: Phaser.Scene, slot: GearSlot, x: number, y: number, size: number, color: number): Phaser.GameObjects.Graphics {
+/** B11 (Jay OK Dec 13): each self-defense power's picture in the B4 icon pack. */
+const DEFENSE_ICON: Record<string, string> = { 'lightning-slip': 'defense-slip', 'iron-grip': 'defense-grip', 'thunder-throw': 'defense-throw' };
+
+/**
+ * A gear slot's shape: the B11 Blender picture (wrapped fist, gi collar, jade charm; Jay OK Dec 13), dimmed when
+ * `color` is one of the quiet browns. P-MENU2-f's code shape (a fist, a gi collar or a charm) is the fallback.
+ */
+function slotGlyph(scene: Phaser.Scene, slot: GearSlot, x: number, y: number, size: number, color: number): Phaser.GameObjects.GameObject {
+  const art = addPackIcon(scene, ICONS_B4_PACK, `slot-${slot}`, x, y, size * 1.25);
+  if (art) return art.setAlpha(color === 0x6b5440 || color === 0xd9c6a3 ? 0.6 : 1);
   const g = scene.add.graphics({ x, y });
   const s = size / 2;
   g.fillStyle(color, 1);
@@ -2924,7 +2947,10 @@ function slotGlyph(scene: Phaser.Scene, slot: GearSlot, x: number, y: number, si
  * Q-PREMIUM-2 M6: a trophy with no icon art yet (the katas) gets a code-drawn placeholder, a gold disc with an ink
  * star, never an empty circle. Same size as a real icon; art lands later.
  */
-function placeholderIcon(scene: Phaser.Scene, x: number, y: number, size: number, earned: boolean): Phaser.GameObjects.Container {
+function placeholderIcon(scene: Phaser.Scene, x: number, y: number, size: number, earned: boolean): Phaser.GameObjects.GameObject {
+  // B11 (Jay OK Dec 13): the Blender kata trophy (gold, or grey not yet); the disc and star are the fallback.
+  const art = addPackIcon(scene, ICONS_B4_PACK, earned ? 'kata-trophy' : 'kata-trophy-grey', x, y, size * 1.1);
+  if (art) return art;
   const r = size / 2;
   return scene.add.container(x, y, [
     scene.add.circle(0, 0, r, earned ? 0xffd166 : WOOD.grain, earned ? 0.9 : 0.3),

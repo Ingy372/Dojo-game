@@ -200,3 +200,18 @@ function bakeShine(scene: Phaser.Scene, w: number, h: number): string {
   g.destroy();
   return key;
 }
+
+/**
+ * Art audit B14 (Jay OK Dec 13): puts a picture (e.g. the Book or the Wish star) in front of a button's label, in
+ * place of the emoji the label's words start with. The two are centred together. Does nothing when `img` is null,
+ * so the label (emoji and all) stays as the fallback.
+ */
+export function buttonIcon(b: Button, img: Phaser.GameObjects.Image | null, gap = 5): void {
+  const label = b.visual.list.find((o): o is Phaser.GameObjects.Text => o instanceof Phaser.GameObjects.Text);
+  if (!img || !label) return;
+  label.setText(label.text.replace(/^[^\p{L}\p{N}]+/u, ''));
+  const total = img.displayWidth + gap + label.width;
+  img.setPosition(-total / 2 + img.displayWidth / 2, 0);
+  label.setX(-total / 2 + img.displayWidth + gap + label.width / 2);
+  b.visual.add(img);
+}

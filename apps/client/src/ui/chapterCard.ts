@@ -4,6 +4,8 @@ import Phaser from 'phaser';
 import { sfx } from '../audio/Sfx';
 import { reducedMotion } from '../game/motion';
 import { button } from './button';
+import { addPackIcon, playPackIcon } from '../art/uiIcons';
+import { ICONS_B4_PACK } from '../art/iconsB4';
 import { FONT, MIN_TAP, crisp, view } from './theme';
 import STORY from '../../../../content/tutorial/chapters.json';
 
@@ -28,8 +30,11 @@ export function showChapterCard(s: Phaser.Scene, n: number, onStart: () => void,
       .text(width / 2, ty, str, { fontFamily: serif ? 'Georgia, serif' : FONT, fontStyle: 'bold', fontSize: `${size}px`, color, align: 'center', wordWrap: { width: w - 32 } })
       .setOrigin(0.5, 0)
       .setResolution(crisp());
-  const badge = s.add.circle(x + 34, y + 34, 18, 0xffd166).setStrokeStyle(3, 0x2a1d10);
-  const bang = t(y + 20, '!', 24, '#2a1d10').setX(x + 34);
+  // B14 (Jay OK Dec 13): the Blender "!" badge, which wiggles; the gold circle and "!" are the fallback.
+  const art = addPackIcon(s, ICONS_B4_PACK, 'chapter-badge', x + 34, y + 34, 46);
+  const badge: Phaser.GameObjects.GameObject & { scale: number } = art ?? s.add.circle(x + 34, y + 34, 18, 0xffd166).setStrokeStyle(3, 0x2a1d10);
+  const bang = t(y + 20, '!', 24, '#2a1d10').setX(x + 34).setVisible(!art);
+  if (art) playPackIcon(s, art, ICONS_B4_PACK, 'chapter-badge-anim');
   const label = t(y + 22, STORY.card.chapter.replace('{n}', String(n)), 16, '#ffd166');
   const title = t(y + 46, chapterTitle(n), 30, '#fff6e0', true);
   const line = t(y + 98, STORY.card.senseiWaits, 17, '#e8dcc4');
@@ -44,6 +49,6 @@ export function showChapterCard(s: Phaser.Scene, n: number, onStart: () => void,
   button(s, { x: width / 2 - 8 - bw, y: y + h - MIN_TAP - 22, w: bw, h: MIN_TAP, label: STORY.card.later, color: 0x3a3a4a, size: 16, onTap: () => close(onLater) }, c);
   c.setAlpha(0);
   s.tweens.add({ targets: c, alpha: 1, duration: 220 });
-  if (!reducedMotion()) s.tweens.add({ targets: badge, scale: 1.15, duration: 500, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+  if (!reducedMotion() && !art) s.tweens.add({ targets: badge, scale: 1.15, duration: 500, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
   return c;
 }
