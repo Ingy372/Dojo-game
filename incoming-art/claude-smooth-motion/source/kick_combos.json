@@ -11,7 +11,8 @@
   "--foot-bias": 1.3,
   "--face": 90,
   "--unswap": 1,
-  "--guard": 0.85
+  "--guard": 0.85,
+  "--leg-depth": 1
  },
  "2": {
   "video": "kc2_dojo",
@@ -24,7 +25,8 @@
   "--foot-bias": 1.3,
   "--face": 90,
   "--unswap": 1,
-  "--guard": 0.85
+  "--guard": 0.85,
+  "--leg-depth": 1
  },
  "3": {
   "video": "kc3_dojo",
@@ -37,7 +39,8 @@
   "--foot-bias": 1.3,
   "--face": 90,
   "--unswap": 1,
-  "--guard": 0.85
+  "--guard": 0.85,
+  "--leg-depth": 1
  },
  "4": {
   "video": "kc4_dojo",
@@ -50,6 +53,7 @@
   "--foot-bias": 1.3,
   "--face": 90,
   "--unswap": 1,
-  "--guard": 0.85
+  "--guard": 0.85,
+  "--leg-depth": 1
  }
 }
