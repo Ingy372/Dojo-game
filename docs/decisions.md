@@ -2363,7 +2363,9 @@ Jay: explain every system through the tutorial so nothing is hidden, with a stor
 - **Combo 1 was made from the first five kicks of the combo 2 video** because its own file arrived empty (Claude; Jay to confirm or re-send).
 - **Jumps and front kicks in the combos are drawn by rule** on top of Jay's tracked motion (Claude; Jay to judge in the viewer).
 
-## Dec 13 (night): Jay approved the self-defense motion for #16-30 as shown in the review page ("the self defense look good and are approved"). This approves the motion only; it is not in the game until the real renders are made and approved. Kick combos 1-3: side view good, front view not; Jay will re-record them at a slightly faster, even pace without pauses.
+## Dec 13 (late): Jay approved the smooth motion for all of self-defense #1-30 ("1-30 are approved") and OK'd taking #16 all the way into the game as a test (tap steps, real renders, hook-up, phone preview) before the other 29 are rendered. Real renders still need his OK.
+
+Dec 13 (night): Jay approved the self-defense motion for #16-30 as shown in the review page ("the self defense look good and are approved"). This approves the motion only; it is not in the game until the real renders are made and approved. Kick combos 1-3: side view good, front view not; Jay will re-record them at a slightly faster, even pace without pauses.
 
 Dec 13 (evening): in kick combos the hero's hands hold a guard drawn by rule, not traced from the video (Jay: the traced arms were distracting). Awaiting Jay's look.
 
