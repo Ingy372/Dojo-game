@@ -30,7 +30,7 @@ export function trackRooms(run: RunState): void {
 export function trackRunEnd(run: RunState, summary: RunSummary, result: 'cleared' | 'lost' | 'rested', xp: XpGain, level: number): void {
   trackRooms(run);
   noted = -1;
-  if (result === 'lost') track('ko', { i: run.depth, room: run.roomId, tier: run.tier, diff: run.difficulty, named: run.named !== null, elites: run.elites.length, tutorial: run.tutorial });
+  if (result === 'lost') track('ko', { i: run.depth, room: run.roomId, tier: run.tier, diff: run.difficulty, special: run.named !== null, elites: run.elites.length, tutorial: run.tutorial });
   track('run_end', { result: result === 'cleared' ? 'won' : result, secs: secs(summary.ticks), rooms: summary.roomsCleared, total: summary.totalRooms, perfects: summary.perfects, combo: summary.bestCombo, tier: run.tier, diff: run.difficulty, tutorial: run.tutorial, test: run.test });
   if (xp.levelsGained > 0) track('level_up', { level, gained: xp.levelsGained });
 }

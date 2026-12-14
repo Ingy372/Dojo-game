@@ -24,7 +24,7 @@ export function feedbackLayout(width: number, height: number, tagCount: number):
   const rowY = height - 10 - MIN_TAP;
   const tagY = rowY - 10 - MIN_TAP;
   const helpY = tagY - 24;
-  const boxH = Math.max(60, Math.min(150, helpY - 6 - boxY));
+  const boxH = Math.max(60, Math.min(220, helpY - 8 - boxY));
   const tagGap = 8;
   const tagW = (w - tagGap * (tagCount - 1)) / Math.max(1, tagCount);
   return { w, left, titleY, boxY, boxH, helpY, tagY, tagW, tagGap, rowY, statusY: rowY + MIN_TAP / 2 };
@@ -60,6 +60,9 @@ export function openFeedback(scene: Phaser.Scene, onClose: () => void, depth = 9
   // Typing must not reach the game's own keyboard controls.
   for (const type of ['keydown', 'keyup', 'keypress'] as const) area.addEventListener(type, (e) => e.stopPropagation());
   host.appendChild(area);
+  // Once there is something to send, the small line goes back to its usual words.
+  const calm = () => help.setText(t.help).setColor('#b9ad99');
+  area.addEventListener('input', calm);
 
   let closed = false;
   let busy = false;
@@ -91,6 +94,7 @@ export function openFeedback(scene: Phaser.Scene, onClose: () => void, depth = 9
         if (busy) return;
         if (on) picked.delete(tag);
         else picked.add(tag);
+        calm();
         drawTags();
       } }, box);
       tagParts.push(b.visual, b.hit);
