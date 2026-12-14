@@ -10,7 +10,10 @@ from fxkit import *
 from preview_kit import hero
 
 OUT = os.path.join(HERE, ".."); SP, PV = os.path.join(OUT, "sprites"), os.path.join(OUT, "preview")
-AURAS = {"aura-thunder-spark": "aura_thunder", "aura-shadow-smoke": "aura_smoke"}
+AURAS = {"aura-thunder-spark": ("aura_thunder", "build"), "aura-shadow-smoke": ("aura_smoke", "build"),
+         "aura-ember-ring": ("aura_more", "ember"), "aura-frost-mist": ("aura_more", "frost"), "aura-leaf-dance": ("aura_more", "leaf"),
+         "aura-golden-ki": ("aura_more", "golden"), "aura-sakura-swirl": ("aura_more", "sakura"), "aura-rainbow-halo": ("aura_more", "rainbow"),
+         "aura-koi-ripple": ("aura_more", "koi"), "aura-starfall": ("aura_more", "starfall")}
 FLOORS = [(34, 29, 46), (112, 150, 96), (214, 200, 172)]       # Tower night, grass, pale stone
 
 def compose(fr, i, bg):
@@ -32,7 +35,7 @@ def main():
     jpath = os.path.join(SP, "static.json")
     J = json.load(open(jpath)) if os.path.exists(jpath) else {"sprites": {}}
     for aid in ids:
-        frames = importlib.import_module(AURAS[aid]).build()
+        frames = getattr(importlib.import_module(AURAS[aid][0]), AURAS[aid][1])()
         J["sprites"][aid] = save_strips(frames, SP, aid)
         gif = []
         for i, fr in enumerate(frames):

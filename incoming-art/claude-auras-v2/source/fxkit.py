@@ -150,3 +150,96 @@ def save_strips(frames, out_dir, aid):
         name = f"{aid}_{lay}.png"; strip.save(os.path.join(out_dir, name), optimize=True); files[lay] = name
     return {"size": [W, H], "frameWidth": W, "frames": len(frames), "fps": FPS, "loop": True, "anchorPx": [AX, AY],
             "layers": list(files), "add": [l for l in files if l.endswith("-glow")], "files": files}
+
+# ------------------------------------------------------------------ v2 kit, part 2 (all ten auras)
+YY, XX = np.mgrid[0:H * SS, 0:W * SS].astype(np.float32)
+_GR = {}
+def grain(seed, scales):
+    k = (seed, scales)
+    if k not in _GR:
+        rng = np.random.default_rng(seed)
+        f = sum(gaussian_filter(rng.normal(size=(H * SS, W * SS)).astype(np.float32), s * SS, mode="wrap") * s for s in scales)
+        _GR[k] = (f - f.mean()) / (f.std() + 1e-6)
+    return _GR[k]
+
+def mixc(a, b, k):
+    a = hexc(a) if isinstance(a, str) else a; b = hexc(b) if isinstance(b, str) else b
+    return a * (1 - k) + b * k
+
+def field(parts):
+    """parts: [(frame x, frame y, radius px, weight)] -> a 'thickness' picture at SS"""
+    D = np.zeros((H * SS, W * SS), np.float32)
+    for x, y, r, w in parts:
+        if w <= 0.003 or r <= 0.3: continue
+        x0, x1 = int(max(0, (x - r * 2.6) * SS)), int(min(W * SS, (x + r * 2.6) * SS + 1))
+        y0, y1 = int(max(0, (y - r * 2.6) * SS)), int(min(H * SS, (y + r * 2.6) * SS + 1))
+        if x1 <= x0 or y1 <= y0: continue
+        d = ((XX[y0:y1, x0:x1] / SS - x) ** 2 + (YY[y0:y1, x0:x1] / SS - y) ** 2) / (r * r)
+        D[y0:y1, x0:x1] += w * np.exp(-d)
+    return D
+
+def toon_paint(F, lay, parts, t, edge, heart, lit="#ffffff", strength=1.0, grains=(0.24, 0.07), core_w=0.2, drift=1, lit_gain=0.4, glow=None):
+    """Toon smoke / fire / energy: the puffs add up to a thickness picture, a drifting grain breaks the edge into
+    billows, and it is cut into a clean shape coloured `edge` at the rim and `heart` inside, lit from the upper left.
+    drift: whole frame heights the grain climbs per loop. glow: (colour, gain, blur px) of light added around it."""
+    D = field(parts)
+    if D.max() < 0.05: return
+    sh = int(round(t * H * SS)) * drift
+    D = D * (1 + grains[0] * np.roll(grain(3, (4, 9, 18)), -sh, axis=0) + grains[1] * np.roll(grain(8, (2.5, 6)), -2 * sh, axis=0))
+    a = np.clip((D - 0.5) / 0.07, 0, 1); a = a * a * (3 - 2 * a)
+    core = np.clip((D - 0.53) / core_w, 0, 1)[..., None]
+    gy, gx = np.gradient(gaussian_filter(D, 3 * SS))
+    l = np.clip((gx * 0.55 + gy * 0.85) * 9 * SS, 0, 1)[..., None]
+    col = hexc(edge) * (1 - core) + hexc(heart) * core + hexc(lit) * l * lit_gain
+    a = a * strength
+    dst = F.n[lay]
+    dst[..., :3] = np.clip(col, 0, 1) * a[..., None] + dst[..., :3] * (1 - a[..., None])
+    dst[..., 3] = a + dst[..., 3] * (1 - a)
+    if glow: F.g[lay] += gaussian_filter(a, glow[2] * SS)[..., None] * hexc(glow[0]) * glow[1]
+
+def _rgba(c, alpha=1.0):
+    v = hexc(c) if isinstance(c, str) else c
+    return tuple(int(x * 255 + 0.5) for x in v) + (int(alpha * 255 + 0.5),)
+
+def poly(F, lay, pts, fill, outline=None, ow=1.0, alpha=1.0):
+    """a filled shape with an optional outline, on a normal layer (frame px)"""
+    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]; pad = 3
+    x0, y0 = int(max(0, (min(xs) - pad) * SS)), int(max(0, (min(ys) - pad) * SS))
+    x1, y1 = int(min(W * SS, (max(xs) + pad) * SS)), int(min(H * SS, (max(ys) + pad) * SS))
+    if x1 - x0 < 2 or y1 - y0 < 2: return
+    im = Image.new("RGBA", (x1 - x0, y1 - y0)); d = ImageDraw.Draw(im)
+    loc = [(x * SS - x0, y * SS - y0) for x, y in pts]
+    d.polygon(loc, fill=_rgba(fill, alpha))
+    if outline is not None: d.line(loc + [loc[0]], fill=_rgba(outline, alpha), width=max(1, round(ow * SS)), joint="curve")
+    a = np.asarray(im, np.float32) / 255; al = a[..., 3]
+    dst = F.n[lay][y0:y1, x0:x1]
+    dst[..., :3] = a[..., :3] * al[..., None] + dst[..., :3] * (1 - al[..., None]); dst[..., 3] = al + dst[..., 3] * (1 - al)
+
+def glint(F, lay, x, y, r, col, gain=1.0):
+    """a four-point twinkle"""
+    F.blob(lay, x, y, r, max(0.6, r * 0.16), col, gain); F.blob(lay, x, y, max(0.6, r * 0.16), r, col, gain)
+    F.blob(lay, x, y, r * 0.3, r * 0.3, "#ffffff", gain * 1.4)
+
+def streak(F, lay, pts, width, col, gain=1.0, core="#ffffff"):
+    m = line_mask([(pts, width, 1.0)])
+    F.glow(lay, m, [(0.5, core, 1.6 * gain), (2.5, col, 1.3 * gain), (7, col, 0.5 * gain)])
+
+def shape_pts(kind, cx, cy, size, ang, flip=1.0):
+    """leaf / petal / star outline, turned by `ang` and squeezed by `flip` (a tumble seen edge-on)"""
+    if kind == "leaf":
+        up = [(-1 + 2 * i / 8, 0.42 * math.sin(math.pi * i / 8) ** 0.75) for i in range(9)]
+        base = up + [(u, -v) for u, v in up[-2:0:-1]]
+    elif kind == "petal":
+        base = [(-1, 0)] + [(-1 + 1.9 * i / 7, 0.62 * math.sin(math.pi * (i / 7) ** 0.75) ** 0.8) for i in range(1, 7)] + [(0.95, 0.2), (0.7, 0), (0.95, -0.2)] + \
+               [(-1 + 1.9 * i / 7, -0.62 * math.sin(math.pi * (i / 7) ** 0.75) ** 0.8) for i in range(6, 0, -1)]
+    else:   # star
+        base = [(math.cos(math.pi * i / 5) * (1 if i % 2 == 0 else 0.45), math.sin(math.pi * i / 5) * (1 if i % 2 == 0 else 0.45)) for i in range(10)]
+    f = flip if abs(flip) > 0.18 else (0.18 if flip >= 0 else -0.18)
+    c, s = math.cos(ang), math.sin(ang)
+    return [(cx + (u * c - v * f * s) * size, cy + (u * s + v * f * c) * size) for u, v in base]
+
+def palette(cols, k):
+    """cyclic colour from a list, k in 0..1 (array or number)"""
+    arr = np.array([hexc(c) for c in cols] + [hexc(cols[0])]); xs = np.linspace(0, 1, len(arr))
+    k = np.mod(k, 1.0)
+    return np.stack([np.interp(k, xs, arr[:, i]) for i in range(3)], axis=-1).astype(np.float32)
