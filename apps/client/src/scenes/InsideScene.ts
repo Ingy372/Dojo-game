@@ -51,6 +51,7 @@ import { drillPacks, kataPacks, loadLook } from '../game/look';
 import { addStatic, loadArt, staticArt, staticSprites } from '../art/art';
 import { UI_ICON_PACK } from '../art/uiIcons';
 import { ICONS_B4_PACK } from '../art/iconsB4';
+import { MOVES_B5_PACK } from '../art/moveIcons';
 import { addDrillMoves, addKataMoves } from '../art/player';
 import { sfx } from '../audio/Sfx';
 import { ActionButtons } from '../input/ActionButtons';
@@ -181,7 +182,7 @@ export class InsideScene extends WalkScene {
 
   preload(): void {
     super.preload();
-    loadArt(this, [UI_ICON_PACK, ICONS_B4_PACK]);
+    loadArt(this, [UI_ICON_PACK, ICONS_B4_PACK, MOVES_B5_PACK]);
     for (const s of INSIDE.spots) if (s.image) this.load.image(`board-${s.image}`, `boards/${s.image}.webp`);
     if (INSIDE.prayerSpot) this.load.image(BIBLE_TEX, `props/${INSIDE.prayerSpot.image}.png`);
   }
