@@ -421,12 +421,23 @@ export class ActionButtons {
   }
 
   /** The press: face, shine and label sink 3 points onto the dark rim and shrink a little, then spring back. */
+  /** Where each button part rests (its y inside the button), remembered the first time it is pressed. */
+  private restY = new WeakMap<object, number>();
+
   private pressFx(b: Button): void {
     const parts = b.container.list.slice(2) as unknown as Phaser.GameObjects.Components.Transform[];
     this.scene.tweens.killTweensOf(parts);
-    parts.forEach((o) => o.setScale(1));
+    // Playtest Dec 2 (hole E): a very fast second tap used to start from wherever the last bounce had
+    // got to, so the face crept down the screen. Each part goes back to its own resting place first.
+    const ys = parts.map((o) => {
+      if (!this.restY.has(o)) this.restY.set(o, o.y);
+      return this.restY.get(o)!;
+    });
+    parts.forEach((o, i) => {
+      o.setScale(1);
+      o.y = ys[i];
+    });
     this.scene.tweens.add({ targets: parts, scale: 0.9, duration: 55, yoyo: true, ease: 'Quad.Out' });
-    const ys = parts.map((o) => o.y);
     parts.forEach((o, i) => this.scene.tweens.add({ targets: o, y: ys[i] + 3, duration: 55, yoyo: true, ease: 'Quad.Out' }));
   }
 

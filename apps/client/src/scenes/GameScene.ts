@@ -576,6 +576,10 @@ export class GameScene extends Phaser.Scene {
   private bowAsked = false;
   /** TUT-B3: the big dummy has been let in (the STRIKE step), the falling stones' look, and the stumble stars. */
   private strikeWave = false;
+  /** Treasure cards waiting their turn, whether one is open, and what waits for them all to close. */
+  private reveals: { item: GearItem; at: Vec2 }[] = [];
+  private revealOpen = false;
+  private afterReveals: (() => void)[] = [];
   /** Dec 14: the tutorial's one line about the Opening has been said. */
   private openingTold = false;
   private stoneWarn: { spots: Vec2[]; ticks: number; safe: Vec2 | null; lastFill: number; lastFillAt: number } | null = null;
@@ -710,6 +714,9 @@ export class GameScene extends Phaser.Scene {
 
     this.chestOpenAt = null;
     this.strikeWave = false;
+    this.reveals = [];
+    this.revealOpen = false;
+    this.afterReveals = [];
     this.stoneWarn = null;
     this.bowMat = null;
     this.bowAsked = false;
@@ -2461,8 +2468,9 @@ export class GameScene extends Phaser.Scene {
           const one = this.doorViews.length === 1;
           if (this.run?.tutorial && this.room.kind === 'boss') {
             // Story Chapters (Nov 24): the first time, Chapter 1's ending plays before the door tip.
-            if (!loadSave().homeTourDone) this.playChapterOneEnd(() => this.tutorialTip('tutorial-door'));
-            else this.tutorialTip('tutorial-door');
+            // Dec 14: never under the boss chest's treasure cards; it waits until they are closed.
+            const first = !loadSave().homeTourDone;
+            this.whenRevealsDone(() => (first ? this.playChapterOneEnd(() => this.tutorialTip('tutorial-door')) : this.tutorialTip('tutorial-door')));
           }
           this.doorHint.setText(one ? 'The door is open!' : 'The doors are open!\nPick one.');
           this.doorHintOn = true;
@@ -3880,7 +3888,40 @@ export class GameScene extends Phaser.Scene {
    * big. Rarer prizes get more rays and confetti. Tap (or wait) to keep it. Smaller and shorter than a real
    * promotion's celebration, which always stays the biggest moment.
    */
+  /**
+   * Playtest Dec 2 (holes A and F): a chest with several prizes showed its cards on top of each other,
+   * and the story scene played underneath them. Cards now wait in a line and show one at a time;
+   * anything that must follow them (the Chapter 1 ending) waits with whenRevealsDone.
+   */
   private showChestReveal(item: GearItem, at: Vec2): void {
+    this.reveals.push({ item, at });
+    this.pumpReveals();
+  }
+
+  private pumpReveals(): void {
+    if (this.revealOpen) return;
+    const next = this.reveals.shift();
+    if (next) {
+      this.revealOpen = true;
+      this.openChestReveal(next.item, next.at);
+      return;
+    }
+    const waiting = this.afterReveals;
+    this.afterReveals = [];
+    waiting.forEach((fn) => fn());
+  }
+
+  /** Runs `fn` once the chest has burst and every treasure card has been closed (at once if there are none). */
+  private whenRevealsDone(fn: () => void): void {
+    this.afterChestBurst(() =>
+      this.time.delayedCall(60, () => {
+        this.afterReveals.push(fn);
+        this.pumpReveals();
+      }),
+    );
+  }
+
+  private openChestReveal(item: GearItem, at: Vec2): void {
     const { name, rarity } = item;
     const rank = rarityRank(rarity);
     // A plain prize still shines: warm white light and "NEW GEAR!" instead of a grey "Everyday".
@@ -3960,6 +4001,9 @@ export class GameScene extends Phaser.Scene {
       this.menuOpen = false;
       this.controls.reset();
       this.buttons.reset();
+      this.revealOpen = false;
+      // The next card (or whatever was waiting for the cards) follows once this one has faded.
+      this.time.delayedCall(240, () => this.pumpReveals());
     };
     this.time.delayedCall(350, () => shade.once('pointerup', close));
     this.time.delayedCall(4200, close);
