@@ -66,7 +66,8 @@ describe('A4-DOJO-hotfix bug 3: a fresh load reaches the tutorial', () => {
   it('the Title screen sends a player with no character to Create (first), then the tutorial', () => {
     const title = file('scenes/TitleScene.ts');
     const tap = between(title, "const params = testFlags();", 'this.layout();');
-    expect(tap).toContain("else if (!hasLook()) this.scene.start('Create', { first: true })");
+    // Beta setup (Dec 14): a player with no name yet goes to Setup first, which then opens Create (first).
+    expect(tap).toContain("else if (!hasLook()) this.scene.start(loadSave().nameEntry ? 'Create' : 'Setup', { first: true })");
     expect(tap).toContain("else this.scene.start('Dojo')");
     const create = file('scenes/CreateScene.ts');
     expect(create).toContain("if (this.first && save && getsTutorialFloor(profile)) this.scene.start('ActionZoneTown', { intro: { run: startTowerRun(profile, this.training) } })");
