@@ -1717,6 +1717,6 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 
 - Done: 24 more modelled decorations, sold in the shop (furniture, walls and windows, garden and friends). Tests (1910) and build pass. Preview sheet: incoming-art/claude-decor-v3/preview/decor-v3-batch2.png.
 - Not checked: the new shop cards and the pieces in the room were not looked at in the running game (the preview window was hidden).
-- Waiting on Jay: OK on batch 2.
+- Jay OK'd batch 2 (Dec 13).
 - Next: Tower trophies (section 2 of the ideas list), then the certified trophies (they need the school's records), then the blurry list.
 
