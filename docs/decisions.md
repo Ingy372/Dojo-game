@@ -2365,6 +2365,7 @@ Jay: explain every system through the tutorial so nothing is hidden, with a stor
 
 ## Dec 13: size budget for the whole game (Jay)
 
+- **Raised the same day (Jay): the limit is 1.2-1.4 GB.** Another branch is doing more visual passes that will keep adding size. Compression, and how premium games keep nice art without filling the phone, is to be worked out later.
 - Jay: "i would like to keep the entire game under 500-700mb"; 1.2-1.4 GB "would not be horrible". He is not stressing the size of the filmed techniques. So no sharpness cut is needed for them; keep counting the total as art is added.
 
 ## Dec 13 (after the phone test): Jay played self-defense #16 on the preview link and said "Looks good"
