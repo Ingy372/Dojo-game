@@ -8,12 +8,13 @@ import { addStatic, setStaticFrame, staticArt } from '../art/art';
 import { drawShape } from './shopFx';
 
 /**
- * B15 (Jay OK Dec 13): each shop aura modelled in Blender, a 20-frame loop with a back layer (floor glow, rings and
- * motes behind the hero) and a front layer (motes in front). Each is its own pack, named like its shop item, so only
- * the worn aura is fetched. The code drawing below stays as the fallback.
+ * Auras v2 (Jay OK Dec 13: "redo all of the effects to this standard"): each shop aura is a 32-frame loop at 16 fps
+ * (incoming-art/claude-auras-v2) with layers under the hero (back, back-glow) and over him (front, front-glow). Each
+ * is its own pack, named like its shop item, so only the worn aura is fetched. The code drawing below stays as the
+ * fallback.
  */
 const AURA_ART = new Set(['aura-ember-ring', 'aura-frost-mist', 'aura-leaf-dance', 'aura-thunder-spark', 'aura-shadow-smoke', 'aura-golden-ki', 'aura-sakura-swirl', 'aura-rainbow-halo', 'aura-koi-ripple', 'aura-starfall']);
-/** The art's pixels per tile (rendered at 120, packed at 0.6). */
+/** The art's pixels per tile (painted at 120, packed at 0.6). */
 const AURA_ART_TILE = 72;
 
 /** The pack holding a shop aura's art (the item id), or null when it has none. */
@@ -30,6 +31,8 @@ export interface AuraPlace {
   add?: (o: Phaser.GameObjects.GameObject) => void;
   /** Where the art's front layer goes (over the hero); `add` when not given. */
   addFront?: (o: Phaser.GameObjects.GameObject) => void;
+  /** How strongly the layers over the hero are drawn (the Tower turns them down so warnings stay clear). */
+  frontAlpha?: number;
 }
 
 /** Deterministic little hash so each mote has its own phase without Math.random flicker. */
@@ -43,6 +46,8 @@ export class AuraFx {
   private readonly cols: number[];
   private readonly still = reducedMotion();
   /** The Blender aura (back, front), when the item has art and its pack is loaded. */
+  /** The art's layers drawn over the hero. */
+  readonly fronts: Phaser.GameObjects.Image[] = [];
   private readonly art: { pack: string; images: Phaser.GameObjects.Image[]; frames: number; fps: number; shown: number } | null = null;
 
   constructor(
@@ -59,12 +64,23 @@ export class AuraFx {
     const s = pack ? staticArt(scene, pack, pack) : null;
     if (pack && s) {
       const images = addStatic(scene, pack, pack, 0, 0);
-      const [back, front] = images;
       const k = place.tile / AURA_ART_TILE;
-      images.forEach((im) => im.setScale(k));
-      back?.setDepth(place.depth);
-      if (back) place.add?.(back);
-      if (front) (place.addFront ?? place.add)?.(front);
+      // Auras v2 (Dec 13): up to four layers. "back..." goes under the hero, "front..." over him; a "-glow" layer is
+      // light, so it is added to what's under it (ADD), which is what makes bolts and embers shine.
+      Object.keys(s.layers).forEach((name, i) => {
+        const im = images[i];
+        if (!im) return;
+        im.setScale(k);
+        if (name.endsWith('-glow')) im.setBlendMode(Phaser.BlendModes.ADD);
+        if (name.startsWith('front')) {
+          this.fronts.push(im);
+          if (place.frontAlpha !== undefined) im.setAlpha(place.frontAlpha);
+          (place.addFront ?? place.add)?.(im);
+        } else {
+          im.setDepth(place.depth);
+          place.add?.(im);
+        }
+      });
       this.art = { pack, images, frames: s.frames, fps: s.fps ?? 10, shown: 0 };
     }
   }
@@ -84,7 +100,7 @@ export class AuraFx {
         setStaticFrame(this.scene, art.pack, art.pack, art.images, f);
       }
       art.images.forEach((im) => im.setPosition(x, y));
-      if (frontDepth !== undefined) art.images[1]?.setDepth(frontDepth);
+      if (frontDepth !== undefined) this.fronts.forEach((im) => im.setDepth(frontDepth));
       return;
     }
     const { tile } = this.place;
@@ -172,11 +188,6 @@ export class AuraFx {
         }
       }
     }
-  }
-
-  /** The art's front layer (motes over the hero), or null. */
-  get front(): Phaser.GameObjects.Image | null {
-    return this.art?.images[1] ?? null;
   }
 
   destroy(): void {

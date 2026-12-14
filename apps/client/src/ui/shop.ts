@@ -338,7 +338,7 @@ export function openShop(
       const shown = ready ? previewLook(look, slot, item) : look;
       layer.add(makeStandingCharacter(scene, cx, top + S2 + r * 1.55, r * 1.05, t.belt, t.stripesThisBelt, shown, true).container);
       // The aura's front motes go over the hero.
-      if (item?.aura && auraFx?.front) layer.bringToTop(auraFx.front);
+      if (item?.aura && auraFx) auraFx.fronts.forEach((im) => layer.bringToTop(im));
       if (item?.pet) {
         const pet = makePetSprite(scene, item.pet, true);
         if (pet) {

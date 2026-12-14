@@ -748,7 +748,8 @@ export class GameScene extends Phaser.Scene {
     // Nov 22: the shop's pet and aura (looks only; made after the screen camera so it can ignore them; the aura is drawn at the shop effects' depth, under every danger mark).
     {
       const p0 = this.world.players[this.me].pos;
-      this.companions = new Companions(this, p0.x * TILE, p0.y * TILE, TILE, 1, this.fxPlace(), (c) => this.addWorld(c));
+      // Auras v2: the layers over the hero are turned down in the Tower, so every warning stays easy to read.
+      this.companions = new Companions(this, p0.x * TILE, p0.y * TILE, TILE, 1, { ...this.fxPlace(), frontAlpha: 0.7 }, (c) => this.addWorld(c));
     }
 
     for (const e of this.world.enemies) this.makeEnemy(e);
