@@ -32,7 +32,7 @@ SPR = {
  "bag-blue":       ("bag-blue",       "prop",      (24.0, 5.03), (23.5, 24.5, 4.17, 5.03), 5.03,   True,  "heavy bag, blue."),
  "bag-red":        ("bag-red",        "prop",      (25.2, 4.23), (24.7, 25.7, 3.37, 4.23), 4.23,   True,  "heavy bag, branded red (DECIDE item, see README)."),
  "gear-box":       ("gear-box",       "prop",      (13.2, 9.95), (9.6, 16.8, 8.6, 9.95), 9.95,  True,  "the red gear-bag box with a 2.6-tile gap at each end onto the mat. Openings face the lobby (south)."),
- "seats":          ("seats",          "prop",      (13.5, 14.7), (8.95, 18.05, 10.2, 14.7), 14.7, True, "parent stadium seating, 3 tiers of 8 seats facing the mat, with the end steps. One sprite so the tiers never fight over depth."),
+ "seats":          ("seats",          "prop",      (13.5, 14.7), (9.45, 17.55, 10.2, 14.7), 14.7, True, "parent stadium seating, 3 tiers of 8 seats facing the mat (the end steps were removed Dec 14). One sprite so the tiers never fight over depth."),
  "plant":          ("plant",          "prop",      (10.6, 17.75), (10.35, 10.85, 17.25, 17.75), 17.75, False, "potted plant by the door."),
  "trash-can":      ("trash-can",      "prop",      (17.3, 17.77), (17.03, 17.57, 17.23, 17.77), 17.77, False, "bin by the door."),
  "whiteboard":     ("whiteboard",     "prop",      (21.3, 6.4),  (20.6, 22.0, 6.2, 6.4), 6.4,   False, "stand whiteboard (blank, no writing)."),
@@ -135,7 +135,7 @@ def block(bid, rect, ch="P", why=""):
     cells = cover(rect); paint(cells, ch); blockers.append({"id": bid, "rect": list(rect), "cells": sorted([c, r] for c, r in cells), "why": why})
 block("wing-west", (0.0, 7.0, 9.0, 10.0), "#", "west wing wall row"); block("wing-east", (19.4, 27.0, 9.0, 10.0), "#", "east wing wall row")
 block("pro-counter", (1.9, 5.3, 11.05, 11.95), "P"); block("gear-box", LM.CUBBY, "P", "red gear-bag box (gaps on both ends stay open)")
-block("seats", (8.95, 18.05, 10.2, 14.7), "S", "parent seating decks and steps")
+block("seats", (9.45, 17.55, 10.2, 14.7), "S", "parent seating decks")
 for (bx, br, nm) in LM.BAGS: block("bag-" + nm, (bx - .5, bx + .5, br - .43, br + .43), "P", "heavy bag base")
 block("crash-mats", LM.CRASH, "P"); block("whiteboard", (20.6, 22.0, 6.2, 6.4), "P")
 paint({(10, 17)}, "P"); blockers.append({"id": "plant", "rect": [10.35, 10.85, 17.25, 17.75], "cells": [[10, 17]], "why": "pot"})

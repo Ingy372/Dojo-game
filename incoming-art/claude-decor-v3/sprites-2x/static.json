@@ -1,0 +1,2461 @@
+{
+  "pixelsPerTile": 160,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "facing": "north (the one game view)"
+  },
+  "groundRule": "a ground tile is exactly ppt x ppt px (the scene's depth is stretched by 1/sin(35)); heights show at ppt*cos(35) px per tile",
+  "sprites": {
+    "decor-v3-mossy-stone": {
+      "size": [
+        208,
+        227
+      ],
+      "layers": [
+        "decor-v3-mossy-stone"
+      ],
+      "files": {
+        "decor-v3-mossy-stone": "decor-v3-mossy-stone_decor-v3-mossy-stone.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.3,
+      "anchorPx": [
+        104.0,
+        208.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "path",
+        "setName": "Tower Path"
+      }
+    },
+    "decor-v3-path-lantern": {
+      "size": [
+        208,
+        371
+      ],
+      "layers": [
+        "decor-v3-path-lantern"
+      ],
+      "files": {
+        "decor-v3-path-lantern": "decor-v3-path-lantern_decor-v3-path-lantern.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.2,
+      "anchorPx": [
+        104.0,
+        352.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "path",
+        "setName": "Tower Path"
+      }
+    },
+    "decor-v3-flower-pot": {
+      "size": [
+        208,
+        291
+      ],
+      "layers": [
+        "decor-v3-flower-pot"
+      ],
+      "files": {
+        "decor-v3-flower-pot": "decor-v3-flower-pot_decor-v3-flower-pot.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.7,
+      "anchorPx": [
+        104.0,
+        272.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "path",
+        "setName": "Tower Path"
+      }
+    },
+    "decor-v3-pillar-piece": {
+      "size": [
+        208,
+        307
+      ],
+      "layers": [
+        "decor-v3-pillar-piece"
+      ],
+      "files": {
+        "decor-v3-pillar-piece": "decor-v3-pillar-piece_decor-v3-pillar-piece.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.8,
+      "anchorPx": [
+        104.0,
+        288.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "path",
+        "setName": "Tower Path"
+      }
+    },
+    "decor-v3-hedge-planter": {
+      "size": [
+        208,
+        275
+      ],
+      "layers": [
+        "decor-v3-hedge-planter"
+      ],
+      "files": {
+        "decor-v3-hedge-planter": "decor-v3-hedge-planter_decor-v3-hedge-planter.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.6,
+      "anchorPx": [
+        104.0,
+        256.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "path",
+        "setName": "Tower Path"
+      }
+    },
+    "decor-v3-stone-bench": {
+      "size": [
+        368,
+        227
+      ],
+      "layers": [
+        "decor-v3-stone-bench"
+      ],
+      "files": {
+        "decor-v3-stone-bench": "decor-v3-stone-bench_decor-v3-stone-bench.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 2.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.3,
+      "anchorPx": [
+        184.0,
+        208.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        2,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "path",
+        "setName": "Tower Path"
+      }
+    },
+    "decor-v3-spool-stool": {
+      "size": [
+        208,
+        243
+      ],
+      "layers": [
+        "decor-v3-spool-stool"
+      ],
+      "files": {
+        "decor-v3-spool-stool": "decor-v3-spool-stool_decor-v3-spool-stool.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.4,
+      "anchorPx": [
+        104.0,
+        224.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "sunrise",
+        "setName": "Sunrise Garden"
+      }
+    },
+    "decor-v3-woven-hanging": {
+      "size": [
+        160,
+        304
+      ],
+      "layers": [
+        "decor-v3-woven-hanging"
+      ],
+      "files": {
+        "decor-v3-woven-hanging": "decor-v3-woven-hanging_decor-v3-woven-hanging.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        80.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "sunrise",
+        "setName": "Sunrise Garden"
+      }
+    },
+    "decor-v3-sunrise-window": {
+      "size": [
+        160,
+        304
+      ],
+      "layers": [
+        "decor-v3-sunrise-window"
+      ],
+      "files": {
+        "decor-v3-sunrise-window": "decor-v3-sunrise-window_decor-v3-sunrise-window.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        80.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "sunrise",
+        "setName": "Sunrise Garden"
+      }
+    },
+    "decor-v3-loom-model": {
+      "size": [
+        208,
+        291
+      ],
+      "layers": [
+        "decor-v3-loom-model"
+      ],
+      "files": {
+        "decor-v3-loom-model": "decor-v3-loom-model_decor-v3-loom-model.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.7,
+      "anchorPx": [
+        104.0,
+        272.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "sunrise",
+        "setName": "Sunrise Garden"
+      }
+    },
+    "decor-v3-yarn-basket": {
+      "size": [
+        208,
+        291
+      ],
+      "layers": [
+        "decor-v3-yarn-basket"
+      ],
+      "files": {
+        "decor-v3-yarn-basket": "decor-v3-yarn-basket_decor-v3-yarn-basket.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.7,
+      "anchorPx": [
+        104.0,
+        272.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "sunrise",
+        "setName": "Sunrise Garden"
+      }
+    },
+    "decor-v3-garden-arch": {
+      "size": [
+        208,
+        371
+      ],
+      "layers": [
+        "decor-v3-garden-arch"
+      ],
+      "files": {
+        "decor-v3-garden-arch": "decor-v3-garden-arch_decor-v3-garden-arch.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.2,
+      "anchorPx": [
+        104.0,
+        352.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "sunrise",
+        "setName": "Sunrise Garden"
+      }
+    },
+    "decor-v3-pot-rack": {
+      "size": [
+        160,
+        304
+      ],
+      "layers": [
+        "decor-v3-pot-rack"
+      ],
+      "files": {
+        "decor-v3-pot-rack": "decor-v3-pot-rack_decor-v3-pot-rack.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        80.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "ember",
+        "setName": "Ember Kitchens"
+      }
+    },
+    "decor-v3-warm-hearth": {
+      "size": [
+        208,
+        355
+      ],
+      "layers": [
+        "decor-v3-warm-hearth"
+      ],
+      "files": {
+        "decor-v3-warm-hearth": "decor-v3-warm-hearth_decor-v3-warm-hearth.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.1,
+      "anchorPx": [
+        104.0,
+        336.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "ember",
+        "setName": "Ember Kitchens"
+      }
+    },
+    "decor-v3-spice-shelf": {
+      "size": [
+        160,
+        304
+      ],
+      "layers": [
+        "decor-v3-spice-shelf"
+      ],
+      "files": {
+        "decor-v3-spice-shelf": "decor-v3-spice-shelf_decor-v3-spice-shelf.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        80.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "ember",
+        "setName": "Ember Kitchens"
+      }
+    },
+    "decor-v3-dough-table": {
+      "size": [
+        208,
+        259
+      ],
+      "layers": [
+        "decor-v3-dough-table"
+      ],
+      "files": {
+        "decor-v3-dough-table": "decor-v3-dough-table_decor-v3-dough-table.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.5,
+      "anchorPx": [
+        104.0,
+        240.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "ember",
+        "setName": "Ember Kitchens"
+      }
+    },
+    "decor-v3-kettle-stove": {
+      "size": [
+        208,
+        323
+      ],
+      "layers": [
+        "decor-v3-kettle-stove"
+      ],
+      "files": {
+        "decor-v3-kettle-stove": "decor-v3-kettle-stove_decor-v3-kettle-stove.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        104.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "ember",
+        "setName": "Ember Kitchens"
+      }
+    },
+    "decor-v3-chef-stool": {
+      "size": [
+        208,
+        291
+      ],
+      "layers": [
+        "decor-v3-chef-stool"
+      ],
+      "files": {
+        "decor-v3-chef-stool": "decor-v3-chef-stool_decor-v3-chef-stool.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.7,
+      "anchorPx": [
+        104.0,
+        272.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "ember",
+        "setName": "Ember Kitchens"
+      }
+    },
+    "decor-v3-heavy-bag": {
+      "size": [
+        208,
+        403
+      ],
+      "layers": [
+        "decor-v3-heavy-bag"
+      ],
+      "files": {
+        "decor-v3-heavy-bag": "decor-v3-heavy-bag_decor-v3-heavy-bag.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.4,
+      "anchorPx": [
+        104.0,
+        384.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "gear",
+        "setName": "Training gear"
+      }
+    },
+    "decor-v3-speed-bag": {
+      "size": [
+        160,
+        304
+      ],
+      "layers": [
+        "decor-v3-speed-bag"
+      ],
+      "files": {
+        "decor-v3-speed-bag": "decor-v3-speed-bag_decor-v3-speed-bag.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        80.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "gear",
+        "setName": "Training gear"
+      }
+    },
+    "decor-v3-kicking-shield": {
+      "size": [
+        208,
+        275
+      ],
+      "layers": [
+        "decor-v3-kicking-shield"
+      ],
+      "files": {
+        "decor-v3-kicking-shield": "decor-v3-kicking-shield_decor-v3-kicking-shield.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.6,
+      "anchorPx": [
+        104.0,
+        256.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "gear",
+        "setName": "Training gear"
+      }
+    },
+    "decor-v3-bo-rack": {
+      "size": [
+        208,
+        387
+      ],
+      "layers": [
+        "decor-v3-bo-rack"
+      ],
+      "files": {
+        "decor-v3-bo-rack": "decor-v3-bo-rack_decor-v3-bo-rack.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.3,
+      "anchorPx": [
+        104.0,
+        368.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "gear",
+        "setName": "Training gear"
+      }
+    },
+    "decor-v3-board-stack": {
+      "size": [
+        208,
+        259
+      ],
+      "layers": [
+        "decor-v3-board-stack"
+      ],
+      "files": {
+        "decor-v3-board-stack": "decor-v3-board-stack_decor-v3-board-stack.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.5,
+      "anchorPx": [
+        104.0,
+        240.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "gear",
+        "setName": "Training gear"
+      }
+    },
+    "decor-v3-nunchaku-stand": {
+      "size": [
+        208,
+        259
+      ],
+      "layers": [
+        "decor-v3-nunchaku-stand"
+      ],
+      "files": {
+        "decor-v3-nunchaku-stand": "decor-v3-nunchaku-stand_decor-v3-nunchaku-stand.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.5,
+      "anchorPx": [
+        104.0,
+        240.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "gear",
+        "setName": "Training gear"
+      }
+    },
+    "decor-v3-low-table": {
+      "size": [
+        368,
+        259
+      ],
+      "layers": [
+        "decor-v3-low-table"
+      ],
+      "files": {
+        "decor-v3-low-table": "decor-v3-low-table_decor-v3-low-table.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 2.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.5,
+      "anchorPx": [
+        184.0,
+        240.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        2,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "furniture",
+        "setName": "Furniture"
+      }
+    },
+    "decor-v3-floor-cushions": {
+      "size": [
+        208,
+        227
+      ],
+      "layers": [
+        "decor-v3-floor-cushions"
+      ],
+      "files": {
+        "decor-v3-floor-cushions": "decor-v3-floor-cushions_decor-v3-floor-cushions.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.3,
+      "anchorPx": [
+        104.0,
+        208.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "furniture",
+        "setName": "Furniture"
+      }
+    },
+    "decor-v3-bookshelf": {
+      "size": [
+        208,
+        387
+      ],
+      "layers": [
+        "decor-v3-bookshelf"
+      ],
+      "files": {
+        "decor-v3-bookshelf": "decor-v3-bookshelf_decor-v3-bookshelf.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.3,
+      "anchorPx": [
+        104.0,
+        368.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "furniture",
+        "setName": "Furniture"
+      }
+    },
+    "decor-v3-scroll-shelf": {
+      "size": [
+        208,
+        323
+      ],
+      "layers": [
+        "decor-v3-scroll-shelf"
+      ],
+      "files": {
+        "decor-v3-scroll-shelf": "decor-v3-scroll-shelf_decor-v3-scroll-shelf.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        104.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "furniture",
+        "setName": "Furniture"
+      }
+    },
+    "decor-v3-shoe-rack": {
+      "size": [
+        208,
+        259
+      ],
+      "layers": [
+        "decor-v3-shoe-rack"
+      ],
+      "files": {
+        "decor-v3-shoe-rack": "decor-v3-shoe-rack_decor-v3-shoe-rack.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.5,
+      "anchorPx": [
+        104.0,
+        240.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "furniture",
+        "setName": "Furniture"
+      }
+    },
+    "decor-v3-paper-floor-lamp": {
+      "size": [
+        208,
+        307
+      ],
+      "layers": [
+        "decor-v3-paper-floor-lamp"
+      ],
+      "files": {
+        "decor-v3-paper-floor-lamp": "decor-v3-paper-floor-lamp_decor-v3-paper-floor-lamp.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.8,
+      "anchorPx": [
+        104.0,
+        288.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "furniture",
+        "setName": "Furniture"
+      }
+    },
+    "decor-v3-toy-chest": {
+      "size": [
+        208,
+        275
+      ],
+      "layers": [
+        "decor-v3-toy-chest"
+      ],
+      "files": {
+        "decor-v3-toy-chest": "decor-v3-toy-chest_decor-v3-toy-chest.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.6,
+      "anchorPx": [
+        104.0,
+        256.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "furniture",
+        "setName": "Furniture"
+      }
+    },
+    "decor-v3-bean-bag": {
+      "size": [
+        208,
+        243
+      ],
+      "layers": [
+        "decor-v3-bean-bag"
+      ],
+      "files": {
+        "decor-v3-bean-bag": "decor-v3-bean-bag_decor-v3-bean-bag.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.4,
+      "anchorPx": [
+        104.0,
+        224.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "furniture",
+        "setName": "Furniture"
+      }
+    },
+    "decor-v3-wave-painting": {
+      "size": [
+        160,
+        304
+      ],
+      "layers": [
+        "decor-v3-wave-painting"
+      ],
+      "files": {
+        "decor-v3-wave-painting": "decor-v3-wave-painting_decor-v3-wave-painting.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        80.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "walls",
+        "setName": "Walls and windows"
+      }
+    },
+    "decor-v3-crane-painting": {
+      "size": [
+        160,
+        304
+      ],
+      "layers": [
+        "decor-v3-crane-painting"
+      ],
+      "files": {
+        "decor-v3-crane-painting": "decor-v3-crane-painting_decor-v3-crane-painting.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        80.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "walls",
+        "setName": "Walls and windows"
+      }
+    },
+    "decor-v3-bamboo-painting": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-bamboo-painting"
+      ],
+      "files": {
+        "decor-v3-bamboo-painting": "decor-v3-bamboo-painting_decor-v3-bamboo-painting.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "walls",
+        "setName": "Walls and windows"
+      }
+    },
+    "decor-v3-paper-fans": {
+      "size": [
+        160,
+        304
+      ],
+      "layers": [
+        "decor-v3-paper-fans"
+      ],
+      "files": {
+        "decor-v3-paper-fans": "decor-v3-paper-fans_decor-v3-paper-fans.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        80.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "walls",
+        "setName": "Walls and windows"
+      }
+    },
+    "decor-v3-kites": {
+      "size": [
+        160,
+        304
+      ],
+      "layers": [
+        "decor-v3-kites"
+      ],
+      "files": {
+        "decor-v3-kites": "decor-v3-kites_decor-v3-kites.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        80.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "walls",
+        "setName": "Walls and windows"
+      }
+    },
+    "decor-v3-pennant-string": {
+      "size": [
+        160,
+        304
+      ],
+      "layers": [
+        "decor-v3-pennant-string"
+      ],
+      "files": {
+        "decor-v3-pennant-string": "decor-v3-pennant-string_decor-v3-pennant-string.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        80.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "walls",
+        "setName": "Walls and windows"
+      }
+    },
+    "decor-v3-night-window": {
+      "size": [
+        160,
+        304
+      ],
+      "layers": [
+        "decor-v3-night-window"
+      ],
+      "files": {
+        "decor-v3-night-window": "decor-v3-night-window_decor-v3-night-window.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        80.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "walls",
+        "setName": "Walls and windows"
+      }
+    },
+    "decor-v3-mountain-window": {
+      "size": [
+        160,
+        304
+      ],
+      "layers": [
+        "decor-v3-mountain-window"
+      ],
+      "files": {
+        "decor-v3-mountain-window": "decor-v3-mountain-window_decor-v3-mountain-window.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        80.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "walls",
+        "setName": "Walls and windows"
+      }
+    },
+    "decor-v3-koi-barrel": {
+      "size": [
+        208,
+        227
+      ],
+      "layers": [
+        "decor-v3-koi-barrel"
+      ],
+      "files": {
+        "decor-v3-koi-barrel": "decor-v3-koi-barrel_decor-v3-koi-barrel.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.3,
+      "anchorPx": [
+        104.0,
+        208.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "garden",
+        "setName": "Garden and friends"
+      }
+    },
+    "decor-v3-bird-perch": {
+      "size": [
+        208,
+        323
+      ],
+      "layers": [
+        "decor-v3-bird-perch"
+      ],
+      "files": {
+        "decor-v3-bird-perch": "decor-v3-bird-perch_decor-v3-bird-perch.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        104.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "garden",
+        "setName": "Garden and friends"
+      }
+    },
+    "decor-v3-sunflower-pot": {
+      "size": [
+        208,
+        339
+      ],
+      "layers": [
+        "decor-v3-sunflower-pot"
+      ],
+      "files": {
+        "decor-v3-sunflower-pot": "decor-v3-sunflower-pot_decor-v3-sunflower-pot.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        104.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "garden",
+        "setName": "Garden and friends"
+      }
+    },
+    "decor-v3-rock-garden": {
+      "size": [
+        368,
+        227
+      ],
+      "layers": [
+        "decor-v3-rock-garden"
+      ],
+      "files": {
+        "decor-v3-rock-garden": "decor-v3-rock-garden_decor-v3-rock-garden.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 2.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.3,
+      "anchorPx": [
+        184.0,
+        208.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        2,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "garden",
+        "setName": "Garden and friends"
+      }
+    },
+    "decor-v3-wind-chimes": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-wind-chimes"
+      ],
+      "files": {
+        "decor-v3-wind-chimes": "decor-v3-wind-chimes_decor-v3-wind-chimes.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "garden",
+        "setName": "Garden and friends"
+      }
+    },
+    "decor-v3-fish-tank": {
+      "size": [
+        208,
+        307
+      ],
+      "layers": [
+        "decor-v3-fish-tank"
+      ],
+      "files": {
+        "decor-v3-fish-tank": "decor-v3-fish-tank_decor-v3-fish-tank.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.8,
+      "anchorPx": [
+        104.0,
+        288.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "garden",
+        "setName": "Garden and friends"
+      }
+    },
+    "decor-v3-firefly-jar": {
+      "size": [
+        208,
+        243
+      ],
+      "layers": [
+        "decor-v3-firefly-jar"
+      ],
+      "files": {
+        "decor-v3-firefly-jar": "decor-v3-firefly-jar_decor-v3-firefly-jar.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.4,
+      "anchorPx": [
+        104.0,
+        224.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "garden",
+        "setName": "Garden and friends"
+      }
+    },
+    "decor-v3-crane-mobile": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-crane-mobile"
+      ],
+      "files": {
+        "decor-v3-crane-mobile": "decor-v3-crane-mobile_decor-v3-crane-mobile.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "garden",
+        "setName": "Garden and friends"
+      }
+    },
+    "decor-v3-bo-display": {
+      "size": [
+        160,
+        304
+      ],
+      "layers": [
+        "decor-v3-bo-display"
+      ],
+      "files": {
+        "decor-v3-bo-display": "decor-v3-bo-display_decor-v3-bo-display.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        80.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "weapons",
+        "setName": "Dojo weapons"
+      }
+    },
+    "decor-v3-sai-display": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-sai-display"
+      ],
+      "files": {
+        "decor-v3-sai-display": "decor-v3-sai-display_decor-v3-sai-display.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "weapons",
+        "setName": "Dojo weapons"
+      }
+    },
+    "decor-v3-tonfa-stand": {
+      "size": [
+        208,
+        291
+      ],
+      "layers": [
+        "decor-v3-tonfa-stand"
+      ],
+      "files": {
+        "decor-v3-tonfa-stand": "decor-v3-tonfa-stand_decor-v3-tonfa-stand.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.7,
+      "anchorPx": [
+        104.0,
+        272.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "weapons",
+        "setName": "Dojo weapons"
+      }
+    },
+    "decor-v3-kama-display": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-kama-display"
+      ],
+      "files": {
+        "decor-v3-kama-display": "decor-v3-kama-display_decor-v3-kama-display.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "weapons",
+        "setName": "Dojo weapons"
+      }
+    },
+    "decor-v3-jian-stand": {
+      "size": [
+        368,
+        259
+      ],
+      "layers": [
+        "decor-v3-jian-stand"
+      ],
+      "files": {
+        "decor-v3-jian-stand": "decor-v3-jian-stand_decor-v3-jian-stand.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 2.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.5,
+      "anchorPx": [
+        184.0,
+        240.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        2,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "weapons",
+        "setName": "Dojo weapons"
+      }
+    },
+    "decor-v3-nunchaku-display": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-nunchaku-display"
+      ],
+      "files": {
+        "decor-v3-nunchaku-display": "decor-v3-nunchaku-display_decor-v3-nunchaku-display.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "weapons",
+        "setName": "Dojo weapons"
+      }
+    },
+    "decor-v3-escrima-holder": {
+      "size": [
+        208,
+        323
+      ],
+      "layers": [
+        "decor-v3-escrima-holder"
+      ],
+      "files": {
+        "decor-v3-escrima-holder": "decor-v3-escrima-holder_decor-v3-escrima-holder.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        104.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "weapons",
+        "setName": "Dojo weapons"
+      }
+    },
+    "decor-v3-makiwara": {
+      "size": [
+        208,
+        275
+      ],
+      "layers": [
+        "decor-v3-makiwara"
+      ],
+      "files": {
+        "decor-v3-makiwara": "decor-v3-makiwara_decor-v3-makiwara.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.6,
+      "anchorPx": [
+        104.0,
+        256.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "training",
+        "setName": "Training hall"
+      }
+    },
+    "decor-v3-gi-stand": {
+      "size": [
+        208,
+        275
+      ],
+      "layers": [
+        "decor-v3-gi-stand"
+      ],
+      "files": {
+        "decor-v3-gi-stand": "decor-v3-gi-stand_decor-v3-gi-stand.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.6,
+      "anchorPx": [
+        104.0,
+        256.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "training",
+        "setName": "Training hall"
+      }
+    },
+    "decor-v3-sparring-gloves": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-sparring-gloves"
+      ],
+      "files": {
+        "decor-v3-sparring-gloves": "decor-v3-sparring-gloves_decor-v3-sparring-gloves.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "training",
+        "setName": "Training hall"
+      }
+    },
+    "decor-v3-target-paddles": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-target-paddles"
+      ],
+      "files": {
+        "decor-v3-target-paddles": "decor-v3-target-paddles_decor-v3-target-paddles.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "training",
+        "setName": "Training hall"
+      }
+    },
+    "decor-v3-balance-beam": {
+      "size": [
+        368,
+        227
+      ],
+      "layers": [
+        "decor-v3-balance-beam"
+      ],
+      "files": {
+        "decor-v3-balance-beam": "decor-v3-balance-beam_decor-v3-balance-beam.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 2.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.3,
+      "anchorPx": [
+        184.0,
+        208.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        2,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "training",
+        "setName": "Training hall"
+      }
+    },
+    "decor-v3-strength-stones": {
+      "size": [
+        208,
+        259
+      ],
+      "layers": [
+        "decor-v3-strength-stones"
+      ],
+      "files": {
+        "decor-v3-strength-stones": "decor-v3-strength-stones_decor-v3-strength-stones.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.5,
+      "anchorPx": [
+        104.0,
+        240.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "training",
+        "setName": "Training hall"
+      }
+    },
+    "decor-v3-lion-head": {
+      "size": [
+        208,
+        275
+      ],
+      "layers": [
+        "decor-v3-lion-head"
+      ],
+      "files": {
+        "decor-v3-lion-head": "decor-v3-lion-head_decor-v3-lion-head.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.6,
+      "anchorPx": [
+        104.0,
+        256.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "kungfu",
+        "setName": "Kung fu hall"
+      }
+    },
+    "decor-v3-plum-poles": {
+      "size": [
+        208,
+        259
+      ],
+      "layers": [
+        "decor-v3-plum-poles"
+      ],
+      "files": {
+        "decor-v3-plum-poles": "decor-v3-plum-poles_decor-v3-plum-poles.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.5,
+      "anchorPx": [
+        104.0,
+        240.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "kungfu",
+        "setName": "Kung fu hall"
+      }
+    },
+    "decor-v3-board-holder": {
+      "size": [
+        208,
+        259
+      ],
+      "layers": [
+        "decor-v3-board-holder"
+      ],
+      "files": {
+        "decor-v3-board-holder": "decor-v3-board-holder_decor-v3-board-holder.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.5,
+      "anchorPx": [
+        104.0,
+        240.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "kungfu",
+        "setName": "Kung fu hall"
+      }
+    },
+    "decor-v3-meditation-set": {
+      "size": [
+        208,
+        243
+      ],
+      "layers": [
+        "decor-v3-meditation-set"
+      ],
+      "files": {
+        "decor-v3-meditation-set": "decor-v3-meditation-set_decor-v3-meditation-set.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.4,
+      "anchorPx": [
+        104.0,
+        224.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "kungfu",
+        "setName": "Kung fu hall"
+      }
+    },
+    "decor-v3-training-rings": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-training-rings"
+      ],
+      "files": {
+        "decor-v3-training-rings": "decor-v3-training-rings_decor-v3-training-rings.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "kungfu",
+        "setName": "Kung fu hall"
+      }
+    },
+    "decor-v3-fan-display": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-fan-display"
+      ],
+      "files": {
+        "decor-v3-fan-display": "decor-v3-fan-display_decor-v3-fan-display.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "classgear",
+        "setName": "Class gear"
+      }
+    },
+    "decor-v3-chest-guard": {
+      "size": [
+        208,
+        275
+      ],
+      "layers": [
+        "decor-v3-chest-guard"
+      ],
+      "files": {
+        "decor-v3-chest-guard": "decor-v3-chest-guard_decor-v3-chest-guard.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.6,
+      "anchorPx": [
+        104.0,
+        256.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "classgear",
+        "setName": "Class gear"
+      }
+    },
+    "decor-v3-agility-ladder": {
+      "size": [
+        368,
+        211
+      ],
+      "layers": [
+        "decor-v3-agility-ladder"
+      ],
+      "files": {
+        "decor-v3-agility-ladder": "decor-v3-agility-ladder_decor-v3-agility-ladder.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 2.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.2,
+      "anchorPx": [
+        184.0,
+        192.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        2,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "classgear",
+        "setName": "Class gear"
+      }
+    },
+    "decor-v3-jump-rope": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-jump-rope"
+      ],
+      "files": {
+        "decor-v3-jump-rope": "decor-v3-jump-rope_decor-v3-jump-rope.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "classgear",
+        "setName": "Class gear"
+      }
+    }
+  }
+}

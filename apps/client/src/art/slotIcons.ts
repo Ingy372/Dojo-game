@@ -1,11 +1,12 @@
 // PB-05: the approved slot pictures from incoming-art/icons-slots/sprites/ (PB-07, #419 and #454).
-// Escape, Throw and Advancing have no picture yet, so the screen draws a plain disc for those.
+// B15 (Jay OK Dec 13; Advancing's cyan rim as delivered): Escape, Throw and Advancing, and the Fighting Style cards'
+// Stance and Virtue pictures (style-stance, style-virtue), from incoming-art/claude-fx-b15/sprites/.
 
 import Phaser from 'phaser';
 import type { AbilityInfo, SealFamilyDef } from '@dojo/sim';
 import { addIcon } from './icons';
 
-const FILES = ['counter', 'guard', 'disarm', 'strike', 'jumping-spins', 'kata', 'lock', 'empty-slot'] as const;
+const FILES = ['counter', 'guard', 'disarm', 'strike', 'jumping-spins', 'kata', 'lock', 'empty-slot', 'escape', 'throw', 'advancing', 'style-stance', 'style-virtue'] as const;
 
 const key = (id: string) => `slot:${id}`;
 

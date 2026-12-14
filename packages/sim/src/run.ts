@@ -5,6 +5,7 @@
 
 import { realSecondsToTicks, BLESSING, byTier, COMBAT, ENEMY_TRAINING_SCALE, DOJO, FLOOR, GRADES, LOOT, TICKS_PER_SECOND, type Difficulty, type Rarity } from './config';
 import type { Content } from './content';
+import type { DecorationDef } from './dojo';
 import { modsFrom, type Effect } from './effects';
 import { chance, makeItem, rarityRank, rollRarity, type GearItem } from './loot';
 import type { Vec2 } from './math';
@@ -709,6 +710,22 @@ function tutorialDrop(content: Content, run: RunState, rarity: Rarity, at: Vec2)
 export const DECOR_MAX_COPIES = 3;
 
 /**
+ * The pieces a chest on a floor of this belt tier may hold next (Dec 13). A piece with a foundTier is
+ * only found on that belt's floors (the Tower find sets); the rest are found anywhere. A piece of the
+ * floor's own set that the player doesn't have yet comes first, so a set fills up while the player is
+ * on that belt; then new pieces before repeats, as before.
+ */
+export function decorationDropPool(decorations: readonly DecorationDef[], tier: number, have: (id: string) => number): DecorationDef[] {
+  const pool = decorations.filter(
+    (d) => (d.source === 'tower' || d.source === 'random') && (d.foundTier === undefined || d.foundTier === tier) && have(d.id) < DECOR_MAX_COPIES,
+  );
+  const missing = pool.filter((d) => d.foundTier === tier && have(d.id) === 0);
+  if (missing.length > 0) return missing;
+  const fewest = Math.min(...pool.map((d) => have(d.id)));
+  return pool.filter((d) => have(d.id) === fewest);
+}
+
+/**
  * A chest or elite may hold a surprise decoration (S7 rates in content). The pool is the
  * random Tier 1 pieces plus the old tower pieces. New pieces come before repeats; after
  * that a repeat is an extra copy, up to DECOR_MAX_COPIES of each, then the roll gives nothing.
@@ -718,12 +735,9 @@ export const DECOR_MAX_COPIES = 3;
 function dropDecoration(content: Content, run: RunState, share: number, at: Vec2): RunEvent | null {
   if (run.test || share <= 0 || !chance(run.rng, share)) return null;
   const have = (id: string) => (run.ownedDecorations[id] ?? 0) + run.decorations.filter((x) => x === id).length;
-  const pool = content.dojo.decorations.filter(
-    (d) => (d.source === 'tower' || d.source === 'random') && have(d.id) < DECOR_MAX_COPIES,
-  );
+  const pool = decorationDropPool(content.dojo.decorations, run.tier, have);
   if (pool.length === 0) return null;
-  const fewest = Math.min(...pool.map((d) => have(d.id)));
-  const def = pick(run.rng, pool.filter((d) => have(d.id) === fewest));
+  const def = pick(run.rng, pool);
   run.decorations.push(def.id);
   run.decorationColours.push(def.source === 'random' ? (chance(run.rng, 0.5) ? 2 : 1) : null);
   return { kind: 'decoration', id: def.id, at: { x: at.x, y: at.y } };

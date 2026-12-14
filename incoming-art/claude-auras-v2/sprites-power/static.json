@@ -1,0 +1,180 @@
+{
+ "sprites": {
+  "pw-bolt": {
+   "size": [
+    320,
+    96
+   ],
+   "frameWidth": 320,
+   "frames": 8,
+   "fps": 24,
+   "loop": false,
+   "anchorPx": [
+    10,
+    48
+   ],
+   "layers": [
+    "glow",
+    "core"
+   ],
+   "files": {
+    "glow": "pw-bolt_glow.png",
+    "core": "pw-bolt_core.png"
+   }
+  },
+  "pw-burst": {
+   "size": [
+    128,
+    128
+   ],
+   "frameWidth": 128,
+   "frames": 8,
+   "fps": 24,
+   "loop": false,
+   "anchorPx": [
+    64,
+    64
+   ],
+   "layers": [
+    "glow",
+    "core"
+   ],
+   "files": {
+    "glow": "pw-burst_glow.png",
+    "core": "pw-burst_core.png"
+   }
+  },
+  "pw-ring": {
+   "size": [
+    256,
+    256
+   ],
+   "frameWidth": 256,
+   "frames": 12,
+   "fps": 30,
+   "loop": false,
+   "anchorPx": [
+    128,
+    128
+   ],
+   "layers": [
+    "glow",
+    "core"
+   ],
+   "files": {
+    "glow": "pw-ring_glow.png",
+    "core": "pw-ring_core.png"
+   }
+  },
+  "pw-cracks": {
+   "size": [
+    256,
+    256
+   ],
+   "frameWidth": 256,
+   "frames": 12,
+   "fps": 24,
+   "loop": false,
+   "anchorPx": [
+    128,
+    128
+   ],
+   "layers": [
+    "glow",
+    "core"
+   ],
+   "files": {
+    "glow": "pw-cracks_glow.png",
+    "core": "pw-cracks_core.png"
+   }
+  },
+  "pw-grip": {
+   "size": [
+    256,
+    256
+   ],
+   "frameWidth": 256,
+   "frames": 10,
+   "fps": 30,
+   "loop": false,
+   "anchorPx": [
+    128,
+    128
+   ],
+   "layers": [
+    "glow",
+    "core"
+   ],
+   "files": {
+    "glow": "pw-grip_glow.png",
+    "core": "pw-grip_core.png"
+   }
+  },
+  "pw-rush": {
+   "size": [
+    320,
+    128
+   ],
+   "frameWidth": 320,
+   "frames": 8,
+   "fps": 20,
+   "loop": false,
+   "anchorPx": [
+    10,
+    64
+   ],
+   "layers": [
+    "glow",
+    "core"
+   ],
+   "files": {
+    "glow": "pw-rush_glow.png",
+    "core": "pw-rush_core.png"
+   }
+  },
+  "pw-arc": {
+   "size": [
+    256,
+    256
+   ],
+   "frameWidth": 256,
+   "frames": 8,
+   "fps": 24,
+   "loop": false,
+   "anchorPx": [
+    128,
+    128
+   ],
+   "layers": [
+    "glow",
+    "core"
+   ],
+   "files": {
+    "glow": "pw-arc_glow.png",
+    "core": "pw-arc_core.png"
+   }
+  },
+  "pw-glint": {
+   "size": [
+    64,
+    64
+   ],
+   "frameWidth": 64,
+   "frames": 6,
+   "fps": 20,
+   "loop": false,
+   "anchorPx": [
+    32,
+    32
+   ],
+   "layers": [
+    "glow",
+    "core"
+   ],
+   "files": {
+    "glow": "pw-glint_glow.png",
+    "core": "pw-glint_core.png"
+   }
+  }
+ }
+}

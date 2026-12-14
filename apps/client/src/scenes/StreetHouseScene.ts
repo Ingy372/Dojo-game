@@ -3,6 +3,8 @@ import { loadInsideRoom, type Room, type Vec2, type WalkUpSpot } from '@dojo/sim
 import roomJson from '../../../../content/dojo/street-house/room.json';
 import WORDS from '../../../../content/street-smarts/house.json';
 import { addStatic, staticArt, staticSprites } from '../art/art';
+import { STREET_B8_PACK } from '../art/streetB8';
+import { addPackIcon, playPackIcon } from '../art/uiIcons';
 import type { LayeredSprite } from '../art/LayeredSprite';
 import { sfx } from '../audio/Sfx';
 import { loadSave } from '../game/save';
@@ -52,7 +54,7 @@ export class StreetHouseScene extends WalkScene {
   }
 
   protected roomPacks(): string[] {
-    return [PACK, ...staffIn('street-house').map((s) => s.pack)];
+    return [PACK, STREET_B8_PACK, ...staffIn('street-house').map((s) => s.pack)];
   }
 
   protected spawn(data?: unknown): { pos: Vec2; facing: Facing } {
@@ -270,11 +272,18 @@ export class StreetHouseScene extends WalkScene {
       const stars = best[sc.id];
       const earned = stars !== undefined && stars > 0;
       const gold = earned && stars >= sc.maxStars;
-      const g = this.add.graphics();
-      g.fillStyle(gold ? 0xffd166 : earned ? 0xc8a16a : 0x3a3560, 1).fillCircle(cx, cy, size / 2);
-      g.lineStyle(4, gold ? 0xfff1b8 : earned ? 0x8a6a3a : 0x5a5480).strokeCircle(cx, cy, size / 2);
-      c.layer.add(g);
-      c.layer.add(this.label(cx, cy - 14, earned ? '★' : '?', 24, earned ? '#ffffff' : '#8f88a8', true));
+      // B8 (Jay OK Dec 13): the Blender medals (not yet / bronze star / gold, which twinkles); the disc is the fallback.
+      const medal = addPackIcon(this, STREET_B8_PACK, gold ? 'badge-gold' : earned ? 'badge-earned' : 'badge-none', cx, cy, size * 1.3);
+      if (medal) {
+        c.layer.add(medal);
+        if (gold) playPackIcon(this, medal, STREET_B8_PACK, 'badge-gold-shine');
+      } else {
+        const g = this.add.graphics();
+        g.fillStyle(gold ? 0xffd166 : earned ? 0xc8a16a : 0x3a3560, 1).fillCircle(cx, cy, size / 2);
+        g.lineStyle(4, gold ? 0xfff1b8 : earned ? 0x8a6a3a : 0x5a5480).strokeCircle(cx, cy, size / 2);
+        c.layer.add(g);
+        c.layer.add(this.label(cx, cy - 14, earned ? '★' : '?', 24, earned ? '#ffffff' : '#8f88a8', true));
+      }
       c.layer.add(this.label(cx, cy + size / 2 + 6, gold ? WORDS.badgeGold : earned ? WORDS.badgeEarned : WORDS.badgeNone, TYPE.label, gold ? '#ffd166' : '#cfd8ff', true, size + gap));
     });
   }

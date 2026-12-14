@@ -1,5 +1,27 @@
 # Progress
 
+## Dec 13: overnight art in the game (branch claude/art-in-world, not on main)
+Jay approved all 12 overnight batches. Branch `claude/art-in-world` (folder `Desktop/Dojo-game-art-world`) holds the world art (Town v2, Tower floors v2 with torches/banners/lanterns, Home Dojo v3, the Gate, loot pouch, twist icons, spool, bow mat, hold ring, Star Wall), merged with `claude/art-in-ui` (icons B4, move icons, Street Smarts props and badges, birds and butterflies, story characters, auras, effect shapes, Seal medallion and slots, style icons, sharp hero, Sensei portrait, 3x stand). Typecheck, 1907 tests and both builds pass.
+
+**Not yet seen on screen (check first):** the promotion ceremony with the sharp hero, the sharp hero in Equipment, the Seal medallion celebration, the chapter 1 ending, the little shades, the hold ring, and the Loom Keeper spool in a real fight.
+
+**Known leftovers:**
+- The "elite star" now circles dizzy enemies; the game has no elite dots.
+- Turned sideways with a skin worn, the creator shows no skin (as before).
+- The Home Dojo's top wall sits partly under the title bar on a landscape phone (old framing).
+- Street House labels overlap on narrow screens (old).
+- The Sensei goatee looks stepped (it's in the model).
+- Town birds use `Math.random` (client only).
+
+**Next:**
+- Jay tries the preview on his phone.
+- Then copy to `main` with his OK.
+- Decide the sharp test.
+- Fable takes over from here.
+
+## Dec 12–13 overnight (branch claude/art-polish, not on main)
+Full visual review plus new Blender art for Jay's morning review, all in new `incoming-art/claude-*` folders; no game code touched. Review page with before/after pictures: `docs/art-polish-2026-12-13.md`. Batches: icons (town, home, creator), Tower pieces and promotion Gate, Star Wall, Home Dojo room v3, practice move icons, Street Smarts props, birds/butterflies/Sensei badge, story characters, auras and effects, Town v2, Tower floors v2, sharper hero and Sensei portrait, 3x hero stand. Also a low-resolution audit (most world art is blown up about 3.6x on a phone). Next: Jay reviews; import approved batches; decide the sharp test.
+
 ## Milestone 0 — Setup (2026-10-05)
 
 **Done**
@@ -1753,3 +1775,68 @@ Dec 13 (later): self-defense #16-30, first pass from Jay's video
   - Checked in the browser at 844 x 390 (walked in through the doors); tests and build pass. Not yet checked on a phone.
 - **On the live link (Jay: "Yes, put it on main"):** `claude/beta-combined` fast-forwarded onto `main` with GitHub's checks green. That also brings everything from the Dec 9 combined branch (art alive, Three Powers, Action Zone practice with drills hidden, phone-ready).
 - **Next:** B4 (Town icons), then the rest of the art list together with `docs/art-alive/plan.md`.
+
+## Dec 13 (later): auras v2, pets v2 and the Home Dojo list (branch `claude/pets-auras`, from `claude/art-in-world`; nothing in the game yet)
+
+- **Jay:** a visual pass; pets and auras need to be more special, above all the lightning and the dark smoke; plus a big list of Home Dojo trophies and decorations.
+- **Auras v2 previews** (`incoming-art/claude-auras-v2/`): Thunder Spark (branching bolts at uneven moments, floor flashes, arcs across the body, crackling ring) and Shadow Smoke (dark curling plumes with a violet lit rim, rolling floor fog, embers). Painted frame by frame by `source/fxkit.py` in the game's camera, 320 x 352 frames, 32 frames at 16 fps, four strips per aura (back, back-glow, front, front-glow; the glow strips are meant for ADD blending). Rebuild: `python source/build.py`.
+- **Pets v2 preview** (`incoming-art/claude-pets-v2/`): shared kit `source/petkit.py` and the rebuilt Spirit Fox (three tails with foxfire, glow, eyelids; idle, walk, sit, happy, trick; 8 directions at 180 px per tile, 288 px frames).
+- **List:** `docs/dojo-trophies-decor-ideas.md` (about 150 ideas, 5 questions for Jay).
+- **Still to do from the plan Jay approved:** the other 8 auras; rebuild the other 5 pets and add 6 (panda cub, tiger cub, shiba pup, crane, moon rabbit, phoenix chick); wire both into the game (auras need the two glow layers and the new frame size; pets need the new animations played: sit when idle a while, happy on a room win, trick now and then); then the blurry list (Guardians first) and the last code-drawn pictures.
+- **Next:** Jay's verdict on the three previews.
+
+### Dec 13 (night): auras v2 and power effects v2 in the game (branch `claude/pets-auras`, not on main)
+
+- Done: all ten shop auras repainted and in the game; the six power effects repainted and in the game (`incoming-art/claude-auras-v2/source/power_fx.py`, pack `power-fx`). Type checks, 1,907 tests and the build pass. Checked in the running game (practice room).
+- Jay's answers on the Home Dojo list are written into the list and `docs/decisions.md`.
+- Next: Jay looks at the Spirit Fox and the power effects; then the other five pets and the six new ones; then trophies and decorations; then the blurry list (Guardians first) and the last code-drawn pictures.
+- Not done yet: no phone preview link for this branch; the shop preview screen was not opened with the new auras (the world view was).
+
+### Dec 13 (late night): pets v2, all twelve, in the game (branch `claude/pets-auras`, not on main)
+
+- Done: the six first pets rebuilt and six new ones made (`incoming-art/claude-pets-v2`: `petkit.py`, `quad.py`, `quad_pets.py`, `quad_pets2.py`, `other_pets.py`, `spirit_fox.py`; build one with `bash source/build_pet.sh <pet> <script>`). All imported; the pet sits, cheers on a room win and does its trick when tapped. The shop shows all twelve. Type checks, 1,907 tests and the build pass. Checked in the running game: Red Panda in the practice room (size, trick, sitting) and the shop's Pets tab.
+- Also done: labelled power-effects picture and one picture of all ten auras for Jay.
+- Waiting on Jay: the new pets' names, prices and belts (see `docs/decisions.md`); a look at the pets on his phone.
+- Not checked yet: the other eleven pets in the running game (only their rendered pictures), the tap itself on a touch screen, and the happy jump on a real room win.
+- Next: trophies and decorations for the Home Dojo, then the blurry list (Guardians first) and the last code-drawn pictures.
+
+### Dec 13 (late night, part 2): Jay's trick changes
+
+- Done: seven tricks reworked as Jay asked (dragon's longer, bigger fire; koi's winding river; panda eats bamboo; tiger cub and the yarn; crane's jumping front kick; rabbit over the full moon; phoenix burns up and bursts from its ashes). Re-rendered, re-imported; checks pass. The new pets' prices and belts are approved.
+- Not checked: the new tricks were seen as rendered pictures only. In the running game the koi's trick ran and ended with no errors, but I did not capture it on screen.
+- Open: the crane's kick is small on screen (thin legs); Jay may want the crane reworked.
+### Dec 13 (late night, part 3): dragon fire, and the first new decorations
+
+- Done: the Baby Dragon's fire is one clean glowing jet (Jay: it looked messy). Home Dojo decorations v3, batch 1: 24 modelled pieces (three Tower find sets, six pieces of training gear), in the game on the branch with their drop rules; tests added and passing (1910), build passes.
+- Checked in the running game: 13 of the new pieces were placed in the Home Dojo and drew at the right sizes with no errors. I could not take a picture of the room (the preview window was hidden), so how they look in the room is not yet seen. Preview sheet: incoming-art/claude-decor-v3/preview/decor-v3-batch1.png.
+- Jay OK'd the 24 pieces, names and lines included (Dec 13).
+- Next: more batches from docs/dojo-trophies-decor-ideas.md (furniture, wall art and windows, garden pieces, Tower trophies), then the blurry list (Guardians first, then the Home Dojo room and older decorations).
+- A stray folder C:\sprites-2x was made by mistake by a render and can be deleted by hand.
+### Dec 13 (late night, part 4): decorations batch 2
+
+- Done: 24 more modelled decorations, sold in the shop (furniture, walls and windows, garden and friends). Tests (1910) and build pass. Preview sheet: incoming-art/claude-decor-v3/preview/decor-v3-batch2.png.
+- Not checked: the new shop cards and the pieces in the room were not looked at in the running game (the preview window was hidden).
+- Jay OK'd batch 2 (Dec 13).
+- Next: Tower trophies (section 2 of the ideas list), then the certified trophies (they need the school's records), then the blurry list.
+
+### Dec 13 (overnight, part 5): combat hit light and the dojo weapons
+
+- Jay's brief before bed: make the game look better, combat and the Tower first; then more Home Dojo objects, starting with the full set of the school's weapons. He also asked for the computer to be put to sleep when the usage reaches about 95%.
+- Done: painted light on ordinary hits, heavy hits and the Perfect Counter, a ring and burst of light when an enemy is beaten, and a sweep of light when a room is cleared (all seen in the practice room in the running game, fired by hand). Seven weapon displays modelled and added to the shop. Tests and build pass. Preview: incoming-art/claude-decor-v3/preview/decor-v3-weapons.png.
+- Checked in the running game: the weapon displays and the training pieces were placed in the Home Dojo room on a test save (restored afterwards); they hang on the wall and stand on the floor at the right sizes. Not checked: their shop cards, and how they look on a real phone. The hit light was only seen in the practice room, fired by hand, not in a real fight on a phone.
+- Waiting on Jay: his look at the hit light; OK on the seven weapons (look, names, prices).
+- Next: more combat and Tower visuals (enemy knockouts, room clear, chest and door moments), then the Tower trophies, the certified trophies, and the blurry list (Guardians first).
+- Also done (part 5): six more training pieces modelled and in the shop (batch 4). Preview: incoming-art/claude-decor-v3/preview/decor-v3-training.png. Waiting on Jay's OK with the weapons.
+- The computer was put to sleep at about 95% of the usage limit, as Jay asked. Everything is saved on the branch claude/pets-auras; nothing is on the live link.
+- Added last: painted light on the doors when they open. The checks pass, but this one was not seen in the running game.
+- Also done (part 5): five kung fu hall pieces modelled and in the shop (batch 5). Preview: incoming-art/claude-decor-v3/preview/decor-v3-kungfu.png. Not looked at in the running game. Waiting on Jay's OK.
+- Also done (part 5): four class gear pieces modelled and in the shop (batch 6). Preview: incoming-art/claude-decor-v3/preview/decor-v3-classgear.png. Not looked at in the running game. Waiting on Jay's OK. The shop now sells 62 decorations; 70 new models were made on Dec 13 in all.
+
+### Dec 14: Jay's notes on the preview link
+
+- Preview link made (branch pushed): https://claude-pets-auras-dojo-ascent.jay-lindemuth.workers.dev/
+- Done from Jay's notes: Shinan Lowery; no question under the Creed; blunt "pow" for basic hits; calmer Perfect Counter; end steps beside the seats removed (inside room re-rendered); the school inside, outside and staff stored about 1.5 to 1.7 times sharper.
+- Seen in the running game: the pow and the calmer counter (practice room, fired by hand); the outside; the seats without end steps. Not seen: the pro shop wall, shirts, Hannah and the handprint wall at the new sharpness (the test camera could not be moved there).
+- Still open: if the school is still soft on Jay's computer, re-render it larger (160 pixels per tile) and cut the room into tiles. Jay's OK on the 22 new dojo pieces.
+- **Later on Dec 14:** Jay accepted all 22 new dojo pieces and the new basic hit. Beaten-enemy effect turned down about a fifth. School re-render put off (Jay). Still only on the branch preview; `main` waits on Jay's OK. Next in the visual pass: Tower trophies and certified trophies, then the blurry list (Guardians first).
+- **Dec 14, evening: everything on `claude/pets-auras` went onto `main` (Jay's OK) for the beta on Dec 15.** Art polish is paused. Left for later: Tower trophies, certified trophies from real training, the blurry list (Guardians first), the bigger re-render of the school, the last code-drawn pictures. Next: the area Jay names.

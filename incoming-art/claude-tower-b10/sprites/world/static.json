@@ -1,0 +1,163 @@
+{
+  "pixelsPerTile": 160,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "facing": "north (the one game view)"
+  },
+  "groundRule": "a ground tile is exactly ppt x ppt px (the scene's depth is stretched by 1/sin(35)); heights show at ppt*cos(35) px per tile",
+  "sprites": {
+    "spool-fly": {
+      "size": [
+        160,
+        160
+      ],
+      "layers": [
+        "spool-fly"
+      ],
+      "files": {
+        "spool-fly": "spool-fly_spool-fly.png"
+      },
+      "groundRect": {
+        "col0": 19.5,
+        "row0": 1.5,
+        "col1": 20.5,
+        "row1": 2.5,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        80.0,
+        80.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 12,
+      "frameWidth": 160,
+      "fps": 12,
+      "loop": true,
+      "note": "Loom Keeper's wooden spool tumbling through the air on its way to the red circle (loop, 12 frames at 12 fps). The code keeps the arc, the ground shadow and the red warning circle; draw this at the spool's spot. Anchor = the spool's centre"
+    },
+    "loot-drop": {
+      "size": [
+        176,
+        368
+      ],
+      "layers": [
+        "loot-cloth",
+        "loot",
+        "loot-sparkle"
+      ],
+      "files": {
+        "loot-cloth": "loot-drop_loot-cloth.png",
+        "loot": "loot-drop_loot.png",
+        "loot-sparkle": "loot-drop_loot-sparkle.png"
+      },
+      "groundRect": {
+        "col0": 23.45,
+        "row0": 1.6,
+        "col1": 24.55,
+        "row1": 2.35,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.55,
+      "anchorPx": [
+        88.0,
+        312.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 16,
+      "frameWidth": 176,
+      "fps": 24,
+      "loop": false,
+      "note": "Loot drop: a cloth pouch pops out, spins up, lands with a squash and a little bounce; a glint winks as it lands (once, 16 frames at 24 fps). Layers bottom to top: loot-cloth (near white: setTint with RARITY_COLOR), loot (gold cord, star patch: never tinted), loot-sparkle (white glints). Anchor = the ground spot under the pouch; the code keeps a small ground shadow and the rarity ring"
+    },
+    "loot-idle": {
+      "size": [
+        176,
+        368
+      ],
+      "layers": [
+        "loot-cloth",
+        "loot",
+        "loot-sparkle"
+      ],
+      "files": {
+        "loot-cloth": "loot-idle_loot-cloth.png",
+        "loot": "loot-idle_loot.png",
+        "loot-sparkle": "loot-idle_loot-sparkle.png"
+      },
+      "groundRect": {
+        "col0": 23.45,
+        "row0": 1.6,
+        "col1": 24.55,
+        "row1": 2.35,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.55,
+      "anchorPx": [
+        88.0,
+        312.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 12,
+      "frameWidth": 176,
+      "fps": 12,
+      "loop": true,
+      "note": "Loot pouch resting on the ground, glints winking in turn (loop, 12 frames at 12 fps). Same layers, size and anchor as loot-drop"
+    },
+    "bow-mat": {
+      "size": [
+        288,
+        216
+      ],
+      "layers": [
+        "bow-mat-glow",
+        "bow-mat"
+      ],
+      "files": {
+        "bow-mat-glow": "bow-mat_bow-mat-glow.png",
+        "bow-mat": "bow-mat_bow-mat.png"
+      },
+      "groundRect": {
+        "col0": 29.1,
+        "row0": 1.4,
+        "col1": 30.9,
+        "row1": 2.6,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.15,
+      "anchorPx": [
+        144.0,
+        120.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Bow mat in front of the Tower door: a woven rush mat with a blue cloth border and two gold footprints (where to stand and bow). Layers: bow-mat-glow (a soft gold rim under the mat: pulse its alpha in code, as today) and bow-mat. Anchor = the mat's centre on the ground"
+    },
+    "hold-ring": {
+      "size": [
+        288,
+        307
+      ],
+      "layers": [
+        "hold-ring"
+      ],
+      "files": {
+        "hold-ring": "hold-ring_hold-ring.png"
+      },
+      "groundRect": {
+        "col0": 35.1,
+        "row0": 1.1,
+        "col1": 36.9,
+        "row1": 2.9,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.12,
+      "anchorPx": [
+        144.0,
+        163.2
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Hold ring (the Lock power): a bronze ring with four clasps lying on the ground around the held enemy's feet. Scale it to the enemy (the ring's middle line is 0.72 tile from the centre); the code keeps its gentle breathing. Never yellow, so it is never mixed up with a warning. Anchor = the ring's centre on the ground"
+    }
+  }
+}

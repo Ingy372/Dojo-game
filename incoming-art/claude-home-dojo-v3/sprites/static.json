@@ -1,0 +1,119 @@
+{
+  "pixelsPerTile": 80,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "facing": "north (the one game view)"
+  },
+  "groundRule": "a ground tile is exactly ppt x ppt px (the scene's depth is stretched by 1/sin(35)); heights show at ppt*cos(35) px per tile",
+  "sprites": {
+    "room": {
+      "size": [
+        1200,
+        908
+      ],
+      "layers": [
+        "floor",
+        "notice-board",
+        "wall-front"
+      ],
+      "files": {
+        "floor": "room_floor.png",
+        "notice-board": "room_notice-board.png",
+        "wall-front": "room_wall-front.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 15,
+        "row1": 10,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.35,
+      "anchorPx": [
+        0,
+        108.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "HOME DOJO v3, the whole room (same 15 x 10 grid as the room in use; the picture reaches 1.35 tiles above row 0, anchorPx = the grid's top-left corner, tile (0,0)). Draw floor first (under everything: floor, back wall, side walls, veranda, door mat), then notice-board (the board in the alcove on top-wall column 8), then the decorations and the hero, then wall-front ABOVE them (the low front wall and the door posts).",
+      "info": {
+        "tiles": [
+          "###############",
+          "#.............#",
+          "#.............#",
+          "#.............#",
+          "#.............#",
+          "#.............#",
+          "#.............#",
+          "#.............#",
+          "#......P......#",
+          "#######D#######"
+        ],
+        "board": {
+          "column": 8,
+          "row": 1
+        }
+      }
+    },
+    "dojo3-leaves": {
+      "size": [
+        1040,
+        44
+      ],
+      "layers": [
+        "leaves"
+      ],
+      "files": {
+        "leaves": "dojo3-leaves_leaves.png"
+      },
+      "groundRect": {
+        "col0": 1,
+        "row0": -1.2,
+        "col1": 14,
+        "row1": -0.65,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        -80,
+        96.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 16,
+      "frameWidth": 1040,
+      "fps": 8,
+      "loop": true,
+      "note": "Leaf shadows swaying on the shoji transom paper (seamless loop). Place it at the room's tile (0,0) like the room (anchorPx is that point), right after the room's floor layer. Already soft and see-through; with reduced motion show frame 0 still."
+    },
+    "dojo3-door-light": {
+      "size": [
+        200,
+        176
+      ],
+      "layers": [
+        "doorlight"
+      ],
+      "files": {
+        "doorlight": "dojo3-door-light_doorlight.png"
+      },
+      "groundRect": {
+        "col0": 6.5,
+        "row0": 6.9,
+        "col1": 9.0,
+        "row1": 9.1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        -520.0,
+        -552.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 16,
+      "frameWidth": 200,
+      "fps": 8,
+      "loop": true,
+      "note": "Sunlight coming in through the door, with leaf dapples drifting in it (seamless loop). Place it at the room's tile (0,0) (anchorPx is that point), on the floor: after the room's floor layer, under mats, mess and the hero. Draw with ADD blend (or normal: it is already see-through). In the evening, hide it or tint it blue."
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { TownLife, type TownPiece } from '../fx/townLife';
+import { TOWNLIFE_PACK, TownLife, type TownPiece } from '../fx/townLife';
 import Phaser from 'phaser';
 import { findPath, loadTownWalk, pieceShown, townRoom, townStage, MOVEMENT, type MoveInput, type Room, type TownDoor, type Vec2 } from '@dojo/sim';
 import { addStatic, staticSprites, type StaticSprite } from '../art/art';
@@ -11,6 +11,9 @@ import { currentTraining } from '../game/student';
 import { addExitCue } from '../ui/exitCue';
 import { DPR, FONT, MIN_TAP, S2, TYPE, crisp, view } from '../ui/theme';
 import { TownSocial, type SocialPlayer } from '../ui/townSocial';
+import { ICONS_B4_PACK } from '../art/iconsB4';
+import { STORY_PACK } from '../art/storyArt';
+import { PATH_TOWER_PACK } from '../art/pathTower';
 import { TownMiniMap, placeSign, type MapPlace, type PlaceKind } from '../ui/townMap';
 import { playIntro } from '../ui/introCutscene';
 import type { RunState } from '@dojo/sim';
@@ -23,6 +26,8 @@ import { TILE, WalkScene, inRect, type Facing } from './WalkScene';
 import townWalk from '../../../../content/dojo/action-zone/town-walk.json';
 
 export const TOWN_PACK = 'town';
+/** The map and door-sign place icons (B4) and the small Path Tower icon used for the Tower. */
+const TOWN_UI_PACKS = [ICONS_B4_PACK, PATH_TOWER_PACK, TOWNLIFE_PACK];
 /**
  * Visual polish (Dec 3, plan item 8): the daylight changes with the phone's clock. Early morning (6 to 9) is soft
  * gold, the hour or two before night (5 to 7 pm) is sunset orange; the middle of the day is unchanged and night
@@ -256,7 +261,7 @@ export class TownScene extends WalkScene {
 
   protected roomPacks(): string[] {
     // the cutscene's Shades come from the white belt monsters
-    return this.intro ? [TOWN_PACK, 'enemies-t1'] : [TOWN_PACK];
+    return this.intro ? [TOWN_PACK, 'enemies-t1', STORY_PACK] : [TOWN_PACK, ...TOWN_UI_PACKS];
   }
 
   /** The opening cutscene (Jay, Nov 23), then the tutorial run. */

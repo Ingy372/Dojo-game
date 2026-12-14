@@ -28,16 +28,18 @@ import {
 import { addGearIcon, loadGearIcons } from '../art/gearIcons';
 import { sfx } from '../audio/Sfx';
 import { addStatic, loadArt, staticArt } from '../art/art';
-import { STAGE_PACK, UI_ICON_PACK, addStage, addUiIcon, playUiIcon } from '../art/uiIcons';
+import { STAGE_PACK, UI_ICON_PACK, addPackIcon, addStage, addUiIcon, playUiIcon } from '../art/uiIcons';
+import { ICONS_B4_PACK } from '../art/iconsB4';
 import { makeStandingCharacter, ownColor } from '../art/player';
-import { AuraFx } from '../fx/aura';
+import { AuraFx, auraArtPack } from '../fx/aura';
+import { FX_SHAPES_PACK } from '../fx/shopFx';
 import { drawShape, playFx } from '../fx/shopFx';
-import { PETS_BIG_PACK, makePetSprite } from '../game/companion';
+import { PETS_BIG_PACK, makePetSprite, petShowOff } from '../game/companion';
 import { loadLook, skinPack, stagePack, stageSkinPack, type PlayerLook } from '../game/look';
 import { reducedMotion } from '../game/motion';
 import { writeSave } from '../game/save';
 import { SHOP, SHOP_WORDS as W } from '../game/shop';
-import { button } from './button';
+import { button, buttonIcon } from './button';
 import { fill } from './pathScreen';
 import { FONT, crisp } from './theme';
 import { GREEN, MIN_TAP, S1, S2, S3, TYPE } from './tokens';
@@ -48,7 +50,9 @@ const TABS = [...new Set(SHOP.groups.map((g) => g.tab))];
 const WOOD = 0x8a5a35;
 const PAPER = 0xede3c0;
 /** Decorations sold here are drawn from this art pack (content/dojo/decorations.json). */
-const DECOR_PACK = 'decor-v2';
+const DECOR_PACKS = ['decor-v2', 'decor-v3'] as const;
+/** The art pack a shop decoration is drawn from (decor v3 pieces from Dec 13 have their own, sharper pack). */
+const decorPack = (id: string) => (id.startsWith('decor-v3-') ? 'decor-v3' : 'decor-v2');
 /** Skin card icons (rendered from the skins); a card falls back to a colour swatch until the pack is in. */
 const ICON_PACK = 'shop-icons';
 const TRIED = new Set<string>();
@@ -147,7 +151,7 @@ export function openShop(
 
   // Everything the cards and the stage can show: pets, skin icons, decorations. Fetched once, in the background.
   // Nov 22 (Jay: the big preview looked pixelated): the stage draws skins and pets from full-detail packs.
-  const wanted = [ICON_PACK, UI_ICON_PACK, STAGE_PACK, DECOR_PACK, PETS_BIG_PACK, stagePack(body), stageSkinPack(body)];
+  const wanted = [ICON_PACK, UI_ICON_PACK, ICONS_B4_PACK, FX_SHAPES_PACK, STAGE_PACK, ...DECOR_PACKS, PETS_BIG_PACK, stagePack(body), stageSkinPack(body)];
   const missing = wanted.filter((p) => !scene.cache.json.exists(`art:${p}`) && !TRIED.has(p));
   for (const p of missing) TRIED.add(p);
   if (missing.length) {
@@ -312,14 +316,22 @@ export function openShop(
       }
       layer.add(wall);
     }
-    if (slot === 'decor' && item?.decor && staticArt(scene, DECOR_PACK, item.decor)) {
-      const st = staticArt(scene, DECOR_PACK, item.decor)!;
+    if (slot === 'decor' && item?.decor && staticArt(scene, decorPack(item.decor), item.decor)) {
+      const st = staticArt(scene, decorPack(item.decor), item.decor)!;
       const s = Math.min((r * 3) / st.frameWidth, (r * 3) / st.frameHeight) * 1.4;
-      const c = scene.add.container(cx, feet + 4, addStatic(scene, DECOR_PACK, item.decor, 0, 0)).setScale(s);
+      const c = scene.add.container(cx, feet + 4, addStatic(scene, decorPack(item.decor), item.decor, 0, 0)).setScale(s);
       layer.add(c);
     } else {
       if (item?.aura) {
-        auraFx = new AuraFx(scene, item.aura, { tile: r * 2.4, depth: 0, add: (g) => layer.add(g) });
+        // B15: the aura's Blender loop is fetched the first time it's previewed (one small pack per aura).
+        const pack = auraArtPack(item.id);
+        if (pack && !scene.cache.json.exists(`art:${pack}`) && !TRIED.has(pack)) {
+          TRIED.add(pack);
+          loadArt(scene, [pack]);
+          scene.load.once(Phaser.Loader.Events.COMPLETE, () => layer.active && draw());
+          scene.load.start();
+        }
+        auraFx = new AuraFx(scene, item.aura, { tile: r * 2.4, depth: 0, add: (g) => layer.add(g) }, item.id);
         const fx = auraFx;
         loops.push(scene.time.addEvent({ delay: 16, loop: true, callback: () => fx.draw(cx, feet) }));
         fx.draw(cx, feet);
@@ -327,12 +339,15 @@ export function openShop(
       const ready = ensureSkin(item);
       const shown = ready ? previewLook(look, slot, item) : look;
       layer.add(makeStandingCharacter(scene, cx, top + S2 + r * 1.55, r * 1.05, t.belt, t.stripesThisBelt, shown, true).container);
+      // The aura's front motes go over the hero.
+      if (item?.aura && auraFx) auraFx.fronts.forEach((im) => layer.bringToTop(im));
       if (item?.pet) {
         const pet = makePetSprite(scene, item.pet, true);
         if (pet) {
-          pet.container.setScale((r * 3.84) / pet.art.frameWidth).setPosition(cx + r * 1.6, feet + 4);
+          pet.container.setScale((r * 5.12) / pet.art.frameWidth).setPosition(cx + r * 1.6, feet + 4);
           pet.setDirection(5);
           layer.add(pet.container);
+          loops.push(petShowOff(scene, pet));
         }
       }
       if (item?.fx) previewFx(item.fx, slot, cx, feet, r, leftW);
@@ -370,12 +385,13 @@ export function openShop(
     // Nov 23: tap the star to make this look your Wish (one at a time) and watch the bar fill as you earn coins
     if (item && !profile.shop.owned.includes(item.id)) {
       const wished = profile.shop.wish === item.id;
-      button(scene, { x: x0 + leftW - 92, y: top + 8, w: 84, h: 32, label: wished ? W.wished : W.wish, color: wished ? 0xd99a1e : 0x4a3a7a, size: TYPE.label + 1, selected: wished, onTap: () => {
+      const wishB = button(scene, { x: x0 + leftW - 92, y: top + 8, w: 84, h: 32, label: wished ? W.wished : W.wish, color: wished ? 0xd99a1e : 0x4a3a7a, size: TYPE.label + 1, selected: wished, onTap: () => {
         profile.shop.wish = wished ? null : item.id;
         writeSave(profile);
         sfx.tap();
         draw();
       } }, layer);
+      buttonIcon(wishB, addPackIcon(scene, ICONS_B4_PACK, wished ? 'wish-star' : 'wish-star-empty', 0, 0, 24), 3);
     }
     if (slot === 'decor' && item) {
       if (profile.shop.owned.includes(item.id)) {
@@ -722,14 +738,14 @@ export function openShop(
     } else if (it?.pet) {
       const pet = makePetSprite(scene, it.pet, true);
       if (pet) {
-        pet.container.setScale((ir * 4.8) / pet.art.frameWidth).setPosition(ix, iy + ir * 0.8);
+        pet.container.setScale((ir * 6.4) / pet.art.frameWidth).setPosition(ix, iy + ir * 0.8);
         pet.setDirection(5);
         parent.add(pet.container);
       } else g.fillStyle(hex(it.color)).fillCircle(ix, iy, ir * 0.7);
-    } else if (it?.decor && staticArt(scene, DECOR_PACK, it.decor)) {
-      const st = staticArt(scene, DECOR_PACK, it.decor)!;
+    } else if (it?.decor && staticArt(scene, decorPack(it.decor), it.decor)) {
+      const st = staticArt(scene, decorPack(it.decor), it.decor)!;
       const s = Math.min((ir * 2.9) / st.frameWidth, (ir * 2.6) / st.frameHeight);
-      const c = scene.add.container(ix, iy + ir * 1.0, addStatic(scene, DECOR_PACK, it.decor, 0, 0)).setScale(s);
+      const c = scene.add.container(ix, iy + ir * 1.0, addStatic(scene, decorPack(it.decor), it.decor, 0, 0)).setScale(s);
       parent.add(c);
     } else if (it?.layer && staticArt(scene, ICON_PACK, it.layer)) {
       const st = staticArt(scene, ICON_PACK, it.layer)!;
@@ -788,7 +804,7 @@ export function openShop(
   /** Plays the picked effect around the stage hero, again and again, the way it shows in the game. */
   const previewFx = (fx: NonNullable<ShopItem['fx']>, slot: ShopSlot, cx: number, feet: number, r: number, leftW: number) => {
     const tile = slot === 'win' ? Math.min(leftW / 3.4, r / 0.42) : r / 0.42;
-    const at = { tile, depth: 0, add: (g: Phaser.GameObjects.Graphics) => layer.add(g) };
+    const at = { tile, depth: 0, add: (g: Phaser.GameObjects.GameObject) => layer.add(g) };
     let step = 0;
     const once = () => {
       if (slot === 'trail') playFx(scene, fx, cx + Math.sin(step++ * 0.9) * r * 0.9, feet, at);

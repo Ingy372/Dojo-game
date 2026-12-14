@@ -25,7 +25,7 @@ export interface VerseScroll {
 }
 
 export interface FaithPack {
-  creedScroll: { name: string; signedBy: string; text: string; motto: string; lines: { description: string; found: string; sensei: string } };
+  creedScroll: { name: string; signedBy: string; text: string; motto: string; lines: { description: string; found: string } };
   faithDoesBanner: { name: string; acrostic: string; lines: { description: string; complete: string }; letters: FaithLetter[] };
   verseScrolls: VerseScroll[];
   guardianRestored: { template: string; guardians: { faithOverlayKey: string; line: string }[] };

@@ -1,0 +1,917 @@
+{
+  "pixelsPerTile": 80,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "facing": "north (the one game view)"
+  },
+  "groundRule": "a ground tile is exactly ppt x ppt px (the scene's depth is stretched by 1/sin(35)); heights show at ppt*cos(35) px per tile",
+  "sprites": {
+    "place-home": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "place-home"
+      ],
+      "files": {
+        "place-home": "place-home_place-home.png"
+      },
+      "groundRect": {
+        "col0": 1.1920928910669204e-08,
+        "row0": -2.6656735929719844e-08,
+        "col1": 1.600000011920929,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 1,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": false,
+      "note": "Town: your Home Dojo (cosy cottage, honey roof, lit windows). Replaces the code house on the map, legend and door signs. 128 x 128, anchor = centre"
+    },
+    "place-home-anim": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "place-home"
+      ],
+      "files": {
+        "place-home": "place-home-anim_place-home.png"
+      },
+      "groundRect": {
+        "col0": 1.1920928910669204e-08,
+        "row0": -2.6656735929719844e-08,
+        "col1": 1.600000011920929,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 12,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Home with chimney smoke rising (loop, 12 frames at 12 fps). 128 x 128, anchor = centre"
+    },
+    "place-dojo": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "place-dojo"
+      ],
+      "files": {
+        "place-dojo": "place-dojo_place-dojo.png"
+      },
+      "groundRect": {
+        "col0": 2.9999999523162844,
+        "row0": -2.6656735929719844e-08,
+        "col1": 4.599999952316284,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 1,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": false,
+      "note": "Town: the Action Zone (a tied red belt with gold tips, like the code icon). 128 x 128, anchor = centre"
+    },
+    "place-dojo-anim": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "place-dojo"
+      ],
+      "files": {
+        "place-dojo": "place-dojo-anim_place-dojo.png"
+      },
+      "groundRect": {
+        "col0": 2.9999999523162844,
+        "row0": -2.6656735929719844e-08,
+        "col1": 4.599999952316284,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 12,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Belt with its tails swaying (loop, 12 frames at 12 fps). 128 x 128, anchor = centre"
+    },
+    "place-street": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "place-street"
+      ],
+      "files": {
+        "place-street": "place-street_place-street.png"
+      },
+      "groundRect": {
+        "col0": 6.0000001907348635,
+        "row0": -2.6656735929719844e-08,
+        "col1": 7.600000190734863,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 1,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": false,
+      "note": "Town: the Street Smarts House (friendly green shield, gold rim, cream star). 128 x 128, anchor = centre"
+    },
+    "place-street-anim": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "place-street"
+      ],
+      "files": {
+        "place-street": "place-street-anim_place-street.png"
+      },
+      "groundRect": {
+        "col0": 6.0000001907348635,
+        "row0": -2.6656735929719844e-08,
+        "col1": 7.600000190734863,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 12,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Shield with a sparkle glinting on its corner (loop, 12 frames at 12 fps). 128 x 128, anchor = centre"
+    },
+    "place-tower": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "place-tower"
+      ],
+      "files": {
+        "place-tower": "place-tower_place-tower.png"
+      },
+      "groundRect": {
+        "col0": 9.000000190734863,
+        "row0": -2.6656735929719844e-08,
+        "col1": 10.600000190734864,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 1,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": false,
+      "note": "Town: the Tower (violet three-roof pagoda with a gold light on top). 128 x 128, anchor = centre"
+    },
+    "place-tower-anim": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "place-tower"
+      ],
+      "files": {
+        "place-tower": "place-tower-anim_place-tower.png"
+      },
+      "groundRect": {
+        "col0": 9.000000190734863,
+        "row0": -2.6656735929719844e-08,
+        "col1": 10.600000190734864,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 12,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Pagoda with its gold light glowing and turning (loop, 12 frames at 12 fps). 128 x 128, anchor = centre"
+    },
+    "sundial": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "sundial"
+      ],
+      "files": {
+        "sundial": "sundial_sundial.png"
+      },
+      "groundRect": {
+        "col0": 12.000000190734863,
+        "row0": -2.6656735929719844e-08,
+        "col1": 13.600000190734864,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 1,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": false,
+      "note": "Classes sundial on the Path (stone dial with a gold pointer). 128 x 128, anchor = centre"
+    },
+    "sundial-anim": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "sundial"
+      ],
+      "files": {
+        "sundial": "sundial-anim_sundial.png"
+      },
+      "groundRect": {
+        "col0": 12.000000190734863,
+        "row0": -2.6656735929719844e-08,
+        "col1": 13.600000190734864,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 12,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Sundial with its shadow moving round (loop, 12 frames at 12 fps). 128 x 128, anchor = centre"
+    },
+    "seal-lit": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "seal-lit"
+      ],
+      "files": {
+        "seal-lit": "seal-lit_seal-lit.png"
+      },
+      "groundRect": {
+        "col0": 15.000000190734863,
+        "row0": -2.6656735929719844e-08,
+        "col1": 16.600000190734864,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Sensei's Seal, lit (red stamp face with the character \u5e2b, gold rim). 128 x 128, anchor = centre"
+    },
+    "seal-dim": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "seal-dim"
+      ],
+      "files": {
+        "seal-dim": "seal-dim_seal-dim.png"
+      },
+      "groundRect": {
+        "col0": 17.999999237060546,
+        "row0": -2.6656735929719844e-08,
+        "col1": 19.599999237060548,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Sensei's Seal, not lit yet (grey; never shows a reason). 128 x 128, anchor = centre"
+    },
+    "defense": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "defense"
+      ],
+      "files": {
+        "defense": "defense_defense.png"
+      },
+      "groundRect": {
+        "col0": 20.999999237060546,
+        "row0": -2.6656735929719844e-08,
+        "col1": 22.599999237060548,
+        "row1": 1.5999999733432642,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Self-defense power, generic (open 'stop' hand on a blue badge): the Three Powers card before a power is known. 128 x 128, anchor = centre"
+    },
+    "defense-slip": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "defense-slip"
+      ],
+      "files": {
+        "defense-slip": "defense-slip_defense-slip.png"
+      },
+      "groundRect": {
+        "col0": 1.1920928910669204e-08,
+        "row0": 1.7207292140207626,
+        "col1": 1.600000011920929,
+        "row1": 3.320729214020763,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Lightning Slip power (gold lightning bolt with sky-blue speed streaks). 128 x 128, anchor = centre"
+    },
+    "defense-grip": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "defense-grip"
+      ],
+      "files": {
+        "defense-grip": "defense-grip_defense-grip.png"
+      },
+      "groundRect": {
+        "col0": 2.9999999523162844,
+        "row0": 1.7207292140207626,
+        "col1": 4.599999952316284,
+        "row1": 3.320729214020763,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Iron Grip power (a steel gauntlet fist with a gold cuff). 128 x 128, anchor = centre"
+    },
+    "defense-throw": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "defense-throw"
+      ],
+      "files": {
+        "defense-throw": "defense-throw_defense-throw.png"
+      },
+      "groundRect": {
+        "col0": 6.0000001907348635,
+        "row0": 1.7207292140207626,
+        "col1": 7.600000190734863,
+        "row1": 3.320729214020763,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Thunder Throw power (a sky-blue throw arrow landing in a gold burst on the ground). 128 x 128, anchor = centre"
+    },
+    "kata-trophy": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "kata-trophy"
+      ],
+      "files": {
+        "kata-trophy": "kata-trophy_kata-trophy.png"
+      },
+      "groundRect": {
+        "col0": 9.000000190734863,
+        "row0": 1.7207292140207626,
+        "col1": 10.600000190734864,
+        "row1": 3.320729214020763,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Kata trophy (small gold cup on a wooden base) for the Trophy Case. 128 x 128, anchor = centre"
+    },
+    "kata-trophy-grey": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "kata-trophy-grey"
+      ],
+      "files": {
+        "kata-trophy-grey": "kata-trophy-grey_kata-trophy-grey.png"
+      },
+      "groundRect": {
+        "col0": 12.000000190734863,
+        "row0": 1.7207292140207626,
+        "col1": 13.600000190734864,
+        "row1": 3.320729214020763,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Kata trophy not earned yet (grey). 128 x 128, anchor = centre"
+    },
+    "slot-hands": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "slot-hands"
+      ],
+      "files": {
+        "slot-hands": "slot-hands_slot-hands.png"
+      },
+      "groundRect": {
+        "col0": 15.000000190734863,
+        "row0": 1.7207292140207626,
+        "col1": 16.600000190734864,
+        "row1": 3.320729214020763,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Gear slot: hands (a fist with white hand wraps). 128 x 128, anchor = centre"
+    },
+    "slot-gi": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "slot-gi"
+      ],
+      "files": {
+        "slot-gi": "slot-gi_slot-gi.png"
+      },
+      "groundRect": {
+        "col0": 17.999999237060546,
+        "row0": 1.7207292140207626,
+        "col1": 19.599999237060548,
+        "row1": 3.320729214020763,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Gear slot: gi (a white gi collar with crossed lapels). 128 x 128, anchor = centre"
+    },
+    "slot-charm": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "slot-charm"
+      ],
+      "files": {
+        "slot-charm": "slot-charm_slot-charm.png"
+      },
+      "groundRect": {
+        "col0": 20.999999237060546,
+        "row0": 1.7207292140207626,
+        "col1": 22.599999237060548,
+        "row1": 3.320729214020763,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Gear slot: charm (a jade gem with a gold cap and an orange cord). 128 x 128, anchor = centre"
+    },
+    "tab-body": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "tab-body"
+      ],
+      "files": {
+        "tab-body": "tab-body_tab-body.png"
+      },
+      "groundRect": {
+        "col0": 1.1920928910669204e-08,
+        "row0": 3.4414585230739014,
+        "col1": 1.600000011920929,
+        "row1": 5.041458523073901,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Creator tab: Body (a small kid in a gi). 128 x 128, anchor = centre"
+    },
+    "tab-eyes": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "tab-eyes"
+      ],
+      "files": {
+        "tab-eyes": "tab-eyes_tab-eyes.png"
+      },
+      "groundRect": {
+        "col0": 2.9999999523162844,
+        "row0": 3.4414585230739014,
+        "col1": 4.599999952316284,
+        "row1": 5.041458523073901,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Creator tab: Eyes (two big cartoon eyes). 128 x 128, anchor = centre"
+    },
+    "tab-hair": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "tab-hair"
+      ],
+      "files": {
+        "tab-hair": "tab-hair_tab-hair.png"
+      },
+      "groundRect": {
+        "col0": 6.0000001907348635,
+        "row0": 3.4414585230739014,
+        "col1": 7.600000190734863,
+        "row1": 5.041458523073901,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Creator tab: Hairstyle (a head with a swoosh of hair). 128 x 128, anchor = centre"
+    },
+    "tab-skin": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "tab-skin"
+      ],
+      "files": {
+        "tab-skin": "tab-skin_tab-skin.png"
+      },
+      "groundRect": {
+        "col0": 9.000000190734863,
+        "row0": 3.4414585230739014,
+        "col1": 10.600000190734864,
+        "row1": 5.041458523073901,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Creator tab: Skin (an open hand). 128 x 128, anchor = centre"
+    },
+    "tab-haircolor": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "tab-haircolor"
+      ],
+      "files": {
+        "tab-haircolor": "tab-haircolor_tab-haircolor.png"
+      },
+      "groundRect": {
+        "col0": 12.000000190734863,
+        "row0": 3.4414585230739014,
+        "col1": 13.600000190734864,
+        "row1": 5.041458523073901,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Creator tab: Hair colour (a paint palette with hair-colour blobs and a brush). 128 x 128, anchor = centre"
+    },
+    "tab-gi": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "tab-gi"
+      ],
+      "files": {
+        "tab-gi": "tab-gi_tab-gi.png"
+      },
+      "groundRect": {
+        "col0": 15.000000190734863,
+        "row0": 3.4414585230739014,
+        "col1": 16.600000190734864,
+        "row1": 5.041458523073901,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Creator tab: Gi (a white gi jacket on a hanger). 128 x 128, anchor = centre"
+    },
+    "book": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "book"
+      ],
+      "files": {
+        "book": "book_book.png"
+      },
+      "groundRect": {
+        "col0": 17.999999237060546,
+        "row0": 3.4414585230739014,
+        "col1": 19.599999237060548,
+        "row1": 5.041458523073901,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Book (an open blue book with a ribbon): replaces the \ud83d\udcd6 emoji on the Book button. 128 x 128, anchor = centre"
+    },
+    "wish-star": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "wish-star"
+      ],
+      "files": {
+        "wish-star": "wish-star_wish-star.png"
+      },
+      "groundRect": {
+        "col0": 20.999999237060546,
+        "row0": 3.4414585230739014,
+        "col1": 22.599999237060548,
+        "row1": 5.041458523073901,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Wished star (a gold shooting star with a rainbow trail): replaces \u2605 My Wish in the Shop. 128 x 128, anchor = centre"
+    },
+    "wish-star-empty": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "wish-star-empty"
+      ],
+      "files": {
+        "wish-star-empty": "wish-star-empty_wish-star-empty.png"
+      },
+      "groundRect": {
+        "col0": 1.1920928910669204e-08,
+        "row0": 5.16218783212704,
+        "col1": 1.600000011920929,
+        "row1": 6.762187832127039,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Wish star, not wished yet (an empty pale-gold star outline): replaces \u2606 Wish in the Shop. 128 x 128, anchor = centre"
+    },
+    "chapter-badge": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "chapter-badge"
+      ],
+      "files": {
+        "chapter-badge": "chapter-badge_chapter-badge.png"
+      },
+      "groundRect": {
+        "col0": 2.9999999523162844,
+        "row0": 5.16218783212704,
+        "col1": 4.599999952316284,
+        "row1": 6.762187832127039,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 1,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": false,
+      "note": "Chapter card badge (a gold medal with a dark '!'). 128 x 128, anchor = centre"
+    },
+    "chapter-badge-anim": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "chapter-badge"
+      ],
+      "files": {
+        "chapter-badge": "chapter-badge-anim_chapter-badge.png"
+      },
+      "groundRect": {
+        "col0": 2.9999999523162844,
+        "row0": 5.16218783212704,
+        "col1": 4.599999952316284,
+        "row1": 6.762187832127039,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 12,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": true,
+      "note": "Chapter badge giving a little wiggle, then resting (loop, 12 frames at 12 fps). 128 x 128, anchor = centre"
+    },
+    "cross": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "cross"
+      ],
+      "files": {
+        "cross": "cross_cross.png"
+      },
+      "groundRect": {
+        "col0": 6.0000001907348635,
+        "row0": 5.16218783212704,
+        "col1": 7.600000190734863,
+        "row1": 6.762187832127039,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Small gold cross ornament beside the prayer menu title. 128 x 128, anchor = centre"
+    }
+  }
+}

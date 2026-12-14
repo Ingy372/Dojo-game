@@ -19,6 +19,8 @@ import homeRoom from '../../../../content/street-smarts/home-room.json';
 import uiData from '../../../../content/street-smarts/ui.json';
 import { addStatic, characterArt, characterTop, loadArt, staticArt, staticSprites } from '../art/art';
 import { LayeredSprite } from '../art/LayeredSprite';
+import { STREET_B8_PACK } from '../art/streetB8';
+import { addPackIcon, playPackIcon } from '../art/uiIcons';
 import { addShadow, makePlayerSprite, playLocomotion } from '../art/player';
 import { hush, speak } from '../audio/voice';
 import { loadSave, writeSave } from '../game/save';
@@ -53,6 +55,8 @@ const HOLD_MS = 650;
 const COS35 = Math.cos((35 * Math.PI) / 180);
 /** Sensei's portrait: the head instructor's staff character (swap here if Sensei gets his own art). */
 const SENSEI_PACK = 'staff-jay';
+/** Dec 13 (Jay OK): Sensei's sharp head-and-shoulders portrait, breathing (npc_idle) and talking (portrait_talk). */
+const PORTRAIT_PACK = 'sensei-portrait';
 /** One phone voice, pitched to sound like different people. */
 const PITCH: Record<string, number> = {
   sensei: 0.75, narrator: 1.0, player: 1.35, grownup: 1.1, worker: 1.15, cashier: 1.2, shopper: 0.95, stranger: 1.0,
@@ -105,6 +109,8 @@ export class StreetSmartsScene extends Phaser.Scene {
   private camTween: Phaser.Tweens.Tween | null = null;
   private panelH = 0;
   private senseiBox: Phaser.GameObjects.Container | null = null;
+  /** Sensei's portrait while it's shown (it talks while his line is read). */
+  private senseiFace: LayeredSprite | null = null;
   private lastSpeaker = '';
   /** The ball pop-up on screen (the playground), so a new one replaces it. */
   private ball: Phaser.GameObjects.Container | null = null;
@@ -135,7 +141,7 @@ export class StreetSmartsScene extends Phaser.Scene {
 
   preload(): void {
     const cast = Object.values(this.room.cast).flatMap((v) => (typeof v === 'string' ? [v] : Object.values(v)));
-    loadArt(this, [...playerPacks(), this.room.pack, ...cast.filter((c) => !c.startsWith(STATIC)), SENSEI_PACK]);
+    loadArt(this, [...playerPacks(), this.room.pack, ...cast.filter((c) => !c.startsWith(STATIC)), PORTRAIT_PACK, STREET_B8_PACK]);
   }
 
   create(): void {
@@ -151,6 +157,7 @@ export class StreetSmartsScene extends Phaser.Scene {
     this.actors.clear();
     this.fit = [];
     this.senseiBox = null;
+    this.senseiFace = null;
     this.lastSpeaker = '';
     this.add.rectangle(0, 0, 4000, 4000, 0x2a2533).setOrigin(0).setDepth(-10);
     this.stage = this.add.container(0, 0);
@@ -401,6 +408,9 @@ export class StreetSmartsScene extends Phaser.Scene {
       this.wordsDone = Promise.resolve();
       return;
     }
+    // Sensei's portrait moves its mouth while his line is said (or would be read), then just breathes.
+    const face = line.speaker === 'sensei' && this.senseiFace?.art.animations.portrait_talk ? this.senseiFace : null;
+    face?.play('portrait_talk');
     this.wordsDone = new Promise((resolve) => {
       let settled = false;
       const done = () => {
@@ -415,6 +425,9 @@ export class StreetSmartsScene extends Phaser.Scene {
         // Some phones never say "done": move on after a generous reading time anyway.
         this.time.delayedCall(readMs * 1.8 + 1500, done);
       } else this.time.delayedCall(readMs, done);
+    });
+    if (face) void this.wordsDone.then(() => {
+      if (this.senseiFace === face) face.play('npc_idle');
     });
   }
 
@@ -522,7 +535,10 @@ export class StreetSmartsScene extends Phaser.Scene {
       sfx.tap();
     } else if (kind === 'hearts') {
       for (let i = 0; i < 3; i++) {
-        const h = this.add.text((i - 1) * 18, -8 - i * 6, '♥', { fontFamily: FONT, fontSize: '26px', color: '#ef5f8f' }).setOrigin(0.5).setResolution(crisp());
+        // B8 (Jay OK Dec 13): the Blender heart, beating; the ♥ text is the fallback.
+        const art = addPackIcon(this, STREET_B8_PACK, 'heart', (i - 1) * 18, -8 - i * 6, 30);
+        if (art) playPackIcon(this, art, STREET_B8_PACK, 'heart-beat', undefined, i * 2);
+        const h = art ?? this.add.text((i - 1) * 18, -8 - i * 6, '♥', { fontFamily: FONT, fontSize: '26px', color: '#ef5f8f' }).setOrigin(0.5).setResolution(crisp());
         g.add(h);
         if (!reducedMotion()) this.tweens.add({ targets: h, y: h.y - 30, duration: 1400, delay: i * 160, ease: 'Sine.easeOut' });
       }
@@ -558,7 +574,10 @@ export class StreetSmartsScene extends Phaser.Scene {
         g.add(arc);
         if (!reducedMotion()) this.tweens.add({ targets: arc, alpha: { from: 0, to: 1 }, duration: 300, delay: i * 200, yoyo: true, repeat: 2 });
       }
-      g.add(this.add.text(30, -10, '♪', { fontFamily: FONT, fontSize: '28px', color: '#ffd166' }).setOrigin(0.5).setResolution(crisp()));
+      // B8: the Blender music note, bobbing; the ♪ text is the fallback.
+      const note = addPackIcon(this, STREET_B8_PACK, 'music-note', 30, -10, 34);
+      if (note) playPackIcon(this, note, STREET_B8_PACK, 'music-note-bob');
+      g.add(note ?? this.add.text(30, -10, '♪', { fontFamily: FONT, fontSize: '28px', color: '#ffd166' }).setOrigin(0.5).setResolution(crisp()));
       this.dingDong();
     }
     g.setScale(0.2);
@@ -568,8 +587,10 @@ export class StreetSmartsScene extends Phaser.Scene {
     return this.wait(kind === 'toy' || kind === 'shout' || kind === 'message' ? 1600 : 1000);
   }
 
-  /** A bouncy red ball with a white stripe (drawn in code). */
-  private ballIcon(x: number, y: number): Phaser.GameObjects.Graphics {
+  /** A bouncy red ball with a white stripe: the B8 Blender ball (Jay OK Dec 13), or drawn in code. */
+  private ballIcon(x: number, y: number): Phaser.GameObjects.GameObject {
+    const art = addPackIcon(this, STREET_B8_PACK, 'ball', x, y, 36);
+    if (art) return art;
     const t = this.add.graphics({ x, y });
     t.fillStyle(0xe8574a, 1).fillCircle(0, 0, 13);
     t.lineStyle(3, 0xffffff, 1).beginPath().arc(0, 0, 13, Phaser.Math.DegToRad(200), Phaser.Math.DegToRad(340)).strokePath();
@@ -577,8 +598,10 @@ export class StreetSmartsScene extends Phaser.Scene {
     return t;
   }
 
-  /** A wrapped sweet (drawn in code). */
-  private candyIcon(x: number, y: number): Phaser.GameObjects.Graphics {
+  /** A wrapped sweet: the B8 Blender candy, or drawn in code. */
+  private candyIcon(x: number, y: number): Phaser.GameObjects.GameObject {
+    const art = addPackIcon(this, STREET_B8_PACK, 'candy', x, y, 44);
+    if (art) return art;
     const t = this.add.graphics({ x, y });
     t.fillStyle(0xef7fb0, 1).fillTriangle(-22, -9, -22, 9, -9, 0).fillTriangle(22, -9, 22, 9, 9, 0);
     t.fillStyle(0xf6d55c, 1).fillEllipse(0, 0, 24, 18);
@@ -587,8 +610,10 @@ export class StreetSmartsScene extends Phaser.Scene {
     return t;
   }
 
-  /** A little toy robot (drawn in code). */
-  private toyIcon(x: number, y: number): Phaser.GameObjects.Graphics {
+  /** A little toy robot: the B8 Blender robot, or drawn in code. */
+  private toyIcon(x: number, y: number): Phaser.GameObjects.GameObject {
+    const art = addPackIcon(this, STREET_B8_PACK, 'toy-robot', x, y, 34);
+    if (art) return art;
     const t = this.add.graphics({ x, y });
     t.fillStyle(0x8a96a3, 1).fillRoundedRect(-9, -14, 18, 13, 3);
     t.fillStyle(0x7fd0f0, 1).fillCircle(-4, -8, 2.5).fillCircle(4, -8, 2.5);
@@ -726,6 +751,7 @@ export class StreetSmartsScene extends Phaser.Scene {
     this.panelLayer.removeAll(true);
     this.senseiBox?.destroy();
     this.senseiBox = null;
+    this.senseiFace = null;
     const { width, height } = view(this);
     const pad = 12;
     if (!line) {
@@ -782,9 +808,22 @@ export class StreetSmartsScene extends Phaser.Scene {
   /** Sensei rises from behind the caption panel at the bottom left: he isn't in the store, he's in your head. */
   private showSensei(panelY: number): void {
     const box = this.add.container(0, 0).setDepth(19);
-    const art = characterArt(this, SENSEI_PACK, 'staff');
+    const portrait = characterArt(this, PORTRAIT_PACK, 'staff');
+    const art = portrait ? null : characterArt(this, SENSEI_PACK, 'staff');
     const x = 46;
-    if (art) {
+    this.senseiFace = null;
+    if (portrait) {
+      // The bust's frame bottom tucks just under the panel's edge; about 90 px of head and shoulders show.
+      const s = new LayeredSprite(this, portrait);
+      s.setDirection(4).play('npc_idle');
+      s.autoUpdate();
+      const scale = 90 / (portrait.frameHeight || 76.8);
+      const bottom = portrait.anchor.y - portrait.frameHeight;
+      const glow = this.add.circle(x, panelY - 48, 42, 0xffd166, 0.35);
+      s.container.setScale(scale).setPosition(x, panelY + 6 + bottom * scale);
+      box.add([glow, s.container]);
+      this.senseiFace = s;
+    } else if (art) {
       const s = new LayeredSprite(this, art);
       s.setDirection(4).play('npc_idle');
       s.autoUpdate();
@@ -829,6 +868,7 @@ export class StreetSmartsScene extends Phaser.Scene {
     this.clearTargets();
     this.senseiBox?.destroy();
     this.senseiBox = null;
+    this.senseiFace = null;
     this.drawTop();
     const { width, height } = view(this);
     const layer = this.panelLayer;

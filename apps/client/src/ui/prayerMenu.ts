@@ -10,6 +10,8 @@ import { hush, speak } from '../audio/voice';
 import { reducedMotion } from '../game/motion';
 import { closeX } from './boardReader';
 import { button } from './button';
+import { addPackIcon } from '../art/uiIcons';
+import { ICONS_B4_PACK } from '../art/iconsB4';
 import { FONT, crisp, view } from './theme';
 
 const MARGIN = 14;
@@ -83,11 +85,14 @@ export class PrayerMenu {
 
     const title = this.label(width / 2, y0 + HEAD / 2, this.showing ? this.showing.title : this.book.title, 24, '#ffd166', undefined, true).setOrigin(0.5);
     // A small gold cross on each side of the title.
+    // B14 (Jay OK Dec 13): the Blender gold cross; the two code bars are the fallback.
     const fl = s.add.graphics();
     for (const side of [-1, 1]) {
       const cx = width / 2 + side * (title.width / 2 + 22);
       const cy = y0 + HEAD / 2;
-      fl.fillStyle(GOLD, 0.9).fillRect(cx - 1.5, cy - 9, 3, 18).fillRect(cx - 6, cy - 5, 12, 3);
+      const art = addPackIcon(s, ICONS_B4_PACK, 'cross', cx, cy, 30);
+      if (art) this.layer.add(art);
+      else fl.fillStyle(GOLD, 0.9).fillRect(cx - 1.5, cy - 9, 3, 18).fillRect(cx - 6, cy - 5, 12, 3);
     }
     this.layer.add(fl);
 

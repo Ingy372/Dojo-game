@@ -31,7 +31,8 @@ describe('skins, auras and pets in the catalog', () => {
     expect(CATALOG.items.filter((i) => i.layer?.startsWith('hat-'))).toHaveLength(9);
     expect(CATALOG.items.filter((i) => i.layer?.startsWith('back-'))).toHaveLength(5);
     expect(CATALOG.items.filter((i) => i.aura)).toHaveLength(10);
-    expect(CATALOG.items.filter((i) => i.pet)).toHaveLength(6);
+    // Pets v2 (Dec 13): six new pets joined the first six.
+    expect(CATALOG.items.filter((i) => i.pet)).toHaveLength(12);
   });
 
   it('nothing for sale touches the belt, and rarity is only a label (fixed prices, never random)', () => {
@@ -77,7 +78,7 @@ describe('decorations from the shop and from achievements', () => {
   it('every decoration sold in the shop exists, is a shop piece, and arrives in storage once', () => {
     const ids = new Set(content.dojo.decorations.map((d) => d.id));
     const sold = CATALOG.items.filter((i) => i.decor);
-    expect(sold).toHaveLength(16);
+    expect(sold).toHaveLength(62); // 16, plus the 24 decor v3 shop pieces, the 7 dojo weapons, 6 training, 5 kung fu hall and 4 class gear pieces (Dec 13)
     for (const i of sold) {
       expect(ids.has(i.decor!)).toBe(true);
       expect(content.dojo.decorations.find((d) => d.id === i.decor)!.source).toBe('shop');

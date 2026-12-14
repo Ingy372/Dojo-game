@@ -51,6 +51,9 @@ import { currentTraining } from '../game/student';
 import { drillPacks, kataPacks, loadLook } from '../game/look';
 import { addStatic, loadArt, staticArt, staticSprites } from '../art/art';
 import { UI_ICON_PACK } from '../art/uiIcons';
+import { ICONS_B4_PACK } from '../art/iconsB4';
+import { MOVES_B5_PACK } from '../art/moveIcons';
+import { SENSEI_BADGE_PACK } from '../ui/senseiCalls';
 import { addDrillMoves, addKataMoves } from '../art/player';
 import { sfx } from '../audio/Sfx';
 import { ActionButtons } from '../input/ActionButtons';
@@ -65,7 +68,7 @@ import PRACTICE_WORDS from '../../../../content/dojo/practice-words.json';
 import { PrayerMenu } from '../ui/prayerMenu';
 import { playBow } from '../ui/bow';
 import { addExitCue } from '../ui/exitCue';
-import { StarWall } from '../ui/starWall';
+import { STAR_WALL_PACK, StarWall } from '../ui/starWall';
 import { FONT, crisp, view } from '../ui/theme';
 import { WalkUpButton } from '../ui/walkUpButton';
 import { openShop } from '../ui/shop';
@@ -181,7 +184,7 @@ export class InsideScene extends WalkScene {
 
   preload(): void {
     super.preload();
-    loadArt(this, [UI_ICON_PACK]);
+    loadArt(this, [UI_ICON_PACK, STAR_WALL_PACK, ICONS_B4_PACK, MOVES_B5_PACK, SENSEI_BADGE_PACK]);
     for (const s of INSIDE.spots) if (s.image) this.load.image(`board-${s.image}`, `boards/${s.image}.webp`);
     if (INSIDE.prayerSpot) this.load.image(BIBLE_TEX, `props/${INSIDE.prayerSpot.image}.png`);
   }

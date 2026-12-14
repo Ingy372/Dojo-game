@@ -1,12 +1,15 @@
 // The town's mini map and the place pictures on its door signs (Jay, Nov 24: "a small mini map I like, and door signs
 // and labels are a great idea"). Nov 26 (Grok playtest, section 7): a legend names each picture, and tapping a
 // place (on the map or in the legend) walks the hero there on foot, past the classmates (still no Home button).
-// Drawn in code (placeholder art, waiting on Jay's OK).
+// The place pictures are Blender icons (B4, Jay OK Dec 13), with the old code drawings as the fallback.
 
 import Phaser from 'phaser';
 import type { Room, Vec2 } from '@dojo/sim';
 import { FONT, TYPE, crisp } from './theme';
 import { reducedMotion } from '../game/motion';
+import { addPackIcon, playPackIcon } from '../art/uiIcons';
+import { ICONS_B4_PACK } from '../art/iconsB4';
+import { pathTowerIcon } from '../art/pathTower';
 
 /** The places with a picture: your own dojo, the real dojo (pro shop), the Street Smarts House and the Tower. */
 export type PlaceKind = 'home' | 'dojo' | 'street' | 'tower';
@@ -56,6 +59,26 @@ export function drawPlaceIcon(g: Phaser.GameObjects.Graphics, kind: PlaceKind, x
   }
 }
 
+/**
+ * The place's Blender picture (B4, Jay OK Dec 13; the Tower is the small Path Tower) on a dark disc rimmed in its
+ * colour, centred at (x, y). Returns the image for the caller to add to its container, or null when the art isn't
+ * loaded: then the code picture is drawn on `g` instead. `animate` plays the icon's small loop (door signs).
+ */
+export function addPlaceIcon(g: Phaser.GameObjects.Graphics, kind: PlaceKind, x: number, y: number, r: number, animate = false): Phaser.GameObjects.Image | null {
+  const scene = g.scene;
+  const size = r * 2.35;
+  const img = kind === 'tower' ? pathTowerIcon(scene, x, y, size * 1.1) : addPackIcon(scene, ICONS_B4_PACK, `place-${kind}`, x, y, size);
+  if (!img) {
+    drawPlaceIcon(g, kind, x, y, r);
+    return null;
+  }
+  g.fillStyle(0x14121c, 0.9).fillCircle(x, y, r + Math.max(1.5, r * 0.18));
+  g.fillStyle(PLACE_COLOR[kind], 0.3).fillCircle(x, y, r);
+  g.lineStyle(Math.max(1, r * 0.14), PLACE_COLOR[kind], 1).strokeCircle(x, y, r);
+  if (animate && kind !== 'tower') playPackIcon(scene, img, ICONS_B4_PACK, `place-${kind}-anim`);
+  return img;
+}
+
 /** A door sign: a dark rounded panel with the place's picture on the left and its name. Origin: bottom middle. */
 export function placeSign(scene: Phaser.Scene, kind: PlaceKind, label: string, x: number, y: number, size = 15): Phaser.GameObjects.Container {
   const text = scene.add
@@ -69,9 +92,9 @@ export function placeSign(scene: Phaser.Scene, kind: PlaceKind, label: string, x
   const g = scene.add.graphics();
   g.fillStyle(0x14121c, 0.72).fillRoundedRect(-w / 2, -h, w, h, h / 2);
   g.lineStyle(2, PLACE_COLOR[kind], 0.95).strokeRoundedRect(-w / 2, -h, w, h, h / 2);
-  drawPlaceIcon(g, kind, -w / 2 + padX + r, -h / 2, r);
+  const icon = addPlaceIcon(g, kind, -w / 2 + padX + r, -h / 2, r, true);
   text.setPosition(-w / 2 + padX + r * 2 + 6, -h / 2);
-  return scene.add.container(x, y, [g, text]);
+  return scene.add.container(x, y, icon ? [g, icon, text] : [g, text]);
 }
 
 /** Where the map's places are, in room tiles, and the legend's words for each. */
@@ -145,7 +168,8 @@ export class TownMiniMap {
     for (const p of this.places) {
       const px = p.at.x * this.cell;
       const py = (p.at.y - this.topRow) * this.cell;
-      drawPlaceIcon(g, p.kind, px, py, iconR);
+      const icon = addPlaceIcon(g, p.kind, px, py, iconR);
+      if (icon) this.legend.push(icon);
       const r = iconR * 1.6;
       this.hitAreas.push({ kind: p.kind, rect: new Phaser.Geom.Rectangle(x + px - r, y + py - r, r * 2, r * 2) });
     }
@@ -153,7 +177,8 @@ export class TownMiniMap {
     const lr = 7;
     this.places.forEach((p, i) => {
       const cy = h + 8 + i * LEGEND_ROW + LEGEND_ROW / 2;
-      drawPlaceIcon(g, p.kind, lr + 1, cy, lr);
+      const icon = addPlaceIcon(g, p.kind, lr + 1, cy, lr);
+      if (icon) this.legend.push(icon);
       const t = s.add
         .text(lr * 2 + 7, cy, p.label, { fontFamily: FONT, fontStyle: 'bold', fontSize: `${TYPE.label}px`, color: '#fff6e0', stroke: '#14121c', strokeThickness: 3 })
         .setOrigin(0, 0.5)

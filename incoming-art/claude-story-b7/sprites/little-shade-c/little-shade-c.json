@@ -1,0 +1,84 @@
+{
+  "character": "little-shade-c",
+  "frameWidth": 160,
+  "frameHeight": 160,
+  "anchor": {
+    "x": 80.0,
+    "y": 134.4,
+    "note": "the ground point under the shade (the code's 0,0), from the frame's top-left"
+  },
+  "pixelsPerTile": 160,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "orthoScaleTiles": 1.0,
+    "note": "the house camera; front view only (the story shows these facing the camera)"
+  },
+  "directions": [
+    "S"
+  ],
+  "directionVectors": {
+    "S": [
+      0,
+      1
+    ]
+  },
+  "sheetLayout": "one row (facing the camera), columns = frames, no padding",
+  "layers": [
+    {
+      "name": "rim",
+      "order": 0,
+      "tint": false,
+      "optional": false
+    },
+    {
+      "name": "body",
+      "order": 1,
+      "tint": false,
+      "optional": false
+    },
+    {
+      "name": "glow",
+      "order": 2,
+      "tint": false,
+      "optional": false
+    }
+  ],
+  "animations": {
+    "idle": {
+      "frames": 12,
+      "fps": 10,
+      "durationSec": 1.2,
+      "loop": true,
+      "tags": {},
+      "sheets": {
+        "rim": "little-shade-c_rim_idle.png",
+        "body": "little-shade-c_body_idle.png",
+        "glow": "little-shade-c_glow_idle.png"
+      }
+    },
+    "poof": {
+      "frames": 11,
+      "fps": 16,
+      "durationSec": 0.6875,
+      "loop": false,
+      "tags": {},
+      "sheets": {
+        "rim": "little-shade-c_rim_poof.png",
+        "body": "little-shade-c_body_poof.png",
+        "glow": "little-shade-c_glow_poof.png"
+      },
+      "removeAfter": true,
+      "keyFrames": {
+        "burst": 3
+      }
+    }
+  },
+  "story": {
+    "replaces": [
+      "apps/client/src/ui/maskedShade.ts addLittleShade (used by scenes/DojoScene.ts:900-903)"
+    ],
+    "use": "Variant c of three (a, b, c: one per shade in the Home Dojo scene). Anchor = the ground point (the code's 0,0). Idle loops (start each shade on a different frame); poof (removeAfter) when they slip out of the door.",
+    "draftNote": "DRAFT, waiting for Jay's OK"
+  }
+}

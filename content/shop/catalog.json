@@ -573,6 +573,66 @@
       "pet": "pet-little-turtle"
     },
     {
+      "id": "pet-shiba-pup",
+      "group": "pet",
+      "name": "Shiba Pup",
+      "price": 1500,
+      "belt": 1,
+      "rarity": "rare",
+      "color": "#f0a04a",
+      "pet": "pet-shiba-pup"
+    },
+    {
+      "id": "pet-panda-cub",
+      "group": "pet",
+      "name": "Panda Cub",
+      "price": 2000,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#f2f2f2",
+      "pet": "pet-panda-cub"
+    },
+    {
+      "id": "pet-tiger-cub",
+      "group": "pet",
+      "name": "Tiger Cub",
+      "price": 2500,
+      "belt": 3,
+      "rarity": "epic",
+      "color": "#ff9a3c",
+      "pet": "pet-tiger-cub"
+    },
+    {
+      "id": "pet-moon-rabbit",
+      "group": "pet",
+      "name": "Moon Rabbit",
+      "price": 3000,
+      "belt": 3,
+      "rarity": "epic",
+      "color": "#dfe4ff",
+      "pet": "pet-moon-rabbit"
+    },
+    {
+      "id": "pet-crane",
+      "group": "pet",
+      "name": "Crane",
+      "price": 3500,
+      "belt": 4,
+      "rarity": "epic",
+      "color": "#ffffff",
+      "pet": "pet-crane"
+    },
+    {
+      "id": "pet-phoenix-chick",
+      "group": "pet",
+      "name": "Phoenix Chick",
+      "price": 6000,
+      "belt": 5,
+      "rarity": "legendary",
+      "color": "#ff8a2a",
+      "pet": "pet-phoenix-chick"
+    },
+    {
       "id": "gi-rose",
       "group": "gi-dye",
       "name": "Rose",
@@ -1510,6 +1570,466 @@
       "rarity": "epic",
       "color": "#d2a878",
       "decor": "decor-v2-torii"
+    },
+    {
+      "id": "decor-low-table",
+      "group": "dojo-decor",
+      "name": "Low Table",
+      "price": 900,
+      "belt": 1,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-low-table"
+    },
+    {
+      "id": "decor-floor-cushions",
+      "group": "dojo-decor",
+      "name": "Floor Cushions",
+      "price": 300,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-floor-cushions"
+    },
+    {
+      "id": "decor-bookshelf",
+      "group": "dojo-decor",
+      "name": "Bookshelf",
+      "price": 1000,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-bookshelf"
+    },
+    {
+      "id": "decor-scroll-shelf",
+      "group": "dojo-decor",
+      "name": "Scroll Shelf",
+      "price": 1100,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-scroll-shelf"
+    },
+    {
+      "id": "decor-shoe-rack",
+      "group": "dojo-decor",
+      "name": "Shoe Rack",
+      "price": 400,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-shoe-rack"
+    },
+    {
+      "id": "decor-paper-floor-lamp",
+      "group": "dojo-decor",
+      "name": "Paper Floor Lamp",
+      "price": 700,
+      "belt": 1,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-paper-floor-lamp"
+    },
+    {
+      "id": "decor-toy-chest",
+      "group": "dojo-decor",
+      "name": "Toy Chest",
+      "price": 800,
+      "belt": 1,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-toy-chest"
+    },
+    {
+      "id": "decor-bean-bag",
+      "group": "dojo-decor",
+      "name": "Bean Bag",
+      "price": 600,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-bean-bag"
+    },
+    {
+      "id": "decor-wave-painting",
+      "group": "dojo-decor",
+      "name": "Wave Painting",
+      "price": 500,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-wave-painting"
+    },
+    {
+      "id": "decor-crane-painting",
+      "group": "dojo-decor",
+      "name": "Crane Painting",
+      "price": 900,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-crane-painting"
+    },
+    {
+      "id": "decor-bamboo-painting",
+      "group": "dojo-decor",
+      "name": "Bamboo Scroll",
+      "price": 800,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-bamboo-painting"
+    },
+    {
+      "id": "decor-paper-fans",
+      "group": "dojo-decor",
+      "name": "Paper Fans",
+      "price": 400,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-paper-fans"
+    },
+    {
+      "id": "decor-kites",
+      "group": "dojo-decor",
+      "name": "Kites",
+      "price": 500,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-kites"
+    },
+    {
+      "id": "decor-pennant-string",
+      "group": "dojo-decor",
+      "name": "Pennant String",
+      "price": 300,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-pennant-string"
+    },
+    {
+      "id": "decor-night-window",
+      "group": "dojo-decor",
+      "name": "Night Sky Window",
+      "price": 1400,
+      "belt": 3,
+      "rarity": "epic",
+      "color": "#d2a878",
+      "decor": "decor-v3-night-window"
+    },
+    {
+      "id": "decor-mountain-window",
+      "group": "dojo-decor",
+      "name": "Mountain Window",
+      "price": 1200,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-mountain-window"
+    },
+    {
+      "id": "decor-koi-barrel",
+      "group": "dojo-decor",
+      "name": "Koi Barrel",
+      "price": 1000,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-koi-barrel"
+    },
+    {
+      "id": "decor-bird-perch",
+      "group": "dojo-decor",
+      "name": "Bird Perch",
+      "price": 1200,
+      "belt": 3,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-bird-perch"
+    },
+    {
+      "id": "decor-sunflower-pot",
+      "group": "dojo-decor",
+      "name": "Sunflower Pot",
+      "price": 500,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-sunflower-pot"
+    },
+    {
+      "id": "decor-rock-garden",
+      "group": "dojo-decor",
+      "name": "Rock Garden",
+      "price": 1500,
+      "belt": 3,
+      "rarity": "epic",
+      "color": "#d2a878",
+      "decor": "decor-v3-rock-garden"
+    },
+    {
+      "id": "decor-wind-chimes",
+      "group": "dojo-decor",
+      "name": "Wind Chimes",
+      "price": 600,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-wind-chimes"
+    },
+    {
+      "id": "decor-fish-tank",
+      "group": "dojo-decor",
+      "name": "Fish Tank",
+      "price": 1800,
+      "belt": 3,
+      "rarity": "epic",
+      "color": "#d2a878",
+      "decor": "decor-v3-fish-tank"
+    },
+    {
+      "id": "decor-firefly-jar",
+      "group": "dojo-decor",
+      "name": "Firefly Jar",
+      "price": 900,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-firefly-jar"
+    },
+    {
+      "id": "decor-crane-mobile",
+      "group": "dojo-decor",
+      "name": "Paper Crane Mobile",
+      "price": 700,
+      "belt": 1,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-crane-mobile"
+    },
+    {
+      "id": "decor-bo-display",
+      "group": "dojo-decor",
+      "name": "Bo Staff Display",
+      "price": 800,
+      "belt": 1,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-bo-display"
+    },
+    {
+      "id": "decor-escrima-holder",
+      "group": "dojo-decor",
+      "name": "Escrima Sticks",
+      "price": 900,
+      "belt": 1,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-escrima-holder"
+    },
+    {
+      "id": "decor-nunchaku-display",
+      "group": "dojo-decor",
+      "name": "Nunchaku Display",
+      "price": 1100,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-nunchaku-display"
+    },
+    {
+      "id": "decor-tonfa-stand",
+      "group": "dojo-decor",
+      "name": "Tonfa Stand",
+      "price": 1200,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-tonfa-stand"
+    },
+    {
+      "id": "decor-sai-display",
+      "group": "dojo-decor",
+      "name": "Sai Display",
+      "price": 1400,
+      "belt": 3,
+      "rarity": "epic",
+      "color": "#d2a878",
+      "decor": "decor-v3-sai-display"
+    },
+    {
+      "id": "decor-kama-display",
+      "group": "dojo-decor",
+      "name": "Kama Display",
+      "price": 1600,
+      "belt": 3,
+      "rarity": "epic",
+      "color": "#d2a878",
+      "decor": "decor-v3-kama-display"
+    },
+    {
+      "id": "decor-jian-stand",
+      "group": "dojo-decor",
+      "name": "Straight Sword Stand",
+      "price": 2400,
+      "belt": 4,
+      "rarity": "legendary",
+      "color": "#d2a878",
+      "decor": "decor-v3-jian-stand"
+    },
+    {
+      "id": "decor-target-paddles",
+      "group": "dojo-decor",
+      "name": "Target Paddles",
+      "price": 500,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-target-paddles"
+    },
+    {
+      "id": "decor-sparring-gloves",
+      "group": "dojo-decor",
+      "name": "Sparring Gloves",
+      "price": 600,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-sparring-gloves"
+    },
+    {
+      "id": "decor-makiwara",
+      "group": "dojo-decor",
+      "name": "Striking Post",
+      "price": 700,
+      "belt": 1,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-makiwara"
+    },
+    {
+      "id": "decor-strength-stones",
+      "group": "dojo-decor",
+      "name": "Strength Stones",
+      "price": 900,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-strength-stones"
+    },
+    {
+      "id": "decor-gi-stand",
+      "group": "dojo-decor",
+      "name": "Gi Stand",
+      "price": 1000,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-gi-stand"
+    },
+    {
+      "id": "decor-balance-beam",
+      "group": "dojo-decor",
+      "name": "Balance Beam",
+      "price": 1300,
+      "belt": 3,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-balance-beam"
+    },
+    {
+      "id": "decor-training-rings",
+      "group": "dojo-decor",
+      "name": "Training Rings",
+      "price": 600,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-training-rings"
+    },
+    {
+      "id": "decor-board-holder",
+      "group": "dojo-decor",
+      "name": "Broken Board Stand",
+      "price": 800,
+      "belt": 1,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-board-holder"
+    },
+    {
+      "id": "decor-plum-poles",
+      "group": "dojo-decor",
+      "name": "Plum Blossom Poles",
+      "price": 900,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-plum-poles"
+    },
+    {
+      "id": "decor-meditation-set",
+      "group": "dojo-decor",
+      "name": "Quiet Corner",
+      "price": 1000,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-meditation-set"
+    },
+    {
+      "id": "decor-lion-head",
+      "group": "dojo-decor",
+      "name": "Lion Dance Head",
+      "price": 2200,
+      "belt": 3,
+      "rarity": "epic",
+      "color": "#d2a878",
+      "decor": "decor-v3-lion-head"
+    },
+    {
+      "id": "decor-jump-rope",
+      "group": "dojo-decor",
+      "name": "Jump Rope",
+      "price": 400,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-jump-rope"
+    },
+    {
+      "id": "decor-agility-ladder",
+      "group": "dojo-decor",
+      "name": "Agility Ladder",
+      "price": 500,
+      "belt": 1,
+      "rarity": "common",
+      "color": "#d2a878",
+      "decor": "decor-v3-agility-ladder"
+    },
+    {
+      "id": "decor-chest-guard",
+      "group": "dojo-decor",
+      "name": "Sparring Chest Guard",
+      "price": 900,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-chest-guard"
+    },
+    {
+      "id": "decor-fan-display",
+      "group": "dojo-decor",
+      "name": "Kung Fu Fan",
+      "price": 1200,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-fan-display"
     }
   ],
   "_noteWords": "words: the Shop screen. {n}, {name}, {before}, {after} are filled in by the game. Kid lines 8 words or fewer. PLACEHOLDERS for Content.",

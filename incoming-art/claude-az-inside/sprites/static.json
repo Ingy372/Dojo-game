@@ -343,7 +343,7 @@
   },
   "seats": {
    "size": [
-    800,
+    668,
     412
    ],
    "layers": [
@@ -353,15 +353,15 @@
     "seats": "seats_seats.png"
    },
    "groundRect": {
-    "col0": 8.5,
+    "col0": 9.325,
     "row0": 9.9,
-    "col1": 18.5,
+    "col1": 17.675,
     "row1": 15.05,
     "note": "the image's pixel box in room tiles (rows shown without lifting heights)"
    },
    "topExtraTiles": 4.8,
    "anchorPx": [
-    400.0,
+    334.0,
     384.0
    ],
    "anchorNote": "the point of the image that sits on the anchor tile position (bottom-centre of the footprint on the floor)",
@@ -370,19 +370,19 @@
     14.7
    ],
    "footprintRect": [
-    8.95,
-    18.05,
+    9.45,
+    17.55,
     10.2,
     14.7
    ],
    "place": "prop",
    "sortRow": 14.7,
    "roomPx": [
-    736,
+    802,
     960
    ],
    "interactive": true,
-   "note": "parent stadium seating, 3 tiers of 8 seats facing the mat, with the end steps. One sprite so the tiers never fight over depth."
+   "note": "parent stadium seating, 3 tiers of 8 seats facing the mat (the end steps were removed Dec 14). One sprite so the tiers never fight over depth."
   },
   "plant": {
    "size": [
@@ -757,8 +757,8 @@
     14.7
    ],
    "footprintRect": [
-    8.95,
-    18.05,
+    9.45,
+    17.55,
     10.2,
     14.7
    ],

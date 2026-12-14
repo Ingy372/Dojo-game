@@ -1,0 +1,294 @@
+{
+ "sprites": {
+  "aura-thunder-spark": {
+   "size": [
+    320,
+    352
+   ],
+   "frameWidth": 320,
+   "frames": 32,
+   "fps": 16,
+   "loop": true,
+   "anchorPx": [
+    160,
+    280
+   ],
+   "layers": [
+    "back-glow",
+    "front-glow"
+   ],
+   "add": [
+    "back-glow",
+    "front-glow"
+   ],
+   "files": {
+    "back-glow": "aura-thunder-spark_back-glow.png",
+    "front-glow": "aura-thunder-spark_front-glow.png"
+   }
+  },
+  "aura-shadow-smoke": {
+   "size": [
+    320,
+    352
+   ],
+   "frameWidth": 320,
+   "frames": 32,
+   "fps": 16,
+   "loop": true,
+   "anchorPx": [
+    160,
+    280
+   ],
+   "layers": [
+    "back",
+    "back-glow",
+    "front",
+    "front-glow"
+   ],
+   "add": [
+    "back-glow",
+    "front-glow"
+   ],
+   "files": {
+    "back": "aura-shadow-smoke_back.png",
+    "back-glow": "aura-shadow-smoke_back-glow.png",
+    "front": "aura-shadow-smoke_front.png",
+    "front-glow": "aura-shadow-smoke_front-glow.png"
+   }
+  },
+  "aura-ember-ring": {
+   "size": [
+    320,
+    352
+   ],
+   "frameWidth": 320,
+   "frames": 32,
+   "fps": 16,
+   "loop": true,
+   "anchorPx": [
+    160,
+    280
+   ],
+   "layers": [
+    "back",
+    "back-glow",
+    "front",
+    "front-glow"
+   ],
+   "add": [
+    "back-glow",
+    "front-glow"
+   ],
+   "files": {
+    "back": "aura-ember-ring_back.png",
+    "back-glow": "aura-ember-ring_back-glow.png",
+    "front": "aura-ember-ring_front.png",
+    "front-glow": "aura-ember-ring_front-glow.png"
+   }
+  },
+  "aura-frost-mist": {
+   "size": [
+    320,
+    352
+   ],
+   "frameWidth": 320,
+   "frames": 32,
+   "fps": 16,
+   "loop": true,
+   "anchorPx": [
+    160,
+    280
+   ],
+   "layers": [
+    "back",
+    "back-glow",
+    "front",
+    "front-glow"
+   ],
+   "add": [
+    "back-glow",
+    "front-glow"
+   ],
+   "files": {
+    "back": "aura-frost-mist_back.png",
+    "back-glow": "aura-frost-mist_back-glow.png",
+    "front": "aura-frost-mist_front.png",
+    "front-glow": "aura-frost-mist_front-glow.png"
+   }
+  },
+  "aura-leaf-dance": {
+   "size": [
+    320,
+    352
+   ],
+   "frameWidth": 320,
+   "frames": 32,
+   "fps": 16,
+   "loop": true,
+   "anchorPx": [
+    160,
+    280
+   ],
+   "layers": [
+    "back",
+    "back-glow",
+    "front",
+    "front-glow"
+   ],
+   "add": [
+    "back-glow",
+    "front-glow"
+   ],
+   "files": {
+    "back": "aura-leaf-dance_back.png",
+    "back-glow": "aura-leaf-dance_back-glow.png",
+    "front": "aura-leaf-dance_front.png",
+    "front-glow": "aura-leaf-dance_front-glow.png"
+   }
+  },
+  "aura-golden-ki": {
+   "size": [
+    320,
+    352
+   ],
+   "frameWidth": 320,
+   "frames": 32,
+   "fps": 16,
+   "loop": true,
+   "anchorPx": [
+    160,
+    280
+   ],
+   "layers": [
+    "back",
+    "back-glow",
+    "front",
+    "front-glow"
+   ],
+   "add": [
+    "back-glow",
+    "front-glow"
+   ],
+   "files": {
+    "back": "aura-golden-ki_back.png",
+    "back-glow": "aura-golden-ki_back-glow.png",
+    "front": "aura-golden-ki_front.png",
+    "front-glow": "aura-golden-ki_front-glow.png"
+   }
+  },
+  "aura-starfall": {
+   "size": [
+    320,
+    352
+   ],
+   "frameWidth": 320,
+   "frames": 32,
+   "fps": 16,
+   "loop": true,
+   "anchorPx": [
+    160,
+    280
+   ],
+   "layers": [
+    "back",
+    "back-glow",
+    "front",
+    "front-glow"
+   ],
+   "add": [
+    "back-glow",
+    "front-glow"
+   ],
+   "files": {
+    "back": "aura-starfall_back.png",
+    "back-glow": "aura-starfall_back-glow.png",
+    "front": "aura-starfall_front.png",
+    "front-glow": "aura-starfall_front-glow.png"
+   }
+  },
+  "aura-koi-ripple": {
+   "size": [
+    320,
+    352
+   ],
+   "frameWidth": 320,
+   "frames": 32,
+   "fps": 16,
+   "loop": true,
+   "anchorPx": [
+    160,
+    280
+   ],
+   "layers": [
+    "back",
+    "back-glow",
+    "front-glow"
+   ],
+   "add": [
+    "back-glow",
+    "front-glow"
+   ],
+   "files": {
+    "back": "aura-koi-ripple_back.png",
+    "back-glow": "aura-koi-ripple_back-glow.png",
+    "front-glow": "aura-koi-ripple_front-glow.png"
+   }
+  },
+  "aura-sakura-swirl": {
+   "size": [
+    320,
+    352
+   ],
+   "frameWidth": 320,
+   "frames": 32,
+   "fps": 16,
+   "loop": true,
+   "anchorPx": [
+    160,
+    280
+   ],
+   "layers": [
+    "back",
+    "back-glow",
+    "front",
+    "front-glow"
+   ],
+   "add": [
+    "back-glow",
+    "front-glow"
+   ],
+   "files": {
+    "back": "aura-sakura-swirl_back.png",
+    "back-glow": "aura-sakura-swirl_back-glow.png",
+    "front": "aura-sakura-swirl_front.png",
+    "front-glow": "aura-sakura-swirl_front-glow.png"
+   }
+  },
+  "aura-rainbow-halo": {
+   "size": [
+    320,
+    352
+   ],
+   "frameWidth": 320,
+   "frames": 32,
+   "fps": 16,
+   "loop": true,
+   "anchorPx": [
+    160,
+    280
+   ],
+   "layers": [
+    "back-glow",
+    "front-glow"
+   ],
+   "add": [
+    "back-glow",
+    "front-glow"
+   ],
+   "files": {
+    "back-glow": "aura-rainbow-halo_back-glow.png",
+    "front-glow": "aura-rainbow-halo_front-glow.png"
+   }
+  }
+ }
+}

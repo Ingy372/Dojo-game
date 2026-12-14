@@ -1,0 +1,244 @@
+{
+  "pixelsPerTile": 128,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "facing": "north (the one game view)"
+  },
+  "groundRule": "a ground tile is exactly ppt x ppt px (the scene's depth is stretched by 1/sin(35)); heights show at ppt*cos(35) px per tile",
+  "sprites": {
+    "wall": {
+      "size": [
+        1382,
+        563
+      ],
+      "layers": [
+        "wall"
+      ],
+      "files": {
+        "wall": "wall_wall.png"
+      },
+      "groundRect": {
+        "col0": 4.6,
+        "row0": 3.8,
+        "col1": 15.399999999999999,
+        "row1": 8.2,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        691.2,
+        281.6
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Star Wall pine wall in its dark wood frame. The pine area (inside the frame) is the code's wall rect x0..x1, y0..y1: stretch the image so the inner rect matches (frame = 0.16 tile = 20 px on each side at 128 px per tile). Anchor = centre",
+      "info": {
+        "innerRectPx": [
+          25.6,
+          25.6,
+          1331.2,
+          512.0
+        ],
+        "innerRectNote": "x, y, width, height of the pine area inside the frame (at 128 px per tile)"
+      }
+    },
+    "target-idle": {
+      "size": [
+        154,
+        154
+      ],
+      "layers": [
+        "target-idle"
+      ],
+      "files": {
+        "target-idle": "target-idle_target-idle.png"
+      },
+      "groundRect": {
+        "col0": 29.4,
+        "row0": 11.4,
+        "col1": 30.6,
+        "row1": 12.6,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        76.8,
+        76.8
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Target waiting (not lit). A plywood practice board on a post, bullseye on the chest where the stars land. 154 x 154, anchor = the code's target centre"
+    },
+    "target-lit": {
+      "size": [
+        154,
+        154
+      ],
+      "layers": [
+        "target-lit"
+      ],
+      "files": {
+        "target-lit": "target-lit_target-lit.png"
+      },
+      "groundRect": {
+        "col0": 32.4,
+        "row0": 11.4,
+        "col1": 33.6,
+        "row1": 12.6,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        76.8,
+        76.8
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Target lit: tap it! (the code keeps the glow ring and the timer ring). A plywood practice board on a post, bullseye on the chest where the stars land. 154 x 154, anchor = the code's target centre"
+    },
+    "target-gold": {
+      "size": [
+        154,
+        154
+      ],
+      "layers": [
+        "target-gold"
+      ],
+      "files": {
+        "target-gold": "target-gold_target-gold.png"
+      },
+      "groundRect": {
+        "col0": 35.4,
+        "row0": 11.4,
+        "col1": 36.6,
+        "row1": 12.6,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        76.8,
+        76.8
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Gold target: worth extra (bullseye with a star, sparkle glints). A plywood practice board on a post, bullseye on the chest where the stars land. 154 x 154, anchor = the code's target centre"
+    },
+    "target-hit": {
+      "size": [
+        154,
+        154
+      ],
+      "layers": [
+        "target-hit"
+      ],
+      "files": {
+        "target-hit": "target-hit_target-hit.png"
+      },
+      "groundRect": {
+        "col0": 39.4,
+        "row0": 11.4,
+        "col1": 40.6,
+        "row1": 12.6,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        76.8,
+        76.8
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 10,
+      "frameWidth": 154,
+      "fps": 24,
+      "loop": false,
+      "note": "Target hit: rocks back on its post and springs forward with a wobble (once, 10 frames at 24 fps). Same size and anchor as the others"
+    },
+    "target-hit-gold": {
+      "size": [
+        154,
+        154
+      ],
+      "layers": [
+        "target-hit-gold"
+      ],
+      "files": {
+        "target-hit-gold": "target-hit-gold_target-hit-gold.png"
+      },
+      "groundRect": {
+        "col0": 42.4,
+        "row0": 11.4,
+        "col1": 43.6,
+        "row1": 12.6,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        76.8,
+        76.8
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 10,
+      "frameWidth": 154,
+      "fps": 24,
+      "loop": false,
+      "note": "Gold target hit (same rock and wobble)"
+    },
+    "star": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "star"
+      ],
+      "files": {
+        "star": "star_star.png"
+      },
+      "groundRect": {
+        "col0": 49.5,
+        "row0": 11.5,
+        "col1": 50.5,
+        "row1": 12.5,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 1,
+      "frameWidth": 128,
+      "fps": 12,
+      "loop": false,
+      "note": "Throwing star (rounded practice star): stuck in the wall and in flight. 128 x 128 (code radius 16 = show at 32 px). Anchor = centre"
+    },
+    "star-spin": {
+      "size": [
+        128,
+        128
+      ],
+      "layers": [
+        "star"
+      ],
+      "files": {
+        "star": "star-spin_star.png"
+      },
+      "groundRect": {
+        "col0": 49.5,
+        "row0": 11.5,
+        "col1": 50.5,
+        "row1": 12.5,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        64.0,
+        64.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 6,
+      "frameWidth": 128,
+      "fps": 24,
+      "loop": true,
+      "note": "Throwing star spinning (loop, 6 frames at 24 fps = a quarter turn; the code still moves and turns it)"
+    }
+  }
+}

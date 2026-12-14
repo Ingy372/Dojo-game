@@ -96,14 +96,13 @@ export function drawScroll(scene: Phaser.Scene, add: Add, b: Box, v: VerseScroll
   ]);
 }
 
-/** The Creed Scroll: the words the class says together, signed by Shihan. */
+/** The Creed Scroll: the words the class says together, signed by Shinan Lowery. Jay, Dec 14: no question line under it. */
 export function drawCreed(scene: Phaser.Scene, add: Add, b: Box, found = false): void {
   const c = FAITH.creedScroll;
   paper(scene, add, b, [
     found ? { s: c.lines.found, size: TYPE.title, color: '#8a3a1a', bold: true, gap: 8 } : { s: c.name, size: TYPE.title, color: '#8a3a1a', bold: true, serif: true, gap: 8 },
     { s: c.text, size: 15, color: INK, serif: true, gap: 6 },
     { s: c.signedBy, size: TYPE.label, color: INK_SOFT, bold: true, gap: 8 },
-    ...(found ? [{ s: c.lines.sensei, size: TYPE.body, color: '#277a56', bold: true }] : []),
   ]);
 }
 

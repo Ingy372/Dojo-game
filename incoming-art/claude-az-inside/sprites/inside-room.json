@@ -245,8 +245,8 @@
   {
    "id": "seats",
    "rect": [
-    8.95,
-    18.05,
+    9.45,
+    17.55,
     10.2,
     14.7
    ],
@@ -432,7 +432,7 @@
      14
     ]
    ],
-   "why": "parent seating decks and steps"
+   "why": "parent seating decks"
   },
   {
    "id": "bag-black",
@@ -968,8 +968,8 @@
    "kind": "parent-seats",
    "sprite": "seats",
    "footprintRect": [
-    8.95,
-    18.05,
+    9.45,
+    17.55,
     10.2,
     14.7
    ],
@@ -983,9 +983,9 @@
    "tapPx": null,
    "foregroundSprite": "seats-back",
    "tapRectPx": [
-    736,
+    802,
     960,
-    1536,
+    1470,
     1372
    ]
   }

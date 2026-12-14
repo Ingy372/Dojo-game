@@ -1,0 +1,101 @@
+{
+  "pixelsPerTile": 160,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "facing": "north (the one game view)"
+  },
+  "groundRule": "a ground tile is exactly ppt x ppt px (the scene's depth is stretched by 1/sin(35)); heights show at ppt*cos(35) px per tile",
+  "sprites": {
+    "gate-frame": {
+      "size": [
+        656,
+        752
+      ],
+      "layers": [
+        "gate-frame"
+      ],
+      "files": {
+        "gate-frame": "gate-frame_gate-frame.png"
+      },
+      "groundRect": {
+        "col0": 47.95,
+        "row0": 1.75,
+        "col1": 52.05,
+        "row1": 6.45,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        328.0,
+        680.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Promotion Gate, the frame: stone steps, red pillars with gold bands, the beam with a gold star plaque, a curved blue roof. Top layer (draw over the doors). Anchor = the middle of the threshold"
+    },
+    "gate-light": {
+      "size": [
+        656,
+        752
+      ],
+      "layers": [
+        "gate-light"
+      ],
+      "files": {
+        "gate-light": "gate-light_gate-light.png"
+      },
+      "groundRect": {
+        "col0": 47.95,
+        "row0": 1.75,
+        "col1": 52.05,
+        "row1": 6.45,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        328.0,
+        680.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Promotion Gate, the light beyond (cream rays and a white sun): bottom layer, tint it with the new belt's colour; the tier label goes on top of it, under the doors. Same size and anchor as gate-frame"
+    },
+    "gate-doors": {
+      "size": [
+        336,
+        440
+      ],
+      "layers": [
+        "gate-doors"
+      ],
+      "files": {
+        "gate-doors": "gate-doors_gate-doors.png"
+      },
+      "groundRect": {
+        "col0": 48.95,
+        "row0": 3.45,
+        "col1": 51.05,
+        "row1": 6.2,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0,
+      "anchorPx": [
+        168.0,
+        408.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "frames": 30,
+      "frameWidth": 336,
+      "fps": 24,
+      "loop": false,
+      "note": "Promotion Gate, the doors: closed (4 frames), rumble (7 frames), then swing open into the light with a little settle (once, 30 frames at 24 fps = 1.25 s). Middle layer. Sheet is a grid (gate-doors_grid.png, 6 columns x 5 rows)",
+      "grid": {
+        "file": "gate-doors_grid.png",
+        "columns": 6,
+        "rows": 5,
+        "frameWidth": 336,
+        "frameHeight": 440,
+        "note": "use this sheet in the game (frames left to right, then down); the long strip is kept for the import tool"
+      }
+    }
+  }
+}

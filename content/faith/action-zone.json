@@ -8,7 +8,7 @@
   "creedScroll": {
     "id": "creed-scroll",
     "name": "Creed Scroll",
-    "signedBy": "Shihan Lowery",
+    "signedBy": "Shinan Lowery",
     "text": "I intend to live by the code of the black belt.\nTo seek God's truth. To put God first.\nTo bring honor to the family.\nTo show respect to my fellow man.\nTo encourage and stand firm with him,\ndoing all that I can to make the world a better place to live.\n\nI AM MORE THAN A CONQUEROR THROUGH JESUS CHRIST!!!",
     "motto": "More Than a Conqueror",
     "mottoVerse": {
@@ -17,8 +17,7 @@
     },
     "lines": {
       "description": "The words our class says together.",
-      "found": "The Creed Scroll! Say it with your class.",
-      "sensei": "Which line do you like best?"
+      "found": "The Creed Scroll! Say it with your class."
     }
   },
   "faithDoesBanner": {

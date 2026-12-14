@@ -124,6 +124,17 @@ export function bigLookPack(look: PlayerLook): PackName {
   return `player-${look.body}-big`;
 }
 
+/**
+ * Dec 13 (Jay OK): the sharp hero, twice the resolution, for the creator ('turn': the idle in 8 directions) and the
+ * promotion ceremony and Equipment ('big': idle, bow and celebrate facing the camera). Split like the room packs so
+ * only about 1.5-3 MB loads: the core (body, gi, belt, faces), the chosen hair, and each worn skin (big only).
+ * Loaded on demand (art/player.ts loadSharpHero); the normal hero is drawn until they arrive.
+ */
+export function sharpPacks(look: PlayerLook, kind: 'big' | 'turn'): PackName[] {
+  const core = `player-${look.body}-sharp-${kind}`;
+  return [core, `${core}-${look.hair}`, ...(kind === 'big' ? skinLayers(look).map((l) => `${core}-${l}`) : [])];
+}
+
 /** Every pack the player's character needs, in rooms and in big moments. */
 export function playerPacks(look: PlayerLook = loadLook()): PackName[] {
   return [...lookPacks(look), bigLookPack(look)];

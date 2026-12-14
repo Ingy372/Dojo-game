@@ -1,11 +1,19 @@
 // Three Powers (docs/superpowers/specs/2026-12-03-three-powers-design.md, "How the powers look"):
-// one code-drawn effect per power, in the colour of the belt the power belongs to. Each lasts a
+// one effect per power, in the colour of the belt the power belongs to. Each lasts a
 // second or less, is drawn under enemy warnings (FX_DEPTH), and removes itself when it ends.
 // Practice looks: Polished adds a gold edge to the same shapes; Mastered also ends with a short sparkle.
-// DRAFT looks, waiting for Jay's OK.
+// Effects v2 (Dec 13; Jay: "redo all of the effects in the game to this standard"): when the power-fx pack is
+// loaded, each power plays painted light (incoming-art/claude-auras-v2/source/power_fx.py): a wide glow tinted the
+// belt colour and a white-hot core added on top as light. The code drawing stays as the fallback.
 import Phaser from 'phaser';
 import type { PowerLook } from '@dojo/sim';
 import { reducedMotion } from '../game/motion';
+import { addStatic, setStaticFrame, staticArt } from '../art/art';
+
+/** The painted light for the powers (one small pack, loaded with the Tower). */
+export const POWER_FX_PACK = 'power-fx';
+/** The pack is stored at 75% of the size it was painted at. */
+const ART_SCALE = 0.75;
 
 type Pt = { x: number; y: number };
 
@@ -13,7 +21,7 @@ type Pt = { x: number; y: number };
 export interface PowerFxPlace {
   tile: number;
   depth: number;
-  add: (o: Phaser.GameObjects.Graphics) => void;
+  add: (o: Phaser.GameObjects.GameObject) => void;
 }
 
 export interface PowerFxOpts {
@@ -98,6 +106,59 @@ class Fx {
     this.scene.tweens.add({ targets: target, alpha: 0, duration: Math.min(ms, POWER_FX_MAX_MS - delay), delay, ease: 'Cubic.In', ...extra, onComplete: () => target.destroy() });
   }
 
+  /**
+   * Plays one painted piece at a spot (pixels) and removes it. `size` is screen pixels per painted pixel (sx, and sy
+   * when the piece is stretched along its length). False when the art isn't loaded (the caller draws in code).
+   */
+  private art(name: string, at: Pt, size: number, o: { sy?: number; rot?: number; delay?: number; tint?: number; alpha?: number } = {}): boolean {
+    const s = staticArt(this.scene, POWER_FX_PACK, name);
+    if (!s) return false;
+    const images = addStatic(this.scene, POWER_FX_PACK, name, at.x, at.y);
+    const [glow, core] = images;
+    const gold = this.polished && o.tint === undefined;
+    glow?.setTint(o.tint ?? this.o.color);
+    // Polished and Mastered: the white-hot middle turns gold.
+    core?.setTint(gold || o.tint === GOLD ? 0xffe9a8 : 0xffffff);
+    for (const im of images) {
+      // The coloured glow is drawn normally, so the belt colour stays true on a pale floor; only the core is added light.
+      im.setBlendMode(im === core ? Phaser.BlendModes.ADD : Phaser.BlendModes.NORMAL).setDepth(this.o.place.depth).setScale(size / ART_SCALE, (o.sy ?? size) / ART_SCALE).setRotation(o.rot ?? 0).setAlpha(o.alpha ?? 1).setVisible(false);
+      this.o.place.add(im);
+    }
+    if (gold && glow) {
+      // The gold edge: a second, slightly larger glow in gold.
+      const [edge, spare] = addStatic(this.scene, POWER_FX_PACK, name, at.x, at.y);
+      spare?.destroy();
+      edge.setTint(GOLD).setDepth(this.o.place.depth).setScale((size * 1.06) / ART_SCALE, ((o.sy ?? size) * 1.06) / ART_SCALE).setRotation(o.rot ?? 0).setAlpha(0.55 * (o.alpha ?? 1)).setVisible(false);
+      this.o.place.add(edge);
+      images.push(edge);
+    }
+    const ms = Math.min((s.frames / (s.fps ?? 24)) * 1000, POWER_FX_MAX_MS - (o.delay ?? 0));
+    // Reduced motion: one bright still picture that fades, instead of the flicker.
+    const still = Math.floor(s.frames * 0.35);
+    this.scene.tweens.addCounter({
+      from: 0,
+      to: s.frames - 0.01,
+      duration: ms,
+      delay: o.delay ?? 0,
+      onStart: () => images.forEach((im) => im.setVisible(true)),
+      onUpdate: (tw) => {
+        const v = tw.getValue() ?? 0;
+        if (this.calm) images.forEach((im, i) => im.setAlpha((i === 2 ? 0.55 : 1) * (o.alpha ?? 1) * (1 - v / s.frames)));
+        setStaticFrame(this.scene, POWER_FX_PACK, name, images.slice(0, 2), this.calm ? still : Math.floor(v));
+        if (images[2]) setStaticFrame(this.scene, POWER_FX_PACK, name, [images[2]], this.calm ? still : Math.floor(v));
+      },
+      onComplete: () => images.forEach((im) => im.destroy()),
+    });
+    return true;
+  }
+
+  /** A painted piece stretched from one spot to another (the bolt and the rush trail run 300 painted pixels). */
+  private artAlong(name: string, a: Pt, b: Pt, thick: number, delay = 0): boolean {
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    if (len < 4) return !!staticArt(this.scene, POWER_FX_PACK, name);
+    return this.art(name, a, len / 300, { sy: thick, rot: Math.atan2(b.y - a.y, b.x - a.x), delay });
+  }
+
   private get polished(): boolean {
     return this.o.look !== 'plain';
   }
@@ -123,10 +184,11 @@ class Fx {
   private bursts(at: Pt, count: number, startMs: number, gapMs: number): void {
     const c = this.px(at);
     for (let i = 0; i < count; i++) {
-      const g = this.gfx();
       const a = (i * 2.4) % (Math.PI * 2);
       const x = c.x + Math.cos(a) * this.t * 0.18;
       const y = c.y + Math.sin(a) * this.t * 0.18 - this.t * 0.3;
+      if (this.art('pw-burst', { x, y }, this.t / 96, { rot: a, delay: startMs + i * gapMs })) continue;
+      const g = this.gfx();
       const r = this.t * 0.2;
       g.fillStyle(this.polished ? GOLD : this.o.color, 1);
       g.fillPoints(starPoints(x, y, r, r * 0.35, 4), true);
@@ -145,6 +207,10 @@ class Fx {
     // Level 1 streak starts at the old spot; each level reaches a little further back.
     const back = (this.o.level - 1) * 0.12 * this.t;
     const start = { x: a.x - (dx / len) * back, y: a.y - (dy / len) * back };
+    if (this.artAlong('pw-bolt', start, b, (this.t / 80) * (0.85 + this.o.level * 0.07))) {
+      if (target) this.bursts(target, this.o.level + 1, 60, 60);
+      return;
+    }
     const g = this.gfx();
     this.glowLine(g, start, b, 4 + this.o.level, 0.55 + this.o.level * 0.09);
     // A few zigzag sparks along the streak.
@@ -162,6 +228,10 @@ class Fx {
   /** Iron Grip: a ring that closes on the target (thicker with level), then a strike flash. */
   grip(target: Pt): void {
     const c = this.px(target);
+    if (this.art('pw-grip', c, (this.t * 1.1) / 120, { alpha: 0.7 + this.o.level * 0.06 })) {
+      this.bursts(target, 1, 280, 0);
+      return;
+    }
     const g = this.gfx();
     const width = 3 + this.o.level;
     const r0 = this.t * 1.1;
@@ -181,6 +251,11 @@ class Fx {
   throwDown(target: Pt, radius: number): void {
     const c = this.px(target);
     const reach = radius * this.t;
+    if (this.art('pw-cracks', c, reach / 120)) {
+      this.art('pw-ring', c, reach / 120, { delay: 60 });
+      if (!this.calm) this.scene.cameras.main.shake(140, 0.004 + radius * 0.001);
+      return;
+    }
     const g = this.gfx();
     for (let i = 0; i < 6; i++) {
       const a = (i / 6) * Math.PI * 2 + 0.3;
@@ -212,6 +287,10 @@ class Fx {
   /** Kiai!: an expanding ring around the hero. */
   kiai(at: Pt, radius: number): void {
     const c = this.px(at);
+    if (this.art('pw-ring', c, (radius * this.t) / 120)) {
+      this.art('pw-ring', c, (radius * this.t * 0.8) / 120, { delay: 110, alpha: 0.7 });
+      return;
+    }
     for (let i = 0; i < 2; i++) {
       const g = this.gfx();
       const state = { r: this.t * 0.4 };
@@ -229,9 +308,11 @@ class Fx {
   rush(from: Pt, to: Pt): void {
     const a = this.px(from);
     const b = this.px(to);
-    const g = this.gfx();
-    this.glowLine(g, a, b, 10, 0.6);
-    this.fade(g, 500, 100);
+    if (!this.artAlong('pw-rush', a, b, this.t / 80)) {
+      const g = this.gfx();
+      this.glowLine(g, a, b, 10, 0.6);
+      this.fade(g, 500, 100);
+    }
     for (let i = 1; i <= 3; i++) {
       const f = i / 3;
       this.bursts({ x: (from.x + (to.x - from.x) * f), y: (from.y + (to.y - from.y) * f) + 0.3 }, 1, i * 90, 0);
@@ -242,6 +323,10 @@ class Fx {
   breaker(at: Pt, facing: Pt, radius: number): void {
     const c = this.px(at);
     const angle = Math.atan2(facing.y, facing.x);
+    if (this.art('pw-arc', c, (this.t * 0.75) / 110, { rot: angle })) {
+      this.art('pw-ring', c, (radius * this.t) / 120, { delay: 300 });
+      return;
+    }
     const arc = this.gfx();
     const r = this.t * 0.75;
     if (this.polished) arc.lineStyle(10, GOLD, 0.9).beginPath().arc(c.x, c.y, r, angle - 1, angle + 1).strokePath();
@@ -268,6 +353,10 @@ class Fx {
       const a = (i / 5) * Math.PI * 2;
       const x = c.x + Math.cos(a) * this.t * 0.55;
       const y = c.y + Math.sin(a) * this.t * 0.55 - this.t * 0.2;
+      if (this.art('pw-glint', { x, y }, this.t / 90, { delay: 450 + i * 40, tint: GOLD })) {
+        g.destroy();
+        continue;
+      }
       g.fillStyle(GOLD, 1).fillPoints(starPoints(x, y, this.t * 0.12, this.t * 0.04, 4), true);
       g.setAlpha(0);
       this.scene.tweens.add({ targets: g, alpha: 1, duration: 60, delay: 450 + i * 40, onComplete: () => this.fade(g, 220) });

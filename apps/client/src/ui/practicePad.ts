@@ -4,6 +4,7 @@
 // practice adds its own rules (kata has the arrow pad; drills do not).
 
 import Phaser from 'phaser';
+import { addMoveIcon, animateMoveIcon } from '../art/moveIcons';
 import { formatKataTime, type KataMoveDef } from '@dojo/sim';
 import { sfx } from '../audio/Sfx';
 import { hush, speak } from '../audio/voice';
@@ -253,7 +254,8 @@ export abstract class PracticePad {
     face.fillStyle(color, 1).fillRoundedRect(-w / 2, -h / 2, w, h, 14).lineStyle(3, 0xffffff, 0.75).strokeRoundedRect(-w / 2, -h / 2, w, h, 14);
     face.fillStyle(0xffffff, 0.14).fillRoundedRect(-w / 2 + 4, -h / 2 + 3, w - 8, h * 0.42, 10);
     const iconSize = h * 0.62;
-    const icon = drawMoveIcon(s, m.icon, iconSize).setPosition(-w / 2 + iconSize / 2 + 8, 0);
+    // B5 (Jay OK Dec 13): the Blender step picture; the code drawing is the fallback.
+    const icon = (addMoveIcon(s, m.icon, iconSize) ?? drawMoveIcon(s, m.icon, iconSize)).setPosition(-w / 2 + iconSize / 2 + 8, 0).setName('moveIcon');
     const label = s.add
       .text(-w / 2 + iconSize + 14, 0, m.name, { fontFamily: FONT, fontStyle: 'bold', fontSize: `${m.name.length > 12 ? 12 : 15}px`, color: INK, stroke: STROKE, strokeThickness: 3, wordWrap: { width: w - iconSize - 30 } })
       .setOrigin(0, 0.5)
@@ -342,6 +344,8 @@ export abstract class PracticePad {
       const on = b.key === glowKey || lit(b.key);
       if (b.glow.visible !== on) {
         b.glow.setVisible(on);
+        const icon = b.box.getByName('moveIcon');
+        if (icon) animateMoveIcon(this.scene, icon, on);
         this.scene.tweens.killTweensOf(b.glow);
         b.glow.setAlpha(1);
         // The hint pulses; a chosen arrow just stays lit.

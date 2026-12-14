@@ -55,6 +55,10 @@ class Packer:
         self.by_hash: dict[str, int] = {}
         # Sharp packs (Dec 3): store pictures up to `mul` times larger than the pack's normal size.
         self.mul = 1.0
+        # "extrude" packs (tower floors v2, Dec 13): each frame's edge pixels are copied one pixel out into the gap,
+        # so seamless ground tiles drawn side by side never show a thin see-through line where the phone's
+        # smoothing reads past the frame's edge.
+        self.extrude = False
 
     def add_scaled(self, im: Image.Image, scale: float) -> int:
         """Adds a source picture that the pack normally stores at `scale`. A sharp pack stores it up to `mul`
@@ -119,6 +123,20 @@ class Packer:
             out.append(Image.new('RGBA', (PAGE, min(PAGE, -(-height // 64) * 64)), (0, 0, 0, 0)))
         for i, f in enumerate(self.frames):
             out[f[0]].paste(self.images[i], (f[1], f[2]))
+        if self.extrude:
+            for i, f in enumerate(self.frames):
+                im, page, x, y = self.images[i], out[f[0]], f[1], f[2]
+                w, h = im.width, im.height
+                if x + w < PAGE:
+                    page.paste(im.crop((w - 1, 0, w, h)), (x + w, y))
+                if x > 0:
+                    page.paste(im.crop((0, 0, 1, h)), (x - 1, y))
+                if y + h < page.height:
+                    page.paste(im.crop((0, h - 1, w, h)), (x, y + h))
+                    if x + w < PAGE:
+                        page.paste(im.crop((w - 1, h - 1, w, h)), (x + w, y + h))
+                if y > 0:
+                    page.paste(im.crop((0, 0, w, 1)), (x, y - 1))
         return out
 
 
@@ -246,6 +264,9 @@ def load_static(packer: Packer, json_path: str, scale: float, only: list[str] | 
         # A source may keep just some layers (A4-DOJO-ii: day art only, no dusk layers).
         for layer in [l for l in s.get('layers', list(s['files'])) if not only_layers or l in only_layers]:
             im = Image.open(os.path.join(base, s['files'][layer])).convert('RGBA')
+            # A sheet with one sprite per row (B15's fx-shapes): "row" picks the sprite's row of frames.
+            if 'row' in s:
+                im = im.crop((0, s['row'] * fh, im.width, (s['row'] + 1) * fh))
             lw, lh = (fw, fh) if im.size[0] == fw * frames and im.size[1] == fh else (im.size[0] // frames, im.size[1])
             if (lw, lh) != (fw, fh):
                 layer_sizes[layer] = [round(lw * scale), round(lh * scale)]
@@ -317,6 +338,10 @@ def main() -> None:
             continue
         scale = pack.get('scale', cfg['scale'])
         packer = Packer()
+        packer.extrude = bool(pack.get('extrude'))
+        # "mul" (decor v3, Dec 13): this pack is always stored sharp, up to mul times its normal size (never larger
+        # than the source); each frame carries its "res" and the game draws it at 1/res, so nothing else changes.
+        packer.mul = pack.get('mul', 1.0)
         if sharp:
             packer.mul = sharp['mul']
             pack = {**pack, **({'webpQuality': sharp['webpQuality']} if sharp.get('webpQuality') else {})}
@@ -333,7 +358,7 @@ def main() -> None:
             else:
                 hi = (sharp or {}).get('hires', {}).get(src['id'])
                 entries[src['id']] = load_static(packer, path, scale, src.get('only'), src.get('sprites'), src.get('onlyLayers'), src.get('except'),
-                                                 (rel(hi['json']), hi['k']) if hi else None, (sharp or {}).get('mulFor'))
+                                                 (rel(hi['json']), hi['k']) if hi else None, (sharp or {}).get('mulFor') or pack.get('mulFor'))
         pages = packer.pack()
         names = []
         for old in os.listdir(out_dir):

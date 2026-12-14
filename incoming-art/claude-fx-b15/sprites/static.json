@@ -1,0 +1,486 @@
+{
+  "note": "Art audit batch B15 (Claude Code, Dec 12, 2026): modelled replacements for code drawings. WAITING FOR JAY'S OK. See ../README.md for what each sprite replaces and how the game uses it.",
+  "sprites": {
+    "aura-ember-ring": {
+      "kind": "hero-aura",
+      "files": {
+        "back": "auras/aura-ember-ring_back.png",
+        "front": "auras/aura-ember-ring_front.png"
+      },
+      "layers": [
+        "back",
+        "front"
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "anchorPx": [
+        128.0,
+        216.0
+      ],
+      "frames": 20,
+      "fps": 10,
+      "loop": true,
+      "pixelsPerTile": 120,
+      "drawOrder": "back -> hero -> front",
+      "note": "Ember Ring: 256 x 256 frame, feet at (128, 216), 120 px per tile (the hero's scale, not the hero's frame): put the feet point on the hero's feet and scale by tile/120 like the hero"
+    },
+    "aura-frost-mist": {
+      "kind": "hero-aura",
+      "files": {
+        "back": "auras/aura-frost-mist_back.png",
+        "front": "auras/aura-frost-mist_front.png"
+      },
+      "layers": [
+        "back",
+        "front"
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "anchorPx": [
+        128.0,
+        216.0
+      ],
+      "frames": 20,
+      "fps": 10,
+      "loop": true,
+      "pixelsPerTile": 120,
+      "drawOrder": "back -> hero -> front",
+      "note": "Frost Mist: 256 x 256 frame, feet at (128, 216), 120 px per tile (the hero's scale, not the hero's frame): put the feet point on the hero's feet and scale by tile/120 like the hero"
+    },
+    "aura-golden-ki": {
+      "kind": "hero-aura",
+      "files": {
+        "back": "auras/aura-golden-ki_back.png",
+        "front": "auras/aura-golden-ki_front.png"
+      },
+      "layers": [
+        "back",
+        "front"
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "anchorPx": [
+        128.0,
+        216.0
+      ],
+      "frames": 20,
+      "fps": 10,
+      "loop": true,
+      "pixelsPerTile": 120,
+      "drawOrder": "back -> hero -> front",
+      "note": "Golden Ki: 256 x 256 frame, feet at (128, 216), 120 px per tile (the hero's scale, not the hero's frame): put the feet point on the hero's feet and scale by tile/120 like the hero"
+    },
+    "aura-koi-ripple": {
+      "kind": "hero-aura",
+      "files": {
+        "back": "auras/aura-koi-ripple_back.png",
+        "front": "auras/aura-koi-ripple_front.png"
+      },
+      "layers": [
+        "back",
+        "front"
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "anchorPx": [
+        128.0,
+        216.0
+      ],
+      "frames": 20,
+      "fps": 10,
+      "loop": true,
+      "pixelsPerTile": 120,
+      "drawOrder": "back -> hero -> front",
+      "note": "Koi Ripple: 256 x 256 frame, feet at (128, 216), 120 px per tile (the hero's scale, not the hero's frame): put the feet point on the hero's feet and scale by tile/120 like the hero"
+    },
+    "aura-leaf-dance": {
+      "kind": "hero-aura",
+      "files": {
+        "back": "auras/aura-leaf-dance_back.png",
+        "front": "auras/aura-leaf-dance_front.png"
+      },
+      "layers": [
+        "back",
+        "front"
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "anchorPx": [
+        128.0,
+        216.0
+      ],
+      "frames": 20,
+      "fps": 10,
+      "loop": true,
+      "pixelsPerTile": 120,
+      "drawOrder": "back -> hero -> front",
+      "note": "Leaf Dance: 256 x 256 frame, feet at (128, 216), 120 px per tile (the hero's scale, not the hero's frame): put the feet point on the hero's feet and scale by tile/120 like the hero"
+    },
+    "aura-rainbow-halo": {
+      "kind": "hero-aura",
+      "files": {
+        "back": "auras/aura-rainbow-halo_back.png",
+        "front": "auras/aura-rainbow-halo_front.png"
+      },
+      "layers": [
+        "back",
+        "front"
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "anchorPx": [
+        128.0,
+        216.0
+      ],
+      "frames": 20,
+      "fps": 10,
+      "loop": true,
+      "pixelsPerTile": 120,
+      "drawOrder": "back -> hero -> front",
+      "note": "Rainbow Halo: 256 x 256 frame, feet at (128, 216), 120 px per tile (the hero's scale, not the hero's frame): put the feet point on the hero's feet and scale by tile/120 like the hero"
+    },
+    "aura-sakura-swirl": {
+      "kind": "hero-aura",
+      "files": {
+        "back": "auras/aura-sakura-swirl_back.png",
+        "front": "auras/aura-sakura-swirl_front.png"
+      },
+      "layers": [
+        "back",
+        "front"
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "anchorPx": [
+        128.0,
+        216.0
+      ],
+      "frames": 20,
+      "fps": 10,
+      "loop": true,
+      "pixelsPerTile": 120,
+      "drawOrder": "back -> hero -> front",
+      "note": "Sakura Swirl: 256 x 256 frame, feet at (128, 216), 120 px per tile (the hero's scale, not the hero's frame): put the feet point on the hero's feet and scale by tile/120 like the hero"
+    },
+    "aura-shadow-smoke": {
+      "kind": "hero-aura",
+      "files": {
+        "back": "auras/aura-shadow-smoke_back.png",
+        "front": "auras/aura-shadow-smoke_front.png"
+      },
+      "layers": [
+        "back",
+        "front"
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "anchorPx": [
+        128.0,
+        216.0
+      ],
+      "frames": 20,
+      "fps": 10,
+      "loop": true,
+      "pixelsPerTile": 120,
+      "drawOrder": "back -> hero -> front",
+      "note": "Shadow Smoke: 256 x 256 frame, feet at (128, 216), 120 px per tile (the hero's scale, not the hero's frame): put the feet point on the hero's feet and scale by tile/120 like the hero"
+    },
+    "aura-starfall": {
+      "kind": "hero-aura",
+      "files": {
+        "back": "auras/aura-starfall_back.png",
+        "front": "auras/aura-starfall_front.png"
+      },
+      "layers": [
+        "back",
+        "front"
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "anchorPx": [
+        128.0,
+        216.0
+      ],
+      "frames": 20,
+      "fps": 10,
+      "loop": true,
+      "pixelsPerTile": 120,
+      "drawOrder": "back -> hero -> front",
+      "note": "Starfall: 256 x 256 frame, feet at (128, 216), 120 px per tile (the hero's scale, not the hero's frame): put the feet point on the hero's feet and scale by tile/120 like the hero"
+    },
+    "aura-thunder-spark": {
+      "kind": "hero-aura",
+      "files": {
+        "back": "auras/aura-thunder-spark_back.png",
+        "front": "auras/aura-thunder-spark_front.png"
+      },
+      "layers": [
+        "back",
+        "front"
+      ],
+      "size": [
+        256,
+        256
+      ],
+      "anchorPx": [
+        128.0,
+        216.0
+      ],
+      "frames": 20,
+      "fps": 10,
+      "loop": true,
+      "pixelsPerTile": 120,
+      "drawOrder": "back -> hero -> front",
+      "note": "Thunder Spark: 256 x 256 frame, feet at (128, 216), 120 px per tile (the hero's scale, not the hero's frame): put the feet point on the hero's feet and scale by tile/120 like the hero"
+    },
+    "fx-shapes": {
+      "kind": "fx-shape-sheet",
+      "file": "fx-shapes.png",
+      "frameSize": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "fps": 12,
+      "loop": true,
+      "rows": {
+        "petal": 0,
+        "leaf": 1,
+        "ink": 2,
+        "star": 3,
+        "bubble": 4,
+        "confetti": 5,
+        "dot": 6,
+        "sparkle": 7,
+        "ribbon": 8,
+        "heart": 9,
+        "puff": 10,
+        "blob": 11,
+        "ring": 12,
+        "spark": 13,
+        "lantern": 14,
+        "firework": 15
+      },
+      "anchorPx": [
+        32,
+        32
+      ],
+      "shapeRadiusPx": 26,
+      "tint": "white shapes with a 45% grey edge: setTint(recipe colour) gives the code's colour + edgeOf() edge",
+      "note": "rows = shape ids (FX_SHAPES order), columns = frames; frame 0 alone is a fine still. Scale = (recipe size x tile) / 26 to match drawShape's radius r"
+    },
+    "slot-escape": {
+      "kind": "icon",
+      "files": {
+        "1x": "slot-escape.png",
+        "2x": "slot-escape@2x.png"
+      },
+      "size": [
+        128,
+        128
+      ],
+      "anchorPx": [
+        64,
+        64
+      ],
+      "note": "Seal family Escape: the student slips off the line as a shadow paw punches past (rim green-teal (36,172,140), the drawn set's Escape colour)"
+    },
+    "slot-throw": {
+      "kind": "icon",
+      "files": {
+        "1x": "slot-throw.png",
+        "2x": "slot-throw@2x.png"
+      },
+      "size": [
+        128,
+        128
+      ],
+      "anchorPx": [
+        64,
+        64
+      ],
+      "note": "Seal family Throw: the student tumbles a shadow creature over (rim rose pink (224,112,172), the drawn set's Throw colour)"
+    },
+    "slot-advancing": {
+      "kind": "icon",
+      "files": {
+        "1x": "slot-advancing.png",
+        "2x": "slot-advancing@2x.png"
+      },
+      "size": [
+        128,
+        128
+      ],
+      "anchorPx": [
+        64,
+        64
+      ],
+      "note": "Seal family Advancing: the student steps in with a two-hand push (rim cyan (48,188,212): PLACEHOLDER colour, Jay picks)"
+    },
+    "style-stance": {
+      "kind": "icon",
+      "files": {
+        "1x": "style-stance.png",
+        "2x": "style-stance@2x.png"
+      },
+      "size": [
+        128,
+        128
+      ],
+      "anchorPx": [
+        64,
+        64
+      ],
+      "note": "Fighting Style card: Stance (two footprints, the \ud83d\udc63 glyph modelled; gold ring = the card's stroke colour)"
+    },
+    "style-virtue": {
+      "kind": "icon",
+      "files": {
+        "1x": "style-virtue.png",
+        "2x": "style-virtue@2x.png"
+      },
+      "size": [
+        128,
+        128
+      ],
+      "anchorPx": [
+        64,
+        64
+      ],
+      "note": "Fighting Style card: Virtue (a gold four-point star, the \u2726 glyph modelled)"
+    },
+    "elite-star": {
+      "kind": "icon",
+      "files": {
+        "1x": "elite-star.png",
+        "2x": "elite-star@2x.png"
+      },
+      "size": [
+        12,
+        12
+      ],
+      "anchorPx": [
+        6,
+        6
+      ],
+      "note": "Elite rank star over the health bar (one per elite rank)"
+    },
+    "seal-medallion-1": {
+      "kind": "icon",
+      "files": {
+        "1x": "seal-medallion-1.png",
+        "2x": "seal-medallion-1@2x.png"
+      },
+      "size": [
+        128,
+        128
+      ],
+      "anchorPx": [
+        64,
+        64
+      ],
+      "note": "Seal medallion, stage 1: dark disc. Draw the family picture on top (disc radius 88 px @2x = 44 at 1x)",
+      "frames": 16,
+      "fps": 12,
+      "loop": true,
+      "discRadiusPx": 44
+    },
+    "seal-medallion-2": {
+      "kind": "icon",
+      "files": {
+        "1x": "seal-medallion-2.png",
+        "2x": "seal-medallion-2@2x.png"
+      },
+      "size": [
+        128,
+        128
+      ],
+      "anchorPx": [
+        64,
+        64
+      ],
+      "note": "Seal medallion, stage 2: dark disc + 1 bronze ring. Draw the family picture on top (disc radius 88 px @2x = 44 at 1x)",
+      "frames": 16,
+      "fps": 12,
+      "loop": true,
+      "discRadiusPx": 44
+    },
+    "seal-medallion-3": {
+      "kind": "icon",
+      "files": {
+        "1x": "seal-medallion-3.png",
+        "2x": "seal-medallion-3@2x.png"
+      },
+      "size": [
+        128,
+        128
+      ],
+      "anchorPx": [
+        64,
+        64
+      ],
+      "note": "Seal medallion, stage 3: dark disc + 2 bronze rings. Draw the family picture on top (disc radius 88 px @2x = 44 at 1x)",
+      "frames": 16,
+      "fps": 12,
+      "loop": true,
+      "discRadiusPx": 44
+    },
+    "seal-medallion-4": {
+      "kind": "icon",
+      "files": {
+        "1x": "seal-medallion-4.png",
+        "2x": "seal-medallion-4@2x.png"
+      },
+      "size": [
+        128,
+        128
+      ],
+      "anchorPx": [
+        64,
+        64
+      ],
+      "note": "Seal medallion, stage 4: dark disc + 3 bronze rings + 8 pearls. Draw the family picture on top (disc radius 88 px @2x = 44 at 1x)",
+      "frames": 16,
+      "fps": 12,
+      "loop": true,
+      "discRadiusPx": 44
+    },
+    "seal-medallion-shine": {
+      "kind": "icon",
+      "files": {
+        "1x": "seal-medallion-shine.png",
+        "2x": "seal-medallion-shine@2x.png"
+      },
+      "size": [
+        128,
+        128
+      ],
+      "anchorPx": [
+        64,
+        64
+      ],
+      "note": "Shine sweeping over the medallion face, drawn OVER the family picture (same timing as the rings)",
+      "frames": 16,
+      "fps": 12,
+      "loop": true
+    }
+  }
+}

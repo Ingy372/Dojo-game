@@ -608,12 +608,11 @@ def scene_inside():
     # ======================= PARENT SEATING: red and blue stadium bucket seats on carpeted tiers =======================
     grp("seats")
     X0, X1 = LM.SEATS; NS = 8; pitch = (X1 - X0 - 0.6) / NS; smid = (X0 + X1) / 2
-    shadow(smid, LM.TIERS[2][0] + 0.05, (X1 - X0) / 2 + 0.9, 0.3, 0.045, 0.2, "seatShadow")
+    shadow(smid, LM.TIERS[2][0] + 0.05, (X1 - X0) / 2 + 0.15, 0.3, 0.045, 0.2, "seatShadow")
     for ti, (rf, dp, zt) in enumerate(LM.TIERS):
         B(smid, rf - dp / 2, zt / 2, X1 - X0, dp, zt, "#474d5e", True, name=f"deck{ti}"); B(smid, rf, zt - 0.05, X1 - X0, 0.03, 0.05, "#f4f1e8", False, name=f"riserStripe{ti}")
         B(smid, rf - dp / 2, zt + 0.01, X1 - X0, dp - 0.05, 0.03, "#5a6176", False, name=f"deckTop{ti}")
-        for sx_ in (X1 + 0.55, X0 - 0.55):
-            B(sx_, rf - dp / 2, zt / 2, 0.8, dp, zt, "#626a82", True, name=f"step{ti}"); B(sx_, rf, zt - 0.05, 0.8, 0.03, 0.05, "#f5c542", False, name=f"stepStripe{ti}")
+        # Jay, Dec 14: the grey end steps on both sides of the seats are gone (they took up room and nobody knew what they were).
         rs = rf - dp / 2 - 0.1
         B(smid, rs, zt + 0.05, X1 - X0 - 0.4, 0.1, 0.06, "#8a8f9c", False, name="seatRail")
         for k in range(NS):

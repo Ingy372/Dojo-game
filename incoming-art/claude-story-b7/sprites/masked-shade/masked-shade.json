@@ -1,0 +1,122 @@
+{
+  "character": "masked-shade",
+  "frameWidth": 320,
+  "frameHeight": 320,
+  "anchor": {
+    "x": 160.0,
+    "y": 275.2,
+    "note": "the ground point under him (where the code puts his feet), from the frame's top-left"
+  },
+  "pixelsPerTile": 160,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "orthoScaleTiles": 2.0,
+    "note": "the house camera; front view only (the story shows these facing the camera)"
+  },
+  "directions": [
+    "S"
+  ],
+  "directionVectors": {
+    "S": [
+      0,
+      1
+    ]
+  },
+  "sheetLayout": "one row (facing the camera), columns = frames, no padding",
+  "layers": [
+    {
+      "name": "halo",
+      "order": 0,
+      "tint": false,
+      "optional": false,
+      "blend": "add-or-normal (soft halo, drawn first; pulse it in code)"
+    },
+    {
+      "name": "rim",
+      "order": 1,
+      "tint": false,
+      "optional": false
+    },
+    {
+      "name": "body",
+      "order": 2,
+      "tint": false,
+      "optional": false
+    },
+    {
+      "name": "belt",
+      "order": 3,
+      "tint": false,
+      "optional": true
+    },
+    {
+      "name": "glow",
+      "order": 4,
+      "tint": false,
+      "optional": false
+    }
+  ],
+  "animations": {
+    "idle": {
+      "frames": 16,
+      "fps": 10,
+      "durationSec": 1.6,
+      "loop": true,
+      "tags": {},
+      "sheets": {
+        "halo": "masked-shade_halo_idle.png",
+        "rim": "masked-shade_rim_idle.png",
+        "body": "masked-shade_body_idle.png",
+        "belt": "masked-shade_belt_idle.png",
+        "glow": "masked-shade_glow_idle.png"
+      },
+      "keyFrames": {
+        "blink": 13
+      }
+    },
+    "vanish": {
+      "frames": 16,
+      "fps": 14,
+      "durationSec": 1.1429,
+      "loop": false,
+      "tags": {},
+      "sheets": {
+        "halo": "masked-shade_halo_vanish.png",
+        "rim": "masked-shade_rim_vanish.png",
+        "body": "masked-shade_body_vanish.png",
+        "belt": "masked-shade_belt_vanish.png",
+        "glow": "masked-shade_glow_vanish.png"
+      },
+      "removeAfter": true,
+      "keyFrames": {
+        "dissolveStart": 2,
+        "gone": 12
+      }
+    },
+    "appear": {
+      "frames": 16,
+      "fps": 14,
+      "durationSec": 1.1429,
+      "loop": false,
+      "tags": {},
+      "sheets": {
+        "halo": "masked-shade_halo_appear.png",
+        "rim": "masked-shade_rim_appear.png",
+        "body": "masked-shade_body_appear.png",
+        "belt": "masked-shade_belt_appear.png",
+        "glow": "masked-shade_glow_appear.png"
+      },
+      "holdLastFrame": true,
+      "then": "idle",
+      "note": "vanish played backwards"
+    }
+  },
+  "story": {
+    "replaces": [
+      "apps/client/src/ui/maskedShade.ts addMaskedShade (code stand-in)"
+    ],
+    "use": "Place the anchor where the code draws his feet (0,0). The game already bobs him with a tween: drop that tween (the idle loop floats). Vanish replaces smokePuff (removeAfter). Appear is vanish played backwards.",
+    "draftNote": "DRAFT, waiting for Jay's OK"
+  }
+}
