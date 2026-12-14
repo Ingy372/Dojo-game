@@ -1684,7 +1684,9 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - **Checked** in still pictures kick by kick (not in playback). The hero travels forward about half his height over a combo, as Jay does. Weak spots: the round kick in combo 3 holds its knee up a long time (Jay showed it slowly); combo 2's last jumping spin kick was blurred in the video; kick heights are set by hand.
 - **Next:** self-defense #16-30 (below).
 
-## Dec 13 (later): self-defense #16-30, first pass from Jay's video
+## Dec 13 (evening): Jay's notes on the first pass: the kick combos' arms "doing crazy things" hid the legs, and #16-30 were not crisp. Fixed: combos 1-4 now hold a steady guard (new `--guard` option; side-on video cannot show the arms reliably), and every strike mark in #16-30 was re-checked against close-up video frames and `docs/self-defense.md` (several first-pass marks sat on a held grab or a reach, not the strike). Review page regenerated. Still weak: moves done with his back to the phone (#25-27), and locks/throws are solo motion. Written descriptions Jay asked about: kick combos in `docs/curriculum.md`, self-defense in `docs/self-defense.md`, kata steps in `docs/kata-technique-reference.md` and `content/katas/`.
+
+Dec 13 (later): self-defense #16-30, first pass from Jay's video
 
 - **All 15 are mapped onto the hero** from one dojo video (`16-30 SD.mov`, Jay alone, facing the phone) and are in the viewer as #16 to #30 ("New" only: they have no earlier drill art).
 - **First pass:** Claude split the video by the ready stance between techniques and marked only the plain strikes and kicks (#16, 17, 18, 20, 21, 22, 23, 24, 27). Locks, holds, throws and takedowns (#19, 25, 26, 28, 29, 30 and parts of others) are Jay's own motion with nothing sharpened. Times are in `source/techniques.json`.

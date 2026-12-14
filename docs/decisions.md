@@ -2363,7 +2363,9 @@ Jay: explain every system through the tutorial so nothing is hidden, with a stor
 - **Combo 1 was made from the first five kicks of the combo 2 video** because its own file arrived empty (Claude; Jay to confirm or re-send).
 - **Jumps and front kicks in the combos are drawn by rule** on top of Jay's tracked motion (Claude; Jay to judge in the viewer).
 
-## Dec 13: kick combos re-filmed
+## Dec 13 (evening): in kick combos the hero's hands hold a guard drawn by rule, not traced from the video (Jay: the traced arms were distracting). Awaiting Jay's look.
+
+Dec 13: kick combos re-filmed
 
 - **Kick combos 1-4 come from the dojo videos of Dec 13** (side-on, first take of each); the kitchen takes are no longer used (Claude, following Jay's re-filming).
 - **Kick combos are shown from the side as well** in the review page, because a kick aimed at the game's camera is hard to judge (Claude).

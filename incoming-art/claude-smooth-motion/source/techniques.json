@@ -131,22 +131,23 @@
   "old": "side-step,parry,outside-block,double-punch",
   "--end-stance": 0.28
  },
- "_note_16_30": "#16-30 (Dec 13 2026) come from one dojo video, '16-30 SD.mov', first pass: only the plain strikes and kicks are marked; locks, throws and holds are Jay's own motion with nothing drawn. They have no earlier drill art ('old' is empty).",
+ "_note_16_30": "#16-30 (Dec 13 2026) come from one dojo video, '16-30 SD.mov', first pass: only the plain strikes and kicks are marked; locks, throws and holds are Jay's own motion with nothing drawn. They have no earlier drill art ('old' is empty). Dec 13 (second pass): every strike mark was checked against close-up frames of the video and Jay's written descriptions in docs/self-defense.md; several first-pass marks were on the wrong moment (a held grab or a reach read as a strike).",
  "16": {
   "video": "16-30",
   "t0": 3.0,
   "t1": 10.3,
-  "strikes": "L:7.34e,R:7.85,R:8.59",
-  "open": "L:4.6-7.5,R:4.6-7.5",
+  "strikes": "R:7.85,R:8.59",
+  "open": "L:4.6-5.8,R:4.6-7.4",
   "old": "",
-  "--unswap": 1
+  "--unswap": 1,
+  "--pin": "L:5.9-9.4:hold"
  },
  "17": {
   "video": "16-30",
   "t0": 11.8,
   "t1": 22.3,
-  "strikes": "R:15.31e,R:20.51e",
-  "open": "",
+  "strikes": "R:20.51e",
+  "open": "L:12.6-15.0",
   "old": "",
   "--unswap": 1
  },
@@ -172,8 +173,8 @@
   "video": "16-30",
   "t0": 36.0,
   "t1": 43.0,
-  "strikes": "R:37.25,R:39.57e,RF:41.32w",
-  "open": "",
+  "strikes": "R:37.25f,R:38.60e",
+  "open": "L:36.2-38.5",
   "old": "",
   "--unswap": 1
  },
@@ -181,7 +182,7 @@
   "video": "16-30",
   "t0": 44.8,
   "t1": 52.5,
-  "strikes": "RF:50.10w@0.85",
+  "strikes": "RF:50.10@0.85",
   "open": "",
   "old": "",
   "--unswap": 1
@@ -190,7 +191,7 @@
   "video": "16-30",
   "t0": 55.0,
   "t1": 66.0,
-  "strikes": "RF:59.31w@0.85,LF:61.39w",
+  "strikes": "RF:59.31@0.85,LF:61.60",
   "open": "",
   "old": "",
   "--unswap": 1
@@ -199,7 +200,7 @@
   "video": "16-30",
   "t0": 68.0,
   "t1": 71.6,
-  "strikes": "R:70.18e",
+  "strikes": "R:70.18",
   "open": "",
   "old": "",
   "--unswap": 1
@@ -208,7 +209,7 @@
   "video": "16-30",
   "t0": 74.5,
   "t1": 77.6,
-  "strikes": "RF:75.53wk@0.80",
+  "strikes": "RF:75.60wk@0.88",
   "open": "",
   "old": "",
   "--unswap": 1
@@ -217,7 +218,7 @@
   "video": "16-30",
   "t0": 82.0,
   "t1": 88.0,
-  "strikes": "",
+  "strikes": "R:85.96x",
   "open": "",
   "old": "",
   "--unswap": 1
@@ -245,7 +246,7 @@
   "t0": 109.0,
   "t1": 112.2,
   "strikes": "",
-  "open": "",
+  "open": "L:109.2-110.6,R:109.2-110.6",
   "old": "",
   "--unswap": 1
  },
@@ -253,7 +254,7 @@
   "video": "16-30",
   "t0": 114.5,
   "t1": 118.8,
-  "strikes": "",
+  "strikes": "R:116.90e",
   "open": "L:114.7-118.4,R:114.7-118.4",
   "old": "",
   "--unswap": 1

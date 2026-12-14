@@ -41,6 +41,7 @@ ap.add_argument("--plant-gate", type=float, default=0.24)  # a still foot counts
 ap.add_argument("--foot-bias", type=float, default=0.0)  # seconds either side; takes out a foot's false height (see below), 0 = off
 ap.add_argument("--face", type=float, default=0.0)     # degrees the whole take is turned; 999 = turn it so Jay faces forward at the start (a take filmed side-on)
 ap.add_argument("--unswap", type=int, default=0)       # 1 = put right the moments the tracker calls the left leg the right one (takes filmed side-on)
+ap.add_argument("--guard", type=float, default=0.0)     # 0..1: hands that are not striking are held in a guard (fists up in front of the chest), not traced
 ap.add_argument("--posture", type=float, default=0.10)   # the most the trunk may lean or tip (radians)
 A = ap.parse_args(argv)
 
@@ -681,6 +682,11 @@ for PASS in (0, 1):
                 sg = 1.0 if s == "L" else -1.0; yw = g_hy[i]
                 cp = np.array([hx + sg * 0.15 * math.cos(yw) + (-0.03) * math.sin(yw), hy - sg * 0.15 * math.sin(yw) + (-0.03) * math.cos(yw), hz + 0.10])
                 p = p + (cp - p) * g_ch[s][i] * 0.9
+            gw = A.guard * (1 - min(1.0, g_env[s][i] + g_rc[s][i]))
+            if gw > 0:                                                         # kicks filmed side-on: the arms cannot be read, so a guard is drawn
+                yc = g_hy[i] + ct; lc = np.array([math.cos(yc), -math.sin(yc), 0.0]); fc = np.array([math.sin(yc), math.cos(yc), 0.0]); sg = 1.0 if s == "L" else -1.0
+                gp = np.array([hs.x, -hs.y, hs.z]) - lc * sg * 0.035 + fc * 0.17 + np.array([0, 0, 0.005])
+                p = p + (gp - p) * gw
             row["pre" + s] = [float(v) for v in p] + [wgt] + [float(v) for v in dj] + [float(v) for v in off]
             look_dir = (math.sin(g_hy[i] + ct + hyaw), math.cos(g_hy[i] + ct + hyaw)); shp = np.array([hs.x, -hs.y, hs.z])
             p = push_out(p, (hx, hy, -drop), look_dir)
@@ -702,6 +708,8 @@ for PASS in (0, 1):
             e = e * k + fb * (1 - k); e /= np.linalg.norm(e)
             mid = np.array([hs.x, -hs.y, hs.z]) + off / 2
             pole = mid + e * 0.5
+            if gw > 0:
+                pole = pole + ((np.array([hs.x, -hs.y, hs.z]) + p) / 2 + (lc * sg * 0.3 - fc * 0.2 + np.array([0, 0, -0.9])) * 0.5 - pole) * gw
             if PASS == 1:
                 for pn in pins:
                     w = span_w(t_src[i], pn["a"], pn["b"]) if pn["s"] == s else 0.0
