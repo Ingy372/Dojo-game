@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { addStatic, setStaticFrame, staticArt } from '../art/art';
 
 /**
  * VISUAL POLISH (Jay, Dec 3, plan item 2): hits that feel like hits. All drawn in code (no download size):
@@ -17,6 +18,10 @@ const GLOW = 'fx-glow';
 const ARC = 'fx-arc';
 const STREAK = 'fx-streak';
 const MAX = 90;
+/** Dec 13 (Jay: make combat look better): the painted light of the power effects is also played on ordinary hits. */
+const PAINT_PACK = 'power-fx';
+const PAINT_SCALE = 0.75;
+const PAINT_MAX = 14;
 const DEPTH = 10;
 
 function makeTextures(scene: Phaser.Scene): void {
@@ -82,6 +87,7 @@ export class ImpactFx {
   alive = true;
   private readonly pool: Phaser.GameObjects.Image[] = [];
   private busy = 0;
+  private painting = 0;
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -115,11 +121,46 @@ export class ImpactFx {
     this.pool.push(img);
   };
 
+  /**
+   * Plays one painted piece of light (a short flip-book from the power-fx pack) at a spot, in pixels. Its soft glow
+   * takes the colour and its white-hot middle is added light. Returns false when the pack isn't loaded or too many
+   * are already playing, so the caller keeps its code-drawn look.
+   */
+  private painted(name: string, px: number, py: number, size: number, o: { rot?: number; tint?: number; alpha?: number; core?: number } = {}): boolean {
+    if (!this.alive || this.painting >= PAINT_MAX) return false;
+    const st = staticArt(this.scene, PAINT_PACK, name);
+    if (!st) return false;
+    const images = addStatic(this.scene, PAINT_PACK, name, px, py);
+    const [glow, core] = images;
+    glow?.setTint(o.tint ?? 0xffffff);
+    core?.setTint(o.core ?? 0xffffff);
+    for (const im of images) {
+      im.setBlendMode(im === core ? Phaser.BlendModes.ADD : Phaser.BlendModes.NORMAL).setDepth(DEPTH).setScale(size / PAINT_SCALE).setRotation(o.rot ?? 0).setAlpha(o.alpha ?? 1);
+      this.adopt(im);
+    }
+    this.painting++;
+    this.scene.tweens.addCounter({
+      from: 0,
+      to: st.frames - 0.01,
+      duration: (st.frames / (st.fps ?? 24)) * 1000,
+      onUpdate: (tw) => {
+        if (images[0]?.active) setStaticFrame(this.scene, PAINT_PACK, name, images, Math.floor(tw.getValue() ?? 0));
+      },
+      onComplete: () => {
+        this.painting--;
+        images.forEach((im) => im.destroy());
+      },
+    });
+    return true;
+  }
+
   /** Star sparks flying out from a hit, with a quick flash at the spot. Positions are in tiles. */
   sparks(x: number, y: number, count: number, colour: number): void {
     const T = this.tile;
     const px = x * T;
     const py = y * T;
+    // The painted burst of light where the hit lands: small for a jab, big for a heavy hit.
+    this.painted('pw-burst', px, py, (count >= 10 ? 1.25 : 0.7) * (T / 96), { tint: colour, rot: Math.random() * Math.PI * 2 });
     const flash = this.take(GLOW);
     if (flash) {
       const big = count >= 10;
@@ -149,10 +190,12 @@ export class ImpactFx {
 
   /** A crescent of light across the target, on the line from the attacker. `heavy` = STRIKE and other big moves. */
   slash(fromX: number, fromY: number, x: number, y: number, heavy: boolean, colour: number): void {
-    const arc = this.take(ARC);
-    if (!arc) return;
     const T = this.tile;
     const angle = Math.atan2(y - fromY, x - fromX);
+    // The painted sweep of light across the target; the code-drawn crescent stays as the fallback.
+    if (this.painted('pw-arc', x * T - Math.cos(angle) * T * 0.25, (y - 0.35) * T - Math.sin(angle) * T * 0.25, ((heavy ? 0.8 : 0.52) * T) / 110, { tint: colour, rot: angle + (Math.random() - 0.5) * 0.4 })) return;
+    const arc = this.take(ARC);
+    if (!arc) return;
     const size = (heavy ? 1.25 : 0.8) * (T / 128) * 1.6;
     arc.setPosition(x * T - Math.cos(angle) * T * 0.2, (y - 0.35) * T - Math.sin(angle) * T * 0.2).setRotation(angle + (Math.random() - 0.5) * 0.5).setTint(colour).setScale(size * 0.6, size).setAlpha(0.95);
     this.scene.tweens.add({ targets: arc, scaleX: size * 1.15, scaleY: size * 1.05, alpha: 0, duration: heavy ? 190 : 130, ease: 'Cubic.Out', onComplete: () => this.give(arc) });
@@ -163,6 +206,9 @@ export class ImpactFx {
     const T = this.tile;
     const px = x * T;
     const py = (y - 0.35) * T;
+    // The Perfect Counter's ring of light racing out, with a burst at its heart.
+    this.painted('pw-ring', px, py, (1.7 * T) / 120, { tint: colour, core: 0xfff3c0 });
+    this.painted('pw-burst', px, py, 1.2 * (T / 96), { tint: 0xffe9a8, alpha: 0.8 });
     const flash = this.take(GLOW);
     if (flash) {
       flash.setPosition(px, py).setTint(0xffffff).setScale(1.2 * (T / 96));
