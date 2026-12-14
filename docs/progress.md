@@ -1676,3 +1676,12 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
   - Checked in the browser at 844 x 390 (walked in through the doors); tests and build pass. Not yet checked on a phone.
 - **On the live link (Jay: "Yes, put it on main"):** `claude/beta-combined` fast-forwarded onto `main` with GitHub's checks green. That also brings everything from the Dec 9 combined branch (art alive, Three Powers, Action Zone practice with drills hidden, phone-ready).
 - **Next:** B4 (Town icons), then the rest of the art list together with `docs/art-alive/plan.md`.
+
+## Dec 13 (later): auras v2, pets v2 and the Home Dojo list (branch `claude/pets-auras`, from `claude/art-in-world`; nothing in the game yet)
+
+- **Jay:** a visual pass; pets and auras need to be more special, above all the lightning and the dark smoke; plus a big list of Home Dojo trophies and decorations.
+- **Auras v2 previews** (`incoming-art/claude-auras-v2/`): Thunder Spark (branching bolts at uneven moments, floor flashes, arcs across the body, crackling ring) and Shadow Smoke (dark curling plumes with a violet lit rim, rolling floor fog, embers). Painted frame by frame by `source/fxkit.py` in the game's camera, 320 x 352 frames, 32 frames at 16 fps, four strips per aura (back, back-glow, front, front-glow; the glow strips are meant for ADD blending). Rebuild: `python source/build.py`.
+- **Pets v2 preview** (`incoming-art/claude-pets-v2/`): shared kit `source/petkit.py` and the rebuilt Spirit Fox (three tails with foxfire, glow, eyelids; idle, walk, sit, happy, trick; 8 directions at 180 px per tile, 288 px frames).
+- **List:** `docs/dojo-trophies-decor-ideas.md` (about 150 ideas, 5 questions for Jay).
+- **Still to do from the plan Jay approved:** the other 8 auras; rebuild the other 5 pets and add 6 (panda cub, tiger cub, shiba pup, crane, moon rabbit, phoenix chick); wire both into the game (auras need the two glow layers and the new frame size; pets need the new animations played: sit when idle a while, happy on a room win, trick now and then); then the blurry list (Guardians first) and the last code-drawn pictures.
+- **Next:** Jay's verdict on the three previews.
