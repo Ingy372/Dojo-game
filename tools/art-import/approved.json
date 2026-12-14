@@ -1560,6 +1560,19 @@
         }
       ]
     },
+    "tower-bits": {
+      "note": "Art audit B10 (Claude, Jay OK Dec 13): the Tower's loot pouch (tinted by rarity), bow mat, bronze hold ring and the Loom Keeper's flying spool (rendered at 160 px per tile, packed at 96: the game draws them at half size), plus the twist icons and the spool's boss-bar icon (128 px icons). Loaded with every Tower run. Warning shapes stay in code.",
+      "sources": [
+        {"id": "tower-bits-world", "type": "static", "json": "incoming-art/claude-tower-b10/sprites/world/static.json"},
+        {"id": "tower-bits-icons", "type": "static", "json": "incoming-art/claude-tower-b10/sprites/icons/static.json"}
+      ]
+    },
+    "gate": {
+      "note": "Art audit B10 (Claude, Jay OK Dec 13): the promotion Gate (belt-tinted light, doors opening in 30 frames, the frame on top), rendered at 160 px per tile, packed at 96. Fetched only when a promotion is celebrated.",
+      "sources": [
+        {"id": "gate", "type": "static", "json": "incoming-art/claude-tower-b10/sprites/gate/static.json"}
+      ]
+    },
     "tutorial-path": {
       "note": "TUT-A1 Tower Path and Training Hall art (grass, path, hedges, Tower foot, decor, falling stone, practice dummies, stumble stars). Named for TUT-B3 by the Manager (Nov 17, 2026). Tower floors v2 (Dec 13): extrude on, so the seamless tiles show no lines between them.",
       "extrude": true,

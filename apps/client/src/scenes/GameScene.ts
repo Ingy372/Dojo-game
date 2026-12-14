@@ -148,6 +148,7 @@ import { buttonSetup, powerStyle } from '../game/powerButtons';
 import { playPowerFx } from '../fx/powerFx';
 import { TouchControls } from '../input/TouchControls';
 import { twistBanner, twistIcon } from '../ui/twist';
+import { TOWER_BITS_PACK, WORLD_BIT_SCALE, playBit, towerBit } from '../art/towerBits';
 import type { HomeSceneData } from './HomeScene';
 import { clampDoorLabels } from '../ui/doorLabel';
 import { floorLine, floorSetFor } from '../game/floorName';
@@ -258,7 +259,7 @@ const FEEL = {
   enemyDown: { stopMs: 120, shakeMs: 200, shake: 0.009 },
 };
 
-/** L8-B2: placeholder hold-ring bronze until Jay OKs the Artist's ring. */
+/** L8-B2: the hold ring's bronze, for the code ring drawn when the B10 ring art (Jay OK Dec 13) isn't loaded. */
 const HOLD_RING_PLACEHOLDER = 0xc07a2c;
 
 const COLORS = {
@@ -536,6 +537,11 @@ export class GameScene extends Phaser.Scene {
   // Top-left bars, combo counter and messages (drawn by the screen camera).
   private hud!: Phaser.GameObjects.Graphics;
   private lidIcon: Phaser.GameObjects.Image | null = null;
+  /** B10 (Jay OK Dec 13): the Loom Keeper's spool on the boss bar, the flying spool and the hold rings, as art. */
+  private spoolIcon: Phaser.GameObjects.Image | null = null;
+  private spoolFly: Phaser.GameObjects.Image[] = [];
+  private holdRings: Phaser.GameObjects.Image[] = [];
+  private holdRingsUsed = 0;
   private comboText!: Phaser.GameObjects.Text;
   private comboBonusText!: Phaser.GameObjects.Text;
   private shownCombo = 0;
@@ -561,7 +567,7 @@ export class GameScene extends Phaser.Scene {
   /** Tutorial floor (M7-P2): the glowing spot. */
   private goalView: Phaser.GameObjects.Arc | null = null;
   /** TUT-T3: the glowing mat in front of the Tower door; standing on it brings the bow, facing the door. */
-  private bowMat: { at: Vec2; door: Vec2; view: Phaser.GameObjects.Ellipse } | null = null;
+  private bowMat: { at: Vec2; door: Vec2; view: Phaser.GameObjects.Ellipse | Phaser.GameObjects.Container } | null = null;
   private bowAsked = false;
   /** TUT-B3: the big dummy has been let in (the STRIKE step), the falling stones' look, and the stumble stars. */
   private strikeWave = false;
@@ -590,7 +596,7 @@ export class GameScene extends Phaser.Scene {
     // Elite auras (S1 #3): needed once elites can appear (4th belt on), or for the test links.
     const tier = currentTraining().belt.tier;
     const auras = testAura() || testFlags().has('elite') || (this.run && (tier >= 4 || this.run.elites.length > 0));
-    loadArt(this, [...playerPacks(), ...companionPacks(), 'enemies-t1', this.towerPack, ICON_PACK, UI_ICON_PACK, ...(auras ? ['auras-t1' as const] : []), ...(this.run?.named ? [NAMED_PACK] : []), ...this.enemyPacks(), LID_ICON_PACK, ...(this.run?.tutorial ? [TUTORIAL_PACK] : [])]);
+    loadArt(this, [...playerPacks(), ...companionPacks(), 'enemies-t1', this.towerPack, ICON_PACK, UI_ICON_PACK, ...(auras ? ['auras-t1' as const] : []), ...(this.run?.named ? [NAMED_PACK] : []), ...this.enemyPacks(), LID_ICON_PACK, TOWER_BITS_PACK, ...(this.run?.tutorial ? [TUTORIAL_PACK] : [])]);
 
     loadGearIcons(this);
   }
@@ -682,6 +688,8 @@ export class GameScene extends Phaser.Scene {
     this.doorHintOn = false;
     this.doorViews = [];
     this.roomProps = [];
+    this.spoolFly = [];
+    this.holdRings = [];
     this.toastY = 0;
     this.lootToasts.clear();
     this.decoToasts = [];
@@ -871,6 +879,9 @@ export class GameScene extends Phaser.Scene {
     }
 
     this.danger.clear();
+    this.spoolFly.forEach((im) => im.setVisible(false));
+    this.holdRings.forEach((im) => im.setVisible(false));
+    this.holdRingsUsed = 0;
     this.cues.clear();
     this.counterWindowOpen = false;
     this.drawStickyThreads();
@@ -1430,6 +1441,14 @@ export class GameScene extends Phaser.Scene {
     const r = TILE * 0.22;
     const spin = k * Math.PI * 6;
     g.fillStyle(0x000000, 0.2).fillEllipse(to.x + (x - to.x) * 0.15, to.y, r * 2.4 * (0.5 + k * 0.5), r * 0.9);
+    // B10 (Jay OK Dec 13): the modelled spool tumbling through the air (the arc, shadow and red circle stay code).
+    if (!this.spoolFly.length) this.spoolFly = towerBit(this, 'spool-fly', 0, 0).map((im) => this.addWorld(im.setDepth(this.danger.depth + 0.01)));
+    const art = this.spoolFly.length ? staticArt(this, TOWER_BITS_PACK, 'spool-fly') : null;
+    if (art) {
+      setStaticFrame(this, TOWER_BITS_PACK, 'spool-fly', this.spoolFly, Math.floor(k * art.frames * 3) % art.frames);
+      this.spoolFly.forEach((im) => im.setPosition(x, y).setVisible(true));
+      return;
+    }
     g.fillStyle(0x7e5533).fillRect(x - r * 0.45, y - r, r * 0.9, r * 2);
     g.fillStyle(0xcfc9ec).fillRect(x - r * 0.4, y - r * 0.7, r * 0.8, r * 1.4);
     g.fillStyle(0xc08a52).fillEllipse(x - r * 0.5 * Math.cos(spin), y, r * 0.5, r * 2.2).fillEllipse(x + r * 0.5 * Math.cos(spin), y, r * 0.5, r * 2.2);
@@ -1843,7 +1862,9 @@ export class GameScene extends Phaser.Scene {
     const calm = this.add.text(16, 55, 'Calm Mind', { ...small, fontSize: '12px', color: '#bff5ec' }).setResolution(crisp()).setVisible(!!this.run?.calmMind);
     this.cameras.main.ignore(calm);
     this.lidIcon = this.makeLidIcon();
-    this.cameras.main.ignore([this.hud, this.comboText, this.comboBonusText, this.chainText, this.message, this.doorHint, this.doorArrow, this.screenFlash, this.roomLabel, this.timerText, this.bossName, ...(this.lidIcon ? [this.lidIcon] : [])]);
+    const spool = staticArt(this, TOWER_BITS_PACK, 'spool-icon');
+    this.spoolIcon = (spool && towerBit(this, 'spool-icon', 0, 0, 24 / spool.frameWidth)[0]?.setDepth(this.hud.depth + 1).setVisible(false)) || null;
+    this.cameras.main.ignore([this.hud, this.comboText, this.comboBonusText, this.chainText, this.message, this.doorHint, this.doorArrow, this.screenFlash, this.roomLabel, this.timerText, this.bossName, ...(this.lidIcon ? [this.lidIcon] : []), ...(this.spoolIcon ? [this.spoolIcon] : [])]);
   }
 
   /** The main camera's zoom and limits, including the Guardian room's held zoom and the boss intro's pull-back (`bossZoom`). */
@@ -2889,7 +2910,7 @@ export class GameScene extends Phaser.Scene {
         if (tutorial) {
           const mat = this.bowMat?.view;
           if (mat) {
-            this.tweens.killTweensOf(mat);
+            this.tweens.killTweensOf(mat instanceof Phaser.GameObjects.Container ? [mat, ...mat.list] : mat);
             this.tweens.add({ targets: mat, alpha: 0, scale: 2, duration: 400, onComplete: () => mat.destroy() });
           }
           this.world.doorHold = false;
@@ -3238,6 +3259,15 @@ export class GameScene extends Phaser.Scene {
     const from = this.room.goal ?? this.world.players[this.me].pos;
     const door = this.room.doors.reduce((a, b) => (Math.hypot(b.x - from.x, b.y - from.y) < Math.hypot(a.x - from.x, a.y - from.y) ? b : a));
     const at = { x: door.x, y: this.room.goal ? this.room.goal.y : door.y + 2 };
+    // B10 (Jay OK Dec 13): a woven mat with gold footprints; its gold rim pulses as the code ellipse did.
+    const [glow, mat] = towerBit(this, 'bow-mat', 0, 0);
+    if (glow && mat) {
+      const view = this.add.container(at.x * TILE, at.y * TILE, [glow, mat]).setDepth(1);
+      this.uiCamera.ignore(view);
+      if (!reducedMotion()) this.tweens.add({ targets: glow, scale: WORLD_BIT_SCALE * 1.15, alpha: 0.6, duration: 700, yoyo: true, repeat: -1 });
+      this.bowMat = { at, door, view };
+      return;
+    }
     const view = this.add.ellipse(at.x * TILE, at.y * TILE, TILE * 1.4, TILE * 0.75, 0xfff1b8, 0.55).setStrokeStyle(4, COLORS.gold, 1).setDepth(1);
     this.uiCamera.ignore(view);
     if (!reducedMotion()) this.tweens.add({ targets: view, scale: 1.15, alpha: 0.6, duration: 700, yoyo: true, repeat: -1 });
@@ -3493,7 +3523,8 @@ export class GameScene extends Phaser.Scene {
         g.fillStyle(0x8c96a0, 0.6).fillRoundedRect(x, y, w, 10, 3);
         const lx = x + w + 18;
         g.fillStyle(0x000000, 0.55).fillRoundedRect(lx - 16, y - 7, 32, 24, 6);
-        if (boss.def.id === 'loom-keeper') {
+        if (boss.def.id === 'loom-keeper' && this.spoolIcon) this.spoolIcon.setPosition(lx, y + 5);
+        else if (boss.def.id === 'loom-keeper') {
           // Loom Keeper: a little gold spool (its spool pegs keep it safe up on the loom).
           g.fillStyle(0xffd36b).fillRoundedRect(lx - 10, y - 3, 20, 4, 2).fillRoundedRect(lx - 10, y + 10, 20, 4, 2);
           g.fillStyle(0xcfc9ec).fillRect(lx - 6, y + 1, 12, 9);
@@ -3504,11 +3535,13 @@ export class GameScene extends Phaser.Scene {
         }
       }
       this.lidIcon?.setVisible(lid && boss.def.id !== 'loom-keeper');
+      this.spoolIcon?.setVisible(lid && boss.def.id === 'loom-keeper');
       this.bossName.setText(boss.def.name).setVisible(true);
       this.placeBossTag(boss);
     } else {
       this.bossName.setVisible(false);
       this.lidIcon?.setVisible(false);
+      this.spoolIcon?.setVisible(false);
       this.bossTagWorld = null;
     }
     this.placeCombo(!!boss && boss.mode !== 'defeated');
@@ -3756,9 +3789,18 @@ export class GameScene extends Phaser.Scene {
     const color = RARITY_COLOR[rarity];
     const rank = rarityRank(rarity);
     sfx.loot(rank);
-    const orb = this.addWorld(this.add.circle(at.x * TILE, at.y * TILE, 8 + rank * 2, color).setStrokeStyle(3, 0xffffff, 0.8).setDepth(12));
-    this.tweens.add({ targets: orb, y: orb.y - TILE * 0.9, duration: 260, ease: 'Cubic.Out', yoyo: true, hold: 200 });
-    this.tweens.add({ targets: orb, alpha: 0, scale: 1.6, delay: 760, duration: 220, onComplete: () => orb.destroy() });
+    // B10 (Jay OK Dec 13): a cloth pouch in the rarity colour pops out, spins, lands and bounces (the motion is in the
+    // frames); the gold cord and glints are never tinted. The coloured orb stays as the fallback.
+    const pouch = towerBit(this, 'loot-drop', at.x * TILE, at.y * TILE).map((im) => this.addWorld(im.setDepth(12)));
+    if (pouch.length) {
+      pouch[0].setTint(color);
+      playBit(this, 'loot-drop', pouch);
+      this.tweens.add({ targets: pouch, alpha: 0, delay: 1100, duration: 260, onComplete: () => pouch.forEach((im) => im.destroy()) });
+    } else {
+      const orb = this.addWorld(this.add.circle(at.x * TILE, at.y * TILE, 8 + rank * 2, color).setStrokeStyle(3, 0xffffff, 0.8).setDepth(12));
+      this.tweens.add({ targets: orb, y: orb.y - TILE * 0.9, duration: 260, ease: 'Cubic.Out', yoyo: true, hold: 200 });
+      this.tweens.add({ targets: orb, alpha: 0, scale: 1.6, delay: 760, duration: 220, onComplete: () => orb.destroy() });
+    }
     if (rank >= 2) this.ring(at, color, 1.6);
 
     const { width } = view(this);
@@ -4342,6 +4384,14 @@ export class GameScene extends Phaser.Scene {
    */
   private drawHoldRing(cx: number, cy: number, r: number, now: number): void {
     const size = r + 8 + (reducedMotion() ? 0 : 2 * Math.sin(now / 160));
+    // B10 (Jay OK Dec 13): the bronze ring with clasps lying on the ground; its middle line is 0.72 tile from its centre.
+    if (this.holdRingsUsed >= this.holdRings.length) this.holdRings.push(...towerBit(this, 'hold-ring', 0, 0).map((im) => this.addWorld(im.setDepth(this.danger.depth))));
+    const ring = this.holdRings[this.holdRingsUsed];
+    if (ring) {
+      this.holdRingsUsed++;
+      ring.setPosition(cx, cy).setScale(WORLD_BIT_SCALE * (size / (0.72 * TILE))).setVisible(true);
+      return;
+    }
     this.danger.lineStyle(7, 0x14121c, 0.9).strokeCircle(cx, cy, size);
     this.danger.lineStyle(4, HOLD_RING_PLACEHOLDER, 1).strokeCircle(cx, cy, size);
   }
