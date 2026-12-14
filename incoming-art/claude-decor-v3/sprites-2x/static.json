@@ -1686,6 +1686,251 @@
         "set": "garden",
         "setName": "Garden and friends"
       }
+    },
+    "decor-v3-bo-display": {
+      "size": [
+        160,
+        304
+      ],
+      "layers": [
+        "decor-v3-bo-display"
+      ],
+      "files": {
+        "decor-v3-bo-display": "decor-v3-bo-display_decor-v3-bo-display.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        80.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "weapons",
+        "setName": "Dojo weapons"
+      }
+    },
+    "decor-v3-sai-display": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-sai-display"
+      ],
+      "files": {
+        "decor-v3-sai-display": "decor-v3-sai-display_decor-v3-sai-display.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "weapons",
+        "setName": "Dojo weapons"
+      }
+    },
+    "decor-v3-tonfa-stand": {
+      "size": [
+        208,
+        291
+      ],
+      "layers": [
+        "decor-v3-tonfa-stand"
+      ],
+      "files": {
+        "decor-v3-tonfa-stand": "decor-v3-tonfa-stand_decor-v3-tonfa-stand.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.7,
+      "anchorPx": [
+        104.0,
+        272.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "weapons",
+        "setName": "Dojo weapons"
+      }
+    },
+    "decor-v3-kama-display": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-kama-display"
+      ],
+      "files": {
+        "decor-v3-kama-display": "decor-v3-kama-display_decor-v3-kama-display.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "weapons",
+        "setName": "Dojo weapons"
+      }
+    },
+    "decor-v3-jian-stand": {
+      "size": [
+        368,
+        259
+      ],
+      "layers": [
+        "decor-v3-jian-stand"
+      ],
+      "files": {
+        "decor-v3-jian-stand": "decor-v3-jian-stand_decor-v3-jian-stand.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 2.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.5,
+      "anchorPx": [
+        184.0,
+        240.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        2,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "weapons",
+        "setName": "Dojo weapons"
+      }
+    },
+    "decor-v3-nunchaku-display": {
+      "size": [
+        160,
+        320
+      ],
+      "layers": [
+        "decor-v3-nunchaku-display"
+      ],
+      "files": {
+        "decor-v3-nunchaku-display": "decor-v3-nunchaku-display_decor-v3-nunchaku-display.png"
+      },
+      "groundRect": {
+        "col0": 0,
+        "row0": 0,
+        "col1": 1,
+        "row1": 1,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 1.0,
+      "anchorPx": [
+        80.0,
+        320.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "wall",
+      "note": "wall item: anchorPx = bottom-centre of its top-wall cell",
+      "info": {
+        "set": "weapons",
+        "setName": "Dojo weapons"
+      }
+    },
+    "decor-v3-escrima-holder": {
+      "size": [
+        208,
+        323
+      ],
+      "layers": [
+        "decor-v3-escrima-holder"
+      ],
+      "files": {
+        "decor-v3-escrima-holder": "decor-v3-escrima-holder_decor-v3-escrima-holder.png"
+      },
+      "groundRect": {
+        "col0": -0.15,
+        "row0": 0,
+        "col1": 1.15,
+        "row1": 1.12,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.9,
+      "anchorPx": [
+        104.0,
+        304.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "footprint": [
+        1,
+        1
+      ],
+      "place": "floor",
+      "note": "anchorPx = bottom-centre of the footprint",
+      "info": {
+        "set": "weapons",
+        "setName": "Dojo weapons"
+      }
     }
   }
 }

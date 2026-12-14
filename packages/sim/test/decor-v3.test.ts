@@ -47,3 +47,14 @@ describe('Home Dojo decorations v3, batch 1 (Dec 13)', () => {
     expect(order.slice(first).every((id) => id.startsWith('decor-v3-'))).toBe(true);
   });
 });
+
+describe('Home Dojo decorations v3, batch 3: the dojo weapons (Dec 13)', () => {
+  it('has the seven weapons the school teaches, each sold once in the shop', () => {
+    const weapons = v3.filter((d) => d.set === 'weapons');
+    expect(weapons.map((d) => d.id.replace('decor-v3-', '')).sort()).toEqual(['bo-display', 'escrima-holder', 'jian-stand', 'kama-display', 'nunchaku-display', 'sai-display', 'tonfa-stand']);
+    for (const d of weapons) {
+      expect([d.source, d.art]).toEqual(['shop', 'decor-v3']);
+      expect(content.shop.items.filter((i) => i.decor === d.id)).toHaveLength(1);
+    }
+  });
+});

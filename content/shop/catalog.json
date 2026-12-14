@@ -1810,6 +1810,76 @@
       "rarity": "rare",
       "color": "#d2a878",
       "decor": "decor-v3-crane-mobile"
+    },
+    {
+      "id": "decor-bo-display",
+      "group": "dojo-decor",
+      "name": "Bo Staff Display",
+      "price": 800,
+      "belt": 1,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-bo-display"
+    },
+    {
+      "id": "decor-escrima-holder",
+      "group": "dojo-decor",
+      "name": "Escrima Sticks",
+      "price": 900,
+      "belt": 1,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-escrima-holder"
+    },
+    {
+      "id": "decor-nunchaku-display",
+      "group": "dojo-decor",
+      "name": "Nunchaku Display",
+      "price": 1100,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-nunchaku-display"
+    },
+    {
+      "id": "decor-tonfa-stand",
+      "group": "dojo-decor",
+      "name": "Tonfa Stand",
+      "price": 1200,
+      "belt": 2,
+      "rarity": "rare",
+      "color": "#d2a878",
+      "decor": "decor-v3-tonfa-stand"
+    },
+    {
+      "id": "decor-sai-display",
+      "group": "dojo-decor",
+      "name": "Sai Display",
+      "price": 1400,
+      "belt": 3,
+      "rarity": "epic",
+      "color": "#d2a878",
+      "decor": "decor-v3-sai-display"
+    },
+    {
+      "id": "decor-kama-display",
+      "group": "dojo-decor",
+      "name": "Kama Display",
+      "price": 1600,
+      "belt": 3,
+      "rarity": "epic",
+      "color": "#d2a878",
+      "decor": "decor-v3-kama-display"
+    },
+    {
+      "id": "decor-jian-stand",
+      "group": "dojo-decor",
+      "name": "Straight Sword Stand",
+      "price": 2400,
+      "belt": 4,
+      "rarity": "legendary",
+      "color": "#d2a878",
+      "decor": "decor-v3-jian-stand"
     }
   ],
   "_noteWords": "words: the Shop screen. {n}, {name}, {before}, {after} are filled in by the game. Kid lines 8 words or fewer. PLACEHOLDERS for Content.",

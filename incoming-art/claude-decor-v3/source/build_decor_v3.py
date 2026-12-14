@@ -705,6 +705,7 @@ SETS = [
                                ("bo-rack", bo_rack, 1, 1, "floor", 1.3), ("board-stack", board_stack, 1, 1, "floor", 0.5), ("nunchaku-stand", nunchaku_stand, 1, 1, "floor", 0.5)]),
 ]
 exec(compile(open(os.path.join(HERE, "batch2.py"), encoding="utf8").read(), "batch2.py", "exec"))     # batch 2 adds its sets
+exec(compile(open(os.path.join(HERE, "batch3.py"), encoding="utf8").read(), "batch3.py", "exec"))     # batch 3: the dojo weapons
 for key, title, pieces in SETS:
     for name, fn, w, h, place, top in pieces:
         full = f"decor-v3-{name}"
