@@ -14,7 +14,8 @@ export interface ArtAnimation {
   holdLastFrame?: boolean;
   /**
    * Pinned hair (Dec 13): per direction row, per frame: the head's pivot [x, y] in pack pixels from the feet point,
-   * the head's roll in degrees, and which hair picture to use (turn index, tip index: animation `pin_p<tip>`).
+   * the head's roll in degrees, and its turn and tip in hair-picture steps, with fractions (tip 2.25 = a quarter of
+   * the way from animation `pin_p2` to `pin_p3`); the four pictures around that angle are blended.
    * An animation with a track and no hair pictures of its own gets its hair from the pin animations.
    */
   headTrack?: number[][][];

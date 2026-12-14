@@ -8,9 +8,10 @@ at a given head angle is right wherever the head is on screen. Two jobs:
           shoulders hide what is behind them. One animation per tip ("pin_p0".."pin_pN"), one frame per turn.
   track:  blender -b hero.blend -P hair_pin.py -- track --anims a,b --directions S --json sprites/body-a/player-a.json
           Writes "headTrack" into each animation of an existing sprite JSON: per direction, per frame,
-          [x, y, roll in degrees, turn index, tip index]; x, y = the head's pivot in frame pixels.
+          [x, y, roll in degrees, turn, tip]; x, y = the head's pivot in frame pixels; turn and tip in atlas
+          steps, with fractions (2.25 = a quarter of the way from picture 2 to picture 3).
 
-The game (LayeredSprite) draws the hair picture for (turn, tip) at x, y turned by the roll.
+The game (LayeredSprite) blends the four hair pictures around (turn, tip) at x, y turned by the roll.
 Head angle = Rz(roll) Rx(tip) Ry(turn) in camera axes (x right, y up, z toward the viewer).
 """
 import bpy, sys, os, json, math, argparse
@@ -165,8 +166,10 @@ if A.job == "track":
             for f in range(f0, f1 + 1):
                 scene.frame_set(f); pos, Rw = head_world(); roll, tip, turn = split(Rw)
                 p = world_to_camera_view(scene, cam, pos)
-                yi = int(round(math.degrees(turn) / YAW_STEP)) % YAWS
-                pi = min(PITCHES - 1, max(0, int(round((math.degrees(tip) - PITCH0) / PITCH_STEP))))
+                # turn and tip as fractions of a step: the game blends the neighbouring pictures, so the hair never
+                # snaps from one to the next (Jay, Dec 14: whole steps "visibly twitch", even at 3 x 4 degrees)
+                yi = round((math.degrees(turn) / YAW_STEP) % YAWS, 3)
+                pi = round(min(PITCHES - 1, max(0, (math.degrees(tip) - PITCH0) / PITCH_STEP)), 3)
                 row.append([round(p.x * A.size, 2), round((1 - p.y) * H, 2), round(math.degrees(roll), 2), yi, pi])
             rows.append(row)
         assert len(rows[0]) == meta["animations"][name]["frames"]

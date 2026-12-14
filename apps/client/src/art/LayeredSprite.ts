@@ -14,6 +14,16 @@ export interface PlayOptions {
   to?: number;
 }
 
+/** A blend that simply adds pictures together (the engine's own "add" dims what is already there). */
+const addModes = new WeakMap<object, number>();
+function addMode(scene: Phaser.Scene): number {
+  const r = scene.sys.renderer;
+  if (!(r instanceof Phaser.Renderer.WebGL.WebGLRenderer)) return Phaser.BlendModes.ADD;
+  let mode = addModes.get(r);
+  if (mode === undefined) addModes.set(r, (mode = r.addBlendMode([r.gl.ONE, r.gl.ONE], r.gl.FUNC_ADD)));
+  return mode;
+}
+
 export class LayeredSprite {
   readonly container: Phaser.GameObjects.Container;
   readonly images = new Map<string, Phaser.GameObjects.Image>();
@@ -33,8 +43,8 @@ export class LayeredSprite {
   private flashing: string | null = null;
   /** A light over the whole character (the town at night), multiplied into each layer's own colour. */
   private shade: number | null = null;
-  /** Hair layers now drawn pinned to the head (moved off the frame's own origin). */
-  private pinned = new Set<string>();
+  /** Pinned hair: the small picture each hair layer is blended into, and the image used to draw into it. */
+  private blends = new Map<string, { rt: Phaser.GameObjects.RenderTexture; stamp: Phaser.GameObjects.Image }>();
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -142,6 +152,7 @@ export class LayeredSprite {
     const img = this.images.get(name);
     if (!img) return this;
     this.baseTints.set(name, color);
+    this.shown = -1;
     if (!this.flashing) this.applyTint(img, color);
     return this;
   }
@@ -154,6 +165,7 @@ export class LayeredSprite {
     const key = color === null ? null : `${color}:${fill}`;
     if (key === this.flashing) return this;
     this.flashing = key;
+    this.shown = -1;
     for (const [name, img] of this.images) {
       if (color === null) this.applyTint(img, this.baseTints.get(name) ?? null);
       else if (fill) img.setTintFill(color);
@@ -168,6 +180,7 @@ export class LayeredSprite {
    */
   setShade(color: number | null): this {
     this.shade = color;
+    this.shown = -1;
     if (!this.flashing) for (const [name, img] of this.images) this.applyTint(img, this.baseTints.get(name) ?? null);
     return this;
   }
@@ -207,21 +220,51 @@ export class LayeredSprite {
     const head = track?.[track.length === 1 ? 0 : dir]?.[frame];
     const res = this.art.res ?? 1;
     for (const [name, img] of this.images) {
-      let ids = this.anim.layers[name];
-      let pack = this.anim.layerPack?.[name];
-      let col = frame;
-      // Pinned hair (Dec 13): this animation has no hair pictures of its own, so the hair drawn once for this head
-      // angle is put on the head's pivot and turned with it.
-      const pin = !ids && head && name.startsWith('hair-') ? this.art.animations[`pin_p${head[4]}`] : undefined;
-      if (pin?.layers[name] && pin.pinOrigin) {
-        ids = pin.layers[name];
-        pack = pin.layerPack?.[name];
-        col = head![3];
-        img.setOrigin(pin.pinOrigin[0], pin.pinOrigin[1]).setPosition(head![0] / res, head![1] / res).setRotation(Phaser.Math.DegToRad(-head![2]));
-        this.pinned.add(name);
-      } else if (this.pinned.delete(name)) {
-        img.setOrigin(this.art.anchor.x / this.art.frameWidth, this.art.anchor.y / this.art.frameHeight).setPosition(0, 0).setRotation(0);
+      const ids = this.anim.layers[name];
+      const pack = this.anim.layerPack?.[name];
+      const col = frame;
+      // Pinned hair (Dec 13): this animation has no hair pictures of its own, so the hair drawn once per head angle
+      // is put on the head's pivot and turned with it. The head's turn and tip come with fractions, and the four
+      // pictures around that angle are blended, so the hair glides instead of snapping from one picture to the next
+      // (Jay, Dec 14: whole steps "visibly twitch").
+      const tip0 = head ? Math.floor(head[4]) : 0;
+      const pin = !ids && head && name.startsWith('hair-') ? this.art.animations[`pin_p${tip0}`] : undefined;
+      if (pin?.layers[name] && pin.pinOrigin && !this.hidden.has(name)) {
+        const pin1 = this.art.animations[`pin_p${tip0 + 1}`]?.layers[name] ? this.art.animations[`pin_p${tip0 + 1}`] : pin;
+        const turns = pin.frames;
+        const turn0 = Math.floor(head![3]) % turns;
+        const ty = head![3] - Math.floor(head![3]);
+        const tp = pin1 === pin ? 0 : head![4] - tip0;
+        const parts: [ArtAnimation, number, number][] = [
+          [pin, turn0, (1 - ty) * (1 - tp)],
+          [pin, (turn0 + 1) % turns, ty * (1 - tp)],
+          [pin1, turn0, (1 - ty) * tp],
+          [pin1, (turn0 + 1) % turns, ty * tp],
+        ];
+        // The four are added together at those shares into one small picture, which is what gets shown.
+        let blend = this.blends.get(name);
+        let cleared = false;
+        for (const [anim, column, share] of parts) {
+          const f = share > 0.004 ? frameOf(this.scene, anim.layerPack?.[name] ?? this.art.layerPack?.[name] ?? this.art.pack, anim.layers[name][0]?.[column] ?? -1) : null;
+          if (!f) continue;
+          if (!blend) {
+            const size = this.scene.textures.getFrame(f[0], f[1]);
+            const rt = this.scene.add.renderTexture(0, 0, size.realWidth, size.realHeight).setScale(img.scaleX, img.scaleY);
+            this.container.addAt(rt, this.container.getIndex(img) + 1);
+            blend = { rt, stamp: this.scene.make.image({ key: f[0], frame: f[1] }, false).setOrigin(0, 0).setBlendMode(addMode(this.scene)) };
+            this.blends.set(name, blend);
+          }
+          if (!cleared) blend.rt.clear();
+          cleared = true;
+          blend.stamp.setTexture(f[0], f[1]).setAlpha(share);
+          blend.stamp.setTint(img.tintTopLeft, img.tintTopRight, img.tintBottomLeft, img.tintBottomRight).tintFill = img.tintFill;
+          blend.rt.draw(blend.stamp, 0, 0);
+        }
+        img.setVisible(false);
+        blend?.rt.setVisible(true).setOrigin(pin.pinOrigin[0], pin.pinOrigin[1]).setPosition(head![0] / res, head![1] / res).setRotation(Phaser.Math.DegToRad(-head![2]));
+        continue;
       }
+      this.blends.get(name)?.rt.setVisible(false);
       // Art rendered facing one way only (the shop's sharp preview) has one row, used for every direction.
       const id = ids && !this.hidden.has(name) ? ids[ids.length === 1 ? 0 : dir]?.[col] ?? -1 : -1;
       const f = frameOf(this.scene, pack ?? this.art.layerPack?.[name] ?? this.art.pack, id);
@@ -239,6 +282,7 @@ export class LayeredSprite {
   }
 
   destroy(): void {
+    for (const b of this.blends.values()) b.stamp.destroy();
     this.container.destroy();
   }
 }
