@@ -813,7 +813,8 @@ export class InsideScene extends WalkScene {
       done: (r) => this.finishCalls(r),
       quit: () => this.stopKata(),
     });
-    this.beginDrillPad(pad);
+    // Filmed techniques start toward the camera, as Jay filmed them.
+    this.beginDrillPad(pad, null, pool.every(drillFilmed) ? InsideScene.FILMED_FACE : InsideScene.DRILL_FACE);
   }
 
   private finishCalls(round: CallRound): void {

@@ -34,9 +34,11 @@ describe('what a student may practise', () => {
   });
 
   it('drills with stand-in moves are hidden unless the testing flag asks for them', () => {
-    expect(practiceDrills(drills, 'defense', beltIds, 'orange', moves)).toEqual([]);
+    // Dec 14: self-defense plays Jay's filmed motion, so it shows; the kick combos still wait on their art.
+    expect(practiceDrills(drills, 'kick', beltIds, 'orange', moves)).toEqual([]);
+    expect(practiceDrills(drills, 'defense', beltIds, 'orange', moves)).toHaveLength(15);
     const real = moves.map((m) => ({ ...m, standIn: false }));
-    expect(practiceDrills(drills, 'defense', beltIds, 'white', real)).toHaveLength(5);
+    expect(practiceDrills(drills, 'kick', beltIds, 'white', real)).toHaveLength(1);
   });
 
   it('an unknown belt sees nothing', () => {
