@@ -8,6 +8,7 @@ import { localDay } from './lessons';
 import { writeSave } from './save';
 import { testFlags } from './beta';
 import { testRoom } from './roomParam';
+import { trackRunStart } from './trackRun';
 
 /** `replayTutorial`: the Lesson Scroll's "Replay the tutorial floor" (M7-P5). */
 export function startTowerRun(profile: Profile, training: TrainingState, opts: { replayTutorial?: boolean } = {}): RunState {
@@ -53,7 +54,7 @@ export function startTowerRun(profile: Profile, training: TrainingState, opts: {
   writeSave(profile);
   // Coming home from the Tower means bowing into the dojo again.
   setBowDue(true);
-  return startRun(CONTENT, {
+  const run = startRun(CONTENT, {
     seed,
     dryRuns: profile.dryRuns,
     firstRoomId,
@@ -69,4 +70,6 @@ export function startTowerRun(profile: Profile, training: TrainingState, opts: {
     forcedNamed,
     tutorial,
   });
+  trackRunStart(run);
+  return run;
 }

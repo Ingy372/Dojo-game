@@ -31,6 +31,7 @@ import { drawBelt, hex, type BeltColors } from './belt';
 import { closeX } from './boardReader';
 import { GAP, GOLD, INK, MARGIN, PracticePad, text } from './practicePad';
 import { view } from './theme';
+import { track } from '../game/track';
 import { addUiIcon, playUiIcon } from '../art/uiIcons';
 
 const TIME_TRIAL_KEY = 'dojo.kataTimeTrial';
@@ -454,6 +455,7 @@ export class KataPad extends PracticePad {
   }
 
   protected finished(wrong: number, ms: number | null): void {
+    track('kata_done', { id: this.kata.id, wrong, timed: ms !== null, secs: ms === null ? 0 : Math.round(ms / 1000), watch: this.watch });
     this.hooks.done(wrong, ms);
   }
 

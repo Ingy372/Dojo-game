@@ -16,16 +16,38 @@ import { ScreenOrientation } from '@capacitor/screen-orientation';
 import { music } from './audio/Music';
 import { sfx } from './audio/Sfx';
 import { DEVICE_DPR, DPR, hiDpi, setScreenSize } from './ui/theme';
-import { finishPendingWipe, testFlags } from './game/beta';
+import { BETA, finishPendingWipe, testFlags } from './game/beta';
 import { setSharpArt } from './art/art';
 import { WipeScene } from './fx/wipe';
-import { seedLoadout } from './game/student';
+import { currentTraining, seedLoadout } from './game/student';
+import { loadSave } from './game/save';
+import { startTracking, trackScene } from './game/track';
+
+declare const __BUILD_TIME__: string;
 
 // B-SAFE: a grown-up's wipe finishes here, before anything reads the save.
 finishPendingWipe();
 // SHARP TEST (Jay, Dec 3): ?sharp=1 loads the sharp copies of the art (never in beta builds).
 setSharpArt(testFlags().get('sharp') === '1');
 seedLoadout();
+
+// Beta tracking (Dec 14): the game's own anonymous play notes (docs/beta-tracking.md). On in every built
+// game in a browser (the live link and preview links); off while developing and inside the phone apps,
+// where there is no server. ?trackdebug=1 (never in a beta build) prints each note in the console.
+const trackSend = !import.meta.env.DEV && !Capacitor.isNativePlatform();
+const trackDebug = testFlags().get('trackdebug') === '1';
+if (trackSend || trackDebug) {
+  startTracking({
+    send: trackSend,
+    debug: trackDebug,
+    build: __BUILD_TIME__,
+    // Only the belt number, the difficulty and the level: never the name.
+    info: () => {
+      const save = loadSave();
+      return { tier: currentTraining().belt.tier, diff: save.difficulty ?? 'unset', level: save.level, runs: save.runsPlayed, beta: BETA };
+    },
+  });
+}
 
 /** The game area's size in screen points (the #game box fills the safe area). */
 function screenSize(): { width: number; height: number } {
@@ -69,6 +91,12 @@ game.events.once(Phaser.Core.Events.READY, () => game.scene.start('Wipe'));
 game.events.once(Phaser.Core.Events.READY, () => {
   // (The iris wipe is not a screen: it must not change the music.)
   for (const s of game.scene.scenes) if (s.scene.key !== 'Wipe') s.events.on(Phaser.Scenes.Events.CREATE, () => music.setScene(s.scene.key));
+});
+
+// Beta tracking: every screen that opens is noted, from here, so no screen needs its own line.
+game.events.once(Phaser.Core.Events.READY, () => {
+  for (const s of game.scene.scenes) if (s.scene.key !== 'Wipe') s.events.on(Phaser.Scenes.Events.CREATE, () => trackScene(s.scene.key));
+  for (const s of game.scene.getScenes(true)) if (s.scene.key !== 'Wipe') trackScene(s.scene.key);
 });
 
 // Keep the canvas matched to the screen when the phone turns or the window changes.

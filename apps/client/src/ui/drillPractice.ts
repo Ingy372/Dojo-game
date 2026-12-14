@@ -15,6 +15,7 @@ import { closeX } from './boardReader';
 import { menuCard, practiceRow, type RowReal } from './kataPractice';
 import { GAP, GOLD, MARGIN, MOVE_H, MOVE_W, PracticePad, text } from './practicePad';
 import { view } from './theme';
+import { track } from '../game/track';
 
 /** "{n} steps" with the number filled in. */
 export const fill = (s: string, v: Record<string, string | number>): string => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
@@ -296,6 +297,7 @@ export class DrillPad extends PracticePad {
   }
 
   protected finished(wrong: number): void {
+    track('drill_done', { id: this.drill.id, wrong, watch: this.watch });
     this.hooks.done(wrong);
   }
 
