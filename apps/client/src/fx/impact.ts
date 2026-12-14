@@ -293,6 +293,26 @@ export class ImpactFx {
     }
   }
 
+  /**
+   * The room is won: two wide rings of warm light sweep out from the hero along the floor, and glints twinkle
+   * around the room for a moment. Smaller and shorter than any real-achievement celebration.
+   */
+  clear(x: number, y: number): void {
+    const T = this.tile;
+    const px = x * T;
+    const py = y * T;
+    const warm = 0xffe9a0;
+    this.painted('pw-ring', px, py, (3.2 * T) / 120, { tint: warm, core: 0xfff6d8, alpha: 0.8 });
+    this.scene.time.delayedCall(140, () => this.painted('pw-ring', px, py, (5 * T) / 120, { tint: warm, core: 0xfff6d8, alpha: 0.5 }));
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + Math.random() * 0.5;
+      const d = T * (1.4 + Math.random() * 2.2);
+      const gx = px + Math.cos(a) * d;
+      const gy = py + Math.sin(a) * d * 0.7 - T * 0.3;
+      this.scene.time.delayedCall(160 + i * 60, () => this.painted('pw-glint', gx, gy, (T / 90) * (0.8 + Math.random() * 0.6), { tint: warm }));
+    }
+  }
+
   /** A soft pulse on the hero as the light arrives. */
   pulse(x: number, y: number, colour: number): void {
     const g = this.take(GLOW);

@@ -2331,6 +2331,9 @@ export class GameScene extends Phaser.Scene {
             sfx.roomClear();
             // Pets v2: the pet jumps for joy when the hero wins a room.
             this.companions?.cheer();
+            // Dec 13: a wave of warm light sweeps out from the hero when the room is won.
+            const won = this.world.players[this.me];
+            if (won && !reducedMotion()) this.fx().clear(won.pos.x, won.pos.y);
           }
           // Playtest Nov 22: after the boss, the doors stay shut until the chest is opened, and the chest can be off
           // screen; a kid stood at the HOME door with nothing happening. The treasure room's line says what to do.
