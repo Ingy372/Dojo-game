@@ -2363,6 +2363,10 @@ Jay: explain every system through the tutorial so nothing is hidden, with a stor
 - **Combo 1 was made from the first five kicks of the combo 2 video** because its own file arrived empty (Claude; Jay to confirm or re-send).
 - **Jumps and front kicks in the combos are drawn by rule** on top of Jay's tracked motion (Claude; Jay to judge in the viewer).
 
+## Dec 13: size budget for the whole game (Jay)
+
+- Jay: "i would like to keep the entire game under 500-700mb"; 1.2-1.4 GB "would not be horrible". He is not stressing the size of the filmed techniques. So no sharpness cut is needed for them; keep counting the total as art is added.
+
 ## Dec 13 (after the phone test): Jay played self-defense #16 on the preview link and said "Looks good"
 
 - Taken as his OK for #16 as built: his motion cut into tap steps, facing the camera, the step names Strike Low and Strike High, and the renders. Not yet on `main`; the other 29 techniques are not rendered yet.
