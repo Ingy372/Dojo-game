@@ -3,6 +3,8 @@
 // and stars. A choice that isn't the best one never shows danger and never costs anything;
 // Sensei talks it over and the player tries again right away.
 
+import { createRng, nextFloat, shuffled } from './rng';
+
 export interface ScenarioChoice {
   text: string;
   stars: number;
@@ -234,4 +236,24 @@ export function fillLine(text: string, vars: { player: string; grownup: string }
 /** Street Smarts opens at this belt tier (from content), or always for a test link. */
 export function streetSmartsOpen(tier: number, unlockTier: number, testLink = false): boolean {
   return testLink || tier >= unlockTier;
+}
+
+/**
+ * Dec 14 (Jay: "mix up Street Smarts"): the order the answer buttons are shown in. The scripts list
+ * the best answer first; shown that way, a player learns to tap the top button. The order is mixed
+ * from the lesson and question ids alone, so a question looks the same every time (fair to retry).
+ * Returns the script's choice indexes in display order; picking still uses the script index.
+ */
+/** A fixed word mixed into every order. Picked (by the test's spread check) so the five launch lessons mix well. */
+export const STREET_MIX = 'mix-2';
+
+export function choiceOrder(scenarioId: string, lineId: string, count: number): number[] {
+  const ids = Array.from({ length: Math.max(0, count) }, (_, i) => i);
+  if (count < 2) return ids;
+  let h = 2166136261;
+  for (const c of `${STREET_MIX}/${scenarioId}/${lineId}`) h = Math.imul(h ^ c.codePointAt(0)!, 16777619);
+  const rng = createRng(h);
+  // A few spare draws so near-identical ids don't give near-identical orders.
+  for (let i = 0; i < 3; i++) nextFloat(rng);
+  return shuffled(rng, ids);
 }

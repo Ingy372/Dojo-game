@@ -5,7 +5,7 @@
 // player tries again (retry branches never move anyone, so nothing is acted out).
 
 import Phaser from 'phaser';
-import { advance, choose, currentLine, fillLine, loadScenario, recordScenario, scenarioCoins, scenarioStars, startScenario, type Profile, type Scenario, type ScenarioLine, type ScenarioState, type StageCue } from '@dojo/sim';
+import { advance, choose, currentLine, fillLine, loadScenario, recordScenario, scenarioCoins, scenarioStars, startScenario, type Profile, type Scenario, type ScenarioLine, type ScenarioState, type StageCue, choiceOrder } from '@dojo/sim';
 import storeData from '../../../../content/street-smarts/store-separated.json';
 import storeRoom from '../../../../content/street-smarts/store-room.json';
 import parkData from '../../../../content/street-smarts/park-candy.json';
@@ -399,7 +399,7 @@ export class StreetSmartsScene extends Phaser.Scene {
   private showLine(line: ScenarioLine): void {
     this.drawPanel(line);
     const body = fillLine(line.text, this.vars());
-    const extra = line.choices && !line.tap ? line.choices.map((c) => fillLine(c.text, this.vars())) : [];
+    const extra = line.choices && !line.tap ? choiceOrder(this.sc.id, line.id ?? '', line.choices.length).map((i) => fillLine(line.choices![i].text, this.vars())) : [];
     const words = [body, ...extra].join(' ');
     const readMs = Math.max(1600, words.split(/\s+/).length * 330);
     if (line.speaker === 'sensei' && this.lastSpeaker !== 'sensei') this.chime();
@@ -789,10 +789,12 @@ export class StreetSmartsScene extends Phaser.Scene {
     if (rows) {
       const by = ty + textH + 10;
       const colW = (width - pad * 2 - (cols - 1) * 8) / cols;
-      choices.forEach((c, i) => {
-        const col = i % cols;
-        const row = Math.floor(i / cols);
-        this.button(this.panelLayer, pad + col * (colW + 8), by + row * (btnH + 8), colW, btnH, fillLine(c.text, this.vars()), 0x4a3f63, width < 700 ? 15 : 17, () => this.pick(i));
+      // Dec 14: the buttons are shown in a mixed order (the same every time for this question);
+      // a tap still picks the script's own choice.
+      choiceOrder(this.sc.id, line.id ?? '', choices.length).forEach((i, slot) => {
+        const col = slot % cols;
+        const row = Math.floor(slot / cols);
+        this.button(this.panelLayer, pad + col * (colW + 8), by + row * (btnH + 8), colW, btnH, fillLine(choices[i].text, this.vars()), 0x4a3f63, width < 700 ? 15 : 17, () => this.pick(i));
       });
     }
     if (sensei) this.showSensei(y);
