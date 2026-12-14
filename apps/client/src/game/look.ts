@@ -97,6 +97,15 @@ export function kataPacks(look: PlayerLook): PackName[] {
   return [`player-${look.body}-kata`, `player-${look.body}-kata-faces`, `player-${look.body}-kata-${look.hair}`];
 }
 
+/**
+ * Dec 3 (Action Zone practice): the drill moves for a look, loaded when drill practice opens. Empty until the art
+ * session's drill animations are approved by Jay and imported (incoming-art/claude-drill-moves); until then the kata
+ * motions stand in. When they are imported, list the packs here, like kataPacks.
+ */
+export function drillPacks(_look: PlayerLook): PackName[] {
+  return [];
+}
+
 /** The shop's big preview (Nov 22): the idle facing the camera at twice the game's resolution, and its skins. */
 export function stagePack(body: PlayerLook['body']): PackName {
   return `player-${body}-stage`;

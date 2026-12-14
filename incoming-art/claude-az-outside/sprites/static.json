@@ -1,0 +1,411 @@
+{
+  "pixelsPerTile": 80,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "facing": "north (the one game view)"
+  },
+  "groundRule": "a ground tile is exactly ppt x ppt px (the scene's depth is stretched by 1/sin(35)); heights show at ppt*cos(35) px per tile",
+  "sprites": {
+    "azo-doors": {
+      "size": [
+        168,
+        159
+      ],
+      "layers": [
+        "doors"
+      ],
+      "files": {
+        "doors": "azo-doors_doors.png"
+      },
+      "anchorPx": [
+        84.0,
+        105.0
+      ],
+      "anchorNote": "the point of the image that sits on anchorTile (on the ground, z=0)",
+      "frames": 10,
+      "frameWidth": 168,
+      "fps": 12,
+      "loop": false,
+      "place": "door",
+      "note": "The double doors. Frame 0 = closed (show it always); play 0-9 once when the hero goes in (hold the last frame). Draw right above the building layer, under everything that stands.",
+      "anchorTile": [
+        7.0,
+        6.0
+      ],
+      "sortRow": 6.0
+    },
+    "azo-palm": {
+      "size": [
+        251,
+        243
+      ],
+      "layers": [
+        "palm"
+      ],
+      "files": {
+        "palm": "azo-palm_palm.png"
+      },
+      "anchorPx": [
+        95.0,
+        220.0
+      ],
+      "anchorNote": "the point of the image that sits on anchorTile (on the ground, z=0)",
+      "frames": 16,
+      "frameWidth": 251,
+      "fps": 12,
+      "loop": true,
+      "place": "scenery",
+      "note": "Palm with fronds swaying (seamless loop). Replaces town-az-palm / outside-palm.",
+      "anchorTile": [
+        12.4,
+        6.4
+      ],
+      "sortRow": 6.4,
+      "footprintRect": [
+        12.3,
+        12.5,
+        6.3,
+        6.51
+      ]
+    },
+    "azo-bed-a": {
+      "size": [
+        147,
+        108
+      ],
+      "layers": [
+        "bed_a"
+      ],
+      "files": {
+        "bed_a": "azo-bed-a_bed_a.png"
+      },
+      "anchorPx": [
+        73.0,
+        99.0
+      ],
+      "anchorNote": "the point of the image that sits on anchorTile (on the ground, z=0)",
+      "frames": 12,
+      "frameWidth": 147,
+      "fps": 12,
+      "loop": true,
+      "place": "scenery",
+      "note": "Flower bed left of the walk, flowers and leaves bobbing (seamless loop). Replaces outside-bed-a.",
+      "anchorTile": [
+        5.7,
+        7.9
+      ],
+      "sortRow": 7.9,
+      "footprintRect": [
+        4.9,
+        6.5,
+        6.8,
+        7.9
+      ]
+    },
+    "azo-bed-b": {
+      "size": [
+        147,
+        108
+      ],
+      "layers": [
+        "bed_b"
+      ],
+      "files": {
+        "bed_b": "azo-bed-b_bed_b.png"
+      },
+      "anchorPx": [
+        73.0,
+        99.0
+      ],
+      "anchorNote": "the point of the image that sits on anchorTile (on the ground, z=0)",
+      "frames": 12,
+      "frameWidth": 147,
+      "fps": 12,
+      "loop": true,
+      "place": "scenery",
+      "note": "Flower bed right of the walk, its own rhythm (seamless loop). Replaces outside-bed-b.",
+      "anchorTile": [
+        8.3,
+        7.9
+      ],
+      "sortRow": 7.9,
+      "footprintRect": [
+        7.5,
+        9.1,
+        6.8,
+        7.9
+      ]
+    },
+    "azo-bench-a": {
+      "size": [
+        144,
+        98
+      ],
+      "layers": [
+        "bench_a"
+      ],
+      "files": {
+        "bench_a": "azo-bench-a_bench_a.png"
+      },
+      "anchorPx": [
+        68.0,
+        74.0
+      ],
+      "anchorNote": "the point of the image that sits on anchorTile (on the ground, z=0)",
+      "place": "scenery",
+      "note": "Long dark bench left of the door (town position). Replaces town-az-bench-a / outside-bench-a.",
+      "anchorTile": [
+        3.95,
+        6.45
+      ],
+      "sortRow": 6.45,
+      "footprintRect": [
+        3.5,
+        5.2,
+        6.25,
+        6.65
+      ]
+    },
+    "azo-bench-b": {
+      "size": [
+        89,
+        98
+      ],
+      "layers": [
+        "bench_b"
+      ],
+      "files": {
+        "bench_b": "azo-bench-b_bench_b.png"
+      },
+      "anchorPx": [
+        41.0,
+        90.0
+      ],
+      "anchorNote": "the point of the image that sits on anchorTile (on the ground, z=0)",
+      "place": "scenery",
+      "note": "Short dark bench under the right window. Replaces outside-bench-b.",
+      "anchorTile": [
+        8.75,
+        6.6
+      ],
+      "sortRow": 6.6,
+      "footprintRect": [
+        8.27,
+        9.23,
+        6.2,
+        6.6
+      ]
+    },
+    "azo-chairs": {
+      "size": [
+        104,
+        108
+      ],
+      "layers": [
+        "chairs"
+      ],
+      "files": {
+        "chairs": "azo-chairs_chairs.png"
+      },
+      "anchorPx": [
+        55.0,
+        94.0
+      ],
+      "anchorNote": "the point of the image that sits on anchorTile (on the ground, z=0)",
+      "place": "scenery",
+      "note": "The two red chairs, straight. Replaces town-az-chairs / outside-chair-a, -b.",
+      "anchorTile": [
+        10.1,
+        6.5
+      ],
+      "sortRow": 6.5,
+      "footprintRect": [
+        9.65,
+        10.8,
+        6.2,
+        6.78
+      ]
+    },
+    "azo-bin": {
+      "size": [
+        52,
+        89
+      ],
+      "layers": [
+        "bin"
+      ],
+      "files": {
+        "bin": "azo-bin_bin.png"
+      },
+      "anchorPx": [
+        22.0,
+        79.0
+      ],
+      "anchorNote": "the point of the image that sits on anchorTile (on the ground, z=0)",
+      "place": "scenery",
+      "note": "Blue bin by the right corner. Replaces outside-bin.",
+      "anchorTile": [
+        11.9,
+        6.7
+      ],
+      "sortRow": 6.7,
+      "footprintRect": [
+        11.7,
+        12.1,
+        6.3,
+        6.7
+      ]
+    },
+    "azo-tree-1": {
+      "size": [
+        142,
+        182
+      ],
+      "layers": [
+        "tree_1"
+      ],
+      "files": {
+        "tree_1": "azo-tree-1_tree_1.png"
+      },
+      "anchorPx": [
+        69.0,
+        153.6
+      ],
+      "anchorNote": "the point of the image that sits on anchorTile (on the ground, z=0)",
+      "place": "scenery-tree",
+      "note": "Round tree behind-left of the building (sortRow < 6: draw before the building). Single picture: sway it in code. Replaces outside-tree-1.",
+      "anchorTile": [
+        1.2,
+        4.72
+      ],
+      "sortRow": 4.72
+    },
+    "azo-tree-2": {
+      "size": [
+        147,
+        181
+      ],
+      "layers": [
+        "tree_2"
+      ],
+      "files": {
+        "tree_2": "azo-tree-2_tree_2.png"
+      },
+      "anchorPx": [
+        71.0,
+        152.6
+      ],
+      "anchorNote": "the point of the image that sits on anchorTile (on the ground, z=0)",
+      "place": "scenery-tree",
+      "note": "Round tree behind-right (sortRow < 6). Single picture: sway it in code. Replaces outside-tree-2.",
+      "anchorTile": [
+        13.0,
+        4.52
+      ],
+      "sortRow": 4.52
+    },
+    "azo-tree-3": {
+      "size": [
+        115,
+        149
+      ],
+      "layers": [
+        "tree_3"
+      ],
+      "files": {
+        "tree_3": "azo-tree-3_tree_3.png"
+      },
+      "anchorPx": [
+        57.0,
+        125.0
+      ],
+      "anchorNote": "the point of the image that sits on anchorTile (on the ground, z=0)",
+      "place": "scenery-tree",
+      "note": "Small round tree at the front-left edge. Single picture: sway it in code. Replaces outside-tree-3.",
+      "anchorTile": [
+        0.6,
+        7.0
+      ],
+      "sortRow": 7.0
+    },
+    "azo-lamp-glow-l": {
+      "size": [
+        98,
+        98
+      ],
+      "layers": [
+        "glow_l"
+      ],
+      "files": {
+        "glow_l": "azo-lamp-glow-l_glow_l.png"
+      },
+      "anchorPx": [
+        49.0,
+        148.0
+      ],
+      "anchorNote": "the point of the image that sits on anchorTile (on the ground, z=0)",
+      "place": "glow",
+      "note": "Soft warm halo round the left wall lamp. Draw ABOVE the building (additive or normal blend), pulse its alpha slowly in code; with reduce motion, show it still at about 70 %.",
+      "anchorTile": [
+        3.5,
+        6.0
+      ],
+      "sortRow": 6.0
+    },
+    "azo-lamp-glow-r": {
+      "size": [
+        98,
+        98
+      ],
+      "layers": [
+        "glow_r"
+      ],
+      "files": {
+        "glow_r": "azo-lamp-glow-r_glow_r.png"
+      },
+      "anchorPx": [
+        49.0,
+        148.0
+      ],
+      "anchorNote": "the point of the image that sits on anchorTile (on the ground, z=0)",
+      "place": "glow",
+      "note": "Soft warm halo round the right wall lamp. Draw ABOVE the building (additive or normal blend), pulse its alpha slowly in code; with reduce motion, show it still at about 70 %.",
+      "anchorTile": [
+        10.5,
+        6.0
+      ],
+      "sortRow": 6.0
+    },
+    "azo-entrance": {
+      "size": [
+        1120,
+        712
+      ],
+      "layers": [
+        "ground",
+        "building"
+      ],
+      "files": {
+        "ground": "azo-entrance_ground.png",
+        "building": "azo-entrance_building.png"
+      },
+      "groundRect": {
+        "col0": 0.0,
+        "row0": 0.1,
+        "col1": 14.0,
+        "row1": 9.0,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.0,
+      "anchorPx": [
+        0.0,
+        -8.0
+      ],
+      "anchorNote": "the frame's pixel for tile (0,0) (ground, z=0): same frame as outside-entrance-day",
+      "place": "scene",
+      "note": "ENTRANCE VIEW, DAY (replaces outside-entrance-day and the town-az building). Same frame: 1120 x 712 at 80 px per tile, tile (0,0) at pixel (0,-8). ground: lawn with tufts and flowers, concrete pad, walk and step with joints, gravel with pebbles, wheel stops; it carries the cast shadows of the building and of every prop sprite. building: the building with its open doorway (the lobby shows through); draw it after the trees behind (sortRow < 6) and before azo-doors."
+    }
+  },
+  "note": "Action Zone entrance, rebuilt at entrance detail (incoming-art/claude-az-outside). Waiting for Jay's OK. Draw order: azo-entrance ground; trees with sortRow < 6; azo-entrance building; azo-doors (frame 0 unless the doors are opening); azo-lamp-glow-l/-r; then every other sprite and the hero sorted by sortRow. Positions: a sprite's anchorPx sits on anchorTile, tile (c, r) is at frame pixel (c*80, r*80 - 8) (80 px per tile before the import shrinks it)."
+}

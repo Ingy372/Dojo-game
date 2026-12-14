@@ -1,6 +1,6 @@
 # Dojo Ascent — Work Board
 
-Last updated: 2026-11-26 by Claude Code.
+Last updated: 2026-12-03 by Claude Code.
 
 **What this file is:** the one list of open work. Each item has an ID, an owner and what it waits on. If this file and `docs/decisions.md` disagree, `docs/decisions.md` wins.
 
@@ -130,9 +130,18 @@ Order to be agreed with Jay after CW-3. Candidates:
 
 | ID | What | Status |
 |---|---|---|
-| TB-1 | Stage 1: tools #1–15, KATA button (3 kata moves), pockets, damage shift | Built on `claude/tool-belt`; waits on Jay's preview and OK |
-| TB-2 | Stage 2: tools #16–40, kicks 4–7, second kick button, 6 more kata moves | Waits on TB-1 OK; content draft for Jay first |
-| TB-3 | Blender art: kata moves, Jumping Spins and Butterfly Kick, kicks 4–7 | Waits on Jay |
+| TB-1 | Stage 1: tools #1–15, KATA button (3 kata moves), pockets, damage shift | Replaced Dec 3 by Three Powers (4d) |
+| TB-2 | Stage 2: tools #16–40, kicks 4–7, second kick button, 6 more kata moves | Replaced Dec 3 by TP-3 |
+| TB-3 | Blender art: kata moves, Jumping Spins and Butterfly Kick, kicks 4–7 | Waits on Jay (still wanted for the powers' hero motions) |
+
+## 4d. Three Powers (Jay, Dec 3; replaces the Tool Belt)
+
+| ID | What | Status |
+|---|---|---|
+| TP-1 | Project 1: three pressed power buttons (kick, kata, self-defense), Lightning Slip / Iron Grip / Thunder Throw, Kick Rush, Breaker Punch, practice looks, cards, Tool Belt removed | Built on `claude/three-powers-5f961e`; waits on Jay's OK of the draft words and looks, then a preview link |
+| TP-2 | Project 2: Action Zone practice for self-defense and kick combos (switches on the self-defense and kick power looks) | Needs its own design with Jay |
+| TP-3 | Powers for green belt and up (self-defense #16+, David and Goliath and later katas, kick combos 4+), same pattern | After TP-1 is OK'd; content draft for Jay first |
+| TP-4 | Hero animations for the powers (they use jab, counter and strike as stand-ins) | Waits on Jay (art) |
 
 ## 5. After the beta, toward the April launch
 
@@ -143,7 +152,7 @@ From `drafts/planning/R-OVERHAUL-LAUNCH.md`: L11 belts 4–10 in the Tower (floo
 | ID | What | Status |
 |---|---|---|
 | SC-1 | Stage 1: chapter engine, the hook in the opening, Chapter 1 ending, Chapter 2 | Live Nov 25 (Jay: push live, tweak later) |
-| SC-2 | Stage 2: Chapter 3 (Tool Belt, KATA) and Chapter 4 (town, Action Zone, pro shop, kata practice) | Waits on SC-1 OK |
+| SC-2 | Stage 2: Chapter 3 (the power buttons; was Tool Belt, KATA) and Chapter 4 (town, Action Zone, pro shop, kata practice) | Waits on SC-1 OK |
 | SC-3 | Stage 3: Chapters 5 and 6, "What's ahead" in the Book, Story replay shelf | Waits on SC-2 |
 | SC-4 | Eli's Blender model (hooded boy, Story v2; replaces the Masked Shade code stand-in) | Waits on Jay |
 | SC-5 | Story v2 words in the opening, Chapter 1 ending and Chapter 2 | Live Nov 25; the new Chapter 2 ending (lamp, class photo, first notebook page) needs art and the notebook, built with SC-3 |

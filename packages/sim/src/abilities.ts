@@ -2,7 +2,7 @@
 // upgrades (kick combos), Technique Seals (self-defense) and Virtues (stripes).
 // Defined in content/abilities/abilities.json and checked here.
 
-import { loadEffect, PASSIVE_EFFECTS, type Effect } from './effects';
+import { loadEffect, type Effect } from './effects';
 
 /** A stance the player switches between in a fight. Its numbers apply while it's active. */
 export interface StanceDef {
@@ -99,30 +99,7 @@ export interface StrikeDef {
   legacyIds: string[];
 }
 
-/** Tool Belt: what the player does that fires a tool. Never a timer (spec: the hero never plays itself). */
-export type ToolTrigger = 'greatCounter' | 'block' | 'strike' | 'dash' | 'crowded' | 'hit';
-export const TOOL_TRIGGERS: readonly ToolTrigger[] = ['greatCounter', 'block', 'strike', 'dash', 'crowded', 'hit'];
-export type ToolAnim = 'jab' | 'counter' | 'strike' | 'dash' | 'none';
-const TOOL_ANIMS: readonly ToolAnim[] = ['jab', 'counter', 'strike', 'dash', 'none'];
-
-/** Tool Belt: one tool per self-defense technique (content/abilities/tools.json). */
-export interface ToolDef {
-  /** The self-defense technique number; its sign-off earns the tool. */
-  technique: number;
-  name: string;
-  /** One line reminding the student of the real technique. */
-  reminder: string;
-  /** What it does, in plain words. */
-  text: string;
-  trigger: ToolTrigger;
-  /** Ticks before it can fire again (at least one second). */
-  cooldownTicks: number;
-  /** The hero motion played when it fires. */
-  anim: ToolAnim;
-  effects: Effect[];
-}
-
-/** Tool Belt: a kata's signature move for the KATA button (content/abilities/kata-signatures.json). */
+/** A kata's power for the KATA button (content/abilities/kata-signatures.json). */
 export interface KataSignatureDef {
   id: string;
   /** The content/katas id. */
@@ -141,19 +118,52 @@ export interface KataSignatureDef {
   /** How long each enemy is stunned (capped by COMBAT.counter.holdCapTicks). */
   staggerTicks: number;
   anim: string;
+  /** Three Powers: 'burst' (default) hits around the hero; 'rush' charges the hero forward and hits along the path. */
+  shape?: 'burst' | 'rush';
+  /** rush: how far the hero charges (tiles). */
+  rushTiles?: number;
+  /** rush: how wide the path is (tiles). */
+  rushWidth?: number;
+  /** Hits per enemy (default 1). */
+  hits?: number;
+  /** The hero cannot be hit for this long (default 0). */
+  safeTicks?: number;
+  /** Old ids that now mean this move (a save's kata pick). */
+  legacyIds?: string[];
 }
 
-export interface KataPowerDef {
+/** Three Powers: what a self-defense power always does. */
+export type DefensePowerKind = 'slip' | 'grip' | 'throw';
+const DEFENSE_KINDS: readonly DefensePowerKind[] = ['slip', 'grip', 'throw'];
+
+/** Three Powers: one level's numbers. Unused numbers are 0. */
+export interface DefenseNumbers {
+  /** Hits landed on the target. */
+  hits: number;
+  /** Strength of each hit (a share of Power, like a Strike's). */
+  strength: number;
+  /** grip: how long the target is held; throw: how long it stays down (capped by the hold cap). */
+  holdTicks: number;
+  /** throw: tiles around the landing that the ground shake reaches. */
+  radius: number;
+  /** slip: how far the hero slips to the side (tiles). */
+  slipTiles: number;
+  /** slip: how long the hero cannot be hit. */
+  safeTicks: number;
+}
+
+/** Three Powers: one self-defense power per family of five techniques (content/abilities/self-defense-powers.json). */
+export interface DefensePowerDef {
   id: string;
-  /** The content/katas id. */
-  kata: string;
-  /** That kata's curriculum requirement (e.g. "white-kata"): its sign-off earns the power. */
-  requirement: string;
   name: string;
   text: string;
-  status: 'placeholder' | 'final';
-  /** Passive only. Empty while the status is 'placeholder'. */
-  effects: Effect[];
+  kind: DefensePowerKind;
+  /** Exactly five technique numbers; each sign-off is one level. */
+  techniques: number[];
+  cooldownTicks: number;
+  anim: string;
+  level1: DefenseNumbers;
+  level5: DefenseNumbers;
 }
 
 export type VirtueKind = 'shield' | 'heal' | 'discipline';
@@ -182,12 +192,10 @@ export interface AbilityContent {
   families: SealFamilyDef[];
   /** PB-03: the Strikes for the Strike slot (empty if `loadAbilities` was given no Strike file). */
   strikeDefs: StrikeDef[];
-  /** PB-04: the kata powers for the Kata slot (empty if `loadAbilities` was given no kata power file). */
-  kataPowers: KataPowerDef[];
-  /** Tool Belt: the tools (empty if `loadAbilities` was given no tool file). */
-  tools: ToolDef[];
-  /** Tool Belt: the kata signature moves (empty if `loadAbilities` was given no kata move file). */
+  /** The kata powers (empty if `loadAbilities` was given no kata power file). */
   kataSignatures: KataSignatureDef[];
+  /** Three Powers: the self-defense powers (empty if `loadAbilities` was given no self-defense power file). */
+  defensePowers: DefensePowerDef[];
 }
 
 export class AbilityError extends Error {
@@ -210,7 +218,7 @@ function num(v: unknown, where: string): number {
   return v as number;
 }
 
-export function loadAbilities(data: unknown, familyData?: unknown, strikeData?: unknown, kataPowerData?: unknown, toolData?: unknown, kataSignatureData?: unknown): AbilityContent {
+export function loadAbilities(data: unknown, familyData?: unknown, strikeData?: unknown, kataSignatureData?: unknown, defensePowerData?: unknown): AbilityContent {
   const d = data as Record<string, unknown>;
   if (!d || typeof d !== 'object') fail('the file is not an object');
   const listOf = (key: string): Record<string, unknown>[] => {
@@ -288,7 +296,7 @@ export function loadAbilities(data: unknown, familyData?: unknown, strikeData?: 
     };
   });
 
-  return { stances, strikes: perks('strikes'), seals: perks('seals'), virtues, families: familyData === undefined ? [] : loadSealFamilies(familyData), strikeDefs: strikeData === undefined ? [] : loadStrikeDefs(strikeData), kataPowers: kataPowerData === undefined ? [] : loadKataPowers(kataPowerData, stances), tools: toolData === undefined ? [] : loadTools(toolData), kataSignatures: kataSignatureData === undefined ? [] : loadKataSignatures(kataSignatureData) };
+  return { stances, strikes: perks('strikes'), seals: perks('seals'), virtues, families: familyData === undefined ? [] : loadSealFamilies(familyData), strikeDefs: strikeData === undefined ? [] : loadStrikeDefs(strikeData), kataSignatures: kataSignatureData === undefined ? [] : loadKataSignatures(kataSignatureData), defensePowers: defensePowerData === undefined ? [] : loadDefensePowers(defensePowerData) };
 }
 
 const FAMILY_IDS: readonly SealFamilyId[] = ['escape', 'advancing', 'counter', 'guard', 'throw', 'disarm', 'lock-arm', 'lock-wrist'];
@@ -379,59 +387,7 @@ export function loadStrikeDefs(data: unknown): StrikeDef[] {
   return defs;
 }
 
-/**
- * Checks content/abilities/kata-powers.json: no repeated ids or katas, passive effects only, no
- * effects while a power is a placeholder, and every Stance plus the power stays inside the
- * damage cap (Stance powerScale + the power's powerScale is at most STANCE_POWER_CAP). Over the cap
- * fails here; it is never clipped in a fight.
- */
-export function loadKataPowers(data: unknown, stances: readonly StanceDef[]): KataPowerDef[] {
-  const d = data as Record<string, unknown>;
-  if (!d || typeof d !== 'object' || !Array.isArray(d.powers)) fail('kata powers: the file needs a "powers" list');
-  const ids = new Set<string>();
-  const katas = new Set<string>();
-  const topStance = Math.max(0, ...stances.map((s) => s.powerScale));
-  return (d.powers as Record<string, unknown>[]).map((p, i) => {
-    const w = `powers[${i + 1}]`;
-    const id = str(p.id, `${w}.id`);
-    const kata = str(p.kata, `${w}.kata`);
-    if (ids.has(id)) fail(`${w}: the id "${id}" is used twice`);
-    if (katas.has(kata)) fail(`${w}: the kata "${kata}" already has a power`);
-    ids.add(id);
-    katas.add(kata);
-    if (p.status !== 'placeholder' && p.status !== 'final') fail(`${w}.status must be placeholder or final`);
-    if (!Array.isArray(p.effects)) fail(`${w}.effects must be a list`);
-    const effects = (p.effects as unknown[]).map((e) => loadEffect(e, (problem) => fail(`${w}: ${problem}`)));
-    if (p.status === 'placeholder' && effects.length > 0) fail(`${w}: a placeholder power has no effects`);
-    for (const e of effects) if (!PASSIVE_EFFECTS.includes(e.type)) fail(`${w}: "${e.type}" is not passive (allowed: ${PASSIVE_EFFECTS.join(', ')})`);
-    const power = effects.filter((e) => e.type === 'powerScale').reduce((sum, e) => sum + e.amount, 0);
-    if (topStance + power > STANCE_POWER_CAP + 1e-9) fail(`${w}: a Stance plus this power is over the +${Math.round(STANCE_POWER_CAP * 100)}% damage cap`);
-    return { id, kata, requirement: str(p.requirement, `${w}.requirement`), name: str(p.name, `${w}.name`), text: str(p.text, `${w}.text`), status: p.status as KataPowerDef['status'], effects };
-  });
-}
-
-/** Tool Belt: checks content/abilities/tools.json. Every technique once, a known trigger and motion, a cooldown of at least one second, known effects. */
-export function loadTools(data: unknown): ToolDef[] {
-  const d = data as Record<string, unknown>;
-  if (!d || typeof d !== 'object' || !Array.isArray(d.tools)) fail('tools: the file needs a "tools" list');
-  const seen = new Set<number>();
-  return (d.tools as Record<string, unknown>[]).map((t, i) => {
-    const w = `tools[${i + 1}]`;
-    const technique = num(t.technique, `${w}.technique`);
-    if (!Number.isInteger(technique) || technique < 1) fail(`${w}.technique must be a whole number of 1 or more`);
-    if (seen.has(technique)) fail(`${w}: technique #${technique} is listed twice`);
-    seen.add(technique);
-    if (!TOOL_TRIGGERS.includes(t.trigger as ToolTrigger)) fail(`${w}.trigger must be one of: ${TOOL_TRIGGERS.join(', ')}`);
-    if (!TOOL_ANIMS.includes(t.anim as ToolAnim)) fail(`${w}.anim must be one of: ${TOOL_ANIMS.join(', ')}`);
-    const cooldownTicks = num(t.cooldownTicks, `${w}.cooldownTicks`);
-    if (!Number.isInteger(cooldownTicks) || cooldownTicks < 20) fail(`${w}.cooldownTicks must be a whole number of 20 (one second) or more`);
-    if (!Array.isArray(t.effects) || t.effects.length === 0) fail(`${w}.effects must be a list with at least one effect`);
-    const effects = (t.effects as unknown[]).map((e) => loadEffect(e, (problem) => fail(`${w}: ${problem}`)));
-    return { technique, name: str(t.name, `${w}.name`), reminder: str(t.reminder, `${w}.reminder`), text: str(t.text, `${w}.text`), trigger: t.trigger as ToolTrigger, cooldownTicks, anim: t.anim as ToolAnim, effects };
-  });
-}
-
-/** Tool Belt: checks content/abilities/kata-signatures.json. No repeated ids or katas; every number present and 0 or more. (A test checks each kata against content/katas.) */
+/** Checks content/abilities/kata-signatures.json. No repeated ids or katas; every number present and 0 or more. (A test checks each kata against content/katas.) */
 export function loadKataSignatures(data: unknown): KataSignatureDef[] {
   const d = data as Record<string, unknown>;
   if (!d || typeof d !== 'object' || !Array.isArray(d.moves)) fail('kata moves: the file needs a "moves" list');
@@ -452,6 +408,60 @@ export function loadKataSignatures(data: unknown): KataSignatureDef[] {
     };
     const cooldownTicks = n('cooldownTicks');
     if (!Number.isInteger(cooldownTicks) || cooldownTicks < 20) fail(`${w}.cooldownTicks must be a whole number of 20 (one second) or more`);
-    return { id, kata, requirement: str(m.requirement, `${w}.requirement`), name: str(m.name, `${w}.name`), text: str(m.text, `${w}.text`), cooldownTicks, radius: n('radius'), strength: n('strength'), knockTiles: n('knockTiles'), staggerTicks: Math.round(n('staggerTicks')), anim: str(m.anim, `${w}.anim`) };
+    const def: KataSignatureDef = { id, kata, requirement: str(m.requirement, `${w}.requirement`), name: str(m.name, `${w}.name`), text: str(m.text, `${w}.text`), cooldownTicks, radius: n('radius'), strength: n('strength'), knockTiles: n('knockTiles'), staggerTicks: Math.round(n('staggerTicks')), anim: str(m.anim, `${w}.anim`) };
+    // Three Powers: optional fields; missing ones keep today's burst.
+    if (m.shape !== undefined) {
+      if (m.shape !== 'burst' && m.shape !== 'rush') fail(`${w}.shape must be burst or rush`);
+      def.shape = m.shape as 'burst' | 'rush';
+    }
+    if (def.shape === 'rush') {
+      def.rushTiles = n('rushTiles');
+      def.rushWidth = n('rushWidth');
+    }
+    if (m.hits !== undefined) {
+      const hits = n('hits');
+      if (!Number.isInteger(hits) || hits < 1) fail(`${w}.hits must be a whole number of 1 or more`);
+      def.hits = hits;
+    }
+    if (m.safeTicks !== undefined) def.safeTicks = Math.round(n('safeTicks'));
+    if (m.legacyIds !== undefined) {
+      if (!Array.isArray(m.legacyIds) || !m.legacyIds.every((x) => typeof x === 'string' && x !== '')) fail(`${w}.legacyIds must be a list of ids`);
+      def.legacyIds = [...(m.legacyIds as string[])];
+    }
+    return def;
+  });
+}
+
+/** Three Powers: checks content/abilities/self-defense-powers.json. No repeated ids; five whole technique numbers each, none shared; a known kind; a recharge of at least one second; every number 0 or more. */
+export function loadDefensePowers(data: unknown): DefensePowerDef[] {
+  const d = data as Record<string, unknown>;
+  if (!d || typeof d !== 'object' || !Array.isArray(d.powers)) fail('self-defense powers: the file needs a "powers" list');
+  const ids = new Set<string>();
+  const techs = new Set<number>();
+  return (d.powers as Record<string, unknown>[]).map((p, i) => {
+    const w = `powers[${i + 1}]`;
+    const id = str(p.id, `${w}.id`);
+    if (ids.has(id)) fail(`${w}: the id "${id}" is used twice`);
+    ids.add(id);
+    if (!DEFENSE_KINDS.includes(p.kind as DefensePowerKind)) fail(`${w}.kind must be one of: ${DEFENSE_KINDS.join(', ')}`);
+    const t = p.techniques;
+    if (!Array.isArray(t) || t.length !== 5 || !t.every((n) => typeof n === 'number' && Number.isInteger(n) && n >= 1)) fail(`${w}.techniques must be a list of five whole numbers of 1 or more`);
+    for (const n of t as number[]) {
+      if (techs.has(n)) fail(`${w}: technique #${n} is already in another power`);
+      techs.add(n);
+    }
+    const cooldownTicks = num(p.cooldownTicks, `${w}.cooldownTicks`);
+    if (!Number.isInteger(cooldownTicks) || cooldownTicks < 20) fail(`${w}.cooldownTicks must be a whole number of 20 (one second) or more`);
+    const level = (key: 'level1' | 'level5'): DefenseNumbers => {
+      const l = p[key] as Record<string, unknown>;
+      if (!l || typeof l !== 'object') fail(`${w}.${key} must be an object`);
+      const n = (k: keyof DefenseNumbers): number => {
+        const v = num(l[k], `${w}.${key}.${k}`);
+        if (v < 0) fail(`${w}.${key}.${k} must be 0 or more`);
+        return v;
+      };
+      return { hits: n('hits'), strength: n('strength'), holdTicks: n('holdTicks'), radius: n('radius'), slipTiles: n('slipTiles'), safeTicks: n('safeTicks') };
+    };
+    return { id, name: str(p.name, `${w}.name`), text: str(p.text, `${w}.text`), kind: p.kind as DefensePowerKind, techniques: [...(t as number[])], cooldownTicks, anim: str(p.anim, `${w}.anim`), level1: level('level1'), level5: level('level5') };
   });
 }

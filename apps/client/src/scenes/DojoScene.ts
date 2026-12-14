@@ -90,6 +90,8 @@ import { isOpen, systemForToday } from '../game/unlocks';
 import { PATH_WORDS as PW, fill } from '../ui/pathScreen';
 import { drawTrainingStation } from '../ui/trainingStation';
 import { CHEST_WORDS as CW, chestIcon, streakAura } from '../ui/classChest';
+import { addCelebrationLight, sparkleBurst } from '../fx/celebrate';
+import { DojoWarmth } from '../fx/dojoWarmth';
 
 /** Pixels per tile in the room (before it's scaled to fit the screen). */
 const TILE = 48;
@@ -159,6 +161,8 @@ export class DojoScene extends Phaser.Scene {
   private quietUntil = 0;
 
   private worldLayer!: Phaser.GameObjects.Container;
+  /** Visual polish (Dec 3): sunbeams, dust motes and soft shade (fx/dojoWarmth.ts). */
+  private warmth: DojoWarmth | null = null;
   private decoLayer!: Phaser.GameObjects.Container;
   private decoViews = new Map<string, Phaser.GameObjects.Container>();
   /** Dust, footprints and other mess on the floor. */
@@ -277,6 +281,19 @@ export class DojoScene extends Phaser.Scene {
       depth: 0,
       add: (g) => this.worldLayer.addAt(g, this.worldLayer.getIndex(this.standLayer)),
     }, (c) => this.standLayer.add(c));
+    // VISUAL POLISH (Dec 3): warm light in the room. Floor pieces sit under the mats and the hero; beams over them.
+    const hour = new Date().getHours();
+    const warmth = new DojoWarmth(this, {
+      tile: TILE,
+      width: CONTENT.dojo.room.width,
+      height: CONTENT.dojo.room.height,
+      addFloor: (o) => this.worldLayer.addAt(o, this.worldLayer.getIndex(this.decoLayer)),
+      addAir: (o) => this.worldLayer.addAt(o, this.worldLayer.getIndex(this.standLayer) + 1),
+      night: hour >= 19 || hour < 6,
+      still: reducedMotion(),
+    });
+    this.warmth = warmth;
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => warmth.destroy());
     this.redrawDecorations();
     this.redrawSpots();
 
@@ -490,7 +507,7 @@ export class DojoScene extends Phaser.Scene {
     // OV-B5: new classes add Blessing runs once, in whichever screen sees them first.
     const blessingAdded = creditBlessing(this.profile.blessing, t.classCheckIns);
     writeSave(this.profile);
-    const moments = rewardMoments(this.profile.seen, this.training, undefined, blessingAdded, CONTENT.abilities.families);
+    const moments = rewardMoments(this.profile.seen, this.training, undefined, blessingAdded, CONTENT.abilities.families, CONTENT.abilities.defensePowers, CONTENT.abilities.kataSignatures);
     if (moments.length > 0) {
       steps.push(() =>
         new Celebrations(this, moments, this.training, () => {
@@ -558,6 +575,10 @@ export class DojoScene extends Phaser.Scene {
     this.cardsOpen++;
     box.once(Phaser.GameObjects.Events.DESTROY, () => (this.cardsOpen = Math.max(0, this.cardsOpen - 1)));
     box.add(this.add.rectangle(0, 0, width, height, 0x0a0810, 0.97).setOrigin(0).setInteractive());
+    // VISUAL POLISH (Dec 3): the Class Chest is a real-life reward (coming to class), so it gets warm light and sparkles.
+    const light = this.add.container(0, 0);
+    box.add(light);
+    if (chest) addCelebrationLight(this, light, width, height, 'real', reducedMotion());
     const body = this.add
       .text(width / 2, 0, lines.join('\n\n'), { fontFamily: FONT, fontSize: '15px', color: '#f2e9d8', align: 'center', wordWrap: { width: w - 36 }, lineSpacing: 2 })
       .setOrigin(0.5, 0)
@@ -573,7 +594,17 @@ export class DojoScene extends Phaser.Scene {
     );
     body.setY(top + 52);
     box.add(body);
-    if (chest) for (const side of [-1, 1]) box.add(chestIcon(this, width / 2 + side * (w / 2 - 34), top + 32, 0xffd166).setScale(1.4));
+    if (chest) {
+      for (const side of [-1, 1]) {
+        const cx = width / 2 + side * (w / 2 - 34);
+        const icon = chestIcon(this, cx, top + 32, 0xffd166).setScale(1.4);
+        box.add(icon);
+        if (!reducedMotion()) {
+          this.tweens.add({ targets: icon, scale: 1.75, duration: 260, yoyo: true, delay: 250, ease: 'Sine.Out' });
+          this.time.delayedCall(300, () => box.active && sparkleBurst(this, box, cx, top + 32, 12, false));
+        }
+      }
+    }
     const by = top + h - 56;
     roundButton(this, { x: width / 2 - 95, y: by, w: 190, h: MIN_TAP, label: button, color: GREEN, size: 16, onTap: () => {
       box.destroy();
@@ -1310,6 +1341,7 @@ export class DojoScene extends Phaser.Scene {
     this.uiRects.push(title.getBounds());
     const chores = choresLeft(this.dojo);
     const status = chores > 0 ? `Tidy up: ${chores} left` : '✓ Spotless';
+    this.warmth?.setSpotless(chores === 0);
     this.text(pad + title.width + 12, 12, status, 14, chores > 0 ? '#e8d9b5' : '#bff5ec', true);
     if (this.dojo.calmMindRuns > 0) {
       const n = this.dojo.calmMindRuns;

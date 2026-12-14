@@ -2,6 +2,8 @@
 
 Date: 2026-11-24. Agreed with Jay in conversation the same day. Replaces the Technique Seal system.
 
+**Replaced on Dec 3, 2026** by `docs/superpowers/specs/2026-12-03-three-powers-design.md` (Jay: the Tool Belt is too confusing for kids). Kept as history.
+
 ## Why
 
 Jay's words: the Seal system is "murky". Kids can't tell what a Seal does, the effects are hidden number tweaks, and from green belt up almost nothing new arrives (kick combos 4–7 give nothing, 17 of 40 techniques give nothing, kata powers are empty). The four buttons never change from day 1 to black belt.

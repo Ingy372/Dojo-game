@@ -57,13 +57,13 @@
       "id": "tutorial-strike",
       "trigger": "Big dummy; Focus is full and STRIKE glows",
       "screens": [
-        "Focus is full! Tap the glowing STRIKE!"
+        "Focus is full! Tap the glowing kick button!"
       ],
-      "success": "What a STRIKE!",
+      "success": "What a kick!",
       "earliestRun": 1,
       "advance": "move",
       "waitFor": "strike",
-      "nudge": "Take your time. Tap the glowing STRIKE button!",
+      "nudge": "Take your time. Tap the glowing kick button!",
       "order": 5
     },
     {

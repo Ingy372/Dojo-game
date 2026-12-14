@@ -25,7 +25,7 @@ const NEW_KEYS = ['twoAttacksAtOnce', 'firstInsightChoice', 'firstDecoration', '
 describe("Sensei's Lessons (M7-P5)", () => {
   it('every lesson has its own triggerKey', () => {
     const keys = Object.values(LESSONS).map((l) => l.triggerKey);
-    expect(keys.length).toBe(16); // Tool Belt (Nov 24): +2, the Tool Belt and KATA button lessons
+    expect(keys.length).toBe(16); // Tool Belt (Nov 24): +2; Three Powers (Dec 3): the Tool Belt lesson became the self-defense power lesson
     expect(new Set(keys).size).toBe(keys.length);
     const dup = JSON.parse(JSON.stringify(lessonsData)) as { lessons: Array<{ triggerKey: string }> };
     dup.lessons[1].triggerKey = dup.lessons[0].triggerKey;
@@ -107,8 +107,8 @@ describe("Sensei's Lessons (M7-P5)", () => {
     }
     const listed = scrollLessons(LESSONS, log).map((l) => l.id);
     // LP-B5: the VIRTUE line counts as new but has no practice room, so it stays off the Scroll.
-    // Tool Belt (Nov 24): the Tool Belt and KATA button lines are the same kind (no practice room), so they stay off too.
-    const expected = Object.values(LESSONS).filter((l) => !l.fadingFollowUp && !['lesson-virtue-ready', 'lesson-tool-belt', 'lesson-kata-button'].includes(l.id)).map((l) => l.id);
+    // The self-defense power and KATA button lines are the same kind (no practice room), so they stay off too.
+    const expected = Object.values(LESSONS).filter((l) => !l.fadingFollowUp && !['lesson-virtue-ready', 'lesson-defense-power', 'lesson-kata-button'].includes(l.id)).map((l) => l.id);
     expect(listed).toEqual(expected);
     // Each listed lesson replays: it has screens and a practice line.
     for (const l of scrollLessons(LESSONS, log)) {
@@ -128,5 +128,14 @@ describe("Sensei's Lessons (M7-P5)", () => {
     delete old.lessons;
     expect(loadProfile(old).lessons).toEqual(newLessonLog());
     expect(loadProfile({ ...old, lessons: { seen: 'x', sessionDays: [3] } }).lessons).toEqual(newLessonLog());
+  });
+
+  it('Three Powers: the self-defense power lesson replaces the Tool Belt lesson, and the kata line says "Tap it"', () => {
+    const all = Object.values(LESSONS);
+    expect(all.some((l) => l.id === 'lesson-tool-belt' || l.triggerKey === 'firstToolFired')).toBe(false);
+    const d = all.find((l) => l.id === 'lesson-defense-power')!;
+    expect(d.triggerKey).toBe('firstDefenseButton');
+    expect(d.screens).toEqual(['You learned self-defense. It gave you a power!', 'In trouble? Tap it to get out.']);
+    expect(all.find((l) => l.id === 'lesson-kata-button')!.screens[1]).toBe('Tap it when enemies are close.');
   });
 });

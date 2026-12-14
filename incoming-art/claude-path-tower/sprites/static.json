@@ -1,0 +1,151 @@
+{
+  "pixelsPerTile": 120,
+  "camera": {
+    "projection": "orthographic",
+    "elevationDeg": 35.0,
+    "facing": "north (the one game view)"
+  },
+  "groundRule": "a ground tile is exactly ppt x ppt px (the scene's depth is stretched by 1/sin(35)); heights show at ppt*cos(35) px per tile",
+  "sprites": {
+    "path-tier": {
+      "size": [
+        456,
+        372
+      ],
+      "layers": [
+        "path-tier-stone",
+        "path-tier-tint",
+        "path-tier-glow"
+      ],
+      "files": {
+        "path-tier-stone": "path-tier_path-tier-stone.png",
+        "path-tier-tint": "path-tier_path-tier-tint.png",
+        "path-tier-glow": "path-tier_path-tier-glow.png"
+      },
+      "groundRect": {
+        "col0": 1.1,
+        "row0": 1.7000000538824291,
+        "col1": 4.9,
+        "row1": 4.300000053882429,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.5,
+      "anchorPx": [
+        228.0,
+        216.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "One Path tier (one belt). Stack: tint = roof and foot sash, multiply by the belt colour; glow = windows (lit for cleared and current tiers, tinted dark otherwise). The body's foot is the anchor; the roof overhangs the tier above. Draw higher tiers first"
+    },
+    "path-tier-first": {
+      "size": [
+        456,
+        372
+      ],
+      "layers": [
+        "path-tier-first-stone",
+        "path-tier-first-tint",
+        "path-tier-first-glow"
+      ],
+      "files": {
+        "path-tier-first-stone": "path-tier-first_path-tier-first-stone.png",
+        "path-tier-first-tint": "path-tier-first_path-tier-first-tint.png",
+        "path-tier-first-glow": "path-tier-first_path-tier-first-glow.png"
+      },
+      "groundRect": {
+        "col0": 9.1,
+        "row0": 1.7000000538824291,
+        "col1": 12.9,
+        "row1": 4.300000053882429,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.5,
+      "anchorPx": [
+        228.0,
+        216.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "The bottom Path tier (White Belt): the big door, banners and stone lanterns. Same layers and anchor as path-tier"
+    },
+    "path-spire": {
+      "size": [
+        288,
+        336
+      ],
+      "layers": [
+        "path-spire-stone",
+        "path-spire-glow"
+      ],
+      "files": {
+        "path-spire-stone": "path-spire_path-spire-stone.png",
+        "path-spire-glow": "path-spire_path-spire-glow.png"
+      },
+      "groundRect": {
+        "col0": 17.8,
+        "row0": 1.6000000538824293,
+        "col1": 20.2,
+        "row1": 4.4000000538824295,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.0,
+      "anchorPx": [
+        144.0,
+        168.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Top of the Path Tower: the light in its gold cage on the spire. Glow = the light (the game pulses it). Anchor = the spire's foot"
+    },
+    "path-mist": {
+      "size": [
+        528,
+        192
+      ],
+      "layers": [
+        "path-mist-cloud"
+      ],
+      "files": {
+        "path-mist-cloud": "path-mist_path-mist-cloud.png"
+      },
+      "groundRect": {
+        "col0": 24.8,
+        "row0": 2.2000000538824294,
+        "col1": 29.2,
+        "row1": 3.800000053882429,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.0,
+      "anchorPx": [
+        264.0,
+        96.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "Soft mist bank for the next tier (the game drifts it slowly and fades it)"
+    },
+    "path-tower-icon": {
+      "size": [
+        192,
+        192
+      ],
+      "layers": [
+        "path-tower-icon-icon"
+      ],
+      "files": {
+        "path-tower-icon-icon": "path-tower-icon_path-tower-icon-icon.png"
+      },
+      "groundRect": {
+        "col0": 34.2,
+        "row0": 2.2000000538824294,
+        "col1": 35.8,
+        "row1": 3.800000053882429,
+        "note": "the image's ground area in tiles"
+      },
+      "topExtraTiles": 0.0,
+      "anchorPx": [
+        96.0,
+        96.0
+      ],
+      "anchorNote": "the point of the image that sits on the anchor spot (default: bottom-centre of the footprint)",
+      "note": "The Tower, small (the 'Next in the game' card on the Path). 128 x 128 at 80 px per tile; anchor = centre"
+    }
+  }
+}

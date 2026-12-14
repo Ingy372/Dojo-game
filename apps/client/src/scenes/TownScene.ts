@@ -1,3 +1,4 @@
+import { TownLife, type TownPiece } from '../fx/townLife';
 import Phaser from 'phaser';
 import { findPath, loadTownWalk, pieceShown, townRoom, townStage, MOVEMENT, type MoveInput, type Room, type TownDoor, type Vec2 } from '@dojo/sim';
 import { addStatic, staticSprites, type StaticSprite } from '../art/art';
@@ -22,6 +23,22 @@ import { TILE, WalkScene, inRect, type Facing } from './WalkScene';
 import townWalk from '../../../../content/dojo/action-zone/town-walk.json';
 
 export const TOWN_PACK = 'town';
+/**
+ * Visual polish (Dec 3, plan item 8): the daylight changes with the phone's clock. Early morning (6 to 9) is soft
+ * gold, the hour or two before night (5 to 7 pm) is sunset orange; the middle of the day is unchanged and night
+ * has its own look. Test link `?light=morning`, `?light=sunset` or `?light=day` (never in beta builds).
+ */
+function townLight(now = new Date()): { colour: number; glow: number; glowAlpha: number } | null {
+  const asked = testFlags().get('light');
+  const h = now.getHours();
+  const kind = asked === 'morning' || asked === 'sunset' || asked === 'day' ? asked : h >= 6 && h < 9 ? 'morning' : h >= 17 && h < 19 ? 'sunset' : 'day';
+  if (kind === 'morning') return { colour: 0xfff5e2, glow: 0xffe2a0, glowAlpha: 0.06 };
+  if (kind === 'sunset') return { colour: 0xffe0c8, glow: 0xff9a5c, glowAlpha: 0.07 };
+  return null;
+}
+
+/** Visual polish (Dec 3): where the koi pond is, in tiles, for its ripples and glints. */
+const POND = { x: 39.5, y: 26.25, rx: 3.5, ry: 1.5 };
 const WALK = loadTownWalk(townWalk);
 /** Every door in town: home, the Action Zone, and (Nov 23) the Street Smarts House. */
 const DOORS = [WALK.homeDoor, WALK.dojoDoor, ...(WALK.streetDoor ? [WALK.streetDoor] : [])];
@@ -122,6 +139,9 @@ export class TownScene extends WalkScene {
   private roomAt: Room = townRoom(WALK, 1);
   private walkers: Walker[] = [];
   private night = false;
+  /** Visual polish (Dec 3): the town's small living details (fx/townLife.ts). Off in the cutscene and with reduced motion. */
+  private life: TownLife | null = null;
+  private lifePieces: TownPiece[] = [];
   /** How many rows tall the view is now (eases between 7 on the streets and 12 on the Tower path). */
   private rowsNow = 7;
   /** Jay, Nov 22: the looks shop opens from town too (the button at the top right). */
@@ -194,6 +214,7 @@ export class TownScene extends WalkScene {
       return;
     }
     this.makeCrowd(Math.min(30, Math.max(0, Number(testFlags().get('crowd')) || 0)));
+    this.startLife();
     this.makeSocial();
     this.makeMiniMap();
     this.tourStop((data as TownSceneData | undefined)?.from);
@@ -487,7 +508,39 @@ export class TownScene extends WalkScene {
     return { pos: { x: door.spawn[0], y: door.spawn[1] }, facing: 'south' };
   }
 
+  /** Visual polish (Dec 3): swaying trees, pond ripples, birds, petals and footstep dust. */
+  private startLife(): void {
+    this.life = null;
+    // Morning gold or sunset orange over the whole town (a still tint, so it also shows with reduced motion).
+    const light = this.night ? null : townLight();
+    if (light) {
+      const [x0, x1, y0, y1] = this.bounds;
+      const w = (x1 - x0) * TILE;
+      const h = (y1 - y0) * TILE;
+      this.worldLayer.add(this.add.rectangle(x0 * TILE, y0 * TILE, w, h, light.colour, 1).setOrigin(0).setBlendMode(Phaser.BlendModes.MULTIPLY));
+      this.worldLayer.add(this.add.rectangle(x0 * TILE, y0 * TILE, w, h, light.glow, light.glowAlpha).setOrigin(0).setBlendMode(Phaser.BlendModes.ADD));
+    }
+    if (reducedMotion()) return;
+    const room = this.roomAt;
+    const open: Vec2[] = [];
+    for (let y = 9; y < room.height - 1; y++) for (let x = 1; x < room.width - 1; x++) if (!room.walls[y][x]) open.push({ x: x + 0.5, y: y + 0.5 });
+    const life = new TownLife(this, {
+      tile: TILE,
+      night: this.night,
+      pieces: this.lifePieces,
+      openCells: open,
+      addFloor: (o) => this.worldLayer.addAt(o, this.worldLayer.getIndex(this.standLayer)),
+      addAir: (o) => this.worldLayer.add(o),
+      pond: POND,
+      width: room.width,
+      height: room.height,
+    });
+    this.life = life;
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => life.destroy());
+  }
+
   protected drawRoom(): void {
+    this.lifePieces = [];
     const w = WALK.tiles[0].length;
     const all = Object.entries(staticSprites(this, TOWN_PACK)) as [string, TownSprite][];
     // The picture starts above row 0: the hills, the sky and the Tower.
@@ -512,6 +565,7 @@ export class TownScene extends WalkScene {
       else {
         for (const img of [...images, ...glows]) img.setDepth((s.sortRow ?? s.anchorTile[1]) * TILE + (lit ? 0.5 : 0));
         this.standLayer.add([...images, ...glows]);
+        if (!lit) this.lifePieces.push({ id, images, x: s.anchorTile[0] * TILE, y: s.anchorTile[1] * TILE });
       }
     }
     flat.sort((a, b) => a[0] - b[0]);
@@ -687,6 +741,7 @@ export class TownScene extends WalkScene {
       this.refreshZoom();
     }
     super.update(time, delta);
+    if (this.life && p) this.life.update({ x: p.x * TILE, y: p.y * TILE }, this.world.players.p1.moving && !this.paused, delta);
     this.social?.update();
     if (this.miniMap && this.world) this.miniMap.update(this.world.players.p1.pos, this.walkers.map((w) => w.pos), time);
     if (!this.walkers.length) return;

@@ -4,6 +4,7 @@ import { FONT, crisp, view } from './theme';
 import { KO, keptText } from '../game/knockout';
 import { reducedMotion } from '../game/motion';
 import { GREEN } from './tokens';
+import { addUiIcon, playUiIcon } from '../art/uiIcons';
 
 /**
  * Q-PREM-F11 fix: every tap on Screen 2 (the shade and Head home) is ignored for 500 ms after it
@@ -83,9 +84,18 @@ export function keptCard(
   // The door icon, drawn left of the label.
   const dx = label.x - label.width / 2 - 26;
   const dy = btnY + btnH / 2 - 11;
-  const door = scene.add.graphics();
-  door.fillStyle(0x8a5a32).fillRect(dx, dy, 16, 22).lineStyle(2, 0xfff6e0).strokeRect(dx, dy, 16, 22);
-  door.fillStyle(0xfff6e0).fillCircle(dx + 12, dy + 12, 1.8);
+  // Art audit B1: the Blender door, which swings open onto warm light as the card comes in (only a look: nothing waits on it); drawn if the art isn't loaded.
+  const doorArt = addUiIcon(scene, 'door', dx + 8, dy + 11, 40);
+  let door: Phaser.GameObjects.GameObject;
+  if (doorArt) {
+    door = doorArt;
+    playUiIcon(scene, doorArt, 'door-open');
+  } else {
+    const g = scene.add.graphics();
+    g.fillStyle(0x8a5a32).fillRect(dx, dy, 16, 22).lineStyle(2, 0xfff6e0).strokeRect(dx, dy, 16, 22);
+    g.fillStyle(0xfff6e0).fillCircle(dx + 12, dy + 12, 1.8);
+    door = g;
+  }
   container.add([bg, label, door]);
   bg.on(Phaser.Input.Events.GAMEOBJECT_POINTER_DOWN, go);
   shade.on(Phaser.Input.Events.GAMEOBJECT_POINTER_DOWN, go);

@@ -56,7 +56,9 @@ describe('P-MENU-e: CreateScene buttons are drawn at least 44 tall', () => {
   it('Boy / Girl, the arrows, Surprise, Done and Back are at least MIN_TAP tall (Nov 18 redesign)', () => {
     const calls = [...create.matchAll(/this\.button\(([^;]*)\);/g)].map((m) => m[1]);
     // Nov 23: + the two turn arrows beside the hero
-    expect(calls.length).toBe(10);
+    // Dec 12 (art audit B1): both Surprise buttons go through diceButton (one call, plus its own button at MIN_TAP).
+    expect(calls.length).toBe(9);
+    expect(method(create, 'diceButton')).toMatch(/h: MIN_TAP/);
     for (const c of calls) expect(c).toMatch(/, (MIN_TAP|h), /);
     // Every h used for a button is at least MIN_TAP.
     for (const m of create.matchAll(/const h = ([^;]*);/g)) expect(m[1]).toMatch(/^Math\.max\(MIN_TAP, /);

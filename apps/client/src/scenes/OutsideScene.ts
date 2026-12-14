@@ -1,9 +1,21 @@
+import Phaser from 'phaser';
+import { sfx } from '../audio/Sfx';
 import { wantsThrough, type MoveInput, type Room, type Vec2 } from '@dojo/sim';
 import { OUTSIDE, OUTSIDE_PACK } from '../game/actionZone';
-import { addStatic, staticArt, staticSprites, type StaticSprite } from '../art/art';
+import { addStatic, setStaticFrame, staticArt, staticSprites, type StaticSprite } from '../art/art';
+import { testFlags } from '../game/beta';
+import { reducedMotion } from '../game/motion';
 import { addExitCue } from '../ui/exitCue';
 import { TILE, WalkScene, type Facing } from './WalkScene';
 import { TOWN_PACK } from './TownScene';
+
+/**
+ * Jay, Dec 12: the old entrance "looks very drawn still ... needs to be animated". Entrance v2 (incoming-art/claude-az-outside):
+ * the same frame and tiles, rebuilt in Blender with cast shadows, a swaying palm, bobbing flower beds, glowing lamps and
+ * doors that open on the way in. The old art only shows with `?art=old`.
+ */
+const V2_PACK = 'dojo-az-outside-v2';
+const useV2 = () => testFlags().get('art') !== 'old';
 
 /** The scenery that stands behind the building (its sort row is north of the building's row 6). */
 const BEHIND_BUILDING_ROW = 6;
@@ -41,7 +53,83 @@ export class OutsideScene extends WalkScene {
   }
 
   protected roomPacks(): string[] {
-    return [OUTSIDE_PACK, TOWN_PACK];
+    return useV2() ? [V2_PACK] : [OUTSIDE_PACK, TOWN_PACK];
+  }
+
+  /** Entrance v2's doors (null with the old art). */
+  private doors: Phaser.GameObjects.Image[] | null = null;
+
+  /** Plays a static sprite's frames on a timer (loops, or stops on the last frame). */
+  private play(id: string, images: Phaser.GameObjects.Image[], s: StaticSprite, offset = 0, done?: () => void): void {
+    let f = offset % s.frames;
+    const ev = this.time.addEvent({
+      delay: 1000 / (s.fps ?? 12),
+      loop: true,
+      callback: () => {
+        f += 1;
+        if (f >= s.frames) {
+          if (!s.loop) {
+            ev.remove();
+            done?.();
+            return;
+          }
+          f = 0;
+        }
+        setStaticFrame(this, V2_PACK, id, images, f);
+      },
+    });
+    setStaticFrame(this, V2_PACK, id, images, f);
+  }
+
+  /** Entrance v2: ground, trees behind, building, doors, lamp glows, then everything that stands, sorted by row. */
+  private drawV2(): boolean {
+    const frame = staticArt(this, V2_PACK, 'azo-entrance');
+    if (!frame) return false;
+    const [ground, building] = addStatic(this, V2_PACK, 'azo-entrance', 0, 0);
+    const [ax, ay] = frame.anchor;
+    this.bounds = [-ax / TILE, (frame.frameWidth - ax) / TILE, -ay / TILE, (frame.frameHeight - ay) / TILE];
+    const still = reducedMotion();
+    const behind: Phaser.GameObjects.Image[] = [];
+    const front: Phaser.GameObjects.Image[] = [];
+    let k = 0;
+    for (const [id, s] of Object.entries(staticSprites(this, V2_PACK))) {
+      if (!s.anchorTile || id === 'azo-entrance') continue;
+      const images = addStatic(this, V2_PACK, id, s.anchorTile[0] * TILE, s.anchorTile[1] * TILE);
+      k += 1;
+      if (s.place === 'door') {
+        this.doors = images;
+        front.unshift(...images);
+      } else if (s.place === 'glow') {
+        front.push(...images);
+        if (!still) this.tweens.add({ targets: images, alpha: 0.55, duration: 1500 + k * 170, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+      } else if (s.sortRow !== undefined && s.sortRow < BEHIND_BUILDING_ROW) {
+        behind.push(...images);
+      } else {
+        for (const img of images) img.setDepth((s.sortRow ?? s.anchorTile[1]) * TILE);
+        this.standLayer.add(images);
+      }
+      if (still) continue;
+      if (s.frames > 1 && s.loop) this.play(id, images, s, id === 'azo-bed-b' ? 5 : 0);
+      if (s.place === 'scenery-tree') this.tweens.add({ targets: images, angle: 1.2, duration: 2600 + k * 230, yoyo: true, repeat: -1, ease: 'Sine.InOut', delay: k * 300 });
+    }
+    const cues = OUTSIDE.exits.map((e) =>
+      addExitCue(this, e.cue.x * TILE, e.cue.y * TILE, e.cue.w * TILE, e.cue.h * TILE, e.rect[0] < 1 ? 'left' : 'right'),
+    );
+    this.worldLayer.add([ground, ...behind, building, ...front, ...cues, this.standLayer].filter(Boolean));
+    return true;
+  }
+
+  /** Going in: the doors swing open, then the screen fades (straight away with reduced motion or the old art). */
+  private goInside(): void {
+    const s = staticArt(this, V2_PACK, 'azo-doors');
+    if (!this.doors || !s || reducedMotion()) return this.leave('ActionZoneInside');
+    this.leaving = true; // holds the hero while the doors open
+    sfx.doors();
+    this.play('azo-doors', this.doors, s, 0);
+    this.time.delayedCall(450, () => {
+      this.leaving = false;
+      this.leave('ActionZoneInside', undefined, false);
+    });
   }
 
   /** Back from inside you stand at the doors; arriving from the town you stand on the walk below the beds. */
@@ -51,6 +139,8 @@ export class OutsideScene extends WalkScene {
   }
 
   protected drawRoom(): void {
+    this.doors = null;
+    if (useV2() && this.drawV2()) return;
     const [ground, building, phone, address] = addStatic(this, OUTSIDE_PACK, 'outside-entrance-day', 0, 0);
     const frame = staticArt(this, OUTSIDE_PACK, 'outside-entrance-day');
     if (frame) {
@@ -118,7 +208,7 @@ export class OutsideScene extends WalkScene {
   /** The doorstep goes inside; either end of the bottom walk goes back to the town. */
   protected afterTick(p: Vec2): void {
     if (this.entered('front-door', OUTSIDE.frontDoor.enterRect, p)) {
-      this.leave('ActionZoneInside');
+      this.goInside();
       return;
     }
     for (const e of OUTSIDE.exits) {

@@ -28,6 +28,7 @@ import {
 import { addGearIcon, loadGearIcons } from '../art/gearIcons';
 import { sfx } from '../audio/Sfx';
 import { addStatic, loadArt, staticArt } from '../art/art';
+import { STAGE_PACK, UI_ICON_PACK, addStage, addUiIcon, playUiIcon } from '../art/uiIcons';
 import { makeStandingCharacter, ownColor } from '../art/player';
 import { AuraFx } from '../fx/aura';
 import { drawShape, playFx } from '../fx/shopFx';
@@ -146,7 +147,7 @@ export function openShop(
 
   // Everything the cards and the stage can show: pets, skin icons, decorations. Fetched once, in the background.
   // Nov 22 (Jay: the big preview looked pixelated): the stage draws skins and pets from full-detail packs.
-  const wanted = [ICON_PACK, DECOR_PACK, PETS_BIG_PACK, stagePack(body), stageSkinPack(body)];
+  const wanted = [ICON_PACK, UI_ICON_PACK, STAGE_PACK, DECOR_PACK, PETS_BIG_PACK, stagePack(body), stageSkinPack(body)];
   const missing = wanted.filter((p) => !scene.cache.json.exists(`art:${p}`) && !TRIED.has(p));
   for (const p of missing) TRIED.add(p);
   if (missing.length) {
@@ -233,8 +234,8 @@ export function openShop(
     const chip = scene.add.graphics();
     chip.fillStyle(0x0e0c1c, 0.85).fillRoundedRect(cx0, pad + 4, coinW, MIN_TAP - 8, (MIN_TAP - 8) / 2);
     chip.lineStyle(2, 0xffd166, 0.6).strokeRoundedRect(cx0, pad + 4, coinW, MIN_TAP - 8, (MIN_TAP - 8) / 2);
-    drawCoin(chip, cx0 + 18, pad + MIN_TAP / 2, 13);
     layer.add(chip);
+    coinIcon(layer, cx0 + 18, pad + MIN_TAP / 2, 13, true);
     text(cx0 + 18 + (coinW - 18) / 2, pad + (MIN_TAP - TYPE.title) / 2 - 1, `${profile.coins}`, TYPE.title + 2, '#fff6dc', true);
     // Nov 23: the Wish (the look being saved up for): a bar under the coins fills as coins come in
     const wishItem = profile.shop.wish ? itemOf(profile.shop.wish) : null;
@@ -254,6 +255,19 @@ export function openShop(
     if (selling) drawSellStage(pad, top, leftW, bodyH);
     else drawStage(look, pad, top, leftW, bodyH);
     drawShelf(look, pad + leftW + S3, top, width - (pad + leftW + S3) - pad, bodyH);
+  };
+
+  /** Art audit B1: the Blender coin (spinning on the big coin chip); the drawn coin if the art isn't loaded. */
+  const coinIcon = (parent: Phaser.GameObjects.Container, x: number, y: number, r: number, spin = false) => {
+    const img = addUiIcon(scene, spin ? 'coin-spin' : 'coin', x, y, r * 2.6);
+    if (img) {
+      parent.add(img);
+      if (spin) playUiIcon(scene, img, 'coin-spin');
+      return;
+    }
+    const g = scene.add.graphics();
+    drawCoin(g, x, y, r);
+    parent.add(g);
   };
 
   const drawCoin = (g: Phaser.GameObjects.Graphics, x: number, y: number, r: number) => {
@@ -278,10 +292,15 @@ export function openShop(
     // spotlight and podium
     const spot = scene.add.graphics();
     spot.fillStyle(0xffffff, 0.12).fillTriangle(cx - r * 0.4, top, cx + r * 0.4, top, cx + r * 2.2, feet).fillTriangle(cx - r * 0.4, top, cx - r * 2.2, feet, cx + r * 2.2, feet);
-    spot.fillStyle(0x2a7a3a).fillEllipse(cx, feet + 6, r * 4.4, r * 1.25);
-    spot.fillStyle(0x56c46a).fillEllipse(cx, feet + 2, r * 4.4, r * 1.2);
-    spot.fillStyle(0x8ee08a, 0.6).fillEllipse(cx - r * 0.4, feet, r * 2.6, r * 0.6);
     layer.add(spot);
+    // Art audit B2: the Blender stage; the drawn grass podium if the art isn't loaded.
+    const stage = addStage(scene, cx, feet + 2, r * 3.3);
+    if (stage) layer.add(stage);
+    else {
+      spot.fillStyle(0x2a7a3a).fillEllipse(cx, feet + 6, r * 4.4, r * 1.25);
+      spot.fillStyle(0x56c46a).fillEllipse(cx, feet + 2, r * 4.4, r * 1.2);
+      spot.fillStyle(0x8ee08a, 0.6).fillEllipse(cx - r * 0.4, feet, r * 2.6, r * 0.6);
+    }
     if (slot === 'wall') {
       const wall = scene.add.graphics();
       const wy = top + S2;
@@ -647,9 +666,7 @@ export function openShop(
       shelfC.add(scene.add.image(x, y, cardTexture(scene, cardW, cardH, `gear-${g.rarity}`, rar)).setOrigin(0));
       const icon = addGearIcon(scene, g, x + (cardW - 2) / 2, y + 7 + (cardH - 34) / 2, Math.min(cardW, cardH - 34) * 0.8);
       if (icon) shelfC.add(icon);
-      const c = scene.add.graphics();
-      drawCoin(c, x + 14, y + cardH - 16, 7);
-      shelfC.add(c);
+      coinIcon(shelfC, x + 14, y + cardH - 16, 7);
       shelfC.add(scene.add.text(x + 24, y + cardH - 24, `${sellValue(g)}`, { fontFamily: FONT, fontStyle: 'bold', fontSize: `${TYPE.label}px`, color: '#fff6dc' }).setResolution(crisp()).setStroke('#140f1c', 3));
       if (g.uid === pickedGear) shelfC.add(scene.add.graphics().lineStyle(4, 0xffffff).strokeRoundedRect(x - 2, y - 2, cardW + 2, cardH, 12));
       const hit = scene.add.zone(x + cardW / 2, y + cardH / 2, cardW, cardH).setInteractive({ useHandCursor: true });
@@ -730,9 +747,7 @@ export function openShop(
     // bottom strip: price, owned or worn
     const by = y + h - 25;
     if (it && !owned && !locked) {
-      const c = scene.add.graphics();
-      drawCoin(c, x + 14, by + 9, 7);
-      parent.add(c);
+      coinIcon(parent, x + 14, by + 9, 7);
       parent.add(scene.add.text(x + 24, by + 1, `${it.price}`, { fontFamily: FONT, fontStyle: 'bold', fontSize: `${TYPE.label}px`, color: '#fff6dc' }).setResolution(crisp()).setStroke('#140f1c', 3));
     } else {
       const label = locked ? '' : worn ? W.wearing : it ? '✓' : (W.none as string);
@@ -741,8 +756,10 @@ export function openShop(
     if (locked) {
       const l = scene.add.graphics();
       l.fillStyle(0x0e0c1c, 0.6).fillRoundedRect(x, y, w - 2, h - 4, 10);
-      l.fillStyle(0xe8e0f8).fillRoundedRect(ix - 8, iy, 16, 12, 3).lineStyle(3, 0xe8e0f8).strokeCircle(ix, iy - 3, 6);
       parent.add(l);
+      const lock = addUiIcon(scene, 'padlock-locked', ix, iy + 3, 34);
+      if (lock) parent.add(lock);
+      else l.fillStyle(0xe8e0f8).fillRoundedRect(ix - 8, iy, 16, 12, 3).lineStyle(3, 0xe8e0f8).strokeCircle(ix, iy - 3, 6);
     }
     if (worn) {
       const k = scene.add.graphics();

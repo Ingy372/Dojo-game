@@ -7,8 +7,12 @@ import { testFlags } from '../game/beta';
  * today's movement for a side-by-side check. Reduced motion turns it all off.
  */
 
+/**
+ * Dec 3 (Jay: "all these fixes are fine", item 1 of the visual plan): the motion is now on for everyone.
+ * The test link `?motion=old` shows the old stiff movement for a side-by-side check.
+ */
 export function motionTestOn(): boolean {
-  return testFlags().get('motion') === 'new';
+  return testFlags().get('motion') !== 'old';
 }
 
 /** How the body is pushed and squashed this frame: offset in tiles (along the ground), scale multipliers, tilt in radians. */

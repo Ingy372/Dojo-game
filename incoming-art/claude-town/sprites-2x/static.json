@@ -1,0 +1,2539 @@
+{
+ "about": "The town (Claude Code, Nov 18-19 2026), made by incoming-art/claude-town/source/build_town.py and pack_town.py. Rendered at 160 px per tile; the picture starts 9 rows above the town's row 0. Ground pieces are pinned at their top-left tile; every other piece at its anchor tile. A piece shows from belt stage `stage` and, with `until`, is replaced at that stage. `flat` pieces lie under the hero; `stand` pieces sort against the hero by `sortRow`; `lit` pieces are the night lights, laid over the night-tinted town, with `glows` [x, y, radius] in tiles.",
+ "ppt": 160,
+ "cols": 46,
+ "rows": 30,
+ "top": 9,
+ "sprites": {
+  "town-ground-00": {
+   "size": [
+    3684,
+    3044
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-ground-00.png"
+   },
+   "anchorPx": [
+    0,
+    0
+   ],
+   "anchorTile": [
+    0,
+    -9
+   ],
+   "place": "ground",
+   "stage": 1
+  },
+  "town-ground-10": {
+   "size": [
+    3684,
+    3200
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-ground-10.png"
+   },
+   "anchorPx": [
+    0,
+    0
+   ],
+   "anchorTile": [
+    0,
+    10
+   ],
+   "place": "ground",
+   "stage": 1
+  },
+  "town-ground-01": {
+   "size": [
+    3680,
+    3044
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-ground-01.png"
+   },
+   "anchorPx": [
+    0,
+    0
+   ],
+   "anchorTile": [
+    23,
+    -9
+   ],
+   "place": "ground",
+   "stage": 1
+  },
+  "town-ground-11": {
+   "size": [
+    3680,
+    3200
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-ground-11.png"
+   },
+   "anchorPx": [
+    0,
+    0
+   ],
+   "anchorTile": [
+    23,
+    10
+   ],
+   "place": "ground",
+   "stage": 1
+  },
+  "town-ground-lit": {
+   "size": [
+    656,
+    1938
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-ground-lit.png"
+   },
+   "anchorPx": [
+    -4520,
+    1296
+   ],
+   "anchorTile": [
+    0,
+    0
+   ],
+   "stage": 1,
+   "place": "lit-ground",
+   "glows": [
+    [
+     29.88,
+     -7.35,
+     1.0
+    ],
+    [
+     30.73,
+     -7.35,
+     1.0
+    ],
+    [
+     30.3,
+     -5.05,
+     0.55
+    ],
+    [
+     30.3,
+     -3.65,
+     0.55
+    ],
+    [
+     29.6,
+     -2.0,
+     0.5
+    ],
+    [
+     31.0,
+     -2.0,
+     0.5
+    ],
+    [
+     29.5,
+     -0.05,
+     0.55
+    ],
+    [
+     31.1,
+     -0.05,
+     0.55
+    ],
+    [
+     28.45,
+     3.8,
+     0.5
+    ],
+    [
+     32.15,
+     3.8,
+     0.5
+    ]
+   ]
+  },
+  "town-az": {
+   "size": [
+    1390,
+    1358
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-az.png"
+   },
+   "anchorPx": [
+    695.0,
+    1280.0
+   ],
+   "anchorTile": [
+    23.0,
+    9.0
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 9.0
+  },
+  "town-az-lit": {
+   "size": [
+    1135,
+    171
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-az-lit.png"
+   },
+   "anchorPx": [
+    568.0,
+    236.0
+   ],
+   "anchorTile": [
+    23.0,
+    9.0
+   ],
+   "stage": 1,
+   "place": "lit",
+   "sortRow": 9.001,
+   "glows": [
+    [
+     20.9,
+     8.07,
+     0.75
+    ],
+    [
+     25.0,
+     8.07,
+     0.75
+    ],
+    [
+     22.6,
+     8.23,
+     0.6
+    ],
+    [
+     23.3,
+     8.23,
+     0.6
+    ]
+   ]
+  },
+  "town-az-bench-a": {
+   "size": [
+    262,
+    164
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-az-bench-a.png"
+   },
+   "anchorPx": [
+    131.0,
+    135.0
+   ],
+   "anchorTile": [
+    19.95,
+    9.45
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 9.45
+  },
+  "town-az-chairs": {
+   "size": [
+    184,
+    174
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-az-chairs.png"
+   },
+   "anchorPx": [
+    104.0,
+    163.0
+   ],
+   "anchorTile": [
+    26.1,
+    9.5
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 9.5
+  },
+  "town-az-bed-0": {
+   "size": [
+    207,
+    133
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-az-bed-0.png"
+   },
+   "anchorPx": [
+    103.0,
+    74.0
+   ],
+   "anchorTile": [
+    21.55,
+    9.55
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 9.55
+  },
+  "town-az-bed-1": {
+   "size": [
+    206,
+    133
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-az-bed-1.png"
+   },
+   "anchorPx": [
+    103.0,
+    74.0
+   ],
+   "anchorTile": [
+    24.45,
+    9.55
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 9.55
+  },
+  "town-market": {
+   "size": [
+    1514,
+    1017
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-market.png"
+   },
+   "anchorPx": [
+    757.0,
+    889.0
+   ],
+   "anchorTile": [
+    7.6,
+    9.0
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 9.0
+  },
+  "town-market-lit": {
+   "size": [
+    1202,
+    24
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-market-lit.png"
+   },
+   "anchorPx": [
+    601.0,
+    137.0
+   ],
+   "anchorTile": [
+    7.6,
+    9.0
+   ],
+   "stage": 1,
+   "place": "lit",
+   "sortRow": 9.001,
+   "glows": [
+    [
+     4.38,
+     8.19,
+     0.84
+    ],
+    [
+     5.45,
+     8.19,
+     0.84
+    ],
+    [
+     6.52,
+     8.19,
+     0.84
+    ],
+    [
+     7.59,
+     8.19,
+     0.84
+    ],
+    [
+     8.67,
+     8.19,
+     0.84
+    ],
+    [
+     9.74,
+     8.19,
+     0.84
+    ],
+    [
+     10.81,
+     8.19,
+     0.84
+    ]
+   ]
+  },
+  "town-lot": {
+   "size": [
+    1478,
+    473
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-lot.png"
+   },
+   "anchorPx": [
+    739.0,
+    440.0
+   ],
+   "anchorTile": [
+    38.0,
+    8.85
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 8.85,
+   "until": 5
+  },
+  "town-hall": {
+   "size": [
+    1626,
+    1089
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-hall.png"
+   },
+   "anchorPx": [
+    813.0,
+    1031.0
+   ],
+   "anchorTile": [
+    38.0,
+    9.0
+   ],
+   "stage": 5,
+   "place": "stand",
+   "sortRow": 9.0
+  },
+  "town-my-dojo": {
+   "size": [
+    1322,
+    1098
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-my-dojo.png"
+   },
+   "anchorPx": [
+    661.0,
+    1040.0
+   ],
+   "anchorTile": [
+    38.5,
+    20.0
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 20.0
+  },
+  "town-my-dojo-lit": {
+   "size": [
+    1034,
+    140
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-my-dojo-lit.png"
+   },
+   "anchorPx": [
+    517.0,
+    155.0
+   ],
+   "anchorTile": [
+    38.5,
+    20.0
+   ],
+   "stage": 1,
+   "place": "lit",
+   "sortRow": 20.001,
+   "glows": [
+    [
+     35.92,
+     19.33,
+     0.95
+    ],
+    [
+     41.02,
+     19.33,
+     0.95
+    ],
+    [
+     37.52,
+     19.43,
+     0.5
+    ],
+    [
+     39.42,
+     19.43,
+     0.5
+    ],
+    [
+     38.47,
+     19.58,
+     0.8
+    ]
+   ]
+  },
+  "town-shrub-0": {
+   "size": [
+    180,
+    142
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-shrub-0.png"
+   },
+   "anchorPx": [
+    90.0,
+    113.0
+   ],
+   "anchorTile": [
+    35.8,
+    20.7
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 20.7,
+   "until": 2
+  },
+  "town-flowers-0": {
+   "size": [
+    214,
+    138
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-flowers-0.png"
+   },
+   "anchorPx": [
+    107.0,
+    91.0
+   ],
+   "anchorTile": [
+    35.8,
+    20.7
+   ],
+   "stage": 2,
+   "place": "stand",
+   "sortRow": 20.7
+  },
+  "town-shrub-1": {
+   "size": [
+    180,
+    142
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-shrub-1.png"
+   },
+   "anchorPx": [
+    90.0,
+    113.0
+   ],
+   "anchorTile": [
+    41.2,
+    20.7
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 20.7,
+   "until": 2
+  },
+  "town-flowers-1": {
+   "size": [
+    214,
+    138
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-flowers-1.png"
+   },
+   "anchorPx": [
+    107.0,
+    91.0
+   ],
+   "anchorTile": [
+    41.2,
+    20.7
+   ],
+   "stage": 2,
+   "place": "stand",
+   "sortRow": 20.7
+  },
+  "town-statue": {
+   "size": [
+    407,
+    647
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-statue.png"
+   },
+   "anchorPx": [
+    203.0,
+    665.0
+   ],
+   "anchorTile": [
+    23.0,
+    20.2
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 20.0,
+   "until": 10
+  },
+  "town-statue-gold": {
+   "size": [
+    407,
+    647
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-statue-gold.png"
+   },
+   "anchorPx": [
+    203.0,
+    665.0
+   ],
+   "anchorTile": [
+    23.0,
+    20.2
+   ],
+   "stage": 10,
+   "place": "stand",
+   "sortRow": 20.0
+  },
+  "town-statue-gold-lit": {
+   "size": [
+    310,
+    326
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-statue-gold-lit.png"
+   },
+   "anchorPx": [
+    155.0,
+    637.0
+   ],
+   "anchorTile": [
+    23.0,
+    20.2
+   ],
+   "stage": 10,
+   "place": "lit",
+   "sortRow": 20.001,
+   "glows": [
+    [
+     22.51,
+     17.22,
+     1.0
+    ],
+    [
+     23.46,
+     17.22,
+     1.0
+    ]
+   ]
+  },
+  "town-plaza-sakura-0": {
+   "size": [
+    538,
+    547
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-plaza-sakura-0.png"
+   },
+   "anchorPx": [
+    264.0,
+    458.0
+   ],
+   "anchorTile": [
+    17.5,
+    16.5
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 16.5
+  },
+  "town-plaza-sakura-1": {
+   "size": [
+    538,
+    548
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-plaza-sakura-1.png"
+   },
+   "anchorPx": [
+    264.0,
+    458.0
+   ],
+   "anchorTile": [
+    28.5,
+    16.5
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 16.5
+  },
+  "town-plaza-sakura-2": {
+   "size": [
+    538,
+    548
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-plaza-sakura-2.png"
+   },
+   "anchorPx": [
+    264.0,
+    458.0
+   ],
+   "anchorTile": [
+    17.5,
+    22.5
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 22.5
+  },
+  "town-plaza-sakura-3": {
+   "size": [
+    538,
+    547
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-plaza-sakura-3.png"
+   },
+   "anchorPx": [
+    264.0,
+    458.0
+   ],
+   "anchorTile": [
+    28.5,
+    22.5
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 22.5
+  },
+  "town-plaza-bench-0": {
+   "size": [
+    230,
+    169
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-plaza-bench-0.png"
+   },
+   "anchorPx": [
+    115.0,
+    140.0
+   ],
+   "anchorTile": [
+    17.5,
+    24.4
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 24.4
+  },
+  "town-plaza-bench-1": {
+   "size": [
+    230,
+    169
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-plaza-bench-1.png"
+   },
+   "anchorPx": [
+    115.0,
+    140.0
+   ],
+   "anchorTile": [
+    28.5,
+    24.4
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 24.4
+  },
+  "town-torii": {
+   "size": [
+    1190,
+    460
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-torii.png"
+   },
+   "anchorPx": [
+    595.0,
+    436.0
+   ],
+   "anchorTile": [
+    23.0,
+    25.5
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 25.5,
+   "until": 4
+  },
+  "town-torii-red": {
+   "size": [
+    1190,
+    460
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-torii-red.png"
+   },
+   "anchorPx": [
+    595.0,
+    436.0
+   ],
+   "anchorTile": [
+    23.0,
+    25.5
+   ],
+   "stage": 4,
+   "place": "stand",
+   "sortRow": 25.5
+  },
+  "town-toro-0": {
+   "size": [
+    136,
+    277
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-toro-0.png"
+   },
+   "anchorPx": [
+    68.0,
+    242.0
+   ],
+   "anchorTile": [
+    20.5,
+    27.6
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 27.6,
+   "until": 7
+  },
+  "town-toro-lit-0": {
+   "size": [
+    146,
+    277
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-toro-lit-0.png"
+   },
+   "anchorPx": [
+    73.0,
+    242.0
+   ],
+   "anchorTile": [
+    20.5,
+    27.6
+   ],
+   "stage": 7,
+   "place": "stand",
+   "sortRow": 27.6
+  },
+  "town-toro-lit-0-lit": {
+   "size": [
+    146,
+    107
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-toro-lit-0-lit.png"
+   },
+   "anchorPx": [
+    73.0,
+    155.0
+   ],
+   "anchorTile": [
+    20.5,
+    27.6
+   ],
+   "stage": 7,
+   "place": "lit",
+   "sortRow": 27.601000000000003,
+   "glows": [
+    [
+     20.49,
+     26.93,
+     0.75
+    ]
+   ]
+  },
+  "town-toro-1": {
+   "size": [
+    136,
+    277
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-toro-1.png"
+   },
+   "anchorPx": [
+    68.0,
+    242.0
+   ],
+   "anchorTile": [
+    25.5,
+    27.6
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 27.6,
+   "until": 7
+  },
+  "town-toro-lit-1": {
+   "size": [
+    146,
+    277
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-toro-lit-1.png"
+   },
+   "anchorPx": [
+    73.0,
+    242.0
+   ],
+   "anchorTile": [
+    25.5,
+    27.6
+   ],
+   "stage": 7,
+   "place": "stand",
+   "sortRow": 27.6
+  },
+  "town-toro-lit-1-lit": {
+   "size": [
+    146,
+    107
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-toro-lit-1-lit.png"
+   },
+   "anchorPx": [
+    73.0,
+    155.0
+   ],
+   "anchorTile": [
+    25.5,
+    27.6
+   ],
+   "stage": 7,
+   "place": "lit",
+   "sortRow": 27.601000000000003,
+   "glows": [
+    [
+     25.49,
+     26.93,
+     0.75
+    ]
+   ]
+  },
+  "town-toro-2": {
+   "size": [
+    136,
+    277
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-toro-2.png"
+   },
+   "anchorPx": [
+    68.0,
+    242.0
+   ],
+   "anchorTile": [
+    14.3,
+    9.5
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 9.5,
+   "until": 7
+  },
+  "town-toro-lit-2": {
+   "size": [
+    146,
+    277
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-toro-lit-2.png"
+   },
+   "anchorPx": [
+    73.0,
+    242.0
+   ],
+   "anchorTile": [
+    14.3,
+    9.5
+   ],
+   "stage": 7,
+   "place": "stand",
+   "sortRow": 9.5
+  },
+  "town-toro-lit-2-lit": {
+   "size": [
+    146,
+    107
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-toro-lit-2-lit.png"
+   },
+   "anchorPx": [
+    73.0,
+    155.0
+   ],
+   "anchorTile": [
+    14.3,
+    9.5
+   ],
+   "stage": 7,
+   "place": "lit",
+   "sortRow": 9.501,
+   "glows": [
+    [
+     14.29,
+     8.83,
+     0.75
+    ]
+   ]
+  },
+  "town-toro-3": {
+   "size": [
+    136,
+    277
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-toro-3.png"
+   },
+   "anchorPx": [
+    68.0,
+    242.0
+   ],
+   "anchorTile": [
+    32.3,
+    9.5
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 9.5,
+   "until": 7
+  },
+  "town-toro-lit-3": {
+   "size": [
+    146,
+    277
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-toro-lit-3.png"
+   },
+   "anchorPx": [
+    73.0,
+    242.0
+   ],
+   "anchorTile": [
+    32.3,
+    9.5
+   ],
+   "stage": 7,
+   "place": "stand",
+   "sortRow": 9.5
+  },
+  "town-toro-lit-3-lit": {
+   "size": [
+    146,
+    107
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-toro-lit-3-lit.png"
+   },
+   "anchorPx": [
+    73.0,
+    155.0
+   ],
+   "anchorTile": [
+    32.3,
+    9.5
+   ],
+   "stage": 7,
+   "place": "lit",
+   "sortRow": 9.501,
+   "glows": [
+    [
+     32.29,
+     8.83,
+     0.75
+    ]
+   ]
+  },
+  "town-toro-4": {
+   "size": [
+    136,
+    277
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-toro-4.png"
+   },
+   "anchorPx": [
+    68.0,
+    242.0
+   ],
+   "anchorTile": [
+    44.2,
+    9.5
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 9.5,
+   "until": 7
+  },
+  "town-toro-lit-4": {
+   "size": [
+    146,
+    277
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-toro-lit-4.png"
+   },
+   "anchorPx": [
+    73.0,
+    242.0
+   ],
+   "anchorTile": [
+    44.2,
+    9.5
+   ],
+   "stage": 7,
+   "place": "stand",
+   "sortRow": 9.5
+  },
+  "town-toro-lit-4-lit": {
+   "size": [
+    146,
+    107
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-toro-lit-4-lit.png"
+   },
+   "anchorPx": [
+    73.0,
+    155.0
+   ],
+   "anchorTile": [
+    44.2,
+    9.5
+   ],
+   "stage": 7,
+   "place": "lit",
+   "sortRow": 9.501,
+   "glows": [
+    [
+     44.19,
+     8.83,
+     0.75
+    ]
+   ]
+  },
+  "town-pond-lantern": {
+   "size": [
+    124,
+    236
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-pond-lantern.png"
+   },
+   "anchorPx": [
+    62.0,
+    206.0
+   ],
+   "anchorTile": [
+    34.6,
+    25.4
+   ],
+   "stage": 7,
+   "place": "stand",
+   "sortRow": 25.4
+  },
+  "town-pond-lantern-lit": {
+   "size": [
+    124,
+    91
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-pond-lantern-lit.png"
+   },
+   "anchorPx": [
+    62.0,
+    132.0
+   ],
+   "anchorTile": [
+    34.6,
+    25.4
+   ],
+   "stage": 7,
+   "place": "lit",
+   "sortRow": 25.401,
+   "glows": [
+    [
+     34.56,
+     24.83,
+     0.65
+    ]
+   ]
+  },
+  "town-lantern-0": {
+   "size": [
+    110,
+    301
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-lantern-0.png"
+   },
+   "anchorPx": [
+    43.0,
+    283.0
+   ],
+   "anchorTile": [
+    3.0,
+    9.4
+   ],
+   "stage": 2,
+   "place": "stand",
+   "sortRow": 9.4
+  },
+  "town-lantern-0-lit": {
+   "size": [
+    64,
+    78
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-lantern-0-lit.png"
+   },
+   "anchorPx": [
+    0.0,
+    257.0
+   ],
+   "anchorTile": [
+    3.0,
+    9.4
+   ],
+   "stage": 2,
+   "place": "lit",
+   "sortRow": 9.401,
+   "glows": [
+    [
+     3.2,
+     7.99,
+     0.5
+    ]
+   ]
+  },
+  "town-lantern-1": {
+   "size": [
+    110,
+    300
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-lantern-1.png"
+   },
+   "anchorPx": [
+    43.0,
+    283.0
+   ],
+   "anchorTile": [
+    12.2,
+    9.4
+   ],
+   "stage": 2,
+   "place": "stand",
+   "sortRow": 9.4
+  },
+  "town-lantern-1-lit": {
+   "size": [
+    62,
+    73
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-lantern-1-lit.png"
+   },
+   "anchorPx": [
+    -1.0,
+    252.0
+   ],
+   "anchorTile": [
+    12.2,
+    9.4
+   ],
+   "stage": 2,
+   "place": "lit",
+   "sortRow": 9.401,
+   "glows": [
+    [
+     12.36,
+     8.02,
+     0.5
+    ]
+   ]
+  },
+  "town-lantern-2": {
+   "size": [
+    111,
+    300
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-lantern-2.png"
+   },
+   "anchorPx": [
+    43.0,
+    283.0
+   ],
+   "anchorTile": [
+    17.6,
+    9.4
+   ],
+   "stage": 2,
+   "place": "stand",
+   "sortRow": 9.4
+  },
+  "town-lantern-2-lit": {
+   "size": [
+    62,
+    73
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-lantern-2-lit.png"
+   },
+   "anchorPx": [
+    -1.0,
+    252.0
+   ],
+   "anchorTile": [
+    17.6,
+    9.4
+   ],
+   "stage": 2,
+   "place": "lit",
+   "sortRow": 9.401,
+   "glows": [
+    [
+     17.76,
+     8.02,
+     0.5
+    ]
+   ]
+  },
+  "town-lantern-3": {
+   "size": [
+    110,
+    301
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-lantern-3.png"
+   },
+   "anchorPx": [
+    43.0,
+    284.0
+   ],
+   "anchorTile": [
+    28.4,
+    9.4
+   ],
+   "stage": 2,
+   "place": "stand",
+   "sortRow": 9.4
+  },
+  "town-lantern-3-lit": {
+   "size": [
+    63,
+    73
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-lantern-3-lit.png"
+   },
+   "anchorPx": [
+    0.0,
+    252.0
+   ],
+   "anchorTile": [
+    28.4,
+    9.4
+   ],
+   "stage": 2,
+   "place": "lit",
+   "sortRow": 9.401,
+   "glows": [
+    [
+     28.55,
+     8.02,
+     0.5
+    ]
+   ]
+  },
+  "town-lantern-4": {
+   "size": [
+    111,
+    301
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-lantern-4.png"
+   },
+   "anchorPx": [
+    43.0,
+    284.0
+   ],
+   "anchorTile": [
+    33.4,
+    9.4
+   ],
+   "stage": 2,
+   "place": "stand",
+   "sortRow": 9.4
+  },
+  "town-lantern-4-lit": {
+   "size": [
+    62,
+    74
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-lantern-4-lit.png"
+   },
+   "anchorPx": [
+    -1.0,
+    253.0
+   ],
+   "anchorTile": [
+    33.4,
+    9.4
+   ],
+   "stage": 2,
+   "place": "lit",
+   "sortRow": 9.401,
+   "glows": [
+    [
+     33.56,
+     8.02,
+     0.5
+    ]
+   ]
+  },
+  "town-lantern-5": {
+   "size": [
+    110,
+    300
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-lantern-5.png"
+   },
+   "anchorPx": [
+    43.0,
+    283.0
+   ],
+   "anchorTile": [
+    42.6,
+    9.4
+   ],
+   "stage": 2,
+   "place": "stand",
+   "sortRow": 9.4
+  },
+  "town-lantern-5-lit": {
+   "size": [
+    62,
+    73
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-lantern-5-lit.png"
+   },
+   "anchorPx": [
+    -1.0,
+    252.0
+   ],
+   "anchorTile": [
+    42.6,
+    9.4
+   ],
+   "stage": 2,
+   "place": "lit",
+   "sortRow": 9.401,
+   "glows": [
+    [
+     42.76,
+     8.02,
+     0.5
+    ]
+   ]
+  },
+  "town-rock-0": {
+   "size": [
+    380,
+    269
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-rock-0.png"
+   },
+   "anchorPx": [
+    203.0,
+    246.0
+   ],
+   "anchorTile": [
+    5.0,
+    18.575
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 18.575
+  },
+  "town-rock-1": {
+   "size": [
+    305,
+    220
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-rock-1.png"
+   },
+   "anchorPx": [
+    163.0,
+    197.0
+   ],
+   "anchorTile": [
+    10.0,
+    19.9
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 19.9
+  },
+  "town-rock-2": {
+   "size": [
+    275,
+    200
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-rock-2.png"
+   },
+   "anchorPx": [
+    147.0,
+    177.2
+   ],
+   "anchorTile": [
+    6.4,
+    22.57
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 22.57
+  },
+  "town-basin": {
+   "size": [
+    264,
+    305
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-basin.png"
+   },
+   "anchorPx": [
+    140.0,
+    195.0
+   ],
+   "anchorTile": [
+    11.4,
+    23.2
+   ],
+   "stage": 3,
+   "place": "stand",
+   "sortRow": 23.2
+  },
+  "town-toro-5": {
+   "size": [
+    136,
+    277
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-toro-5.png"
+   },
+   "anchorPx": [
+    68.0,
+    242.0
+   ],
+   "anchorTile": [
+    3.1,
+    21.2
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 21.2,
+   "until": 7
+  },
+  "town-toro-lit-5": {
+   "size": [
+    146,
+    277
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-toro-lit-5.png"
+   },
+   "anchorPx": [
+    73.0,
+    242.0
+   ],
+   "anchorTile": [
+    3.1,
+    21.2
+   ],
+   "stage": 7,
+   "place": "stand",
+   "sortRow": 21.2
+  },
+  "town-toro-lit-5-lit": {
+   "size": [
+    146,
+    107
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-toro-lit-5-lit.png"
+   },
+   "anchorPx": [
+    73.0,
+    155.0
+   ],
+   "anchorTile": [
+    3.1,
+    21.2
+   ],
+   "stage": 7,
+   "place": "lit",
+   "sortRow": 21.201,
+   "glows": [
+    [
+     3.09,
+     20.53,
+     0.75
+    ]
+   ]
+  },
+  "town-maple": {
+   "size": [
+    348,
+    356
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-maple.png"
+   },
+   "anchorPx": [
+    170.0,
+    297.0
+   ],
+   "anchorTile": [
+    3.3,
+    16.9
+   ],
+   "stage": 6,
+   "place": "stand",
+   "sortRow": 16.9
+  },
+  "town-mook-jong": {
+   "size": [
+    200,
+    278
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-mook-jong.png"
+   },
+   "anchorPx": [
+    100.0,
+    239.0
+   ],
+   "anchorTile": [
+    5.5,
+    25.6
+   ],
+   "stage": 9,
+   "place": "stand",
+   "sortRow": 25.6
+  },
+  "town-plaza-banner-0": {
+   "size": [
+    107,
+    336
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-plaza-banner-0.png"
+   },
+   "anchorPx": [
+    31.0,
+    322.0
+   ],
+   "anchorTile": [
+    15.4,
+    18.0
+   ],
+   "stage": 4,
+   "place": "stand",
+   "sortRow": 18.0
+  },
+  "town-plaza-banner-1": {
+   "size": [
+    107,
+    336
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-plaza-banner-1.png"
+   },
+   "anchorPx": [
+    31.0,
+    322.0
+   ],
+   "anchorTile": [
+    15.4,
+    21.0
+   ],
+   "stage": 4,
+   "place": "stand",
+   "sortRow": 21.0
+  },
+  "town-plaza-banner-2": {
+   "size": [
+    108,
+    336
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-plaza-banner-2.png"
+   },
+   "anchorPx": [
+    31.0,
+    322.0
+   ],
+   "anchorTile": [
+    30.6,
+    18.0
+   ],
+   "stage": 4,
+   "place": "stand",
+   "sortRow": 18.0
+  },
+  "town-plaza-banner-3": {
+   "size": [
+    107,
+    336
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-plaza-banner-3.png"
+   },
+   "anchorPx": [
+    31.0,
+    322.0
+   ],
+   "anchorTile": [
+    30.6,
+    21.0
+   ],
+   "stage": 4,
+   "place": "stand",
+   "sortRow": 21.0
+  },
+  "town-tree-0": {
+   "size": [
+    342,
+    418
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-tree-0.png"
+   },
+   "anchorPx": [
+    171.0,
+    359.0
+   ],
+   "anchorTile": [
+    1.6,
+    15.6
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 15.6,
+   "until": 6
+  },
+  "town-tree-sakura-0": {
+   "size": [
+    545,
+    535
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-tree-sakura-0.png"
+   },
+   "anchorPx": [
+    256.0,
+    441.0
+   ],
+   "anchorTile": [
+    1.6,
+    15.6
+   ],
+   "stage": 6,
+   "place": "stand",
+   "sortRow": 15.6
+  },
+  "town-tree-1": {
+   "size": [
+    312,
+    380
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-tree-1.png"
+   },
+   "anchorPx": [
+    156.0,
+    327.0
+   ],
+   "anchorTile": [
+    13.6,
+    23.6
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 23.6,
+   "until": 6
+  },
+  "town-tree-sakura-1": {
+   "size": [
+    517,
+    488
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-tree-sakura-1.png"
+   },
+   "anchorPx": [
+    254.0,
+    402.0
+   ],
+   "anchorTile": [
+    13.6,
+    23.6
+   ],
+   "stage": 6,
+   "place": "stand",
+   "sortRow": 23.6
+  },
+  "town-tree-2": {
+   "size": [
+    342,
+    418
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-tree-2.png"
+   },
+   "anchorPx": [
+    171.0,
+    359.0
+   ],
+   "anchorTile": [
+    31.6,
+    27.4
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 27.4,
+   "until": 6
+  },
+  "town-tree-sakura-2": {
+   "size": [
+    568,
+    536
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-tree-sakura-2.png"
+   },
+   "anchorPx": [
+    279.0,
+    442.0
+   ],
+   "anchorTile": [
+    31.6,
+    27.4
+   ],
+   "stage": 6,
+   "place": "stand",
+   "sortRow": 27.4
+  },
+  "town-tree-3": {
+   "size": [
+    312,
+    380
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-tree-3.png"
+   },
+   "anchorPx": [
+    156.0,
+    327.0
+   ],
+   "anchorTile": [
+    14.4,
+    27.6
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 27.6,
+   "until": 6
+  },
+  "town-tree-sakura-3": {
+   "size": [
+    517,
+    488
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-tree-sakura-3.png"
+   },
+   "anchorPx": [
+    254.0,
+    402.0
+   ],
+   "anchorTile": [
+    14.4,
+    27.6
+   ],
+   "stage": 6,
+   "place": "stand",
+   "sortRow": 27.6
+  },
+  "town-tree-4": {
+   "size": [
+    312,
+    380
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-tree-4.png"
+   },
+   "anchorPx": [
+    156.0,
+    327.0
+   ],
+   "anchorTile": [
+    44.0,
+    23.4
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 23.4,
+   "until": 6
+  },
+  "town-tree-sakura-4": {
+   "size": [
+    517,
+    488
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-tree-sakura-4.png"
+   },
+   "anchorPx": [
+    254.0,
+    402.0
+   ],
+   "anchorTile": [
+    44.0,
+    23.4
+   ],
+   "stage": 6,
+   "place": "stand",
+   "sortRow": 23.4
+  },
+  "town-tree-5": {
+   "size": [
+    282,
+    343
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-tree-5.png"
+   },
+   "anchorPx": [
+    141.0,
+    295.0
+   ],
+   "anchorTile": [
+    32.6,
+    15.4
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 15.4,
+   "until": 6
+  },
+  "town-tree-sakura-5": {
+   "size": [
+    467,
+    439
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-tree-sakura-5.png"
+   },
+   "anchorPx": [
+    229.0,
+    362.0
+   ],
+   "anchorTile": [
+    32.6,
+    15.4
+   ],
+   "stage": 6,
+   "place": "stand",
+   "sortRow": 15.4
+  },
+  "town-pine-0": {
+   "size": [
+    422,
+    489
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-pine-0.png"
+   },
+   "anchorPx": [
+    197.0,
+    420.0
+   ],
+   "anchorTile": [
+    2.4,
+    27.2
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 27.2
+  },
+  "town-pine-1": {
+   "size": [
+    368,
+    424
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-pine-1.png"
+   },
+   "anchorPx": [
+    172.0,
+    365.0
+   ],
+   "anchorTile": [
+    44.0,
+    28.2
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 28.2
+  },
+  "town-pine-2": {
+   "size": [
+    332,
+    381
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-pine-2.png"
+   },
+   "anchorPx": [
+    155.0,
+    328.0
+   ],
+   "anchorTile": [
+    11.6,
+    28.0
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 28.0
+  },
+  "town-bamboo-sw": {
+   "size": [
+    518,
+    643
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-bamboo-sw.png"
+   },
+   "anchorPx": [
+    290.0,
+    637.0
+   ],
+   "anchorTile": [
+    8.6,
+    28.4
+   ],
+   "stage": 6,
+   "place": "stand",
+   "sortRow": 28.4
+  },
+  "town-bamboo-md": {
+   "size": [
+    360,
+    517
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-bamboo-md.png"
+   },
+   "anchorPx": [
+    130.0,
+    547.0
+   ],
+   "anchorTile": [
+    43.7,
+    19.6
+   ],
+   "stage": 6,
+   "place": "stand",
+   "sortRow": 19.6
+  },
+  "town-taiko": {
+   "size": [
+    602,
+    499
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-taiko.png"
+   },
+   "anchorPx": [
+    301.0,
+    451.0
+   ],
+   "anchorTile": [
+    23.0,
+    28.6
+   ],
+   "stage": 8,
+   "place": "stand",
+   "sortRow": 28.6
+  },
+  "town-koi": {
+   "size": [
+    936,
+    391
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-koi.png"
+   },
+   "anchorPx": [
+    460.0,
+    184.0
+   ],
+   "anchorTile": [
+    39.5,
+    26.2
+   ],
+   "stage": 3,
+   "place": "flat",
+   "sortRow": 26.2
+  },
+  "town-petals": {
+   "size": [
+    2380,
+    2359
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-petals.png"
+   },
+   "anchorPx": [
+    1171.0,
+    919.0
+   ],
+   "anchorTile": [
+    23.0,
+    20.0
+   ],
+   "stage": 6,
+   "place": "flat",
+   "sortRow": 20.0
+  },
+  "town-gold-ring": {
+   "size": [
+    954,
+    940
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-gold-ring.png"
+   },
+   "anchorPx": [
+    477.0,
+    476.0
+   ],
+   "anchorTile": [
+    23.0,
+    19.0
+   ],
+   "stage": 10,
+   "place": "flat",
+   "sortRow": 19.0
+  },
+  "town-swall-0": {
+   "size": [
+    2464,
+    190
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-swall-0.png"
+   },
+   "anchorPx": [
+    1226.7,
+    155.0
+   ],
+   "anchorTile": [
+    7.667,
+    29.6
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 29.2
+  },
+  "town-swall-1": {
+   "size": [
+    2475,
+    190
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-swall-1.png"
+   },
+   "anchorPx": [
+    1237.0,
+    155.0
+   ],
+   "anchorTile": [
+    23.0,
+    29.6
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 29.2
+  },
+  "town-swall-2": {
+   "size": [
+    2464,
+    190
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-swall-2.png"
+   },
+   "anchorPx": [
+    1237.3,
+    155.0
+   ],
+   "anchorTile": [
+    38.333,
+    29.6
+   ],
+   "stage": 1,
+   "place": "stand",
+   "sortRow": 29.2
+  },
+  "town-az-palm": {
+   "size": [
+    468,
+    474
+   ],
+   "layers": [
+    "day"
+   ],
+   "files": {
+    "day": "town-az-palm.png"
+   },
+   "anchorPx": [
+    173.0,
+    429.0
+   ],
+   "anchorTile": [
+    28.4,
+    9.4
+   ],
+   "stage": 1,
+   "place": "outside",
+   "sortRow": 9.4
+  }
+ }
+}

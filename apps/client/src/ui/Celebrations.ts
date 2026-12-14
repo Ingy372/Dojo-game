@@ -2,6 +2,7 @@
 // Sizes follow core-design section 9: the promotion ceremony is the biggest moment in
 // the game, then a stripe, then a sign-off; Sensei's Seal and the Blessing are small.
 
+import { addCelebrationLight, popIn, type CelebrationTier } from '../fx/celebrate';
 import Phaser from 'phaser';
 import type { BeltInfo, RealPay, RequirementStatus, RewardMoment, TrainingState, VerseScroll } from '@dojo/sim';
 import { EARN, gainText, litGateLock, signOffCardText, signOffGain, signOffLines, signOffsMixed, signOffsRow, signOffsTitle, stripeGain, promotionFaith } from '@dojo/sim';
@@ -159,6 +160,14 @@ export class Celebrations {
     }
     this.readyAt = this.scene.time.now + wait;
     const { width, height } = this.size();
+    // VISUAL POLISH (Dec 3): light behind the card and a small pop as it arrives. A real promotion gets the most,
+    // other real achievements a warm glow and sparkles, game-only cards a soft glow. Faith scrolls stay calm.
+    if (step.kind !== 'verse' && step.kind !== 'creed') {
+      const real = step.kind === 'coins' || (step.kind === 'moment' && step.moment.kind !== 'evolved');
+      const tier: CelebrationTier = step.kind === 'bow' || step.kind === 'gate' || step.kind === 'summary' ? 'top' : real ? 'real' : 'game';
+      addCelebrationLight(this.scene, this.layer, width, height, tier, reducedMotion());
+      popIn(this.scene, this.layer, width, height, reducedMotion());
+    }
     const hint = this.text(width / 2, height - 22, 'Tap to continue', 14, '#b9ad99').setOrigin(0.5).setAlpha(0);
     this.scene.tweens.add({ targets: hint, alpha: 1, delay: wait, duration: 300 });
   }
@@ -249,7 +258,8 @@ export class Celebrations {
       if (e.kind === 'stripe' || e.kind === 'signOff' || e.kind === 'signOffs') continue;
       else if (e.kind === 'testApproved') earned.push({ line: `Sensei's Seal is lit${e.testDate ? `: test day ${shortDate(e.testDate)}` : ''}`, color: '#ffd166' });
       else if (e.kind === 'blessing') earned.push({ line: e.full ? BLESS.full : BLESS.celebration, color: '#9ad1ff' });
-      else if (e.kind === 'newTool') earned.push({ line: fill(STYLE.newTool.row, { n: e.technique, name: e.name }), color: '#c9a8ff' });
+      else if (e.kind === 'newPower') earned.push({ line: fill(e.slot === 'kata' ? STYLE.newPower.kataRow : STYLE.newPower.row, { name: e.name }), color: '#c9a8ff' });
+      else if (e.kind === 'powerGrew') earned.push({ line: fill(STYLE.powerGrew.row, { name: e.name, level: e.level, max: 5 }), color: '#c9a8ff' });
       else if (e.kind === 'evolved') earned.push({ line: fill(EVO.legacyRow, { family: e.evolution.name, stage: e.evolution.stage }), color: '#e0a060' });
     }
     // Right: the new belt's techniques, in the school's own words.
@@ -432,13 +442,21 @@ export class Celebrations {
         if (m.testDate) this.text(cx, height * 0.45 + 34, `Test day: ${shortDate(m.testDate)}`, 17, '#ffffff', true).setOrigin(0.5);
         break;
       }
-      case 'newTool': {
-        // Tool Belt: a small card (smaller than the sign-off card before it, which is the real achievement).
+      case 'newPower': {
+        // Three Powers: a small card (smaller than the sign-off card before it, which is the real achievement).
         sfx.insight();
         this.card(cx, height * 0.45, Math.min(460, width - 40), 150);
-        this.text(cx, height * 0.45 - 44, fill(STYLE.newTool.title, { n: m.technique, name: m.name }), 22, '#c9a8ff', true).setOrigin(0.5);
+        this.text(cx, height * 0.45 - 44, fill(m.slot === 'kata' ? STYLE.newPower.kataTitle : STYLE.newPower.title, { name: m.name }), 22, '#c9a8ff', true).setOrigin(0.5);
         this.text(cx, height * 0.45 - 6, m.text, 15, '#f2e9d8', false, FONT, Math.min(420, width - 60)).setOrigin(0.5, 0.5).setAlign('center');
-        this.text(cx, height * 0.45 + 40, STYLE.newTool.line, 14, '#b9ad99').setOrigin(0.5).setAlign('center');
+        this.text(cx, height * 0.45 + 40, STYLE.newPower.line, 14, '#b9ad99').setOrigin(0.5).setAlign('center');
+        break;
+      }
+      case 'powerGrew': {
+        // Three Powers: an even smaller card: the power grew with more sign-offs in its family.
+        sfx.insight();
+        this.card(cx, height * 0.45, Math.min(440, width - 40), 110);
+        this.text(cx, height * 0.45 - 18, fill(STYLE.powerGrew.title, { name: m.name, level: m.level, max: 5 }), 20, '#c9a8ff', true).setOrigin(0.5);
+        this.text(cx, height * 0.45 + 18, STYLE.powerGrew.line, 14, '#b9ad99').setOrigin(0.5).setAlign('center');
         break;
       }
       case 'blessing': {

@@ -41,7 +41,6 @@ import {
   dismissSlotNote,
   earnedPicks,
   senseiPick,
-  toolPockets,
   finishChapter,
 } from '@dojo/sim';
 import { sfx } from '../audio/Sfx';
@@ -61,10 +60,12 @@ import { startTowerRun } from '../game/tower';
 import { isPlayTimeUp } from '../game/playTime';
 import { KO, homePointer } from '../game/knockout';
 import { addIcon } from '../art/icons';
+import { STAGE_PACK, UI_ICON_PACK, addUiIcon } from '../art/uiIcons';
+import { PATH_TOWER_PACK, drawPathTower, pathTowerIcon } from '../art/pathTower';
 import { addGearIcon } from '../art/gearIcons';
 import { loadBoardArt } from '../art/boardArt';
-import { addSealMedallion, addSlotIcon } from '../art/slotIcons';
-import { drawStageRings } from '../art/stageRings';
+import { addSlotIcon } from '../art/slotIcons';
+import { drawLevelPips } from '../art/levelPips';
 import { addStatic, loadArt, staticArt, staticBounds } from '../art/art';
 import { hasMenu2, menu2Fit, menu2Frames, menu2Image, menu2Slice, setMenu2, skinButton, woodSkin } from '../art/menu2';
 import { artRarity } from '../art/menu2Frames';
@@ -155,7 +156,6 @@ export class HomeScene extends Phaser.Scene {
   /** Which Seal card is open. */
   private styleSealIndex = 0;
   /** The family waiting for "Swap with which one?". */
-  private swapFamily: string | null = null;
   /** The pick last tapped, so its line shows before it equips. */
   private styleFocus: string | null = null;
   /** One first-use line per visit to this screen. */
@@ -230,7 +230,7 @@ export class HomeScene extends Phaser.Scene {
   }
 
   preload(): void {
-    loadArt(this, [...playerPacks(), NAMED_PACK, ...new Set(CONTENT.dojo.decorations.flatMap((d) => (d.art ? [d.art] : [])))]);
+    loadArt(this, [...playerPacks(), NAMED_PACK, UI_ICON_PACK, STAGE_PACK, PATH_TOWER_PACK, ...new Set(CONTENT.dojo.decorations.flatMap((d) => (d.art ? [d.art] : [])))]);
     loadBoardArt(this);
     // Grok playtest Nov 25 (B3): anything still loading shows a small line instead of a silent black screen.
     if (this.load.list.size > 0) {
@@ -335,9 +335,9 @@ export class HomeScene extends Phaser.Scene {
     }
     this.training = currentTraining();
     const blessingAdded = creditBlessing(this.profile.blessing, this.training.classCheckIns);
-    const moments = rewardMoments(this.profile.seen, this.training, CONTENT.abilities.stances[0].name, blessingAdded, CONTENT.abilities.families, CONTENT.abilities.tools);
+    const moments = rewardMoments(this.profile.seen, this.training, CONTENT.abilities.stances[0].name, blessingAdded, CONTENT.abilities.families, CONTENT.abilities.defensePowers, CONTENT.abilities.kataSignatures);
     // OV-B1: Sensei's Pick puts new Kicks and Defenses in their slots; the lesson comes the first time one moves.
-    const picked = senseiPick(this.profile, earnedPicks(this.training, CONTENT.abilities), this.training.tier, toolPockets(this.training), true);
+    const picked = senseiPick(this.profile, earnedPicks(this.training, CONTENT.abilities), this.training.tier, true);
     const picks = { lesson: [] as string[], lines: picked.map((l) => pickLineText(l, CONTENT.abilities)) };
     if (picked.some((l) => l.kind !== 'ready')) {
       const lesson = takeLesson('firstSenseiPick', null);
@@ -632,9 +632,19 @@ export class HomeScene extends Phaser.Scene {
     const start = this.towerFrom === null ? towerStart(tiers.length, current, visible) : clampStart(this.towerFrom, tiers.length, visible);
     const cx = inner.x + inner.w / 2;
     const tw = inner.w - 16;
+    // Art audit B3 (Jay OK Dec 12): the Blender Tower; the drawing below only if its art isn't loaded.
+    const art = drawPathTower(this, inner, tierH, tiers, start, visible);
+    if (art) {
+      this.ui.add(art.objects);
+      const cur = tiers[current];
+      if (cur && current >= start && current < start + visible) {
+        const bottom = inner.y + inner.h - (current - start) * tierH;
+        this.ui.add(makeStandingCharacter(this, cx - art.tierW * 0.2, bottom - 12, 13, this.training.belt, this.training.stripesThisBelt, loadLook()).container);
+      }
+    }
     const g = this.add.graphics();
     this.ui.add(g);
-    for (let i = start; i < Math.min(tiers.length, start + visible); i++) {
+    for (let i = start; i < (art ? start : Math.min(tiers.length, start + visible)); i++) {
       const tr = tiers[i];
       const bottom = inner.y + inner.h - (i - start) * tierH;
       const top = bottom - tierH;
@@ -694,14 +704,14 @@ export class HomeScene extends Phaser.Scene {
       if (lock.signedOff) {
         this.ui.add(this.add.circle(lx, ly, r + 4, 0xffd166, 0.25));
         this.ui.add(this.add.circle(lx, ly, r, 0xffd166).setStrokeStyle(2, 0xffffff, 0.8));
-        this.text(lx, ly, '✓', r, '#14121c', true).setOrigin(0.5);
+        this.lockIcon(lx, ly, r, 'open', () => this.text(lx, ly, '✓', r, '#14121c', true).setOrigin(0.5));
       } else if (lock.id === next) {
         this.ui.add(this.add.circle(lx, ly, r + 4, 0xffd166, 0.3));
         this.ui.add(this.add.circle(lx, ly, r, 0xf2e9d8).setStrokeStyle(3, 0xffd166));
-        this.text(lx, ly, '🔒', r * 0.8, '#8a6a20').setOrigin(0.5);
+        this.lockIcon(lx, ly, r, 'next', () => this.text(lx, ly, '🔒', r * 0.8, '#8a6a20').setOrigin(0.5));
       } else {
         this.ui.add(this.add.circle(lx, ly, r, 0x2a2536).setStrokeStyle(2, 0x6b6478));
-        this.text(lx, ly, '🔒', r * 0.8, '#8a8296').setOrigin(0.5).setAlpha(0.6);
+        this.lockIcon(lx, ly, r, 'later', () => this.text(lx, ly, '🔒', r * 0.8, '#8a8296').setOrigin(0.5).setAlpha(0.6));
       }
       const name = isDefense(lock) ? lock.name.slice('Self-Defense '.length) : shortName(lock);
       this.text(lx, labelY, name, PATH_LABEL.size, lock.signedOff ? '#ffd166' : '#b9ad99', false, FONT, slot - 4).setOrigin(0.5, 0).setAlign('center').setMaxLines(PATH_LABEL.lines);
@@ -780,7 +790,7 @@ export class HomeScene extends Phaser.Scene {
       const ix = x + ir;
       this.ui.add(this.add.circle(ix, midY, ir + 4, 0xffd166, 0.25));
       this.ui.add(this.add.circle(ix, midY, ir, 0xf2e9d8).setStrokeStyle(3, 0xffd166));
-      this.text(ix, midY, '🔒', ir * 0.8, '#8a6a20').setOrigin(0.5);
+      this.lockIcon(ix, midY, ir, 'next', () => this.text(ix, midY, '🔒', ir * 0.8, '#8a6a20').setOrigin(0.5));
       const tx = x + 2 * ir + S3;
       const tw = w - 2 * ir - S3;
       this.oneLine(this.text(tx, midY - 2, step.name, 22, '#ffffff', true).setOrigin(0, 0.5), tw, TYPE.body);
@@ -803,9 +813,14 @@ export class HomeScene extends Phaser.Scene {
     this.text(x, y, PW.gameLabel, TYPE.label, '#b9ad99', true);
     y += TYPE.label + 8;
     // A small Tower picture first, then the words (LP-L1: a picture before text).
-    const icon = this.add.graphics();
-    for (const [k, c] of [[0, 0xd5713a], [1, 0xf2e9d8], [2, 0xd5713a]] as const) icon.fillStyle(c).fillTriangle(x + 4 + k * 2, y + 30 - k * 10, x + 28 - k * 2, y + 30 - k * 10, x + 16, y + 22 - k * 10);
-    this.ui.add(icon);
+    // Art audit B3: the small Blender Tower; the three drawn roofs if its art isn't loaded.
+    const towerIcon = pathTowerIcon(this, x + 16, y + 17, 40);
+    if (towerIcon) this.ui.add(towerIcon);
+    else {
+      const icon = this.add.graphics();
+      for (const [k, c] of [[0, 0xd5713a], [1, 0xf2e9d8], [2, 0xd5713a]] as const) icon.fillStyle(c).fillTriangle(x + 4 + k * 2, y + 30 - k * 10, x + 28 - k * 2, y + 30 - k * 10, x + 16, y + 22 - k * 10);
+      this.ui.add(icon);
+    }
     const line = game.kind === 'level' ? fill(PW.gameLevel, { n: game.level }) : game.kind === 'combo' ? fill(PW.gameCombo, { n: game.best }) : PW.gameFirstCombo;
     const words = this.text(x + 36, y, line, TYPE.body, '#f2e9d8', true, FONT, w - 36).setMaxLines(2);
     y += Math.max(36, words.height) + 6;
@@ -1506,13 +1521,13 @@ export class HomeScene extends Phaser.Scene {
   }
 
   /**
-   * PB-05: Fighting Style. Five slot kinds (Stance, Virtue, Strike, Kata, Seal), one card per
-   * Seal slot, then a tray. Tap a card, then a pick. Trophy Case cubbies are not drawn here.
+   * PB-05: Fighting Style. Five slot kinds (Stance, Virtue, Strike, Kata, Self-defense), one card
+   * each, then a tray. Tap a card, then a pick. Trophy Case cubbies are not drawn here.
    */
   private renderFightingStyle(x: number, y: number, w: number, h: number): void {
     if (this.profile.styleSeen === null) {
       const probe = buildStyle(this.training, CONTENT.abilities, this.profile.loadout, this.profile.grandfatheredStances);
-      const ids = (['stance', 'virtue', 'strike', 'kata', 'seal'] as const).flatMap((s) => probe.trays[s].filter((p) => p.earned).map((p) => p.id));
+      const ids = (['stance', 'virtue', 'strike', 'kata', 'defense'] as const).flatMap((s) => probe.trays[s].filter((p) => p.earned).map((p) => p.id));
       this.profile.styleSeen = [...new Set(ids)];
       writeSave(this.profile);
     }
@@ -1526,7 +1541,7 @@ export class HomeScene extends Phaser.Scene {
         writeSave(this.profile);
       }
     }
-    const wordsOf = (['stance', 'virtue', 'strike', 'kata', 'seal'] as const).flatMap((s) => m.trays[s].map((p) => p.name));
+    const wordsOf = (['stance', 'virtue', 'strike', 'kata', 'defense'] as const).flatMap((s) => m.trays[s].map((p) => p.name));
     const widest = Math.max(MIN_TAP, ...wordsOf.flatMap((name) => name.split(/\s+|(?<=-)/)).map((word) => {
       const probe = this.add.text(0, 0, word, { fontFamily: FONT, fontSize: `${TYPE.label}px`, fontStyle: 'bold' });
       const wd = probe.width; probe.destroy(); return wd;
@@ -1534,7 +1549,7 @@ export class HomeScene extends Phaser.Scene {
     const tileMin = Math.ceil(widest) + 2 * TROPHY_UI.cubbyPadX + TROPHY_UI.stroke;
     const L = styleScreenLayout(w, h, m.cards.map((c) => ({ slot: c.slot, index: c.index, locked: c.locked !== null })), m.note !== null);
     const ink = WOOD.ink;
-    const open = this.styleSlot === null ? null : m.cards.find((c) => c.slot === this.styleSlot && (c.slot !== 'seal' || c.index === this.styleSealIndex)) ?? null;
+    const open = this.styleSlot === null ? null : m.cards.find((c) => c.slot === this.styleSlot) ?? null;
 
     const showTray = open !== null && open.locked === null && this.styleSlot !== null;
     if (showTray && this.styleSlot) {
@@ -1553,7 +1568,7 @@ export class HomeScene extends Phaser.Scene {
       }
       const room = L.tray.w;
       const tx0 = x + L.tray.x + (room - (tray.length * tp.tileW + (tray.length - 1) * S2)) / 2;
-      const equipped = new Set(this.styleSlot === 'seal' ? (this.profile.loadout?.seals ?? []) : open.pick ? [open.pick.id] : []);
+      const equipped = new Set(open.pick ? [open.pick.id] : []);
       tray.forEach((p, i) => {
         const btn = button(this, {
           x: tx0 + i * (tp.tileW + S2), y: ty, w: tp.tileW, h: L.tray.h,
@@ -1572,20 +1587,18 @@ export class HomeScene extends Phaser.Scene {
       const box = L.cards[i];
       if (!box) return;
       const on = open?.slot === card.slot && open.index === card.index;
-      const swapOn = this.swapFamily !== null && card.slot === 'seal' && card.pick !== null && card.locked === null;
       const b = button(this, {
         x: x + box.x, y: y + box.y, w: box.w, h: box.h, label: '',
-        color: GLASS.tile, size: TYPE.label, selected: on || swapOn, stroke: GLASS.tileLine,
+        color: GLASS.tile, size: TYPE.label, selected: on, stroke: GLASS.tileLine,
         onTap: () => this.pickSlot(card.slot, card.index),
       }, this.ui);
       const v = b.visual.setData('styleKey', `${card.slot}:${card.index}`).setData('styleSlot', card.slot);
       const top = -box.h / 2;
       const icon = Math.max(24, Math.min(L.icon, box.h - TYPE.label * 2 - 14));
       const iy = top + 4 + icon / 2;
-      const iconId = card.locked ? 'lock' : card.slot === 'seal' ? (card.pick?.id ?? 'empty-slot') : card.slot === 'kata' ? 'kata' : card.pick?.id ?? '';
-      // Tool Belt: a pocket shows the picture of the family its tool's technique belongs to.
-      const family = card.slot === 'seal' && !card.locked && card.pick ? CONTENT.abilities.families.find((f) => f.ranks.some((r) => String(r.technique) === card.pick?.id)) : undefined;
-      const img = family ? addSealMedallion(this, family, this.training.abilities, 0, iy, icon) : iconId ? addSlotIcon(this, iconId, 0, iy, icon) : null;
+      // Three Powers: the self-defense card has no picture yet (a plain disc with level pips; placeholder).
+      const iconId = card.locked ? 'lock' : card.slot === 'defense' ? '' : card.slot === 'kata' ? 'kata' : card.pick?.id ?? '';
+      const img = iconId ? addSlotIcon(this, iconId, 0, iy, icon) : null;
       if (img) v.add(img);
       else if (card.slot === 'stance' || card.slot === 'virtue') {
         const glyphR = Math.min(16, icon / 2);
@@ -1597,12 +1610,12 @@ export class HomeScene extends Phaser.Scene {
         g.lineStyle(3, 0xa8703f, 1).strokeCircle(0, iy, icon / 2 - 3);
         v.add(g);
       }
-      // L8-B3: the Seal's stage rings (placeholder art).
-      const stage = card.slot === 'seal' && !card.locked ? card.pick?.stage ?? 0 : 0;
-      if (stage >= 2) {
-        const rings = this.add.graphics().setData('stageRings', stage);
-        drawStageRings(rings, 0, iy, icon / 2 - 4, stage);
-        v.add(rings);
+      // Three Powers: five small pips for the self-defense power's level (placeholder look).
+      const level = card.slot === 'defense' && !card.locked ? card.pick?.level ?? 0 : 0;
+      if (level > 0) {
+        const pips = this.add.graphics().setData('levelPips', level);
+        drawLevelPips(pips, 0, iy, icon / 2 - 3, level);
+        v.add(pips);
       }
       // The slot word is always there. The pick's name is added only when it fits on one line,
       // so a long name is not cut in half. The full line stays on the right when the card is open.
@@ -1625,23 +1638,21 @@ export class HomeScene extends Phaser.Scene {
 
     const paging = showTray && this.styleSlot ? m.trays[this.styleSlot].length > trayPaging(L.tray.w, tileMin, 0).perPage : false;
     const arrowW = paging ? MIN_TAP + S2 + MIN_TAP + S2 : 0;
-    const side = this.swapFamily !== null || (open?.slot === 'seal' && open.pick !== null && open.locked === null);
     // The one-time note uses this row while no card is open. An extra row of its own fell past the wood.
-    const noteUp = !!(L.note && m.note) && open === null && this.swapFamily === null;
+    const noteUp = !!(L.note && m.note) && open === null;
     // OV-B1: the Sensei's Pick switch shares the row when nothing is open. Hidden on Guided (OV-L1 section 4).
     const pickW = 150;
-    const pickSwitch = !noteUp && open === null && this.swapFamily === null && activeDifficulty(this.profile, this.training.belt.tier) !== 'guided';
+    const pickSwitch = !noteUp && open === null && activeDifficulty(this.profile, this.training.belt.tier) !== 'guided';
     const previewX = L.preview.x + arrowW;
-    const previewW = L.preview.w - arrowW - (side ? 80 : 0) - (pickSwitch ? pickW + S2 : 0) - S2;
-    let preview = this.styleHelpLine && !this.swapFamily && !this.styleFocus ? this.styleHelpLine : STYLE_WORDS.hint;
-    if (this.swapFamily) preview = STYLE_WORDS.swapPrompt;
-    else if (this.styleFocus && this.styleSlot) {
+    const previewW = L.preview.w - arrowW - (pickSwitch ? pickW + S2 : 0) - S2;
+    let preview = this.styleHelpLine && !this.styleFocus ? this.styleHelpLine : STYLE_WORDS.hint;
+    if (this.styleFocus && this.styleSlot) {
       const picked = m.trays[this.styleSlot].find((p) => p.id === this.styleFocus);
       if (picked) preview = picked.line;
     } else if (open?.locked) preview = open.locked;
     else if (open?.pick) preview = open.pick.line;
     else if (open?.slot === 'kata') preview = STYLE_WORDS.emptyKata;
-    else if (open?.slot === 'seal') preview = STYLE_WORDS.emptySeal;
+    else if (open?.slot === 'defense') preview = STYLE_WORDS.emptyDefense;
     if (!noteUp) {
       const pt = this.text(x + previewX, y + L.preview.y + S1, preview, TYPE.label, '#f2e3c4', false, FONT, Math.max(MIN_TAP, previewW)).setData('styleLine', preview);
       balanceWrap(pt, Math.max(MIN_TAP, previewW));
@@ -1656,14 +1667,6 @@ export class HomeScene extends Phaser.Scene {
       } }, this.ui);
       sw.visual.setData('senseiPick', on);
     }
-    if (this.swapFamily) {
-      const cancel = button(this, { x: x + L.preview.x + L.preview.w - 72, y: y + L.preview.y, w: 72, h: Math.max(MIN_TAP, L.preview.h), label: STYLE_WORDS.swapCancel, color: GLASS.violetDim, size: TYPE.label, onTap: () => this.commitStyle(applyStyleTap(this.styleSession(), { kind: 'cancel' }, this.training, CONTENT.abilities, this.profile.grandfatheredStances)) }, this.ui);
-      cancel.visual.setData('styleCancel', true);
-    } else if (open?.slot === 'seal' && open.pick && open.locked === null) {
-      const take = button(this, { x: x + L.preview.x + L.preview.w - 72, y: y + L.preview.y, w: 72, h: Math.max(MIN_TAP, L.preview.h), label: STYLE_WORDS.takeOut, color: GLASS.violetDim, size: TYPE.label, onTap: () => this.commitStyle(applyStyleTap(this.styleSession(), { kind: 'take-out' }, this.training, CONTENT.abilities, this.profile.grandfatheredStances)) }, this.ui);
-      take.visual.setData('styleTakeOut', true);
-    }
-
     if (noteUp && L.note && m.note) {
       this.text(x + L.note.x, y + L.note.y + S1, m.note, TYPE.label, '#f2e3c4', false, FONT, L.note.w - 88).setData('slotNote', true);
       // Same white-on-gold pair as the switch (4.15:1). The frame brown is the fill; the label stays white.
@@ -1672,7 +1675,7 @@ export class HomeScene extends Phaser.Scene {
   }
 
   private styleSession(): StyleSession {
-    return { loadout: this.profile.loadout, open: this.styleSlot ? { slot: this.styleSlot, index: this.styleSealIndex } : null, swap: this.swapFamily, focus: this.styleFocus };
+    return { loadout: this.profile.loadout, open: this.styleSlot ? { slot: this.styleSlot, index: this.styleSealIndex } : null, swap: null, focus: this.styleFocus };
   }
 
   private styleModel(): StyleModel {
@@ -1688,7 +1691,6 @@ export class HomeScene extends Phaser.Scene {
     this.styleSlot = r.session.open?.slot ?? null;
     this.styleSealIndex = r.session.open?.index ?? 0;
     if (`${this.styleSlot ?? ''}:${this.styleSealIndex}` !== prev) this.trayPageNo = 0;
-    this.swapFamily = r.session.swap;
     this.styleFocus = r.session.focus;
     if (r.save) {
       const next = r.session.loadout;
@@ -1836,10 +1838,10 @@ export class HomeScene extends Phaser.Scene {
         const k = KATAS.get(id);
         return k ? kataArrows(k) : undefined;
       },
-      // Tool Belt: each self-defense trophy names the tool it earned (Seal stages are no longer shown).
+      // Three Powers: each self-defense trophy names the power its family gives (Seal stages are no longer shown).
       sealStage: (n: number) => {
-        const tool = CONTENT.abilities.tools.find((x) => x.technique === n);
-        return tool ? `Tool: #${tool.technique} ${tool.name}` : undefined;
+        const power = CONTENT.abilities.defensePowers.find((d) => d.techniques.includes(n));
+        return power ? fill(STYLE_WORDS.trophyPower, { name: power.name }) : undefined;
       },
     });
   }
@@ -2707,6 +2709,14 @@ export class HomeScene extends Phaser.Scene {
     }
   }
 
+  /** Art audit B1: the Blender padlock inside a lock disc (open = signed off; later = dimmed). Falls back to the emoji. */
+  private lockIcon(x: number, y: number, r: number, kind: 'open' | 'next' | 'later', fallback: () => void): void {
+    const img = addUiIcon(this, kind === 'open' ? 'padlock-open' : 'padlock-locked', x, y, r * 2.1);
+    if (!img) return fallback();
+    if (kind === 'later') img.setAlpha(0.5).setTint(0xa49cb4);
+    this.ui.add(img);
+  }
+
   private text(x: number, y: number, str: string, size: number, color: string, bold = false, family = FONT, wrap?: number): Phaser.GameObjects.Text {
     const t = this.add
       .text(x, y, str, { fontFamily: family, fontSize: `${size}px`, color, fontStyle: bold ? 'bold' : 'normal', wordWrap: wrap ? { width: wrap } : undefined })
@@ -2796,7 +2806,10 @@ function woodFrame(scene: Phaser.Scene, x: number, y: number, w: number, h: numb
 }
 
 /** P-MENU-d: a faint bag drawn in code (no art file): body, flap and drawstring. */
-function bagIcon(scene: Phaser.Scene, x: number, y: number): Phaser.GameObjects.Graphics {
+function bagIcon(scene: Phaser.Scene, x: number, y: number): Phaser.GameObjects.GameObject {
+  // Art audit B1: the Blender bag, faint like the drawing it replaces.
+  const art = addUiIcon(scene, 'bag', x, y - 4, 64);
+  if (art) return art.setAlpha(0.5);
   const g = scene.add.graphics({ x, y }).setAlpha(0.35);
   g.fillStyle(0x8a7a5c).fillRoundedRect(-18, -10, 36, 30, 10);
   g.fillStyle(0x6b5d45).fillRoundedRect(-12, -18, 24, 12, 5);
@@ -2815,7 +2828,10 @@ function safeStore(): KeyStore | null {
 }
 
 /** P-MENU2-g: a small house drawn in code (a dojo piece in the Found strip). */
-function houseIcon(scene: Phaser.Scene, x: number, y: number, size: number): Phaser.GameObjects.Graphics {
+function houseIcon(scene: Phaser.Scene, x: number, y: number, size: number): Phaser.GameObjects.GameObject {
+  // Art audit B1: the Blender house.
+  const art = addUiIcon(scene, 'house', x, y, size * 1.15);
+  if (art) return art;
   const g = scene.add.graphics({ x, y });
   const h = size / 2;
   g.fillStyle(0xc0392b).fillTriangle(-h, -h * 0.1, h, -h * 0.1, 0, -h);

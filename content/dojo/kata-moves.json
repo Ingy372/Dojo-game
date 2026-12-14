@@ -1,75 +1,90 @@
 {
-  "note": "Nov 20 (Jay): the technique buttons for kata practice. Each kata step in content/katas lists its beats (a direction, then one of these moves); a kata only shows the buttons it uses. 'icon' picks the button's code-drawn picture (its first word picks the colour family); 'anim' is the hero animation (Claude's Blender art, approved by Jay Nov 21; incoming-art/claude-kata-moves). Names follow Jay's terms (Nov 20). Nov 21 (Jay): the double knife hand pose in David and Goliath is Break the Hold, so 'Knife Hand Blocks' is gone; Break the Hold is used at steps 2 and 12, each with its own motion.",
+  "note": "Nov 20 (Jay): the technique buttons for kata practice. Each kata step in content/katas lists its beats (a direction, then one of these moves); a kata only shows the buttons it uses. 'icon' picks the button's code-drawn picture (its first word picks the colour family); 'anim' is the hero animation (Claude's Blender art, approved by Jay Nov 21; incoming-art/claude-kata-moves). Names follow Jay's terms (Nov 20). Nov 21 (Jay): the double knife hand pose in David and Goliath is Break the Hold, so 'Knife Hand Blocks' is gone; Break the Hold is used at steps 2 and 12, each with its own motion. Dec 3 (Make it real): role says whether a move blocks or strikes; a block brings a training partner from that direction with the attack it answers (Low Block a low kick, High Block an overhead strike, the inside blocks a hook punch, Break the Hold a reach), and strikes land on that partner.",
   "moves": [
     {
       "id": "low-block",
       "name": "Low Block",
       "icon": "block-low",
       "anim": "kata_low_block",
-      "standIn": false
+      "standIn": false,
+      "role": "block",
+      "answers": "partner_low_kick"
     },
     {
       "id": "inside-block",
       "name": "Inside Block",
       "icon": "block-inside",
       "anim": "kata_inside_block",
-      "standIn": false
+      "standIn": false,
+      "role": "block",
+      "answers": "partner_hook_punch"
     },
     {
       "id": "reverse-inside-block",
       "name": "Reverse Inside Block",
       "icon": "block-reverse-inside",
       "anim": "kata_reverse_inside_block",
-      "standIn": false
+      "standIn": false,
+      "role": "block",
+      "answers": "partner_hook_punch"
     },
     {
       "id": "high-block",
       "name": "High Block",
       "icon": "block-high",
       "anim": "kata_high_block",
-      "standIn": false
+      "standIn": false,
+      "role": "block",
+      "answers": "partner_overhead"
     },
     {
       "id": "punch",
       "name": "Punch",
       "icon": "punch",
       "anim": "kata_punch",
-      "standIn": false
+      "standIn": false,
+      "role": "strike"
     },
     {
       "id": "reverse-punch",
       "name": "Reverse Punch",
       "icon": "punch-reverse",
       "anim": "kata_reverse_punch",
-      "standIn": false
+      "standIn": false,
+      "role": "strike"
     },
     {
       "id": "backfist",
       "name": "Backfist",
       "icon": "backfist",
       "anim": "kata_backfist",
-      "standIn": false
+      "standIn": false,
+      "role": "strike"
     },
     {
       "id": "spear-hand",
       "name": "Palm Down / Spear Hand",
       "icon": "spear-hand",
       "anim": "kata_spear_hand",
-      "standIn": false
+      "standIn": false,
+      "role": "strike"
     },
     {
       "id": "rear-leg-front-kick",
       "name": "Rear Leg Front Kick",
       "icon": "kick",
       "anim": "kata_rear_leg_front_kick",
-      "standIn": false
+      "standIn": false,
+      "role": "strike"
     },
     {
       "id": "break-hold",
       "name": "Break the Hold",
       "icon": "break-hold",
       "anim": "kata_break_hold",
-      "standIn": false
+      "standIn": false,
+      "role": "block",
+      "answers": "partner_reach"
     }
   ]
 }

@@ -99,20 +99,20 @@ describe('earning and equipping kata moves', () => {
   it('each signed-off kata with a move earns it, in curriculum order', () => {
     expect(earnedKataSignatures(training(whiteNew), content.abilities.kataSignatures)).toEqual([]);
     expect(earnedKataSignatures(training(white3), content.abilities.kataSignatures)).toEqual(['kiai']);
-    expect(earnedKataSignatures(training(green), content.abilities.kataSignatures)).toEqual(['kiai', 'four-corners', 'iron-wall']);
+    expect(earnedKataSignatures(training(green), content.abilities.kataSignatures)).toEqual(['kiai', 'kick-rush', 'breaker-punch']);
   });
 
   it('old kata power ids and kata ids mean that kata\'s move', () => {
     const defs = content.abilities.kataSignatures;
     expect(resolveKataSignatureId(defs, 'basic-form-1-power')).toBe('kiai');
     expect(resolveKataSignatureId(defs, 'basic-form-1')).toBe('kiai');
-    expect(resolveKataSignatureId(defs, 'iron-wall')).toBe('iron-wall');
+    expect(resolveKataSignatureId(defs, 'breaker-punch')).toBe('breaker-punch');
     expect(resolveKataSignatureId(defs, null)).toBeNull();
   });
 
   it("characterSetup brings the chosen move, or Sensei's newest one when none is chosen", () => {
     const t = training(green);
-    expect(characterSetup(newProfile(), t, content.abilities).kataMove?.id).toBe('iron-wall');
+    expect(characterSetup(newProfile(), t, content.abilities).kataMove?.id).toBe('breaker-punch');
     const chosen = { ...newProfile(), loadout: { ...emptyLoadout(), kata: 'kiai' } };
     expect(characterSetup(chosen, t, content.abilities).kataMove?.id).toBe('kiai');
     const off = { ...newProfile(), senseiPick: false };

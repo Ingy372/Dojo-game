@@ -1,0 +1,38 @@
+{
+  "_note": "Three Powers (spec docs/superpowers/specs/2026-12-03-three-powers-design.md): one pressed power per family of five self-defense techniques. Each sign-off in the family is one level (1 to 5); level 1 and level 5 numbers are given, levels 2 to 4 step evenly between. Strength is a share of Power, like a Strike's. Unused numbers are 0. Names and texts are drafts waiting for Jay's OK.",
+  "powers": [
+    {
+      "id": "lightning-slip",
+      "name": "Lightning Slip",
+      "text": "Flash to the side in a streak of light, safe from hits, and land fast punches on the closest enemy.",
+      "kind": "slip",
+      "techniques": [1, 2, 3, 4, 5],
+      "cooldownTicks": 240,
+      "anim": "jab",
+      "level1": { "hits": 2, "strength": 0.5, "holdTicks": 0, "radius": 0, "slipTiles": 1.5, "safeTicks": 8 },
+      "level5": { "hits": 6, "strength": 0.5, "holdTicks": 0, "radius": 0, "slipTiles": 1.5, "safeTicks": 8 }
+    },
+    {
+      "id": "iron-grip",
+      "name": "Iron Grip",
+      "text": "Catch the closest enemy so it cannot move or attack, then strike it.",
+      "kind": "grip",
+      "techniques": [6, 7, 8, 9, 10],
+      "cooldownTicks": 320,
+      "anim": "counter",
+      "level1": { "hits": 1, "strength": 1.5, "holdTicks": 12, "radius": 0, "slipTiles": 0, "safeTicks": 0 },
+      "level5": { "hits": 1, "strength": 3.5, "holdTicks": 24, "radius": 0, "slipTiles": 0, "safeTicks": 0 }
+    },
+    {
+      "id": "thunder-throw",
+      "name": "Thunder Throw",
+      "text": "Throw the closest enemy down. The landing shakes the ground and hits enemies nearby.",
+      "kind": "throw",
+      "techniques": [11, 12, 13, 14, 15],
+      "cooldownTicks": 360,
+      "anim": "counter",
+      "level1": { "hits": 1, "strength": 2.0, "holdTicks": 30, "radius": 1.0, "slipTiles": 0, "safeTicks": 0 },
+      "level5": { "hits": 1, "strength": 4.0, "holdTicks": 30, "radius": 2.0, "slipTiles": 0, "safeTicks": 0 }
+    }
+  ]
+}

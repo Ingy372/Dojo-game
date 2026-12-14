@@ -2374,3 +2374,41 @@ Dec 13: kick combos re-filmed
 - **Kick combos 1-4 come from the dojo videos of Dec 13** (side-on, first take of each); the kitchen takes are no longer used (Claude, following Jay's re-filming).
 - **Kick combos are shown from the side as well** in the review page, because a kick aimed at the game's camera is hard to judge (Claude).
 - **Partner filming for self-defense** (Claude's advice, Jay to try): three short takes per technique (together, defender alone, attacker alone "shadowing"), different coloured tops, side by side to the phone; try #11 and one joint lock first.
+## Dec 3: Three Powers replace the Tool Belt (Jay; branch `claude/three-powers-5f961e`)
+
+- **Jay: the Tool Belt is too confusing for kids** (15 tools that fire by themselves, 7 on the same trigger). Jay approved the replacement design `docs/superpowers/specs/2026-12-03-three-powers-design.md`: **three pressed power buttons** in the Tower: the kick power (today's STRIKE), the kata power (today's KATA) and a **new self-defense power**. `docs/superpowers/specs/2026-11-24-tool-belt-design.md` is replaced.
+- **Self-defense powers:** one power per family of five techniques (white #1-5 **Lightning Slip**, yellow #6-10 **Iron Grip**, orange #11-15 **Thunder Throw**). It unlocks at the first sign-off in its family, is the same move at every level, and each further sign-off makes it stronger (levels 1 to 5, five pips on the button). Data: `content/abilities/self-defense-powers.json`.
+- **Kata powers:** Kiai! stays; **Kick Rush** replaces Four Corners; Iron Wall is renamed **Breaker Punch** (and guards for 10 ticks). Old saves keep their pick (four-corners → kick-rush, iron-wall → breaker-punch).
+- **Practice gives looks only:** clean kata runs in Action Zone (no mistakes, no hint) count toward a power's **Polished** look (5 runs, gold edge) and **Mastered** look (20 runs, sparkle and a star on the button). Never strength (rule 10), never lost. Numbers in `POWER_LOOKS` (config.ts). Self-defense and kick looks switch on with project 2 (Action Zone practice for them).
+- **Sign-off cards:** "New power: …" (first sign-off in a family), "… grew stronger (N of 5)" (one card at the final level), "New kata power: …". All smaller than the sign-off card; real promotions keep the biggest celebration.
+- **Gone:** the Tool Belt's tools, pockets, the tool row in fights, the Seal-to-tool conversion, `kata-powers.json`, the "New tool" card and the Tool Belt lesson. Old saves drop their tools quietly. Seals stay hidden.
+- **Calls Claude made (from the spec; Jay can change any):** (1) self-defense powers cost no Focus and only recharge; the kick power keeps its Focus cost for now; (2) bosses and elites are never held or thrown, they only take the hit; (3) three looks per power at 5 and 20 clean runs; (4) green belt and up use the white to orange powers until a later project; (5) all names and card words are drafts.
+- **Builder's calls (this branch):** an old save gets the newest earned self-defense power once, even with Sensei's Pick off; Lightning Slip and Kick Rush slide in small steps and stop at walls; Breaker Punch's guard and punch both start on the press (the effect shows guard, then punch); the KATA press no longer flashes the whole screen (it would cover attack warnings); Thunder Throw's short shake ignores the "brown belt and up" shake rule but respects Reduced motion; the self-defense key on a computer is **U**.
+- **Waiting for Jay's OK (drafts):**
+  - Names: Lightning Slip, Iron Grip, Thunder Throw, Kick Rush, Breaker Punch.
+  - Power texts in `content/abilities/self-defense-powers.json` and the Kick Rush / Breaker Punch texts in `kata-signatures.json`.
+  - Cards: "New power: {name}", "New kata power: {name}", "You learned it in class. Tap its button in the Tower!", "{name} grew stronger ({level} of 5)", "Every sign-off makes it stronger."
+  - Fighting Style: card name "Self-Defense", "Pick a self-defense power to bring along.", "Learn a self-defense move in class!", help line "Self-defense in class gives you a power.", "Tap a slot, then pick a move.", the slot note "Sensei set up your moves. Tap a card to change them.", trophy line "Power: {name}".
+  - Lessons: "You learned self-defense. It gave you a power!" / "In trouble? Tap it to get out."; kata lesson line 2 "Tap it when enemies are close."
+  - Because the kick button now shows "SPIN KICK" (never "Strike"): "Your kick button is glowing.", "Kick the practice bag.", "Focus is full! Tap the glowing kick button!", "What a kick!", "Take your time. Tap the glowing kick button!", practice room "Try your kick, COUNTER and DASH."
+  - Looks (all drawn in code, placeholders): the six power effects, the level pips, the Mastered star, the teal self-defense button. Screenshots: `docs/superpowers/screens/2026-12-03-three-powers/`.
+
+## Dec 9: Jay's review of the unreleased branches, and the combined beta branch
+
+- **Accepted (Jay, Dec 9, from the review page with play links and pictures):** 1 hero v3 and the livelier motion (`claude/motion-test`), 2 visual polish (`claude/visual-polish-cbf969`), 3 art alive, the rendered title and new Tower ("much better", `claude/art-alive-9e5b6e`), 4 Three Powers (`claude/three-powers-5f961e`). The power effects' art gets its own pass later, one move at a time.
+- **Action Zone practice (`claude/az-practice-game-562b1f`):** the menus and setup are right ("it will work great as a training tool"). The animations and directions need work; Jay will record reference videos of every technique. Drills stay hidden from players until the real animations are in.
+- **Drill animations (`claude/az-practice-art-df04af`), Jay's notes:** #1 the parry goes across the body, pushing to the attacker's outside, and the double punch goes to the side (kidneys and ribs); footwork video to come. #3 the inside block is with the right hand across the body, then the spin completes and the back fist is thrown with the left hand. #6 and #12: videos to come. Kick combo 1: the second front kick is on the left leg; before the spin kick the leg retracts behind to the hero's rear-left diagonal and plants, then the spin kick. Kick combo 3: the round kick lands across the centreline on the hero's left side, he rotates the opposite way to the spin kicks, chambers the left knee toward the opponent, then jumps into the inside (butterfly) kick with the right leg. A separate session works on these (Jay: "pass the animation work off to another session").
+- **Combined branch `claude/beta-combined`:** art-alive (which holds motion-test and visual-polish) + three-powers + az-practice-game + phone-ready (the beta web link). Merge fixes: one clean-practice reader kept; kata clean runs counted once (in `kataCoins`; the practice branch also counted them in `InsideScene`); `senseiCallsBest` kept; the celebration light no longer checks the removed `newTool` card; the art loader keeps both the half-loaded-scene fix and the weak-signal reload. Not merged: `unified-ui` (Nov 23, too far behind; the menus changed since), `green-floors` (after the beta), and the older branches whose work landed another way.
+
+## Dec 12: the rendered title is the real title (Jay)
+
+- Jay: the code-drawn title "is not the proper title screen". The rendered Blender title (art alive, accepted Dec 9) is now on for everyone, beta builds included (`fx/artAlive.ts`). The old title only shows with the test link `?art=old`.
+
+## Dec 12: Blender icons and stage approved (Jay)
+
+- Jay approved the B1 icons and B2 stage ("icons look good, put them in and keep going"). They replace code drawings and emoji across Path, Shop, Create, Board, Equipment, practice and the knock-out card; the drawings stay only as fallbacks while art loads.
+- The Action Zone entrance is added to the art list (Jay: "looks very drawn still ... needs to be animated"), ahead of the Path Tower.
+
+## Dec 12: Path Tower and Action Zone entrance approved (Jay)
+
+- Jay approved the Blender Path Tower and the rebuilt Action Zone entrance ("Yes, put both in"). The entrance keeps ribbed metal walls and roof (the real building) and blank notice boards. The old entrance only shows with `?art=old`.
