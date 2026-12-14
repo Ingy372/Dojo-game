@@ -1,4 +1,4 @@
-import { TownLife, type TownPiece } from '../fx/townLife';
+import { TOWNLIFE_PACK, TownLife, type TownPiece } from '../fx/townLife';
 import Phaser from 'phaser';
 import { findPath, loadTownWalk, pieceShown, townRoom, townStage, MOVEMENT, type MoveInput, type Room, type TownDoor, type Vec2 } from '@dojo/sim';
 import { addStatic, staticSprites, type StaticSprite } from '../art/art';
@@ -26,7 +26,7 @@ import townWalk from '../../../../content/dojo/action-zone/town-walk.json';
 
 export const TOWN_PACK = 'town';
 /** The map and door-sign place icons (B4) and the small Path Tower icon used for the Tower. */
-const TOWN_UI_PACKS = [ICONS_B4_PACK, PATH_TOWER_PACK];
+const TOWN_UI_PACKS = [ICONS_B4_PACK, PATH_TOWER_PACK, TOWNLIFE_PACK];
 /**
  * Visual polish (Dec 3, plan item 8): the daylight changes with the phone's clock. Early morning (6 to 9) is soft
  * gold, the hour or two before night (5 to 7 pm) is sunset orange; the middle of the day is unchanged and night

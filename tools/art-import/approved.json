@@ -1333,6 +1333,23 @@
       "scale": 1,
       "sources": [{"id": "moves-b5", "type": "static", "json": "incoming-art/claude-moves-b5/sprites/static.json"}]
     },
+    "street-b8": {
+      "note": "Art audit B8 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): Street Smarts props (ball, candy, toy robot, heart, music note, with small loops) and the badge wall's three states. 128 x 128 at full size.",
+      "scale": 1,
+      "sources": [{"id": "street-b8", "type": "static", "json": "incoming-art/claude-street-b8/sprites/static.json"}]
+    },
+    "townlife-b13": {
+      "note": "Art audit B13 (Claude Code, Dec 12; Jay OK Dec 13): the town's sparrow (still, hop, fly) and butterfly (white wings tinted in the game, body on top), from the 2x renders packed at 0.3 (48 px per tile, sharper than the 1x), and the Sensei Calls badge (128 x 128, breathing loop) at 0.5 of its 2x render.",
+      "scale": 0.3,
+      "sources": [
+        {"id": "townlife-b13", "type": "static", "json": "incoming-art/claude-townlife-b13/sprites-2x/static.json", "only": ["bird", "bird-hop", "bird-fly", "butterfly-fly"]}
+      ]
+    },
+    "sensei-badge": {
+      "note": "Art audit B13 (Jay OK Dec 13): the Sensei Calls badge, head and shoulders of the staff-jay model on a sky-blue medallion (256 x 256 render packed at half size; shown about 52 px).",
+      "scale": 0.5,
+      "sources": [{"id": "sensei-badge", "type": "static", "json": "incoming-art/claude-townlife-b13/sprites-2x/static.json", "only": ["sensei-badge", "sensei-badge-idle"]}]
+    },
     "path-tower": {
       "note": "Art audit B3 (Claude Code, Dec 12; Jay OK Dec 12): the Path screen's Tower. Belt-tinted tiers (stone, tint, glow layers), the door tier, the spire light, mist and the small Tower icon. Rendered at 120 px per tile, packed at half size (still sharper than drawn: a tier is 228 px wide, shown 94-154).",
       "scale": 0.5,

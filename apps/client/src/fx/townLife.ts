@@ -1,4 +1,20 @@
 import Phaser from 'phaser';
+import { frameOf, staticArt } from '../art/art';
+
+/** B13 (Jay OK Dec 13): the Blender sparrow (still, hop, fly) and butterfly (wings tinted here, body on top). */
+export const TOWNLIFE_PACK = 'townlife-b13';
+/** The butterflies' wing tints (B13 preview): yellow, sky, pink. */
+const WING_TINTS = [0xffd84a, 0x7ab8ff, 0xff9ccf];
+
+/** A Blender sprite playing one of its loops (stepped in update(), so there are no extra timers). */
+interface ArtLoop {
+  images: Phaser.GameObjects.Image[];
+  id: string;
+  start: number;
+  /** Play once, then show `then` (still). */
+  once?: string;
+  shown: number;
+}
 
 /**
  * VISUAL POLISH (Jay, Dec 3, plan item 3): a town that is never still. All drawn in code (no download size):
@@ -50,6 +66,8 @@ const DOT = 'town-life-dot';
 interface Bird {
   box: Phaser.GameObjects.Container;
   wings: Phaser.GameObjects.Ellipse[];
+  /** The Blender sparrow (B13), when its art is loaded; then `wings` is empty. */
+  art?: ArtLoop;
   state: 'ground' | 'flying' | 'away';
   nextHop: number;
 }
@@ -60,6 +78,8 @@ export class TownLife {
   private readonly extras: Phaser.GameObjects.GameObject[] = [];
   private readonly rustlers: { piece: TownPiece; until: number }[] = [];
   private readonly birds: Bird[] = [];
+  /** Blender sprites to step each frame (birds and butterflies). */
+  private readonly loops: ArtLoop[] = [];
   private readonly dust: Phaser.GameObjects.Ellipse[] = [];
   private dustAt = 0;
   private slowMs = 0;
@@ -167,8 +187,62 @@ export class TownLife {
     });
   }
 
+  /** One image per layer of a B13 sprite, on its feet point, or null when the pack isn't loaded. */
+  private artImages(id: string): Phaser.GameObjects.Image[] | null {
+    const s = staticArt(this.scene, TOWNLIFE_PACK, id);
+    if (!s) return null;
+    const out: Phaser.GameObjects.Image[] = [];
+    for (const ids of Object.values(s.layers)) {
+      const f = frameOf(this.scene, TOWNLIFE_PACK, ids[0]);
+      if (!f) return null;
+      out.push(this.scene.add.image(0, 0, f[0], f[1]).setOrigin(s.anchor[0] / s.frameWidth, s.anchor[1] / s.frameHeight));
+    }
+    return out;
+  }
+
+  /** Starts a sprite's loop (or plays it once, then holds the still `then`). */
+  private play(loop: ArtLoop, id: string, then?: string): void {
+    loop.id = id;
+    loop.start = this.scene.time.now;
+    loop.once = then;
+    loop.shown = -1;
+  }
+
+  /** Shows each looping sprite's current frame. */
+  private stepLoops(now: number): void {
+    for (const l of this.loops) {
+      const s = staticArt(this.scene, TOWNLIFE_PACK, l.id);
+      if (!s) continue;
+      let i = Math.floor(((now - l.start) * (s.fps ?? 12)) / 1000);
+      if (l.once && i >= s.frames) {
+        this.play(l, l.once);
+        continue;
+      }
+      i %= s.frames;
+      if (i === l.shown) continue;
+      l.shown = i;
+      Object.values(s.layers).forEach((ids, k) => {
+        const f = frameOf(this.scene, TOWNLIFE_PACK, ids[i] ?? ids[0]);
+        if (f && l.images[k]?.active) l.images[k].setTexture(f[0], f[1]);
+      });
+    }
+  }
+
   private makeBirds(n: number): void {
     for (let i = 0; i < n; i++) {
+      const sparrow = this.artImages('bird');
+      if (sparrow) {
+        // B13: the Blender sparrow on its feet point; the shadow stays code.
+        const shadow = this.scene.add.ellipse(0, 0, 12, 4, 0x14121c, 0.22);
+        const box = this.own(this.scene.add.container(0, 0, [shadow, ...sparrow]).setVisible(false));
+        this.o.addFloor(box);
+        const art: ArtLoop = { images: sparrow, id: 'bird', start: 0, shown: -1 };
+        this.loops.push(art);
+        const bird: Bird = { box, wings: [], art, state: 'away', nextHop: 0 };
+        this.birds.push(bird);
+        this.timers.push(this.scene.time.delayedCall(400 + i * 900, () => this.land(bird)));
+        continue;
+      }
       const body = this.scene.add.ellipse(0, -5, 13, 9, 0x6c5a4a);
       const belly = this.scene.add.ellipse(1, -3.5, 8, 5, 0xe9dcc4);
       const head = this.scene.add.ellipse(5, -10, 7, 7, 0x6c5a4a);
@@ -208,12 +282,14 @@ export class TownLife {
       onComplete: () => {
         bird.state = 'ground';
         bird.wings.forEach((w) => w.setVisible(false));
+        if (bird.art) this.play(bird.art, 'bird');
         bird.nextHop = this.scene.time.now + 600 + Math.random() * 1500;
       },
     });
   }
 
   private flap(bird: Bird, times: number): void {
+    if (bird.art) this.play(bird.art, 'bird-fly');
     bird.wings.forEach((w, i) => {
       w.setAngle(i ? 30 : -30);
       this.scene.tweens.add({ targets: w, angle: i ? -40 : 40, duration: 90, yoyo: true, repeat: times });
@@ -252,11 +328,18 @@ export class TownLife {
     const colours = [0xfff0a8, 0xffffff, 0xffc2dc];
     for (let i = 0; i < Math.min(3, homes.length); i++) {
       const home = homes[Math.floor((i / 3) * homes.length)];
-      const l = this.scene.add.triangle(-1, 0, 0, 0, -5, -4, -5, 4, colours[i % 3]);
-      const r = this.scene.add.triangle(1, 0, 0, 0, 5, -4, 5, 4, colours[i % 3]);
-      const b = this.own(this.scene.add.container(home.x, home.y - T * 0.6, [l, r]), true);
+      // B13: the Blender butterfly (white wings tinted, body on top, flapping loop); code triangles as the fallback.
+      const art = this.artImages('butterfly-fly');
+      const parts = art ?? [this.scene.add.triangle(-1, 0, 0, 0, -5, -4, -5, 4, colours[i % 3]), this.scene.add.triangle(1, 0, 0, 0, 5, -4, 5, 4, colours[i % 3])];
+      const b = this.own(this.scene.add.container(home.x, home.y - T * 0.6, parts), true);
       this.o.addAir(b);
-      this.scene.tweens.add({ targets: [l, r], scaleX: 0.2, duration: 110, yoyo: true, repeat: -1 });
+      if (art) {
+        art[0].setTint(WING_TINTS[i % WING_TINTS.length]);
+        const loop: ArtLoop = { images: art, id: 'butterfly-fly', start: 0, shown: -1 };
+        this.play(loop, 'butterfly-fly');
+        loop.start -= i * 140; // each on its own beat
+        this.loops.push(loop);
+      } else this.scene.tweens.add({ targets: parts, scaleX: 0.2, duration: 110, yoyo: true, repeat: -1 });
       const wander = () => {
         if (!b.active || this.low) return;
         this.scene.tweens.add({
@@ -287,6 +370,8 @@ export class TownLife {
       }
     }
 
+    this.stepLoops(now);
+
     if (now < this.checkAt) return;
     this.checkAt = now + 120;
 
@@ -315,6 +400,7 @@ export class TownLife {
         if (Math.random() < 0.5) {
           const dir = Math.random() < 0.5 ? 1 : -1;
           bird.box.setScale(dir, 1);
+          if (bird.art) this.play(bird.art, 'bird-hop', 'bird');
           this.scene.tweens.add({ targets: bird.box, x: bird.box.x + dir * 9, duration: 160 });
           this.scene.tweens.add({ targets: bird.box, y: bird.box.y - 5, duration: 80, yoyo: true });
         } else {
