@@ -24,6 +24,7 @@ import { addPackIcon, playPackIcon } from '../art/uiIcons';
 import { addShadow, makePlayerSprite, playLocomotion } from '../art/player';
 import { hush, speak } from '../audio/voice';
 import { loadSave, writeSave } from '../game/save';
+import { track } from '../game/track';
 import { currentTraining } from '../game/student';
 import { localDay } from '../game/lessons';
 import { loadLook, playerPacks } from '../game/look';
@@ -678,6 +679,7 @@ export class StreetSmartsScene extends Phaser.Scene {
     this.coinsEarned = scenarioCoins(this.profile, this.sc.id, stars, this.profile.streetSmarts.best[this.sc.id], localDay());
     recordScenario(this.profile, this.sc.id, stars);
     writeSave(this.profile);
+    track('lesson_done', { id: this.sc.id, right: Object.values(this.st.stars).filter((n) => n > 0).length, of: this.sc.starChoices.length, stars });
     this.renderEnd();
   }
 

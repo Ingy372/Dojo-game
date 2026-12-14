@@ -18,10 +18,12 @@ import { homeDojo } from './dojo';
 import { loadSave, writeSave } from './save';
 import { CONTENT } from './content';
 import { localDay } from './lessons';
+import { trackRooms, trackRunEnd } from './trackRun';
 
 const KEY = 'dojo-ascent-run-in-progress';
 
 export function saveRunInProgress(run: RunState): void {
+  trackRooms(run);
   try {
     if (run.status === 'playing') localStorage.setItem(KEY, JSON.stringify(run));
     else localStorage.removeItem(KEY);
@@ -72,5 +74,6 @@ export function bankRun(
   const xp = gainXp(profile, training, runXp(summary), run.blessed);
   if (profile.lastRun) profile.lastRun.xp = xp;
   writeSave(profile);
+  trackRunEnd(run, summary, result, xp, profile.level);
   return { summary, xp, profile };
 }

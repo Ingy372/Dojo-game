@@ -55,6 +55,8 @@ import { SHOP, wornShop } from '../game/shop';
 import { Companions, companionPacks } from '../game/companion';
 import { bowIsDue, homeDojo, setBowDue } from '../game/dojo';
 import { loadSave, writeSave } from '../game/save';
+import { track } from '../game/track';
+import { FEEDBACK_TEXT, openFeedback } from '../ui/feedback';
 import { TOUR, senseiBubble, tourGlow, tourLine } from '../ui/homeTour';
 import STORY from '../../../../content/tutorial/chapters.json';
 import { showChapterCard } from '../ui/chapterCard';
@@ -1164,6 +1166,7 @@ export class DojoScene extends Phaser.Scene {
       return;
     }
     placeItem(this.dojo, CONTENT.dojo, uid, spot.col, spot.row);
+    track('decor_place', { id: this.dojo.items.find((x) => x.uid === uid)?.id ?? '' });
     sfx.place(true);
     this.selected = uid;
     this.panned = false;
@@ -1482,6 +1485,14 @@ export class DojoScene extends Phaser.Scene {
     // child can see how to leave. Tapping the dim background still closes too.
     const doneW = 96;
     roundButton(this, { x: width - 12 - doneW, y: 12, w: doneW, h: MIN_TAP, label: 'Done', color: 0x277a56, size: 16, onTap: () => close() }, box);
+    // Beta (Dec 14): "Send feedback" in the other top corner. It goes to the game's makers only (ui/feedback.ts).
+    roundButton(this, { x: 12, y: 12, w: 140, h: MIN_TAP, label: FEEDBACK_TEXT.button, color: 0x3a3a4a, size: 14, onTap: () => {
+      box.destroy();
+      openFeedback(this, () => {
+        this.mode = back === 'menu' ? 'play' : back;
+        this.renderUi();
+      });
+    } }, box);
     box.add(this.add.text(width / 2, height * 0.1, t.title, { fontFamily: 'Georgia, serif', fontStyle: 'bold', fontSize: '20px', color: '#ffd166' }).setOrigin(0.5, 0).setResolution(crisp()));
     const gap = 12;
     const n = t.choices.length;

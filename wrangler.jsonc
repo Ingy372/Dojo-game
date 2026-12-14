@@ -1,11 +1,30 @@
-// Cloudflare hosting settings. The game is a set of static files, so there is
-// no server code yet: Cloudflare just serves the built game folder.
+// Cloudflare hosting settings. Cloudflare serves the built game folder (static files) and, since the
+// beta (Dec 14), runs one small server script beside it for the game's own play notes and feedback
+// (apps/server; see docs/beta-tracking.md).
 {
   "name": "dojo-ascent",
   "compatibility_date": "2026-09-01",
+  // The server script. It only answers addresses that start with /api/.
+  "main": "./apps/server/src/index.ts",
   "assets": {
-    "directory": "./apps/client/dist"
+    "directory": "./apps/client/dist",
+    // Lets the server script hand every other request to the game's files, exactly as before.
+    "binding": "ASSETS",
+    // The game's files are served directly, as always; only /api/ goes to the server script first.
+    "run_worker_first": ["/api/*"]
   },
+  // The beta database (play notes and feedback). There is no "database_id" on purpose: the first
+  // deploy of the live link creates a database with this name by itself (Cloudflare's "automatic
+  // provisioning"), or connects to one that already has this name. If that ever fails, the steps to
+  // make it by hand and paste its id here are in docs/beta-tracking.md.
+  // Preview links (other branches) get no database: they do not inherit this, so test play there is
+  // never mixed into the beta numbers.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dojo-ascent-beta-data"
+    }
+  ],
   "preview_urls": true,
   // Needed by the dashboard deploy command `wrangler preview` (wrangler 4.152+).
   "previews": {}

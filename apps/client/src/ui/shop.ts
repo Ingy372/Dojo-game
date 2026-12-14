@@ -38,6 +38,7 @@ import { PETS_BIG_PACK, makePetSprite, petShowOff } from '../game/companion';
 import { loadLook, skinPack, stagePack, stageSkinPack, type PlayerLook } from '../game/look';
 import { reducedMotion } from '../game/motion';
 import { writeSave } from '../game/save';
+import { track } from '../game/track';
 import { SHOP, SHOP_WORDS as W } from '../game/shop';
 import { button, buttonIcon } from './button';
 import { fill } from './pathScreen';
@@ -415,6 +416,7 @@ export function openShop(
         if (!buyLook(profile, SHOP, item.id, tier)) return;
         if (profile.shop.wish === item.id) profile.shop.wish = null;
         writeSave(profile);
+        track('shop_buy', { id: item.id, slot, price: item.price });
         onEvent('bought');
         sfx.chest();
         toast = W.got;
