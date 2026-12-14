@@ -1090,9 +1090,16 @@
     "dojo": {
       "sources": [
         {
+          "id": "dojo-room-v3",
+          "type": "static",
+          "json": "incoming-art/claude-home-dojo-v3/sprites/static.json",
+          "note": "Home Dojo room v3 (Dec 13, Jay OK): timber walls, glowing shoji, polished floor, veranda; same grid and decoration spots. Adds the moving leaf shadows and door light."
+        },
+        {
           "id": "dojo",
           "type": "static",
-          "json": "incoming-art/home-dojo/sprites/static.json"
+          "json": "incoming-art/home-dojo/sprites/static.json",
+          "except": ["room"]
         },
         {
           "id": "dojo-station",

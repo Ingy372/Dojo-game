@@ -73,7 +73,7 @@ import { button as roundButton } from '../ui/button';
 import { GREEN, MIN_TAP, RADIUS } from '../ui/tokens';
 import { addDevDays, devDayOffset, localDay, noteLessonSeen, takeLesson } from '../game/lessons';
 import { TouchControls } from '../input/TouchControls';
-import { addStatic, addTinted, loadArt } from '../art/art';
+import { addStatic, addTinted, loadArt, setStaticFrame, staticArt } from '../art/art';
 import { prefetchBoardArt } from '../art/boardArt';
 import type { LayeredSprite } from '../art/LayeredSprite';
 import { makePlayerSprite, playLocomotion } from '../art/player';
@@ -1181,14 +1181,14 @@ export class DojoScene extends Phaser.Scene {
    * front wall with the door, which is drawn in front of the character.
    */
   /**
-   * LP-B4b: the wall paint from the shop, a colour multiplied over the back wall's paper panels and
-   * beam (from the picture's top edge, 0.3 tiles above row 0, down to row 1). Drawn in code, no art.
+   * LP-B4b: the wall paint from the shop, a colour multiplied over the back wall's plaster panels
+   * (room v3, Dec 13: from the top of the panels, 0.62 tiles above row 0, down to the top of the wainscot). Drawn in code, no art.
    */
   private wallPaint(): Phaser.GameObjects.Graphics | null {
     const color = wornShop().wall;
     if (!color) return null;
     const g = this.add.graphics().setBlendMode(Phaser.BlendModes.MULTIPLY);
-    g.fillStyle(Phaser.Display.Color.HexStringToColor(color).color).fillRect(0, -0.3 * TILE, CONTENT.dojo.room.width * TILE, 1.3 * TILE);
+    g.fillStyle(Phaser.Display.Color.HexStringToColor(color).color).fillRect(0, -0.62 * TILE, CONTENT.dojo.room.width * TILE, 1.2 * TILE);
     return g;
   }
 
@@ -1202,10 +1202,33 @@ export class DojoScene extends Phaser.Scene {
         .setOrigin(0.5, 0)
         .setResolution(crisp() * 2);
     return {
-      back: [floor, this.wallPaint(), board].filter((o): o is Phaser.GameObjects.Image | Phaser.GameObjects.Graphics => !!o),
+      back: [floor, ...this.roomLife(), this.wallPaint(), board].filter((o): o is Phaser.GameObjects.Image | Phaser.GameObjects.Graphics => !!o),
       front: [front].filter(Boolean),
       labels: [label(door.x * TILE, (door.y - 0.2) * TILE, PW.dojoDoorLabel, LABEL_PX)],
     };
+  }
+
+  /**
+   * Room v3 (Jay OK Dec 13): leaf shadows swaying on the shoji windows and sunlight coming in at the door, drawn
+   * right after the floor. Daytime only (the sun is down from 7 pm to 6 am); with reduced motion they hold still.
+   */
+  private roomLife(): Phaser.GameObjects.Image[] {
+    const hour = new Date().getHours();
+    if (hour >= 19 || hour < 6) return [];
+    const ids = ['dojo3-leaves', 'dojo3-door-light'].filter((id) => staticArt(this, 'dojo', id));
+    const layers = ids.map((id) => ({ id, images: addStatic(this, 'dojo', id, 0, 0) }));
+    if (!reducedMotion() && layers.length) {
+      let f = 0;
+      this.time.addEvent({
+        delay: 125,
+        loop: true,
+        callback: () => {
+          f++;
+          for (const l of layers) setStaticFrame(this, 'dojo', l.id, l.images, f % (staticArt(this, 'dojo', l.id)?.frames ?? 1));
+        },
+      });
+    }
+    return layers.flatMap((l) => l.images);
   }
 
   private makePlayer(): Phaser.GameObjects.Container {
