@@ -1724,7 +1724,7 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 
 - Jay's brief before bed: make the game look better, combat and the Tower first; then more Home Dojo objects, starting with the full set of the school's weapons. He also asked for the computer to be put to sleep when the usage reaches about 95%.
 - Done: painted light on ordinary hits, heavy hits and the Perfect Counter, a ring and burst of light when an enemy is beaten, and a sweep of light when a room is cleared (all seen in the practice room in the running game, fired by hand). Seven weapon displays modelled and added to the shop. Tests and build pass. Preview: incoming-art/claude-decor-v3/preview/decor-v3-weapons.png.
-- Not checked: the weapon pieces and their shop cards were not looked at in the running game. The hit light was only seen in the practice room, fired by hand, not in a real fight on a phone.
+- Checked in the running game: the weapon displays and the training pieces were placed in the Home Dojo room on a test save (restored afterwards); they hang on the wall and stand on the floor at the right sizes. Not checked: their shop cards, and how they look on a real phone. The hit light was only seen in the practice room, fired by hand, not in a real fight on a phone.
 - Waiting on Jay: his look at the hit light; OK on the seven weapons (look, names, prices).
 - Next: more combat and Tower visuals (enemy knockouts, room clear, chest and door moments), then the Tower trophies, the certified trophies, and the blurry list (Guardians first).
-- Also done (part 5): six more training pieces modelled and in the shop (batch 4). Preview: incoming-art/claude-decor-v3/preview/decor-v3-training.png. Not looked at in the running game. Waiting on Jay's OK with the weapons.
+- Also done (part 5): six more training pieces modelled and in the shop (batch 4). Preview: incoming-art/claude-decor-v3/preview/decor-v3-training.png. Waiting on Jay's OK with the weapons.
