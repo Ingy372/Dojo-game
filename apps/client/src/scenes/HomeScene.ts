@@ -41,9 +41,9 @@ import {
   dismissSlotNote,
   earnedPicks,
   senseiPick,
-  finishChapter,
 } from '@dojo/sim';
 import { sfx } from '../audio/Sfx';
+import { trackTutorial } from '../game/track';
 import { BOARD_PAPER, KATA_INK, MIN_TAP, TROPHY_UI, cubbyIconSize, cubbyTextW, unlockPopScales, type KataInk } from '../ui/tokens';
 import { STYLE_WORDS, buildStyle, pickLineText, trayDots, trayPage, trayPaging, equipPick, styleScreenLayout, applyStyleTap, type StyleModel, type StylePick, type StyleSlot, type StyleSession } from '../ui/fightingStyle';
 import { LASTRUN_WORDS, LASTRUN_MOTION, bestsRows as lastRunBests, buildLastRun, countAt, foundPage, lastRunLayout, newForYou, pinnedAgain, runId, headingSparkle, sparkleStars, SPARKLE_W, statStack, takeCountUp, takeLevelUpSound, type FoundTile, type KeyStore } from '../ui/lastRun';
@@ -219,7 +219,6 @@ export class HomeScene extends Phaser.Scene {
   /** Came here straight from a run (the XP bar fills from what it last showed). */
   private fromRun = false;
   private tourEnd = false;
-  private storyChapter = 0;
   private equipment: EquipmentScreen | null = null;
   private openOn: 'path' | 'board' | null = null;
   private knockout: HomeSceneData['knockout'] | null = null;
@@ -251,7 +250,6 @@ export class HomeScene extends Phaser.Scene {
   init(data: HomeSceneData): void {
     this.fromRun = data?.fromRun === true;
     this.tourEnd = data?.tourEnd === true;
-    this.storyChapter = data?.story ?? 0;
     this.openOn = data?.view ?? null;
     this.knockout = data?.knockout ?? null;
     this.firstFloorDone = false;
@@ -288,28 +286,34 @@ export class HomeScene extends Phaser.Scene {
     this.winBurst();
     this.scale.on(Phaser.Scale.Events.RESIZE, this.render, this);
     this.listenPanelScroll();
-    if (this.storyChapter === 2) {
-      // Chapter 2's board step: gear, Wear best and the Book, then the chapter is done.
-      const lines = [STORY.ch2.gear, STORY.ch2.wearBest, STORY.ch2.book, STORY.ch2.done];
-      const say = (i: number): void => {
-        if (i === lines.length - 1) {
-          finishChapter(this.profile.story, 2);
-          writeSave(this.profile);
-        }
-        if (i < lines.length) senseiBubble(this, lines[i], () => say(i + 1), i === lines.length - 1 ? TOUR.ok : TOUR.next);
-      };
-      this.time.delayedCall(350, () => say(0));
-    }
     if (this.tourEnd) {
-      // Sensei's last tour line, once any celebrations are done.
+      // Dec 14 (Jay): the guide's last stop, once any celebrations are done: one line for each part
+      // of the board, then a small "Tutorial complete!" (smaller than any real promotion).
+      const name = this.training.displayName.split(' ')[0];
+      const G = STORY.guide;
+      const lines = [G.gear, G.wearBest, G.path, G.style, G.climb, G.done.replace('{player}', name)];
+      const say = (i: number): void => {
+        if (i >= lines.length) return this.tutorialComplete();
+        senseiBubble(this, lines[i], () => say(i + 1), i === lines.length - 1 ? TOUR.ok : TOUR.next);
+      };
+      trackTutorial('board');
       const wait = this.time.addEvent({ delay: 300, loop: true, callback: () => {
         if (this.celebrating) return;
         wait.remove();
-        // Story Chapters (Nov 24): Chapter 1's last lines; the next chapter waits for one climb of their own.
-        senseiBubble(this, STORY.ch1Home.climb, () => senseiBubble(this, STORY.ch1Home.after, () => {}, TOUR.ok), TOUR.next);
+        say(0);
       } });
     }
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scale.off(Phaser.Scale.Events.RESIZE, this.render, this));
+  }
+
+  /** The guide is over: a small gold banner that fades by itself. */
+  private tutorialComplete(): void {
+    trackTutorial('complete');
+    const { width, height } = this.scale;
+    const t = this.add.text(width / 2, height * 0.3, STORY.guide.complete, { fontFamily: FONT, fontSize: '30px', color: '#ffd166', fontStyle: 'bold', stroke: '#14121c', strokeThickness: 6 }).setOrigin(0.5).setDepth(5000).setAlpha(0).setScale(0.8);
+    this.tweens.add({ targets: t, alpha: 1, scale: 1, duration: 300, ease: 'Back.Out' });
+    this.tweens.add({ targets: t, alpha: 0, delay: 2400, duration: 500, onComplete: () => t.destroy() });
+    sfx.doors();
   }
 
   /** LP-B4b: the win burst from the shop, once, when the student comes home from a cleared floor. */

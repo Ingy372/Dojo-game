@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { MOVEMENT, STONES, TICKS_PER_SECOND, createWorld, stepWorld, type PlayerInput, type Vec2, type WorldState } from '../src';
 import { testContent } from './load-content';
 
-// TUT-T2 (Jay, Nov 18): the Tower Path's stones come in 5 waves of 1, 3, 3, 4 and 5 stones, one always
+// TUT-T2 (Jay, Nov 18; 3 waves since Dec 14): the Tower Path's stones come in waves of 1, 3 and 4 stones, one always
 // where the hero stands, with short pauses: growing chaos, but still kind (never hurts, help after misses).
 const room = testContent().rooms.find((r) => r.id === 'tutorial-path')!;
 
@@ -42,29 +42,29 @@ const dodge = (w: WorldState): PlayerInput => (w.stones!.fillLeft > 0 ? { kind: 
 const stand = (): PlayerInput => ({ kind: 'none' });
 
 describe('TUT-T2 stones that chase the hero', () => {
-  it('has 5 waves of 1, 3, 3, 4 and 5 stones, each following the hero', () => {
-    expect(room.stoneWaves.map((w) => w.spots.length + (w.onPlayer ? 1 : 0) + w.aroundPlayer.length)).toEqual([1, 3, 3, 4, 5]);
+  it('has 3 waves of 1, 3 and 4 stones, each following the hero', () => {
+    expect(room.stoneWaves.map((w) => w.spots.length + (w.onPlayer ? 1 : 0) + w.aroundPlayer.length)).toEqual([1, 3, 4]);
     expect(room.stoneWaves.every((w) => w.onPlayer)).toBe(true);
   });
 
   it('drops one stone where the hero stands every time, and every stone lands on the floor', () => {
     const { warns } = play(dodge);
-    expect(warns.length).toBe(5);
+    expect(warns.length).toBe(3);
     for (const { spots, at } of warns) {
       expect(spots.some((s) => Math.hypot(s.x - at.x, s.y - at.y) < 0.3)).toBe(true);
       for (const s of spots) expect(room.walls[Math.floor(s.y)][Math.floor(s.x)]).toBe(false);
     }
   });
 
-  it('a kid who steps out of the red never stumbles, and it is quick (10-25 s)', () => {
+  it('a kid who steps out of the red never stumbles, and it is quick (5-16 s)', () => {
     const { seconds, stumbles } = play(dodge);
     expect(stumbles).toBe(0);
-    expect(seconds).toBeGreaterThanOrEqual(10);
-    expect(seconds).toBeLessThanOrEqual(25);
+    expect(seconds).toBeGreaterThanOrEqual(5);
+    expect(seconds).toBeLessThanOrEqual(16);
   });
 
   it('a kid who never moves is never stuck: every wave passes after the misses', () => {
     const { stumbles } = play(stand);
-    expect(stumbles).toBe(5 * STONES.passAfterMisses);
+    expect(stumbles).toBe(3 * STONES.passAfterMisses);
   });
 });

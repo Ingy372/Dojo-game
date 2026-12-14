@@ -21,6 +21,10 @@ import { button as roundButton } from '../ui/button';
 import { openShop, type ShopScreen } from '../ui/shop';
 import { SHOP_WORDS } from '../game/shop';
 import { TOUR, senseiBubble, tourGlow, tourLine } from '../ui/homeTour';
+import STORY from '../../../../content/tutorial/chapters.json';
+import { trackTutorial } from '../game/track';
+
+const GUIDE = STORY.guide;
 import { loadSave, writeSave } from '../game/save';
 import { TILE, WalkScene, inRect, type Facing } from './WalkScene';
 import townWalk from '../../../../content/dojo/action-zone/town-walk.json';
@@ -241,22 +245,29 @@ export class TownScene extends WalkScene {
       this.tourHomeWait = true;
       this.lookAt = null;
       glowAt(WALK.homeDoor);
-      senseiBubble(this, TOUR.goHome, undefined, TOUR.next, 'bottom');
+      senseiBubble(this, GUIDE.goHome, undefined, TOUR.next, 'bottom');
     };
     if (from === 'outside') return goHome();
     this.paused = true;
-    // The plaza first (the camera drifts to the statue), then the real dojo's door.
+    trackTutorial('town');
+    // Dec 14 (Jay): one guide. The plaza first, then each place gets one line: the real dojo, the Shop
+    // button and the Street Smarts house.
     this.lookAt = { x: 23, y: 18 };
-    this.time.delayedCall(this.fade(450), () =>
-      senseiBubble(this, TOUR.town, () => {
-        const glow = glowAt(WALK.dojoDoor);
-        this.lookAt = { x: WALK.dojoDoor.cue[0], y: WALK.dojoDoor.cue[1] };
-        senseiBubble(this, tourLine(TOUR.realDojo, { dojo: WALK.dojoDoor.label }), () => {
-          glow.destroy();
-          goHome();
-        }, TOUR.next, 'bottom');
-      }, TOUR.next, 'bottom'),
-    );
+    const stops: Array<{ line: string; door?: TownDoor }> = [
+      { line: GUIDE.town },
+      { line: tourLine(GUIDE.realDojo, { dojo: WALK.dojoDoor.label }), door: WALK.dojoDoor },
+      { line: GUIDE.shop },
+      ...(WALK.streetDoor ? [{ line: GUIDE.street, door: WALK.streetDoor }] : []),
+    ];
+    const say = (i: number, glow?: Phaser.GameObjects.Container): void => {
+      glow?.destroy();
+      const stop = stops[i];
+      if (!stop) return goHome();
+      const g = stop.door ? glowAt(stop.door) : undefined;
+      if (stop.door) this.lookAt = { x: stop.door.cue[0], y: stop.door.cue[1] };
+      senseiBubble(this, stop.line, () => say(i + 1, g), TOUR.next, 'bottom');
+    };
+    this.time.delayedCall(this.fade(450), () => say(0));
   }
 
   protected roomPacks(): string[] {

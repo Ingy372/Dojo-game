@@ -59,6 +59,7 @@ import { track } from '../game/track';
 import { FEEDBACK_TEXT, openFeedback } from '../ui/feedback';
 import { TOUR, senseiBubble, tourGlow, tourLine } from '../ui/homeTour';
 import STORY from '../../../../content/tutorial/chapters.json';
+import { trackTutorial } from '../game/track';
 import { showChapterCard } from '../ui/chapterCard';
 import { cutsceneFrame } from '../ui/cutscene';
 import { addLittleShade } from '../ui/maskedShade';
@@ -227,6 +228,8 @@ export class DojoScene extends Phaser.Scene {
   /** While set, the camera looks here (tiles) instead of at the hero: a tour stop showing something. */
   private tourLook: Vec2 | null = null;
   private tourDoorWait = false;
+  /** Dust piles on the floor when the guide's sweep step began. */
+  private tourSpots = 0;
 
   init(data?: { resting?: boolean; from?: string }): void {
     this.restingOnArrival = data?.resting === true;
@@ -725,8 +728,9 @@ export class DojoScene extends Phaser.Scene {
   /** Nov 17 (Jay): the south door leads out into town, where the hero comes out of their own dojo's front door. */
   private goTown(): void {
     if (this.profile.homeTour === 'dojo') {
-      if (!this.tourStarted) return;
+      if (this.profile.story.step !== 'tour-town') return;
       this.profile.homeTour = 'town';
+      this.profile.story.step = null;
     }
     this.leaveTo('ActionZoneTown', { from: 'home' });
   }
@@ -734,7 +738,6 @@ export class DojoScene extends Phaser.Scene {
   /** Nov 17 (Jay): the board on the wall is the training station: last climb, gear, fighting style and the Tower. */
   private goBoard(): void {
     const tour = this.profile.homeTour;
-    if (this.profile.story.step === 'ch2-board') return this.leaveTo('Home', { view: 'board', story: 2 });
     // Mid-tour (dojo and town stops), the station waits for the tour's last stop.
     if (tour === 'dojo' || tour === 'town') return;
     if (tour === 'board') {
@@ -759,34 +762,55 @@ export class DojoScene extends Phaser.Scene {
     const station = () => this.tourGlowAt(STATION.left - 0.35, STATION.footY + 0.45);
     if (stop === 'board') {
       station();
-      this.tourBits.push(senseiBubble(this, TOUR.toStation, undefined, TOUR.next, 'bottom'));
+      this.tourBits.push(senseiBubble(this, STORY.guide.toStation, undefined, TOUR.next, 'bottom'));
       return;
     }
     if (stop !== 'dojo') return;
-    // Story Chapters (Nov 24): Chapter 1 ends at home with the welcome and the station; the town walk moved to
-    // Chapter 4 (The Real Dojo). The board stop opens the Training Board and finishes Chapter 1.
+    // Dec 14 (Jay): one guide. A step already under way (the app was closed) picks up where it was.
+    if (this.profile.story.step?.startsWith('tour-')) return this.tourStep();
     const name = this.training.displayName.split(' ')[0];
-    const lines = [tourLine(STORY.ch1Home.welcome, { player: name })];
-    const say = (i: number): void => {
-      this.mode = 'arriving';
-      if (i < lines.length) {
-        senseiBubble(this, lines[i], () => say(i + 1));
-        return;
-      }
-      station();
-      this.tourLook = { x: STATION.x, y: STATION.footY };
-      senseiBubble(this, STORY.ch1Home.station, () => {
-        this.tourLook = null;
-        this.profile.homeTour = 'board';
+    this.mode = 'arriving';
+    senseiBubble(this, tourLine(STORY.guide.welcome, { player: name }), () => {
+      this.profile.story.step = 'tour-sweep';
+      writeSave(this.profile);
+      trackTutorial('home-sweep');
+      this.mode = 'play';
+      this.tourStep();
+    });
+  }
+
+  /**
+   * The guide's dojo steps (Jay, Dec 14: one clean tutorial): sweep one dust pile, place the trophy,
+   * then out the door to see the town. One line and one thing to do each. Words: chapters.json "guide".
+   */
+  private tourStep(): void {
+    this.clearStoryBits();
+    const step = this.profile.story.step;
+    if (step === 'tour-sweep') {
+      // A little dust to sweep: looks only, capped like all dust.
+      if (this.dojo.spots.length === 0) {
+        const want = hoursForMess(0.6);
+        if (this.dojo.messHours < want) ageDojo(this.dojo, CONTENT.dojo, want - this.dojo.messHours);
+        this.redrawSpots();
+        this.redrawDecorations();
         writeSave(this.profile);
-        this.tourBits.push(senseiBubble(this, TOUR.toStation, undefined, TOUR.next, 'bottom'));
-        this.controls.reset();
-        this.quietUntil = this.time.now + ARRIVAL_QUIET_MS;
-        this.mode = 'play';
-        this.renderUi();
-      }, TOUR.next, 'bottom');
-    };
-    say(0);
+      }
+      if (this.dojo.spots.length === 0) return this.storyNext('tour-decorate', STORY.guide.swept);
+      this.tourSpots = this.dojo.spots.length;
+      return this.storyWait(STORY.guide.sweep);
+    }
+    if (step === 'tour-decorate') {
+      trackTutorial('home-decorate');
+      this.storyRing = 'Decorate';
+      return this.storyWait(STORY.guide.decorate);
+    }
+    if (step === 'tour-town') {
+      trackTutorial('home-to-town');
+      const door = CONTENT.dojo.room.doors[0];
+      this.storyBits.push(this.tourGlowAt(door.x, door.y - 0.6));
+      this.tourDoorWait = true;
+      return this.storyWait(STORY.guide.toTown);
+    }
   }
 
   // ---------------------------------------------------------------- Story Chapters
@@ -839,7 +863,8 @@ export class DojoScene extends Phaser.Scene {
         writeSave(this.profile);
         this.storyBits = [];
         this.mode = 'play';
-        this.chapterTwo();
+        if (step.startsWith('tour-')) this.tourStep();
+        else this.chapterTwo();
       }, TOUR.next, 'bottom'),
     );
   }
@@ -853,45 +878,34 @@ export class DojoScene extends Phaser.Scene {
     this.renderUi();
   }
 
-  /** Chapter 2, Home, Sweet Dojo: the Shades' mess, sweeping, decorating, Look, then the Training Board. */
+  /**
+   * Chapter 2, Home, Sweet Dojo. Dec 14 (Jay): story only, no lessons: the Shades' mess, then Sensei
+   * lights the lamp. (A save caught in one of the old lesson steps simply finishes the chapter.)
+   */
   private chapterTwo(): void {
     this.clearStoryBits();
-    const step = this.profile.story.step;
-    if (step === 'ch2-mess') return this.shadesVisited();
-    if (step === 'ch2-sweep') {
-      if (choresLeft(this.dojo) === 0) return this.storyNext('ch2-decorate', STORY.ch2.swept);
-      return this.storyWait(STORY.ch2.sweep);
-    }
-    if (step === 'ch2-decorate') {
-      this.storyRing = 'Decorate';
-      return this.storyWait(STORY.ch2.decorate);
-    }
-    if (step === 'ch2-look') {
-      // The Look button stays on screen (play mode) so its gold ring shows; Next or Look both move on.
-      this.storyRing = 'Look';
-      this.mode = 'play';
-      this.renderUi();
-      this.storyBits.push(
-        senseiBubble(this, STORY.ch2.look, () => {
-          this.profile.story.step = 'ch2-board';
-          writeSave(this.profile);
-          this.storyBits = [];
-          this.mode = 'play';
-          this.chapterTwo();
-        }, TOUR.next, 'bottom'),
-      );
-      return;
-    }
-    if (step === 'ch2-board') {
-      this.storyBits.push(this.tourGlowAt(STATION.left - 0.35, STATION.footY + 0.45));
-      this.boardArmed = true;
-      return this.storyWait(STORY.ch2.board);
-    }
+    if (this.profile.story.step === 'ch2-mess') return this.shadesVisited();
+    this.chapterTwoEnd();
   }
 
-  /** Sweeping or a chore finished: in chapter 2's sweep step, a clean dojo moves the chapter on. */
+  private chapterTwoEnd(): void {
+    this.mode = 'arriving';
+    this.renderUi();
+    const done = (): void => {
+      finishChapter(this.profile.story, 2);
+      writeSave(this.profile);
+      this.storyBits = [];
+      this.controls.reset();
+      this.quietUntil = this.time.now + ARRIVAL_QUIET_MS;
+      this.mode = 'play';
+      this.renderUi();
+    };
+    this.storyBits.push(senseiBubble(this, STORY.ch2.lamp, () => senseiBubble(this, STORY.ch2.done, done, TOUR.ok, 'bottom'), TOUR.next, 'bottom'));
+  }
+
+  /** Sweeping finished a pile: in the guide's sweep step, one pile is enough. */
   private storyCleaned(): void {
-    if (this.profile.story.step === 'ch2-sweep' && choresLeft(this.dojo) === 0 && this.mode === 'play') this.storyNext('ch2-decorate', STORY.ch2.swept);
+    if (this.profile.story.step === 'tour-sweep' && this.mode === 'play' && this.dojo.spots.length < this.tourSpots) this.storyNext('tour-decorate', STORY.guide.swept);
   }
 
   /** Chapter 2's opening cut scene: the Shades made a mess while the hero climbed, and scurry out the door. */
@@ -917,7 +931,7 @@ export class DojoScene extends Phaser.Scene {
       this,
       () => {
         for (const sh of shades) sh.destroy();
-        this.profile.story.step = 'ch2-sweep';
+        this.profile.story.step = 'ch2-lamp';
         writeSave(this.profile);
         this.mode = 'play';
         this.chapterTwo();
@@ -976,11 +990,6 @@ export class DojoScene extends Phaser.Scene {
   private changeLook(): void {
     if (this.leaving || this.mode !== 'play') return;
     this.leaving = true;
-    // Chapter 2's Look step: trying Look counts, so coming back goes on to the Training Station.
-    if (this.profile.story.step === 'ch2-look') {
-      this.profile.story.step = 'ch2-board';
-      writeSave(this.profile);
-    }
     this.cameras.main.fadeOut(250, 10, 8, 16);
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.start('Create', { first: false }));
   }
@@ -1018,7 +1027,7 @@ export class DojoScene extends Phaser.Scene {
       const p = this.world.players.p1;
       if (!this.room.walls[Math.floor(pos.y)][Math.floor(pos.x)]) p.pos = pos;
       this.prevPos = { ...p.pos };
-      if (this.profile.story.step === 'ch2-decorate') this.time.delayedCall(250, () => this.storyNext('ch2-look', STORY.ch2.decorated));
+      if (this.profile.story.step === 'tour-decorate') this.time.delayedCall(250, () => this.storyNext('tour-town', STORY.guide.decorated));
     }
     this.layout();
     this.redrawDecorations();

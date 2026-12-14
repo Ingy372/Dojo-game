@@ -1,3 +1,4 @@
+import { trackTutorial } from '../game/track';
 import { bannerKeepOut, leftStripWidth, overArena, pickBannerSpot, senseiFloorY, senseiHomeY, tipSpot, type BannerAsk, type Box } from '../ui/senseiPlace';
 import Phaser from 'phaser';
 import {
@@ -3251,6 +3252,7 @@ export class GameScene extends Phaser.Scene {
       return;
     }
     if (!showTip(f, id)) return;
+    trackTutorial(id === TUTORIAL_STEPS[0] ? 'start' : id);
     const step = TUTORIAL[id];
     const lead = this.tutorialLead;
     this.tutorialLead = '';
