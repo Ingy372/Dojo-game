@@ -17,6 +17,8 @@ const STAR = 'fx-star';
 const GLOW = 'fx-glow';
 const ARC = 'fx-arc';
 const STREAK = 'fx-streak';
+const POW = 'fx-pow';
+const PUFF = 'fx-puff';
 const MAX = 90;
 /** Dec 13 (Jay: make combat look better): the painted light of the power effects is also played on ordinary hits. */
 const PAINT_PACK = 'power-fx';
@@ -69,6 +71,39 @@ function makeTextures(scene: Phaser.Scene): void {
       ctx.beginPath();
       ctx.arc(-22, 0, 68, a - 0.06, a + 0.06);
       ctx.stroke();
+    }
+  });
+  // Jay, Dec 14: a basic strike is blunt, so it gets a chunky "pow" star and soft puffs, not a cut of light.
+  canvas(POW, 128, 128, (ctx) => {
+    const pts = 9;
+    ctx.beginPath();
+    for (let i = 0; i < pts * 2; i++) {
+      const a = (i / (pts * 2)) * Math.PI * 2 - Math.PI / 2;
+      const r = i % 2 ? 34 + (i % 3) * 3 : 58 - (i % 4) * 4;
+      ctx[i ? 'lineTo' : 'moveTo'](64 + Math.cos(a) * r, 64 + Math.sin(a) * r);
+    }
+    ctx.closePath();
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+    ctx.stroke();
+    const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 58);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.7, 'rgba(255,255,255,0.95)');
+    g.addColorStop(1, 'rgba(255,255,255,0.8)');
+    ctx.fillStyle = g;
+    ctx.fill();
+  });
+  canvas(PUFF, 64, 64, (ctx) => {
+    for (const [x, y, r] of [[32, 34, 20], [20, 30, 13], [44, 30, 13], [30, 20, 13], [40, 42, 11]]) {
+      const g = ctx.createRadialGradient(x, y, 1, x, y, r);
+      g.addColorStop(0, 'rgba(255,255,255,0.95)');
+      g.addColorStop(0.75, 'rgba(255,255,255,0.8)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
     }
   });
   canvas(STREAK, 64, 8, (ctx) => {
@@ -160,7 +195,7 @@ export class ImpactFx {
     const px = x * T;
     const py = y * T;
     // The painted burst of light where the hit lands: small for a jab, big for a heavy hit.
-    this.painted('pw-burst', px, py, (count >= 10 ? 1.25 : 0.7) * (T / 96), { tint: colour, rot: Math.random() * Math.PI * 2 });
+    if (count >= 10) this.painted('pw-burst', px, py, 1.25 * (T / 96), { tint: colour, rot: Math.random() * Math.PI * 2 });
     const flash = this.take(GLOW);
     if (flash) {
       const big = count >= 10;
@@ -188,6 +223,32 @@ export class ImpactFx {
     }
   }
 
+  /**
+   * A basic strike landing (Jay, Dec 14: blunt force, not a cut): a chunky "pow" star pops on the target and a few
+   * soft puffs are knocked away from the attacker. Drawn normally (not as added light) so it reads on pale floors.
+   */
+  thump(fromX: number, fromY: number, x: number, y: number, colour: number): void {
+    const T = this.tile;
+    const angle = Math.atan2(y - fromY, x - fromX);
+    const px = x * T;
+    const py = (y - 0.35) * T;
+    const pow = this.take(POW);
+    if (pow) {
+      const size = 0.62 * (T / 128) * 1.6;
+      pow.setBlendMode(Phaser.BlendModes.NORMAL).setPosition(px, py).setTint(colour).setAngle(Math.random() * 40 - 20).setScale(size * 0.45).setAlpha(1);
+      this.scene.tweens.add({ targets: pow, scale: size, duration: 90, ease: 'Back.Out', onComplete: () => this.scene.tweens.add({ targets: pow, scale: size * 1.12, alpha: 0, duration: 110, onComplete: () => this.give(pow) }) });
+    }
+    for (let i = 0; i < 4; i++) {
+      const puff = this.take(PUFF);
+      if (!puff) return;
+      const a = angle + (Math.random() - 0.5) * 2.2;
+      const dist = T * (0.35 + Math.random() * 0.4);
+      const size = (0.28 + Math.random() * 0.2) * (T / 64);
+      puff.setBlendMode(Phaser.BlendModes.NORMAL).setPosition(px, py).setTint(0xffffff).setScale(size * 0.5).setAlpha(0.85);
+      this.scene.tweens.add({ targets: puff, x: px + Math.cos(a) * dist, y: py + Math.sin(a) * dist * 0.8 - T * 0.08, scale: size, alpha: 0, duration: 240 + Math.random() * 100, ease: 'Cubic.Out', onComplete: () => this.give(puff) });
+    }
+  }
+
   /** A crescent of light across the target, on the line from the attacker. `heavy` = STRIKE and other big moves. */
   slash(fromX: number, fromY: number, x: number, y: number, heavy: boolean, colour: number): void {
     const T = this.tile;
@@ -207,21 +268,21 @@ export class ImpactFx {
     const px = x * T;
     const py = (y - 0.35) * T;
     // The Perfect Counter's ring of light racing out, with a burst at its heart.
-    this.painted('pw-ring', px, py, (1.7 * T) / 120, { tint: colour, core: 0xfff3c0 });
-    this.painted('pw-burst', px, py, 1.2 * (T / 96), { tint: 0xffe9a8, alpha: 0.8 });
+    // Jay, Dec 14: turned down (it pulled the eye from the fight): one soft ring, no burst.
+    this.painted('pw-ring', px, py, (1.25 * T) / 120, { tint: colour, core: 0xfff3c0, alpha: 0.55 });
     const flash = this.take(GLOW);
     if (flash) {
-      flash.setPosition(px, py).setTint(0xffffff).setScale(1.2 * (T / 96));
+      flash.setPosition(px, py).setTint(0xffffff).setScale(0.8 * (T / 96)).setAlpha(0.7);
       this.scene.tweens.add({ targets: flash, scale: flash.scale * 3, alpha: 0, duration: 260, ease: 'Cubic.Out', onComplete: () => this.give(flash) });
     }
-    const n = 12;
+    const n = 8;
     for (let i = 0; i < n; i++) {
       const s = this.take(STREAK);
       if (!s) return;
       const a = (i / n) * Math.PI * 2 + Math.random() * 0.2;
       const len = (0.7 + Math.random() * 0.5) * (T / 64);
       s.setOrigin(0, 0.5).setPosition(px + Math.cos(a) * T * 0.3, py + Math.sin(a) * T * 0.3).setRotation(a).setTint(i % 2 ? colour : 0xffffff).setScale(len * 0.4, 1.4);
-      this.scene.tweens.add({ targets: s, x: px + Math.cos(a) * T * 1.5, y: py + Math.sin(a) * T * 1.5, scaleX: len * 1.6, alpha: 0, duration: 260 + Math.random() * 90, ease: 'Cubic.Out', onComplete: () => this.give(s) });
+      this.scene.tweens.add({ targets: s, x: px + Math.cos(a) * T * 1.1, y: py + Math.sin(a) * T * 1.1, scaleX: len * 1.1, alpha: 0, duration: 260 + Math.random() * 90, ease: 'Cubic.Out', onComplete: () => this.give(s) });
     }
   }
 

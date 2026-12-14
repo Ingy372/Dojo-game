@@ -2008,7 +2008,9 @@ export class GameScene extends Phaser.Scene {
           // VISUAL POLISH (Dec 3): a slash of light across the enemy; a beaten Shade's light flies to the hero.
           if (!reducedMotion()) {
             const by = this.world.players[ev.playerId];
-            if (by) this.fx().slash(by.pos.x, by.pos.y, e.pos.x, e.pos.y, heavy, heavy ? COLORS.gold : 0xffffff);
+            // Jay, Dec 14: a basic strike is a blunt pow and puffs; only the bigger moves keep the sweep of light.
+            if (by && heavy) this.fx().slash(by.pos.x, by.pos.y, e.pos.x, e.pos.y, heavy, COLORS.gold);
+            else if (by) this.fx().thump(by.pos.x, by.pos.y, e.pos.x, e.pos.y, 0xffffff);
             if (ev.defeated && by) {
               const pid = ev.playerId;
               const where = () => this.world?.players[pid]?.pos ?? null;
@@ -2061,8 +2063,8 @@ export class GameScene extends Phaser.Scene {
             this.heroMtStart('strike', p);
           }
           this.impact(FEEL.perfect);
-          this.flashScreen(0xffffff, 0.55, 220);
-          this.ring(p.pos, COLORS.gold, 2.2);
+          this.flashScreen(0xffffff, 0.28, 160); // Jay, Dec 14: the counter's flash and ring turned down
+          this.ring(p.pos, COLORS.gold, 1.6);
           if (!reducedMotion()) this.fx().burst(p.pos.x, p.pos.y, COLORS.gold); // VISUAL POLISH (Dec 3)
           this.popWord('GREAT!', RATING.color, RATING.great);
           if (ev.playerId === this.me && !this.world.guide) this.lesson('firstPerfectUnaided');

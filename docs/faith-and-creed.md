@@ -8,7 +8,7 @@ Source: the signs on the wall at Action Zone CMA, transcribed by Jay's Claude ch
 
 ## 1. The Class Creed
 
-Said together in class. Signed by Shihan Lowery.
+Said together in class. Signed by Shinan Lowery.
 
 > I intend to live by the code of the black belt.
 > To seek God's truth. To put God first.
