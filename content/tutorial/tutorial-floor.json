@@ -1,5 +1,5 @@
 {
-  "notes": "The tutorial floor's lines (TUT-P1 beats 1-11, from TUT-C1 with the TUT-C1b edits), played once by a brand-new profile. Rooms: Tower Path (path, stones, bow), Training Hall (dummies, STRIKE, Swarmers), First Steps Hall (Brute, Dash), vault (Insight, chest), Keep (boss, door). One line per step; 'success' shows when the step is done. advance 'tap' = Got it finishes it; 'move' = after Got it the game waits for waitFor. On the brute step the screen line is the tip (the Brute waits until Got it), then the guided Counter lines from first-session-lessons.json teach the try. tutorial-stones: 'retry' is the stumble line and 'help' shows with the slower retry and its pointer. The story cards and the closing line are in tutorial-story.json. Every kid line is 8 words or fewer (checked by the tutorial tests). No timers: every tip waits for a Got it tap.",
+  "notes": "The tutorial floor's lines (TUT-P1 beats 1-11, from TUT-C1 with the TUT-C1b edits), played once by a brand-new profile. Rooms: Tower Path (path, stones, bow), Tower Entry (Swarmers, the kick button; Dec 14: no practice dummies), First Steps Hall (Brute, Dash), vault (Insight, chest), Keep (boss, door). One line per step; 'success' shows when the step is done. advance 'tap' = Got it finishes it; 'move' = after Got it the game waits for waitFor. On the brute step the screen line is the tip (the Brute waits until Got it), then the guided Counter lines from first-session-lessons.json teach the try. tutorial-stones: 'retry' is the stumble line and 'help' shows with the slower retry and its pointer. The story cards and the closing line are in tutorial-story.json. Every kid line is 8 words or fewer (checked by the tutorial tests). No timers: every tip waits for a Got it tap.",
   "speaker": "sensei",
   "lessons": [
     {
@@ -42,22 +42,23 @@
       "order": 3
     },
     {
-      "id": "tutorial-dummies",
-      "trigger": "Training Hall: 3 straw practice dummies",
+      "id": "tutorial-shadows",
+      "trigger": "Tower Entry: 2 Swarmers (real Shadows; no practice dummies, Jay Dec 14)",
       "screens": [
-        "Walk close. You strike on your own!"
+        "Shadows! Walk close. You strike by yourself!"
       ],
       "success": "Every hit fills your Focus!",
       "earliestRun": 1,
       "advance": "move",
-      "waitFor": "defeatDummies",
-      "order": 4
+      "waitFor": "defeatShadows",
+      "order": 4,
+      "retry": "That's okay. Walk close and keep going."
     },
     {
       "id": "tutorial-strike",
-      "trigger": "Big dummy; Focus is full and STRIKE glows",
+      "trigger": "3 more Swarmers; the kick button glows as soon as Focus can pay for it",
       "screens": [
-        "Focus is full! Tap the glowing kick button!"
+        "More Shadows! Tap the glowing kick button!"
       ],
       "success": "What a kick!",
       "earliestRun": 1,
@@ -67,23 +68,10 @@
       "order": 5
     },
     {
-      "id": "tutorial-swarmers",
-      "trigger": "2 Swarmers slip out of a crack",
-      "screens": [
-        "Shadows! Walk close, just like the dummies."
-      ],
-      "success": "The shadows ran away!",
-      "earliestRun": 1,
-      "advance": "move",
-      "waitFor": "defeatSwarmers",
-      "retry": "That's okay. The Swarmers will come back.",
-      "order": 6
-    },
-    {
       "id": "tutorial-brute",
       "trigger": "First Steps Hall: a slow Brute winds up (guided Counter)",
       "screens": [
-        "Red circle again! This time, tap COUNTER!"
+        "A big one! Red circle? Tap COUNTER!"
       ],
       "success": "Great! You did it!",
       "earliestRun": 1,
@@ -91,7 +79,7 @@
       "waitFor": "counter",
       "retry": "Almost! The circle will come again.",
       "nudge": "Take your time. Tap the glowing COUNTER button!",
-      "order": 7
+      "order": 6
     },
     {
       "id": "tutorial-dash",
@@ -104,7 +92,7 @@
       "advance": "move",
       "waitFor": "dash",
       "nudge": "Take your time. Tap the glowing DASH button!",
-      "order": 8
+      "order": 7
     },
     {
       "id": "tutorial-insight",
@@ -116,7 +104,7 @@
       "earliestRun": 1,
       "advance": "tap",
       "waitFor": null,
-      "order": 9
+      "order": 8
     },
     {
       "id": "tutorial-chest",
@@ -128,7 +116,7 @@
       "earliestRun": 1,
       "advance": "move",
       "waitFor": "openChest",
-      "order": 10
+      "order": 9
     },
     {
       "id": "tutorial-boss",
@@ -140,7 +128,7 @@
       "earliestRun": 1,
       "advance": "move",
       "waitFor": "defeatBoss",
-      "order": 11
+      "order": 10
     },
     {
       "id": "tutorial-door",
@@ -151,7 +139,7 @@
       "earliestRun": 1,
       "advance": "tap",
       "waitFor": null,
-      "order": 12
+      "order": 11
     }
   ],
   "maxNewLessonsPerRoom": 1

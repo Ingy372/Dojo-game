@@ -108,7 +108,7 @@ TUTORIAL['tutorial-door'].success = STORY.close;
 /** TUT-B3: where the tutorial flow starts in each room, and the last step a room's clear may skip to. */
 const TUTORIAL_ROOM_STEPS: Record<string, { from: TutorialStep; until?: TutorialStep }> = {
   'tutorial-path': { from: 'tutorial-path', until: 'tutorial-bow' },
-  'training-hall': { from: 'tutorial-dummies', until: 'tutorial-brute' },
+  'training-hall': { from: 'tutorial-shadows', until: 'tutorial-brute' },
   'tutorial-hall': { from: 'tutorial-brute', until: 'tutorial-insight' },
   'tutorial-vault': { from: 'tutorial-chest' },
   'tutorial-keep': { from: 'tutorial-boss' },
@@ -576,6 +576,8 @@ export class GameScene extends Phaser.Scene {
   private bowAsked = false;
   /** TUT-B3: the big dummy has been let in (the STRIKE step), the falling stones' look, and the stumble stars. */
   private strikeWave = false;
+  /** Dec 14: the tutorial's one line about the Opening has been said. */
+  private openingTold = false;
   private stoneWarn: { spots: Vec2[]; ticks: number; safe: Vec2 | null; lastFill: number; lastFillAt: number } | null = null;
   private fallingStones: Phaser.GameObjects.Image[][] = [];
   private stumbleStars: { images: Phaser.GameObjects.Image[]; until: number } | null = null;
@@ -2075,6 +2077,11 @@ export class GameScene extends Phaser.Scene {
           if (ev.playerId === this.me) {
             const e = this.enemy(ev.enemyId);
             if (e) this.floatText({ x: e.pos.x, y: e.pos.y - e.def.radius - 0.5 }, 'OPENING!', RATING.color, 20, 0.6);
+            // Dec 14 (playtest hole 2): the tutorial says once what an Opening is, without stopping the fight.
+            if (this.run?.tutorial && !this.openingTold && !this.gotItBtn) {
+              this.openingTold = true;
+              this.senseiSay([STORY.openingTip]);
+            }
           }
           break;
         case 'openingFinisher': {
@@ -3124,7 +3131,7 @@ export class GameScene extends Phaser.Scene {
     switch (id) {
       case 'tutorial-path':
       case 'tutorial-stones':
-      case 'tutorial-dummies':
+      case 'tutorial-shadows':
       case 'tutorial-chest':
       case 'tutorial-boss':
         this.tutorialTip(id);
@@ -3136,7 +3143,7 @@ export class GameScene extends Phaser.Scene {
         this.tutorialTip(id);
         break;
       case 'tutorial-strike': {
-        // The big dummy comes in, and the tip waits until Focus is full (if it falls first, the step ends quietly).
+        // More Shadows come in, and the tip waits until Focus can pay for the kick (if they fall first, the step ends quietly).
         if (!this.strikeWave) {
           this.strikeWave = true;
           this.letInWave();
@@ -3154,7 +3161,6 @@ export class GameScene extends Phaser.Scene {
         // TUT-B4: the Brute stands still under its tip; after Got it the guided Counter teaches with its own lines.
         this.tutorialTip(id);
         break;
-      case 'tutorial-swarmers':
       case 'tutorial-dash':
         if (!live) this.tutorialTip(id);
         break;
@@ -3188,8 +3194,7 @@ export class GameScene extends Phaser.Scene {
       }
       return;
     }
-    if (id === 'tutorial-dummies' && !alive('practice-dummy')) this.tutorialDid('defeatDummies');
-    else if (id === 'tutorial-swarmers' && !alive('swarmer')) this.tutorialDid('defeatSwarmers');
+    if (id === 'tutorial-shadows' && !alive()) this.tutorialDid('defeatShadows');
     else if ((id === 'tutorial-strike' || id === 'tutorial-dash') && !alive()) {
       this.buttons.pulseStrike(false);
       this.buttons.pulseDash(false);
@@ -3301,8 +3306,8 @@ export class GameScene extends Phaser.Scene {
 
   /** After Got it on a move step: let in what the player is to try against. */
   private startTutorialTry(id: TutorialStep): void {
-    if (id === 'tutorial-swarmers' || id === 'tutorial-dash') this.letInWave();
-    if (id === 'tutorial-swarmers' || id === 'tutorial-brute') this.world.enemyHold = false;
+    if (id === 'tutorial-dash') this.letInWave();
+    if (id === 'tutorial-shadows' || id === 'tutorial-brute') this.world.enemyHold = false;
     if (id === 'tutorial-dash') this.buttons.pulseDash(true);
   }
 

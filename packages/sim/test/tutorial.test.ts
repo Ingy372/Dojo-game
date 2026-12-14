@@ -93,9 +93,9 @@ describe('tutorial floor (M7-P2)', () => {
       expect(first.stoneWaves.map((w) => w.spots.length + (w.onPlayer ? 1 : 0) + w.aroundPlayer.length)).toEqual([1, 3, 3, 4, 5]);
       const hall = content.rooms.find((r) => r.id === 'training-hall')!;
       expect(hall.enemySpawns.map((s) => `${s.wave}:${s.enemy}`)).toEqual([
-        '1:practice-dummy', '1:practice-dummy', '1:practice-dummy',
-        '2:big-practice-dummy',
-        '3:swarmer', '3:swarmer',
+        // Dec 14 (Jay): no practice dummies; real Shadows from the first second.
+        '1:swarmer', '1:swarmer',
+        '2:swarmer', '2:swarmer', '2:swarmer',
       ]);
       const steps = content.rooms.find((r) => r.id === 'tutorial-hall')!;
       expect(steps.goal).toBeNull();

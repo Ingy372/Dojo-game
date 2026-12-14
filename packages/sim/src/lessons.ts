@@ -70,9 +70,8 @@ export const TUTORIAL_STEPS = [
   'tutorial-path',
   'tutorial-stones',
   'tutorial-bow',
-  'tutorial-dummies',
+  'tutorial-shadows',
   'tutorial-strike',
-  'tutorial-swarmers',
   'tutorial-brute',
   'tutorial-dash',
   'tutorial-insight',
@@ -83,10 +82,10 @@ export const TUTORIAL_STEPS = [
 export type TutorialStep = (typeof TUTORIAL_STEPS)[number];
 
 /** What the game waits for after a 'move' step's tip (K24a, TUT-B3). */
-export const TUTORIAL_EVENTS = ['reachPathEnd', 'dodgeStones', 'bow', 'defeatDummies', 'strike', 'defeatSwarmers', 'counter', 'dash', 'openChest', 'defeatBoss'] as const;
+export const TUTORIAL_EVENTS = ['reachPathEnd', 'dodgeStones', 'bow', 'defeatShadows', 'strike', 'counter', 'dash', 'openChest', 'defeatBoss'] as const;
 export type TutorialEvent = (typeof TUTORIAL_EVENTS)[number];
 
-/** Taught on the tutorial floor's big dummy (TUT-B3); kept as a lesson so the Lesson Scroll lists it. */
+/** Taught on the tutorial floor's second group of Shadows (Dec 14: no practice dummies); kept as a lesson so the Lesson Scroll lists it. */
 export const STRIKE_LESSON = 'lesson-strike';
 
 /** Every line a kid reads in the tutorial is this many words or fewer (TUT-P1 text rule). */
