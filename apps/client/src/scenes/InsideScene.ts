@@ -64,7 +64,7 @@ import PRACTICE_WORDS from '../../../../content/dojo/practice-words.json';
 import { PrayerMenu } from '../ui/prayerMenu';
 import { playBow } from '../ui/bow';
 import { addExitCue } from '../ui/exitCue';
-import { StarWall } from '../ui/starWall';
+import { STAR_WALL_PACK, StarWall } from '../ui/starWall';
 import { FONT, crisp, view } from '../ui/theme';
 import { WalkUpButton } from '../ui/walkUpButton';
 import { openShop } from '../ui/shop';
@@ -180,7 +180,7 @@ export class InsideScene extends WalkScene {
 
   preload(): void {
     super.preload();
-    loadArt(this, [UI_ICON_PACK]);
+    loadArt(this, [UI_ICON_PACK, STAR_WALL_PACK]);
     for (const s of INSIDE.spots) if (s.image) this.load.image(`board-${s.image}`, `boards/${s.image}.webp`);
     if (INSIDE.prayerSpot) this.load.image(BIBLE_TEX, `props/${INSIDE.prayerSpot.image}.png`);
   }

@@ -1573,6 +1573,13 @@
         {"id": "gate", "type": "static", "json": "incoming-art/claude-tower-b10/sprites/gate/static.json"}
       ]
     },
+    "starwall": {
+      "note": "Art audit B6 (Claude, Jay OK Dec 13; targets stay body-shaped silhouettes): the Star Wall's pine wall, plywood targets (idle, lit, gold, and rocking back on their post when hit) and the practice star. Rendered at 128 px per tile, packed at full size (the overlay fills the screen). Loaded in the Action Zone inside only.",
+      "scale": 1,
+      "sources": [
+        {"id": "starwall", "type": "static", "json": "incoming-art/claude-starwall-b6/sprites/static.json"}
+      ]
+    },
     "tutorial-path": {
       "note": "TUT-A1 Tower Path and Training Hall art (grass, path, hedges, Tower foot, decor, falling stone, practice dummies, stumble stars). Named for TUT-B3 by the Manager (Nov 17, 2026). Tower floors v2 (Dec 13): extrude on, so the seamless tiles show no lines between them.",
       "extrude": true,

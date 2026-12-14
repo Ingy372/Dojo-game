@@ -12,6 +12,11 @@ import { loadSave, writeSave } from '../game/save';
 import { closeX } from './boardReader';
 import { button } from './button';
 import { DPR, FONT, crisp, view } from './theme';
+import { addStatic, setStaticFrame, staticArt } from '../art/art';
+
+/** Art audit B6 (Jay OK Dec 13): the modelled wall, targets and star (rendered at 128 px per tile). The code drawings stay as the fallback. */
+export const STAR_WALL_PACK = 'starwall';
+const ART_TILE = 128;
 
 const TICK_MS = 1000 / TICKS_PER_SECOND;
 const FLIGHT_MS = 150;
@@ -31,6 +36,8 @@ interface Target {
   hw: number;
   hh: number;
   body: Phaser.GameObjects.Container;
+  /** The target's picture inside `body` (null when the art isn't loaded and the code drawing is used). */
+  art: Phaser.GameObjects.Image | null;
   ring: Phaser.GameObjects.Arc;
   timer: Phaser.GameObjects.Graphics;
   lit: { at: number; ticks: number; gold: boolean } | null;
@@ -88,9 +95,10 @@ export class StarWall {
         const y = this.wall.y0 + ch * (r + 0.55);
         const ring = scene.add.circle(x, y, s * 0.78, 0xffffff, 0).setStrokeStyle(5, 0xffffff, 0);
         const timer = scene.add.graphics();
-        const body = scene.add.container(x, y, [this.drawTarget(s)]);
+        const art = this.artImage('target-idle', s / ART_TILE);
+        const body = scene.add.container(x, y, [art ?? this.drawTarget(s)]);
         this.layer.add([ring, body, timer]);
-        this.targets.push({ index: r * STAR_WALL.cols + c, x, y, hw: s * 0.5, hh: s * 0.62, body, ring, timer, lit: null });
+        this.targets.push({ index: r * STAR_WALL.cols + c, x, y, hw: s * 0.5, hh: s * 0.62, body, art, ring, timer, lit: null });
       }
     }
     this.stuck = scene.add.container(0, 0);
@@ -132,8 +140,46 @@ export class StarWall {
 
   // ---------- drawing ----------
 
-  private drawWall(): Phaser.GameObjects.Graphics {
+  /** One picture from the Star Wall art at (0, 0), or null when the art isn't loaded. */
+  private artImage(id: string, scale: number): Phaser.GameObjects.Image | null {
+    if (!staticArt(this.scene, STAR_WALL_PACK, id)) return null;
+    return addStatic(this.scene, STAR_WALL_PACK, id, 0, 0)[0]?.setScale(scale) ?? null;
+  }
+
+  /** Shows a target's resting picture: lit (gold or plain) while it glows, else idle. */
+  private targetLook(t: Target): void {
+    if (t.art) setStaticFrame(this.scene, STAR_WALL_PACK, t.lit ? (t.lit.gold ? 'target-gold' : 'target-lit') : 'target-idle', [t.art], 0);
+  }
+
+  /** The hit: the board rocks back on its post and springs forward (10 frames), then rests again. */
+  private rockTarget(t: Target, gold: boolean): void {
+    const id = gold ? 'target-hit-gold' : 'target-hit';
+    const s = staticArt(this.scene, STAR_WALL_PACK, id);
+    if (!t.art || !s) return;
+    let f = 0;
+    setStaticFrame(this.scene, STAR_WALL_PACK, id, [t.art], 0);
+    const timer = this.scene.time.addEvent({
+      delay: 1000 / (s.fps ?? 24),
+      repeat: s.frames - 1,
+      callback: () => {
+        if (!t.art?.active) return timer.remove();
+        f++;
+        if (f < s.frames && !t.lit) setStaticFrame(this.scene, STAR_WALL_PACK, id, [t.art], f);
+        else {
+          timer.remove();
+          this.targetLook(t);
+        }
+      },
+    });
+  }
+
+  private drawWall(): Phaser.GameObjects.GameObject {
     const { x0, x1, y0, y1 } = this.wall;
+    // The modelled pine wall, stretched so its pine area (inside the frame) lands exactly on the wall rect.
+    const wallArt = staticArt(this.scene, STAR_WALL_PACK, 'wall');
+    const inner = (wallArt?.info as { innerRectPx?: number[] } | undefined)?.innerRectPx;
+    const img = inner ? this.artImage('wall', 1) : null;
+    if (img && inner) return img.setPosition((x0 + x1) / 2, (y0 + y1) / 2).setScale((x1 - x0) / inner[2], (y1 - y0) / inner[3]);
     const g = this.scene.add.graphics();
     g.fillStyle(0x5a3a1e).fillRoundedRect(x0 - 10, y0 - 10, x1 - x0 + 20, y1 - y0 + 20, 10);
     g.fillStyle(PINE).fillRect(x0, y0, x1 - x0, y1 - y0);
@@ -172,8 +218,17 @@ export class StarWall {
     return g;
   }
 
-  /** A four-pointed throwing star. */
-  private drawStar(r: number): Phaser.GameObjects.Graphics {
+  /** A four-pointed throwing star (the modelled practice star, spinning in flight, when the art is loaded). */
+  private drawStar(r: number, spin = false): Phaser.GameObjects.Image | Phaser.GameObjects.Graphics {
+    const art = this.artImage(spin ? 'star-spin' : 'star', (2 * r) / ART_TILE);
+    if (art) {
+      const s = staticArt(this.scene, STAR_WALL_PACK, 'star-spin');
+      if (spin && s && !reducedMotion()) {
+        let f = 0;
+        const timer = this.scene.time.addEvent({ delay: 1000 / (s.fps ?? 24), loop: true, callback: () => (art.active ? setStaticFrame(this.scene, STAR_WALL_PACK, 'star-spin', [art], ++f % s.frames) : timer.remove()) });
+      }
+      return art;
+    }
     const g = this.scene.add.graphics();
     const pts: Phaser.Math.Vector2[] = [];
     for (let i = 0; i < 8; i++) {
@@ -329,6 +384,7 @@ export class StarWall {
   private light(t: Target, tick: number, gold: boolean): void {
     t.lit = { at: tick, ticks: litTicksAt(tick), gold };
     this.lastIndex = t.index;
+    this.targetLook(t);
     t.ring.setFillStyle(gold ? GOLD : 0xfff6c8, gold ? 0.45 : 0.32).setStrokeStyle(5, gold ? GOLD : 0xffffff, 0.9).setScale(0.6).setAlpha(1);
     this.scene.tweens.add({ targets: t.ring, scale: 1, duration: 120, ease: 'Back.Out' });
     if (!reducedMotion()) this.scene.tweens.add({ targets: t.body, scale: 1.08, duration: 260, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
@@ -338,6 +394,7 @@ export class StarWall {
   private unlight(t: Target, hit: boolean): void {
     if (!t.lit) return;
     t.lit = null;
+    if (!hit) this.targetLook(t);
     t.timer.clear();
     this.scene.tweens.killTweensOf(t.body);
     t.body.setScale(1);
@@ -374,7 +431,7 @@ export class StarWall {
 
   private throwStar(to: { x: number; y: number }, onLand: () => void): void {
     const { width, height } = view(this.scene);
-    const star = this.drawStar(16);
+    const star = this.drawStar(16, true);
     star.setPosition(width / 2, height + 10);
     this.fx.add(star);
     sfx.whoosh();
@@ -402,7 +459,11 @@ export class StarWall {
     if (hit && target) {
       sfx.hit();
       if (gold) sfx.appear();
-      if (!reducedMotion()) {
+      if (target.art && reducedMotion()) this.targetLook(target);
+      else if (target.art) {
+        this.rockTarget(target, gold);
+        this.scene.tweens.add({ targets: stuck, angle: stuck.angle + 20, duration: 70, yoyo: true });
+      } else if (!reducedMotion()) {
         this.scene.tweens.add({ targets: target.body, angle: Phaser.Math.Between(-9, 9), y: target.y - 4, duration: 70, yoyo: true, ease: 'Quad.Out', onComplete: () => target.body.setAngle(0).setY(target.y) });
         this.scene.tweens.add({ targets: stuck, angle: stuck.angle + 20, duration: 70, yoyo: true });
       }
