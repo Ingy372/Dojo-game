@@ -102,8 +102,13 @@ export function kataPacks(look: PlayerLook): PackName[] {
  * session's drill animations are approved by Jay and imported (incoming-art/claude-drill-moves); until then the kata
  * motions stand in. When they are imported, list the packs here, like kataPacks.
  */
-export function drillPacks(_look: PlayerLook): PackName[] {
-  return [];
+export function drillPacks(look: PlayerLook, belts: readonly string[]): PackName[] {
+  // Dec 13-14: the self-defense techniques cut from Jay's own videos, one pack per belt (five techniques each), so a
+  // student only loads the belts they have reached. `belts` = the belts whose filmed techniques this student can play.
+  // Pinned hair (Jay, Dec 14: "the hair is smooth now"): the hair is drawn once per head angle (`-hairpin-`) and put
+  // on the head by the game, so no technique carries hair pictures of its own.
+  if (belts.length === 0) return [];
+  return [...belts.flatMap((b) => [`player-${look.body}-defense-${b}`, `player-${look.body}-defense-${b}-faces`]), `player-hairpin-${look.hair}`];
 }
 
 /** The shop's big preview (Nov 22): the idle facing the camera at twice the game's resolution, and its skins. */

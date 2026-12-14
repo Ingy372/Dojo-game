@@ -2349,6 +2349,57 @@ Jay: explain every system through the tutorial so nothing is hidden, with a stor
 - **Tutorial chests hold set rarities, never random ones:** the vault gives 1 Everyday + 1 Special, the boss chest 1 Special; no two are the same piece. Enemies and grades drop nothing in the tutorial. So the first Rare is found in the real Tower (`TUTORIAL_FLOOR.chestItems` in `packages/sim/src/run.ts`).
 - **Everyday items never shine gold** (gold is the Legendary colour, so they looked Legendary): their reveal uses a warm white.
 
+## Dec 10: smooth hero motion comes from Jay's own movement
+
+- **Jay picked "option C" (Dec 10):** follow his joints in his reference videos with a free tracking tool, then clean the result by hand rules (curved paths, hips before hands, no sliding feet). He approved installing the tool (MediaPipe Pose) on his PC; it lives outside the repository in `C:\Users\Muth3\dojo-mocap-venv`.
+- **Jay's videos never go into the repository** or the game's files. Review pages that show the video stay in a `build/` folder that is not committed.
+- **The videos are the reference for correcting the drill moves** made in the earlier sessions (self-defense #1-15 and the kick combos). First correction found, #1: left open-hand parry across with a crossing step, RIGHT-arm outside block, turn to the right, left then right punch.
+- **Claude's calls, waiting on Jay:** 30 pictures a second for the new moves (was 20); the sample plays at about 1.6 times Jay's slow demonstration with the pauses cut to a fifth.
+- **Jay (Dec 10): go ahead and map all 15 from the videos.** He does not need to re-record at full force: striking power is tuned in the script (slow start, fast landing, a short stop at full reach, fist from the hip). The head must stay steady and the body upright in strikes.
+
+## Dec 12: kick combos from video
+
+- **Combo 3 is combo 2 plus the round kick and butterfly kick** filmed on their own (Jay, Dec 12).
+- **Combo 1 was made from the first five kicks of the combo 2 video** because its own file arrived empty (Claude; Jay to confirm or re-send).
+- **Jumps and front kicks in the combos are drawn by rule** on top of Jay's tracked motion (Claude; Jay to judge in the viewer).
+
+## Dec 14: strike names stay the real ones in self-defense practice (Jay)
+
+- Jay, Dec 14, on the step buttons for #17-30: "keep it thumbs to eyes. at this point of training we have deep talks about the difference between levels of damage to a person. so the names on the strikes can stay what they are. 18 should be ridge hand to throat".
+- So the step buttons in Action Zone practice use the curriculum's real names (Ridge Hand to Throat, Thumbs to Eyes). This overrides the kid-safe wording rule in `docs/self-defense.md` for these button names only. The pictures stay non-graphic: no injury is ever drawn (Claude's reading; the icons show a hand shape and an arrow, no target).
+- Pinned hair is approved ("the hair is smooth now"): hair is drawn once per head angle and blended, for every filmed move.
+
+## Dec 13: download as needed, draw shared parts once, no phone-only picture format (Jay)
+
+- Jay: make "download art as needed" happen (its own job, after hair); "do the draw shared parts once"; phone-native picture formats are out because people will play on desktop too.
+- Hair pinned to the head is built as a test on self-defense #16 for Jay to judge against the old hair (`?hair=baked`). Not approved yet.
+
+## Dec 13: size budget for the whole game (Jay)
+
+- **Raised the same day (Jay): the limit is 1.2-1.4 GB.** Another branch is doing more visual passes that will keep adding size. Compression, and how premium games keep nice art without filling the phone, is to be worked out later.
+- Jay: "i would like to keep the entire game under 500-700mb"; 1.2-1.4 GB "would not be horrible". He is not stressing the size of the filmed techniques. So no sharpness cut is needed for them; keep counting the total as art is added.
+
+## Dec 13 (after the phone test): Jay played self-defense #16 on the preview link and said "Looks good"
+
+- Taken as his OK for #16 as built: his motion cut into tap steps, facing the camera, the step names Strike Low and Strike High, and the renders. Not yet on `main`; the other 29 techniques are not rendered yet.
+
+## Dec 13 (latest): how a filmed technique goes into the game (Claude, for the #16 test; Jay to confirm)
+
+- A technique from Jay's video is cut into its tap steps; each step plays its own part of the video and holds its last picture. It is drawn one way only, the way it was filmed (toward the camera), not side-on like the older drill art.
+- A drill counts as ready for players when every step has its own filmed art, even if its buttons are also used by drills that still wait.
+- Draft, waiting on Jay: #16's steps (Double Knifehand Block, Grab the Arm, Strike Low, Strike High) and the two new button names.
+
+## Dec 13 (late): Jay approved the smooth motion for all of self-defense #1-30 ("1-30 are approved") and OK'd taking #16 all the way into the game as a test (tap steps, real renders, hook-up, phone preview) before the other 29 are rendered. Real renders still need his OK.
+
+Dec 13 (night): Jay approved the self-defense motion for #16-30 as shown in the review page ("the self defense look good and are approved"). This approves the motion only; it is not in the game until the real renders are made and approved. Kick combos 1-3: side view good, front view not; Jay will re-record them at a slightly faster, even pace without pauses.
+
+Dec 13 (evening): in kick combos the hero's hands hold a guard drawn by rule, not traced from the video (Jay: the traced arms were distracting). Awaiting Jay's look.
+
+Dec 13: kick combos re-filmed
+
+- **Kick combos 1-4 come from the dojo videos of Dec 13** (side-on, first take of each); the kitchen takes are no longer used (Claude, following Jay's re-filming).
+- **Kick combos are shown from the side as well** in the review page, because a kick aimed at the game's camera is hard to judge (Claude).
+- **Partner filming for self-defense** (Claude's advice, Jay to try): three short takes per technique (together, defender alone, attacker alone "shadowing"), different coloured tops, side by side to the phone; try #11 and one joint lock first.
 ## Dec 3: Three Powers replace the Tool Belt (Jay; branch `claude/three-powers-5f961e`)
 
 - **Jay: the Tool Belt is too confusing for kids** (15 tools that fire by themselves, 7 on the same trigger). Jay approved the replacement design `docs/superpowers/specs/2026-12-03-three-powers-design.md`: **three pressed power buttons** in the Tower: the kick power (today's STRIKE), the kata power (today's KATA) and a **new self-defense power**. `docs/superpowers/specs/2026-11-24-tool-belt-design.md` is replaced.

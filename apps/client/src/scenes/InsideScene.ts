@@ -14,6 +14,7 @@ import {
   kataPartnerCues,
   realUnlocked,
   drillButtons,
+  drillFilmed,
   newCallRound,
   recordCallRound,
   type CallRound,
@@ -341,7 +342,8 @@ export class InsideScene extends WalkScene {
         this.kataQueuedAt = this.time.now;
         this.kataQueued.shift()!();
       }
-      const holds = this.heroAction?.startsWith('kata_') || this.heroAction?.startsWith('drill_');
+      // Dec 13: the steps cut from Jay's video (smooth_...) hold their last picture too: the next step starts from it.
+      const holds = this.heroAction?.startsWith('kata_') || this.heroAction?.startsWith('drill_') || this.heroAction?.startsWith('smooth_');
       if (this.heroAction && (this.hero.current !== this.heroAction || (this.hero.finished && !holds))) this.heroAction = null;
       if (!this.heroAction && this.kataReady && this.readyAnim) this.hero.play(this.hero.has(this.readyAnim) ? this.readyAnim : 'idle');
       else if (!this.heroAction && this.kataReady) this.hero.play(this.hero.has(KATA_READY_ANIM) ? KATA_READY_ANIM : this.hero.has(KATA_READY_FALLBACK) ? KATA_READY_FALLBACK : 'idle');
@@ -628,6 +630,11 @@ export class InsideScene extends WalkScene {
     return testFlags().get('drills') === 'all';
   }
 
+  /** The belts whose filmed techniques this student can play: one art pack each (see drillPacks). */
+  private filmedBelts(): string[] {
+    return [...new Set(this.drillsFor('defense').filter(drillFilmed).map((d) => d.belt))];
+  }
+
   private drillsFor(kind: DrillKind, training = currentTraining()): DrillDef[] {
     return practiceDrills(DRILLS, kind, training.belts.map((b) => b.id), training.belt.id, DRILL_MOVES, this.drillsTesting());
   }
@@ -677,11 +684,11 @@ export class InsideScene extends WalkScene {
     const profile = loadSave();
     // The drill animation pack, when the art exists (else the kata motions stand in). Fetched the first time.
     const look = loadLook();
-    if (!addDrillMoves(this, this.hero, look)) {
+    if (!addDrillMoves(this, this.hero, look, this.filmedBelts())) {
       this.say(PRACTICE_WORDS.gettingReady);
-      loadArt(this, drillPacks(look));
+      loadArt(this, drillPacks(look, this.filmedBelts()));
       this.load.once(Phaser.Loader.Events.COMPLETE, () => {
-        addDrillMoves(this, this.hero, look);
+        addDrillMoves(this, this.hero, look, this.filmedBelts());
         if (this.mode === 'game') this.openDrillMenu(kind);
       });
       this.load.start();
@@ -698,7 +705,9 @@ export class InsideScene extends WalkScene {
         this.mode = 'walk';
       },
       // Make it real is for self-defense (and kata), not kick combos.
-      kind === 'defense' ? (d) => this.realRow(drillCleanKey(d)) : undefined,
+      // Make it real is for self-defense (and kata), not kick combos. Dec 14: not for a technique played from Jay's
+      // video either, until the partner's side is filmed too (the partner art stands side on, the filmed hero does not).
+      kind === 'defense' ? (d) => (drillFilmed(d) ? undefined : this.realRow(drillCleanKey(d))) : undefined,
     );
   }
 
@@ -790,10 +799,10 @@ export class InsideScene extends WalkScene {
       return;
     }
     const look = loadLook();
-    if (!addDrillMoves(this, this.hero, look)) {
-      loadArt(this, drillPacks(look));
+    if (!addDrillMoves(this, this.hero, look, this.filmedBelts())) {
+      loadArt(this, drillPacks(look, this.filmedBelts()));
       this.load.once(Phaser.Loader.Events.COMPLETE, () => {
-        addDrillMoves(this, this.hero, look);
+        addDrillMoves(this, this.hero, look, this.filmedBelts());
         this.startCalls();
       });
       this.load.start();
@@ -807,7 +816,8 @@ export class InsideScene extends WalkScene {
       done: (r) => this.finishCalls(r),
       quit: () => this.stopKata(),
     });
-    this.beginDrillPad(pad);
+    // Filmed techniques start toward the camera, as Jay filmed them.
+    this.beginDrillPad(pad, null, pool.every(drillFilmed) ? InsideScene.FILMED_FACE : InsideScene.DRILL_FACE);
   }
 
   private finishCalls(round: CallRound): void {
@@ -832,10 +842,12 @@ export class InsideScene extends WalkScene {
 
   /** The way the hero faces for a drill (side on, so kicks and strikes read clearly). */
   private static readonly DRILL_FACE: KataFacing = 'R';
+  /** Dec 13: a technique cut from Jay's video is drawn one way only, as filmed: he starts facing the camera. */
+  private static readonly FILMED_FACE: KataFacing = 'B';
 
   /** A self-defense technique or kick combo on the drill pad (Watch first plays it). */
   private startDrill(drill: DrillDef, watch = false): void {
-    const real = drill.kind === 'defense' && this.realOn(drillCleanKey(drill));
+    const real = drill.kind === 'defense' && !drillFilmed(drill) && this.realOn(drillCleanKey(drill));
     const pad: DrillPad = new DrillPad(this, drill, drillButtons(drill, DRILL_MOVES), {
       beat: (beat, move, index) => this.drillBeat(beat, move, index),
       done: (wrong) => this.finishDrill(drill, wrong),
@@ -851,11 +863,11 @@ export class InsideScene extends WalkScene {
           }),
         ),
     }, watch);
-    this.beginDrillPad(pad, real ? this.makePartner(drillPartnerCues(drill), drill) : null);
+    this.beginDrillPad(pad, real ? this.makePartner(drillPartnerCues(drill), drill) : null, drillFilmed(drill) ? InsideScene.FILMED_FACE : InsideScene.DRILL_FACE);
   }
 
   /** Like kata: the hero steps to the logo's middle and bows in; then turns side on in a fighting stance and the pad shows. */
-  private beginDrillPad(pad: DrillPad, partner: PracticePartner | null = null): void {
+  private beginDrillPad(pad: DrillPad, partner: PracticePartner | null = null, face: KataFacing = InsideScene.DRILL_FACE): void {
     const k = INSIDE.kataSpot!;
     const me = this.world.players.p1;
     this.mode = 'kata';
@@ -883,7 +895,7 @@ export class InsideScene extends WalkScene {
         () => {
           if (this.kataPad !== pad) return;
           this.heroAction = null;
-          me.facing = { ...KATA_VEC[InsideScene.DRILL_FACE] };
+          me.facing = { ...KATA_VEC[face] };
           this.hero.face(me.facing.x, me.facing.y);
           this.kataReady = true;
           // The partner steps in as the pad shows.
@@ -899,12 +911,14 @@ export class InsideScene extends WalkScene {
   private drillBeat(beat: DrillBeat, move: DrillMoveDef, index: number): void {
     const me = this.world.players.p1;
     this.kataSettleStep();
-    const v = KATA_VEC[InsideScene.DRILL_FACE];
+    // Dec 13: a step cut from Jay's own video plays as he filmed it, starting toward the camera.
+    const filmed = !!beat.art && this.hero.has(beat.art);
+    const v = KATA_VEC[filmed ? InsideScene.FILMED_FACE : InsideScene.DRILL_FACE];
     me.facing = { ...v };
     this.hero.face(v.x, v.y);
-    const name = this.hero.has(move.art) ? move.art : move.anim;
+    const name = filmed ? beat.art! : this.hero.has(move.art) ? move.art : move.anim;
     const travel = this.hero.art.animations[name]?.travel;
-    this.hero.setMirrored(!!beat.mirror);
+    this.hero.setMirrored(!filmed && !!beat.mirror); // filmed art is already the side Jay did it on
     this.heroDo(name);
     this.kataTarget = { ...INSIDE.kataSpot!.center };
     if (travel) {

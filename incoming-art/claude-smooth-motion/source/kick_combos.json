@@ -1,0 +1,59 @@
+{
+ "_note": "Kick combos made from Jay's videos, in the same form as techniques.json. Dec 13 2026: combos 1-4 remade from the second set of videos (filmed side-on in the dojo, first take of each; the kitchen takes of Dec 12 are no longer used). --face 90 turns the side-on take so the hero kicks forward; --unswap puts right the moments the tracker names the legs the wrong way round. Combo 4's two side kicks go toward and away from the phone, so they are drawn by rule (s) with Jay's timing. Times and heights were marked by Claude from the videos.",
+ "1": {
+  "video": "kc1_dojo",
+  "t0": 2.3,
+  "t1": 16.95,
+  "strikes": "RF:6.09w@0.70,LF:8.65w@0.70,RF:10.87wk@0.88,RF:13.37wk@0.88,RF:15.99wk@0.88",
+  "open": "",
+  "--tuck": 0.5,
+  "--plant-gate": 0.34,
+  "--foot-bias": 1.3,
+  "--face": 90,
+  "--unswap": 1,
+  "--guard": 0.85,
+  "--leg-depth": 1
+ },
+ "2": {
+  "video": "kc2_dojo",
+  "t0": 3.6,
+  "t1": 29.0,
+  "strikes": "RF:8.94w@0.70,LF:11.79w@0.70,RF:14.64wk@0.88,RF:17.84wk@0.88,RF:21.28wk@0.88,RF:24.13wkj@0.9,RF:26.08wkj@0.9,RF:28.31wkj@0.9",
+  "open": "",
+  "--tuck": 0.5,
+  "--plant-gate": 0.34,
+  "--foot-bias": 1.3,
+  "--face": 90,
+  "--unswap": 1,
+  "--guard": 0.85,
+  "--leg-depth": 1
+ },
+ "3": {
+  "video": "kc3_dojo",
+  "t0": 3.6,
+  "t1": 28.1,
+  "strikes": "RF:6.50w@0.70,LF:8.69w@0.70,RF:10.71wk@0.88,RF:12.86wk@0.88,RF:15.01wk@0.88,RF:17.21wkj@0.9,RF:18.91wkj@0.9,RF:20.73wkj@0.9,RF:23.84w@0.85,RF:27.41wkj@0.9",
+  "open": "",
+  "--tuck": 0.5,
+  "--plant-gate": 0.34,
+  "--foot-bias": 1.3,
+  "--face": 90,
+  "--unswap": 1,
+  "--guard": 0.85,
+  "--leg-depth": 1
+ },
+ "4": {
+  "video": "kc4_dojo",
+  "t0": 5.0,
+  "t1": 19.4,
+  "strikes": "RF:7.40s@0.78>-90,LF:9.10s@0.78>90,LF:11.37w@0.85,RF:13.44wk@0.88,RF:15.72w@0.85,LF:17.62wk@0.88",
+  "open": "",
+  "--tuck": 0.5,
+  "--plant-gate": 0.34,
+  "--foot-bias": 1.3,
+  "--face": 90,
+  "--unswap": 1,
+  "--guard": 0.85,
+  "--leg-depth": 1
+ }
+}

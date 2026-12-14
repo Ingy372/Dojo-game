@@ -181,6 +181,14 @@ def load_character(packer: Packer, json_path: str, scale: float, skip_layers: li
         rows = a.get('_rows', ndir)
         if a.get('form'):
             info['stance'] = STANCE_IDS.get(a['form'], a['form'])
+        if a.get('headTrack'):
+            # Pinned hair (Dec 13): where the head's pivot is in each frame, in pack pixels from the feet point,
+            # then the roll in degrees and the hair picture's turn and tip indexes (see hair_pin.py).
+            ax, ay = d['anchor']['x'], d['anchor']['y']
+            info['headTrack'] = [[[round((x - ax) * scale, 2), round((y - ay) * scale, 2), r, yi, pi] for x, y, r, yi, pi in row]
+                                 for row in a['headTrack']]
+        if name.startswith('pin_p'):
+            info['pinOrigin'] = [round(d['anchor']['x'] / fw, 4), round(d['anchor']['y'] / fh, 4)]
         info['layers'] = {}
         for layer in layers:
             sheet = a['sheets'].get(layer['name'])

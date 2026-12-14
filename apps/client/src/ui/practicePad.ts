@@ -407,7 +407,208 @@ export function drawMoveIcon(scene: Phaser.Scene, icon: string, size: number): P
   const forearm = (x0: number, y0: number, x1: number, y1: number) => g.lineStyle(u * 0.32, white, 1).lineBetween(x0, y0, x1, y1);
   const foot = () => g.fillStyle(white, 1).fillRoundedRect(-u * 0.6, -u * 0.18, u * 1.0, u * 0.4, u * 0.18).fillRect(-u * 0.6, -u * 0.6, u * 0.36, u * 0.6);
   const arc = (r: number, a0: number, a1: number) => g.lineStyle(3, GOLD, 1).beginPath().arc(0, 0, r, a0, a1).strokePath();
+  // Dec 14: the self-defense step buttons. Sizes below are in parts of the icon (1 = its half-width).
+  // White is the student, the dark shape is the other person (never a face, never an injury), gold is the motion.
+  const dark = 0x241a2e;
+  const tip = (x: number, y: number, a: number) => {
+    const h = u * 0.32;
+    g.fillStyle(GOLD, 1).fillTriangle(x + Math.cos(a) * h * 0.6, y + Math.sin(a) * h * 0.6, x + Math.cos(a + 2.4) * h, y + Math.sin(a + 2.4) * h, x + Math.cos(a - 2.4) * h, y + Math.sin(a - 2.4) * h);
+  };
+  /** A thick line through the points (x, y, x, y, ...) with round ends and joints: an arm or a leg. */
+  const seg = (color: number, w: number, p: number[]) => {
+    g.lineStyle(u * w, color, 1);
+    for (let i = 2; i < p.length; i += 2) g.lineBetween(p[i - 2] * u, p[i - 1] * u, p[i] * u, p[i + 1] * u);
+    g.fillStyle(color, 1);
+    for (let i = 0; i < p.length; i += 2) g.fillCircle(p[i] * u, p[i + 1] * u, (u * w) / 2);
+  };
+  const dot = (color: number, x: number, y: number, r: number) => g.fillStyle(color, 1).fillCircle(x * u, y * u, r * u);
+  const box = (color: number, x: number, y: number, w: number, h: number, r: number) => g.fillStyle(color, 1).fillRoundedRect(x * u, y * u, w * u, h * u, r * u);
+  const shoe = (color: number, x: number, y: number) => g.fillStyle(color, 1).fillEllipse(x * u, y * u, u * 0.3, u * 0.55);
+  const fi = (x: number, y: number, r: number) => fist(x * u, y * u, r * u);
+  const ar = (x0: number, y0: number, x1: number, y1: number) => arrow(x0 * u, y0 * u, x1 * u, y1 * u);
+  /** A thick curved band (a hand or arm wrapped round something); angles in half-turns. */
+  const curve = (color: number, w: number, cx: number, cy: number, r: number, a0: number, a1: number) =>
+    g.lineStyle(u * w, color, 1).beginPath().arc(cx * u, cy * u, r * u, a0 * Math.PI, a1 * Math.PI).strokePath();
+  /** A curved gold arrow from angle a0 to a1 (in half-turns; a1 below a0 turns the other way). */
+  const turn = (cx: number, cy: number, r: number, a0: number, a1: number) => {
+    const back = a1 < a0;
+    g.lineStyle(3, GOLD, 1).beginPath().arc(cx * u, cy * u, r * u, a0 * Math.PI, a1 * Math.PI, back).strokePath();
+    tip((cx + Math.cos(a1 * Math.PI) * r) * u, (cy + Math.sin(a1 * Math.PI) * r) * u, a1 * Math.PI + (back ? -1 : 1) * Math.PI * 0.5);
+  };
+  const gold = (x0: number, y0: number, x1: number, y1: number) => g.lineStyle(3, GOLD, 1).lineBetween(x0 * u, y0 * u, x1 * u, y1 * u);
   switch (icon) {
+    case 'punch-strike-low':
+    case 'punch-strike-high': {
+      // The other person as a plain shape, a fist arriving low or high.
+      dot(dark, 0.52, -0.52, 0.2);
+      box(dark, 0.34, -0.28, 0.36, 0.95, 0.16);
+      const y = icon.endsWith('low') ? 0.38 : -0.5;
+      fi(0, y, 0.24);
+      ar(-0.85, y, -0.5, y);
+      break;
+    }
+    case 'block-x':
+      seg(white, 0.3, [-0.5, 0.55, 0.4, -0.55]);
+      seg(white, 0.3, [0.5, 0.55, -0.4, -0.55]);
+      break;
+    case 'block-hands-up':
+      seg(white, 0.26, [-0.42, 0.6, -0.42, -0.2]);
+      seg(white, 0.26, [0.42, 0.6, 0.42, -0.2]);
+      dot(white, -0.42, -0.4, 0.2);
+      dot(white, 0.42, -0.4, 0.2);
+      ar(0, 0.6, 0, -0.4);
+      break;
+    case 'punch-arm':
+      seg(dark, 0.26, [-0.65, 0.42, 0.65, 0.42]);
+      fi(0.12, -0.05, 0.27);
+      ar(-0.55, -0.65, -0.55, 0);
+      break;
+    case 'kick-knee':
+      seg(white, 0.3, [-0.5, 0.35, 0.15, -0.3, 0.1, 0.5]);
+      ar(0.62, 0.45, 0.62, -0.4);
+      break;
+    case 'kick-knee-pin':
+      box(dark, -0.6, 0.4, 1.2, 0.24, 0.12);
+      seg(white, 0.3, [-0.5, -0.5, 0, 0.2, 0.5, -0.35]);
+      break;
+    case 'kick-high':
+      g.fillStyle(white, 1).fillRoundedRect(-u * 0.8, -u * 0.13, u * 1.0, u * 0.4, u * 0.18).fillRect(-u * 0.8, -u * 0.55, u * 0.36, u * 0.6);
+      ar(0.6, 0.65, 0.6, -0.5);
+      break;
+    case 'kick-sweep':
+      seg(dark, 0.26, [-0.1, -0.65, -0.1, 0.2]);
+      box(white, 0.1, -0.05, 0.6, 0.28, 0.12);
+      turn(0, -0.3, 0.85, 0.25, 0.75);
+      break;
+    case 'spear-chin-head':
+      dot(dark, 0, 0, 0.36);
+      box(white, -0.72, 0.14, 0.42, 0.26, 0.1);
+      box(white, 0.3, -0.4, 0.42, 0.26, 0.1);
+      turn(0, 0, 0.8, 1.1, 1.5);
+      turn(0, 0, 0.8, 0.1, 0.5);
+      break;
+    case 'spear-palms-head':
+      dot(dark, 0, 0, 0.33);
+      box(white, -0.72, -0.42, 0.24, 0.84, 0.1);
+      box(white, 0.48, -0.42, 0.24, 0.84, 0.1);
+      break;
+    case 'spear-thumbs':
+      // Two thumbs-up hands going forward: the hand shape only, never the target.
+      fi(-0.38, 0.32, 0.26);
+      fi(0.38, 0.32, 0.26);
+      box(white, -0.47, -0.4, 0.18, 0.55, 0.09);
+      box(white, 0.29, -0.4, 0.18, 0.55, 0.09);
+      ar(0, 0.15, 0, -0.5);
+      break;
+    case 'spear-ridge':
+      box(white, -0.3, -0.42, 0.9, 0.34, 0.14);
+      box(white, -0.62, -0.46, 0.36, 0.42, 0.1);
+      turn(0, -0.25, 0.8, 0.82, 0.2);
+      break;
+    case 'step-slide':
+      shoe(white, 0.22, 0.05);
+      shoe(white, 0.6, 0.05);
+      gold(-0.75, -0.25, -0.3, -0.25);
+      gold(-0.75, 0.35, -0.3, 0.35);
+      ar(-0.85, 0.05, -0.3, 0.05);
+      break;
+    case 'step-45':
+      seg(dark, 0.08, [-0.4, 0, -0.4, -0.7]);
+      shoe(white, -0.4, 0.4);
+      ar(-0.2, 0.15, 0.45, -0.5);
+      break;
+    case 'step-jump':
+      shoe(white, -0.2, 0.5);
+      shoe(white, 0.2, 0.5);
+      turn(0, 0.15, 0.6, 1.1, 1.9);
+      break;
+    case 'step-between':
+      shoe(dark, -0.5, -0.25);
+      shoe(dark, 0.5, -0.25);
+      shoe(white, 0, 0.45);
+      ar(0, 0.1, 0, -0.5);
+      break;
+    case 'step-around':
+      dot(dark, 0, 0, 0.22);
+      shoe(white, 0.15, 0.6);
+      turn(0, 0, 0.62, 0.65, 1.95);
+      break;
+    case 'break-grab-head':
+      dot(dark, -0.1, 0.2, 0.38);
+      curve(white, 0.24, -0.1, 0.2, 0.52, 1.15, 1.85);
+      ar(0.7, -0.35, 0.7, 0.4);
+      break;
+    case 'break-reach-back':
+      seg(white, 0.26, [0.5, 0.6, 0.5, 0.15]);
+      fi(-0.47, 0.38, 0.24);
+      turn(0, 0.05, 0.5, 1.95, 1.1);
+      break;
+    case 'break-reach-across':
+      seg(dark, 0.24, [0.55, -0.6, 0.55, 0.6]);
+      seg(white, 0.28, [-0.7, 0.15, 0.05, 0.15]);
+      fi(0.18, 0.15, 0.24);
+      ar(-0.6, -0.4, 0.05, -0.4);
+      break;
+    case 'break-reach-behind':
+      seg(dark, 0.26, [0, -0.6, 0, 0.65]);
+      fi(-0.5, 0.35, 0.22);
+      turn(0, 0.1, 0.5, 1.1, 1.95);
+      break;
+    case 'break-trap-elbow':
+      seg(dark, 0.26, [-0.55, -0.55, 0.05, 0, -0.55, 0.55]);
+      curve(white, 0.26, 0.05, 0, 0.45, -0.42, 0.42);
+      break;
+    case 'break-arm-bar':
+      seg(dark, 0.26, [-0.65, -0.05, 0.65, -0.05]);
+      seg(white, 0.28, [-0.05, 0.65, -0.05, 0.3]);
+      ar(0.55, -0.78, 0.55, -0.42);
+      break;
+    case 'break-wrist-lock':
+      seg(dark, 0.26, [-0.1, 0.7, -0.1, -0.05, 0.35, -0.4]);
+      seg(white, 0.26, [-0.36, 0.3, 0.16, 0.3]);
+      turn(-0.1, -0.05, 0.55, 0.95, 1.42);
+      break;
+    case 'break-shoulder-crank':
+      seg(dark, 0.26, [-0.5, -0.4, 0, 0.35, 0.4, -0.1]);
+      dot(dark, -0.5, -0.4, 0.22);
+      dot(white, 0.4, -0.1, 0.2);
+      ar(0.74, 0.4, 0.74, -0.35);
+      break;
+    case 'break-shoulder-lock':
+      // The four-corner lock: two arms closing a square.
+      seg(dark, 0.26, [-0.42, 0.45, -0.42, -0.42, 0.42, -0.42]);
+      seg(white, 0.26, [-0.42, 0.45, 0.42, 0.45, 0.42, -0.42]);
+      dot(GOLD, 0, 0.02, 0.14);
+      break;
+    case 'break-neck-control':
+      dot(dark, 0, -0.2, 0.34);
+      curve(white, 0.28, 0, -0.2, 0.55, 0.08, 0.92);
+      break;
+    case 'break-headlock':
+      dot(dark, -0.15, 0.22, 0.32);
+      seg(white, 0.28, [-0.65, -0.3, 0.35, -0.3, 0.35, 0.55]);
+      break;
+    case 'break-redirect':
+      gold(0.42, -0.6, 0.42, 0.15);
+      g.lineStyle(3, GOLD, 1).beginPath().arc(0, u * 0.15, u * 0.42, 0, Math.PI).strokePath();
+      ar(-0.42, 0.15, -0.42, -0.4);
+      fi(0, -0.2, 0.22);
+      break;
+    case 'break-push-down':
+      box(white, -0.5, -0.55, 1.0, 0.32, 0.12);
+      g.lineStyle(1.5, 0x5a4030, 0.9).lineBetween(0, -u * 0.39, u * 0.45, -u * 0.39);
+      ar(0, -0.08, 0, 0.5);
+      break;
+    case 'break-throw-back':
+      dot(dark, -0.38, -0.38, 0.22);
+      turn(-0.1, 0.25, 0.65, 1.5, 1.98);
+      ar(0.15, 0.6, -0.4, 0.6);
+      break;
+    case 'break-slam':
+      ar(0, -0.7, 0, -0.05);
+      box(dark, -0.55, 0.2, 1.1, 0.24, 0.12);
+      gold(-0.7, 0.6, 0.7, 0.6);
+      break;
     case 'block-low':
       forearm(-u * 0.55, -u * 0.35, u * 0.35, u * 0.25);
       arrow(u * 0.45, -u * 0.5, u * 0.45, u * 0.55);

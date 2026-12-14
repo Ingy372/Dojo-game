@@ -114,7 +114,7 @@ export class DrillMenu {
     private readonly onPick: (d: DrillDef, watch: boolean) => void,
     private readonly onClose: () => void,
     /** Dec 3: the Make it real switch (self-defense only). */
-    private readonly real?: (d: DrillDef) => RowReal,
+    private readonly real?: (d: DrillDef) => RowReal | undefined,
   ) {
     this.layer = scene.add.container(0, 0).setDepth(110);
     this.close = closeX(scene, () => this.finish(null));

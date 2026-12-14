@@ -1,0 +1,277 @@
+{
+ "_note": "One entry per self-defense technique: which of Jay's three reference videos, the seconds it runs from and to, when each strike lands (L/R hand, LF/RF foot; letters after the time: c = punch from the fist chambered at the hip, f = a straight punch out in front of the chest, e = an elbow, hook or block that snaps but keeps its bend, x = a hook that stays in front of the chest, w = a swinging kick with no stop, k = that kick's leg is held straight through its fast, blurred part, s = a side kick that chambers and shoots straight out; @0.9 = the height the kick peaks at on the hero, >0 = the way a side kick goes in degrees, 0 being the way the hero first faced), when a hand is open, and the drill moves it replaces. A key starting with -- is passed straight to make_from_track.py (--pin keeps a hand in a set place, --look turns the head to where a hand lands, --end-stance sets how far apart the feet finish). Times were marked by Claude from the videos (Dec 10-11 2026).",
+ "1": {
+  "video": "1-5",
+  "t0": 0.15,
+  "t1": 7.3,
+  "strikes": "L:5.67,R:6.4c",
+  "open": "L:0.3-2.1",
+  "old": "parry,outside-block,side-step,double-punch-side",
+  "shift": "drill_side_step:0.32"
+ },
+ "2": {
+  "video": "1-5",
+  "t0": 9.5,
+  "t1": 16.4,
+  "strikes": "R:14.97,L:15.6c",
+  "open": "R:10.3-12.3",
+  "old": "parry,outside-block,side-step,double-punch-side",
+  "shift": "drill_side_step:0.32"
+ },
+ "3": {
+  "video": "1-5",
+  "t0": 19.3,
+  "t1": 26.6,
+  "strikes": "L:25.54",
+  "open": "L:20.3-22.0",
+  "old": "inside-block-right,spin-left,back-fist-left",
+  "--pin": "R:20.45-22.1:ear"
+ },
+ "4": {
+  "video": "1-5",
+  "t0": 29.6,
+  "t1": 35.3,
+  "strikes": "R:32.4cf,L:33.25cf,R:34.48cf",
+  "open": "",
+  "old": "outside-block,double-punch-low,punch-high"
+ },
+ "5": {
+  "video": "1-5",
+  "t0": 38.0,
+  "t1": 46.6,
+  "strikes": "R:40.74e,L:45.78",
+  "open": "L:38.8-40.2",
+  "old": "inside-block,spin-elbow,back-fist",
+  "--pin": "R:38.95-40.1:ear"
+ },
+ "6": {
+  "video": "6-10",
+  "t0": 0.2,
+  "t1": 8.1,
+  "strikes": "R:4.6e,R:6.67ex,R:7.6e",
+  "open": "L:0.9-3.0",
+  "old": "outside-block,arm-wrap,chin-strike,hook-punch,elbow",
+  "--pin": "L:3.3-8.1:hold,R:7.45-8.1:elbow"
+ },
+ "7": {
+  "video": "6-10",
+  "t0": 9.8,
+  "t1": 15.0,
+  "strikes": "R:14.3",
+  "open": "L:10.6-12.6,R:13.4-15.0",
+  "old": "outside-block,arm-wrap,palm-heel",
+  "--pin": "L:12.9-15.0:hold"
+ },
+ "8": {
+  "video": "6-10",
+  "t0": 16.3,
+  "t1": 19.0,
+  "strikes": "R:18.0",
+  "open": "",
+  "old": "block-strike-low"
+ },
+ "9": {
+  "video": "6-10",
+  "t0": 19.9,
+  "t1": 22.8,
+  "strikes": "R:21.61",
+  "open": "",
+  "old": "block-strike-high"
+ },
+ "10": {
+  "video": "6-10",
+  "t0": 23.4,
+  "t1": 28.4,
+  "strikes": "R:27.37",
+  "open": "L:24.2-26.0,R:24.2-26.2",
+  "old": "side-step,knifehand-block,grab,back-fist",
+  "--look": "26.9-28.4:R@27.37"
+ },
+ "11": {
+  "video": "11-15",
+  "t0": 0.2,
+  "t1": 8.6,
+  "strikes": "RF:6.57w,R:7.84",
+  "open": "L:1.2-3.8,R:1.2-3.8",
+  "old": "outside-block,osotogari,rib-punch",
+  "--look": "6.9-8.6:R@7.84"
+ },
+ "12": {
+  "video": "11-15",
+  "t0": 10.3,
+  "t1": 18.3,
+  "strikes": "RF:14.9w,R:16.54,RF:17.94",
+  "open": "L:11.6-14.0,R:11.6-14.0",
+  "old": "outside-block,osotogari,rib-punch,stomp",
+  "--look": "15.3-18.3:R@16.54"
+ },
+ "13": {
+  "video": "11-15",
+  "t0": 21.5,
+  "t1": 29.4,
+  "strikes": "RF:24.54wk,LF:28.07s@0.74>0",
+  "open": "",
+  "old": "fighting-stance,inside-kick,spin,side-kick",
+  "--look": "27.5-28.6:LF@28.07"
+ },
+ "14": {
+  "video": "11-15",
+  "t0": 31.3,
+  "t1": 36.8,
+  "strikes": "RF:33.0wk,LF:35.34wk@0.92",
+  "open": "",
+  "old": "fighting-stance,inside-kick,spin,spin-kick"
+ },
+ "15": {
+  "video": "11-15",
+  "t0": 38.4,
+  "t1": 45.7,
+  "strikes": "L:44.35,R:45.25c",
+  "open": "L:40.3-41.6",
+  "old": "side-step,parry,outside-block,double-punch",
+  "--end-stance": 0.28
+ },
+ "_note_16_30": "#16-30 (Dec 13 2026) come from one dojo video, '16-30 SD.mov', first pass: only the plain strikes and kicks are marked; locks, throws and holds are Jay's own motion with nothing drawn. They have no earlier drill art ('old' is empty). Dec 13 (second pass): every strike mark was checked against close-up frames of the video and Jay's written descriptions in docs/self-defense.md; several first-pass marks were on the wrong moment (a held grab or a reach read as a strike).",
+ "16": {
+  "video": "16-30",
+  "t0": 3.0,
+  "t1": 10.3,
+  "strikes": "R:7.85,R:8.59",
+  "open": "L:4.6-5.8,R:4.6-7.4",
+  "old": "",
+  "--unswap": 1,
+  "--pin": "L:5.9-9.4:hold"
+ },
+ "17": {
+  "video": "16-30",
+  "t0": 11.8,
+  "t1": 22.3,
+  "strikes": "R:20.51e",
+  "open": "L:12.6-15.0",
+  "old": "",
+  "--unswap": 1,
+  "--pin": "R:20.25-21.5:elbow"
+ },
+ "18": {
+  "video": "16-30",
+  "t0": 24.3,
+  "t1": 28.2,
+  "strikes": "R:26.41c",
+  "open": "L:24.5-25.6",
+  "old": "",
+  "--unswap": 1
+ },
+ "19": {
+  "video": "16-30",
+  "t0": 30.0,
+  "t1": 34.3,
+  "strikes": "",
+  "open": "L:30.3-31.6",
+  "old": "",
+  "--unswap": 1
+ },
+ "20": {
+  "video": "16-30",
+  "t0": 36.0,
+  "t1": 43.0,
+  "strikes": "R:37.25f,R:38.60e",
+  "open": "L:36.2-38.5",
+  "old": "",
+  "--unswap": 1,
+  "--pin": "R:38.35-39.5:elbow"
+ },
+ "21": {
+  "video": "16-30",
+  "t0": 44.8,
+  "t1": 52.5,
+  "strikes": "RF:50.10@0.85",
+  "open": "",
+  "old": "",
+  "--unswap": 1
+ },
+ "22": {
+  "video": "16-30",
+  "t0": 55.0,
+  "t1": 66.0,
+  "strikes": "RF:59.31@0.85,LF:61.60",
+  "open": "",
+  "old": "",
+  "--unswap": 1
+ },
+ "23": {
+  "video": "16-30",
+  "t0": 68.0,
+  "t1": 71.6,
+  "strikes": "R:70.18",
+  "open": "",
+  "old": "",
+  "--unswap": 1,
+  "--reach-up": 1
+ },
+ "24": {
+  "video": "16-30",
+  "t0": 74.5,
+  "t1": 77.6,
+  "strikes": "RF:75.60wk@0.88",
+  "open": "",
+  "old": "",
+  "--unswap": 1
+ },
+ "25": {
+  "video": "16-30",
+  "t0": 82.0,
+  "t1": 88.0,
+  "strikes": "R:85.96",
+  "open": "",
+  "old": "",
+  "--unswap": 1,
+  "--pin": "L:85.45-86.9:hold"
+ },
+ "26": {
+  "video": "16-30",
+  "t0": 90.5,
+  "t1": 97.6,
+  "strikes": "",
+  "open": "",
+  "old": "",
+  "--unswap": 1
+ },
+ "27": {
+  "video": "16-30",
+  "t0": 98.5,
+  "t1": 106.0,
+  "strikes": "RF:104.39w",
+  "open": "",
+  "old": "",
+  "--unswap": 1
+ },
+ "28": {
+  "video": "16-30",
+  "t0": 109.0,
+  "t1": 112.2,
+  "strikes": "",
+  "open": "L:109.2-110.6,R:109.2-110.6",
+  "old": "",
+  "--unswap": 1,
+  "--reach-up": 1,
+  "--pin": "L:109.25-110.45:high,R:109.95-110.45:high"
+ },
+ "29": {
+  "video": "16-30",
+  "t0": 114.5,
+  "t1": 118.8,
+  "strikes": "R:116.90e",
+  "open": "L:114.7-118.4,R:114.7-118.4",
+  "old": "",
+  "--unswap": 1
+ },
+ "30": {
+  "video": "16-30",
+  "t0": 120.0,
+  "t1": 123.0,
+  "strikes": "",
+  "open": "L:120.2-122.8,R:120.2-122.8",
+  "old": "",
+  "--unswap": 1
+ }
+}

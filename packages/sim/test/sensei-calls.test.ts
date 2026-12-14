@@ -37,7 +37,8 @@ function play(r: CallRound, wrongFirst = false): ReturnType<typeof tapCall> {
 describe('Sensei Calls', () => {
   it('only ready self-defense techniques the student has reached are called', () => {
     expect(white.map((d) => d.id)).toEqual(['defense-1', 'defense-2', 'defense-3', 'defense-4', 'defense-5']);
-    expect(callableDrills(drills, beltIds, 'orange', moves)).toEqual([]);
+    // Dec 14: every self-defense technique plays Jay's filmed motion, so all an orange belt has reached are ready.
+    expect(callableDrills(drills, beltIds, 'orange', moves)).toHaveLength(15);
     expect(callableDrills(drills, beltIds, 'orange', moves, true)).toHaveLength(15);
     for (let seed = 1; seed < 30; seed++) for (const d of newCallRound(white, seed)!.calls) expect(white).toContain(d);
   });

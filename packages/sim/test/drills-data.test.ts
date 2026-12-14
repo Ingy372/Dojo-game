@@ -1,6 +1,6 @@
 // Action Zone practice G1: self-defense and kick-combo drill data.
 import { describe, expect, it } from 'vitest';
-import { drillButtons, drillReady, parseDrillMoves, parseDrills, type DrillDef } from '../src/drills';
+import { drillButtons, drillFilmed, drillReady, parseDrillMoves, parseDrills, type DrillDef } from '../src/drills';
 import movesJson from '../../../content/dojo/drill-moves.json';
 import kicksJson from '../../../content/drills/kick-combos.json';
 import defenseJson from '../../../content/drills/self-defense.json';
@@ -12,11 +12,13 @@ const all = [...kicks, ...defense];
 const byId = (id: string): DrillDef => all.find((d) => d.id === id)!;
 
 describe('drill data', () => {
-  it('loads 3 kick combos and 15 self-defense techniques', () => {
+  it('loads 3 kick combos and 30 self-defense techniques', () => {
     expect(kicks.map((d) => d.id)).toEqual(['kick-1', 'kick-2', 'kick-3']);
     expect(kicks.every((d) => d.kind === 'kick' && d.attack === null)).toBe(true);
-    expect(defense.map((d) => d.number)).toEqual(Array.from({ length: 15 }, (_, i) => i + 1));
-    expect(defense.every((d) => d.kind === 'defense' && typeof d.attack === 'string')).toBe(true);
+    expect(defense.map((d) => d.number)).toEqual(Array.from({ length: 30 }, (_, i) => i + 1));
+    // attack is null where no partner motion exists for that attack yet (knife, choke, hands on hips).
+    expect(defense.every((d) => d.kind === 'defense' && (d.attack === null || typeof d.attack === 'string'))).toBe(true);
+    expect(defense.slice(0, 15).every((d) => typeof d.attack === 'string')).toBe(true);
   });
 
   it('every beat and decoy names a known move, and no decoy is a step of its own drill', () => {
@@ -55,13 +57,15 @@ describe('drill data', () => {
 
   it('a drill with any stand-in move is not ready', () => {
     for (const d of all) {
-      const anyStandIn = d.beats.some((b) => moves.find((m) => m.id === b.move)!.standIn);
+      const anyStandIn = d.beats.some((b) => !b.art && moves.find((m) => m.id === b.move)!.standIn);
       expect(drillReady(d, moves)).toBe(!anyStandIn);
     }
-    // Today every drill still waits on art.
-    expect(all.some((d) => drillReady(d, moves))).toBe(false);
+    // Dec 14: every self-defense technique plays Jay's own motion (each step cut from his video); the kick combos still wait.
+    expect(all.filter((d) => drillReady(d, moves)).map((d) => d.id)).toEqual(defense.map((d) => d.id));
+    expect(defense.every(drillFilmed)).toBe(true);
+    expect(kicks.some(drillFilmed)).toBe(false);
     const allReal = moves.map((m) => ({ ...m, standIn: false }));
-    expect(drillReady(byId('defense-3'), allReal)).toBe(true);
+    expect(drillReady(byId('kick-1'), allReal)).toBe(true);
   });
 
   it('belts match docs/curriculum.md', () => {
@@ -69,6 +73,9 @@ describe('drill data', () => {
     expect([1, 2, 3, 4, 5].map((n) => belt(`defense-${n}`))).toEqual(Array(5).fill('white'));
     expect([6, 7, 8, 9, 10].map((n) => belt(`defense-${n}`))).toEqual(Array(5).fill('yellow'));
     expect([11, 12, 13, 14, 15].map((n) => belt(`defense-${n}`))).toEqual(Array(5).fill('orange'));
+    expect([16, 17, 18, 19, 20].map((n) => belt(`defense-${n}`))).toEqual(Array(5).fill('green'));
+    expect([21, 22, 23, 24, 25].map((n) => belt(`defense-${n}`))).toEqual(Array(5).fill('blue'));
+    expect([26, 27, 28, 29, 30].map((n) => belt(`defense-${n}`))).toEqual(Array(5).fill('red'));
     expect(kicks.map((d) => d.belt)).toEqual(['white', 'yellow', 'orange']);
   });
 
