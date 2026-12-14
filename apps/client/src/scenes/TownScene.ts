@@ -12,6 +12,7 @@ import { addExitCue } from '../ui/exitCue';
 import { DPR, FONT, MIN_TAP, S2, TYPE, crisp, view } from '../ui/theme';
 import { TownSocial, type SocialPlayer } from '../ui/townSocial';
 import { ICONS_B4_PACK } from '../art/iconsB4';
+import { STORY_PACK } from '../art/storyArt';
 import { PATH_TOWER_PACK } from '../art/pathTower';
 import { TownMiniMap, placeSign, type MapPlace, type PlaceKind } from '../ui/townMap';
 import { playIntro } from '../ui/introCutscene';
@@ -260,7 +261,7 @@ export class TownScene extends WalkScene {
 
   protected roomPacks(): string[] {
     // the cutscene's Shades come from the white belt monsters
-    return this.intro ? [TOWN_PACK, 'enemies-t1'] : [TOWN_PACK, ...TOWN_UI_PACKS];
+    return this.intro ? [TOWN_PACK, 'enemies-t1', STORY_PACK] : [TOWN_PACK, ...TOWN_UI_PACKS];
   }
 
   /** The opening cutscene (Jay, Nov 23), then the tutorial run. */

@@ -1350,6 +1350,18 @@
       "scale": 0.5,
       "sources": [{"id": "sensei-badge", "type": "static", "json": "incoming-art/claude-townlife-b13/sprites-2x/static.json", "only": ["sensei-badge", "sensei-badge-idle"]}]
     },
+    "story-b7": {
+      "note": "Art audit B7 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the story characters. The Masked Shade (idle, vanish, appear; optional faded belt layer), three little shades (idle, poof), the light shard (spin) and the Tower's light (lit, crack, cracked). Rendered at 160 px per tile, facing the camera only; packed at 0.3 (the game's 48 px per tile).",
+      "scale": 0.3,
+      "sources": [
+        {"id": "masked-shade", "type": "character", "json": "incoming-art/claude-story-b7/sprites/masked-shade/masked-shade.json"},
+        {"id": "little-shade-a", "type": "character", "json": "incoming-art/claude-story-b7/sprites/little-shade-a/little-shade-a.json"},
+        {"id": "little-shade-b", "type": "character", "json": "incoming-art/claude-story-b7/sprites/little-shade-b/little-shade-b.json"},
+        {"id": "little-shade-c", "type": "character", "json": "incoming-art/claude-story-b7/sprites/little-shade-c/little-shade-c.json"},
+        {"id": "light-shard", "type": "character", "json": "incoming-art/claude-story-b7/sprites/light-shard/light-shard.json"},
+        {"id": "tower-light", "type": "character", "json": "incoming-art/claude-story-b7/sprites/tower-light/tower-light.json"}
+      ]
+    },
     "path-tower": {
       "note": "Art audit B3 (Claude Code, Dec 12; Jay OK Dec 12): the Path screen's Tower. Belt-tinted tiers (stone, tint, glow layers), the door tier, the spire light, mist and the small Tower icon. Rendered at 120 px per tile, packed at half size (still sharper than drawn: a tier is 228 px wide, shown 94-154).",
       "scale": 0.5,
