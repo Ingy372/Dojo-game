@@ -1044,6 +1044,16 @@ export class GameScene extends Phaser.Scene {
     g.fillCircle(x, y + 7 * pulse, 3.2 * pulse);
   }
 
+  /**
+   * The hero's animation for a Strike (Jay, Dec 14: "the spin kick button is still a reverse punch"). The
+   * Spin Kick plays the filmed 'spinkick' animation once that art is in the game; every other Strike, and a
+   * game without the new art, keeps the old 'strike' animation.
+   */
+  private strikeAnim(playerId: string): string {
+    const id = this.world.players[playerId]?.strike?.id ?? 'spin-kick';
+    return id === 'spin-kick' && 'spinkick' in this.hero.art.animations ? 'spinkick' : 'strike';
+  }
+
   private heroDo(name: string, from?: number, to?: number): void {
     this.heroAction = name;
     this.hero.play(name, { restart: true, from, to });
@@ -2037,7 +2047,7 @@ export class GameScene extends Phaser.Scene {
           // The character punches (the automatic jab only when standing, so walking stays smooth).
           if (ev.move === 'basic' && !this.world.players[ev.playerId].moving && !this.heroAction) this.heroDo('jab');
           else if (ev.move === 'strike') {
-            this.heroDo('strike');
+            this.heroDo(this.strikeAnim(ev.playerId));
             this.heroMtStart('strike', this.world.players[ev.playerId]);
             if (ev.playerId === this.me) this.tutorialDid('strike');
           }
