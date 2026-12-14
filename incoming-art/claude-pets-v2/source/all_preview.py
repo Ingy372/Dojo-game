@@ -8,14 +8,16 @@ PETS = [("spirit-fox", "Spirit Fox"), ("red-panda", "Red Panda"), ("baby-dragon"
 PETS = [p for p in PETS if os.path.exists(os.path.join(H, "sprites", p[0], f"pet-{p[0]}.json"))]
 S, D, CW, CH = 288, 5, 230, 250
 F = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 17); F2 = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 14)
-SEQ = [("idle", 1.6, "Standing"), ("trick", 2.0, "Trick (tap the pet)"), ("sit", 1.8, "Sitting"), ("happy", 1.2, "Happy jump")]
+SEQ = [("idle", 1.2, "Standing"), ("trick", 3.9, "Trick (tap the pet)"), ("sit", 1.5, "Sitting"), ("happy", 1.1, "Happy jump")]
 TOTAL = sum(d for _, d, _ in SEQ)
 sheets = {}
 def frame(pet, t):
     J = sheets.setdefault(pet, {"j": json.load(open(os.path.join(H, "sprites", pet, f"pet-{pet}.json")))})
     for a, dur, label in SEQ:
         if t < dur:
-            info = J["j"]["animations"][a]; n = info["frames"]; i = int(t * info["fps"]); i = i % n if info["loop"] else min(i, n - 1)
+            info = J["j"]["animations"][a]
+            if a == "trick" and t * info["fps"] >= info["frames"]: a, label = "idle", "Standing"; info = J["j"]["animations"][a]   # a short trick: stand for the rest of the slot
+            n = info["frames"]; i = int(t * info["fps"]); i = i % n if info["loop"] else min(i, n - 1)
             im = J.setdefault(a, Image.open(os.path.join(H, "sprites", pet, f"pet-{pet}_pet_{a}.png")).convert("RGBA"))
             return im.crop((i * S, D * S, i * S + S, D * S + S)), label
         t -= dur

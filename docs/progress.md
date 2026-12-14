@@ -1701,3 +1701,9 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - Not checked yet: the other eleven pets in the running game (only their rendered pictures), the tap itself on a touch screen, and the happy jump on a real room win.
 - Next: trophies and decorations for the Home Dojo, then the blurry list (Guardians first) and the last code-drawn pictures.
 
+### Dec 13 (late night, part 2): Jay's trick changes
+
+- Done: seven tricks reworked as Jay asked (dragon's longer, bigger fire; koi's winding river; panda eats bamboo; tiger cub and the yarn; crane's jumping front kick; rabbit over the full moon; phoenix burns up and bursts from its ashes). Re-rendered, re-imported; checks pass. The new pets' prices and belts are approved.
+- Not checked: the new tricks were seen as rendered pictures only. In the running game the koi's trick ran and ended with no errors, but I did not capture it on screen.
+- Open: the crane's kick is small on screen (thin legs); Jay may want the crane reworked.
+

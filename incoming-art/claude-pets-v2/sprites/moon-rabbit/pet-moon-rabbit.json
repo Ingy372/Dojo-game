@@ -116,9 +116,9 @@
       }
     },
     "trick": {
-      "frames": 30,
+      "frames": 52,
       "fps": 15,
-      "durationSec": 2.0,
+      "durationSec": 3.4667,
       "loop": false,
       "tags": {},
       "sheets": {

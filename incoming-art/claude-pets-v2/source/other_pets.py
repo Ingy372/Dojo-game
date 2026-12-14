@@ -80,7 +80,7 @@ class Bird:
         s.P.rig.data.pose_position = "POSE"
         s.P.action("idle", 24, 12, s.idle, order=0); s.P.action("walk", 12, 16, s.walk, order=1, stride=0.5)
         s.P.action("sit", 24, 12, s.sit, order=2); s.P.action("happy", 16, 16, s.happy, loop=False, order=3)
-        s.P.action("trick", 30, 15, trick, loop=False, order=4)
+        s.P.action("trick", getattr(trick, "n", 30), 15, trick, loop=False, order=4)
         s.P.save(out); print("PET", name, "v2")
 
 
@@ -153,21 +153,31 @@ def crane():
         if mode == "idle": pb["neck"].rotation_euler = (0.06 * math.sin(TAU * u), 0, 0.05 * math.sin(TAU * u + 1))
     B.extra = extra
     def trick(u):
-        """the crane stance: one leg drawn up, wings spread wide and high, held, then a small bow"""
-        k = smooth(u / 0.25) * (1 - smooth((u - 0.8) / 0.18)); bow = bump(u, 0.82, 1.0); hold = math.sin(TAU * 2 * u) * k
-        pb["base"].location = (0, 0, 0.012 * hold)
-        pb["leg.R"].rotation_euler = (-1.15 * k, 0, 0); pb["knee.R"].rotation_euler = (1.9 * k, 0, 0)
+        """the crane stance (one leg up, wings high), then the jumping front kick off the standing leg, and a small bow"""
+        k = smooth(u / 0.16) * (1 - smooth((u - 0.82) / 0.1)); bow = bump(u, 0.86, 1.0); hold = math.sin(TAU * 2.5 * u) * k * (1 if u < 0.5 else 0)
+        dip = bump(u, 0.46, 0.58)                                                     # sinks on the standing leg to spring
+        air = math.sin(math.pi * (u - 0.56) / 0.24) if 0.56 < u < 0.8 else 0.0
+        snap = smooth((u - 0.62) / 0.04) * (1 - smooth((u - 0.74) / 0.05))             # the kick itself
+        chamber = smooth((u - 0.55) / 0.07) * (1 - smooth((u - 0.76) / 0.06))          # the kicking knee comes up first
+        land = smooth((u - 0.56) / 0.1)                                               # the raised leg comes down to land on
+        pb["base"].location = (0, 0, 0.012 * hold - 0.03 * dip + 0.3 * air)
+        pb["body"].rotation_euler = (-0.12 * air + 0.1 * dip, 0, 0)
+        pb["leg.R"].rotation_euler = (-1.15 * k * (1 - land) + 0.25 * air, 0, 0); pb["knee.R"].rotation_euler = (1.9 * k * (1 - land) + 0.5 * air * (1 - snap), 0, 0)
+        pb["leg.L"].rotation_euler = (-1.25 * chamber - 0.4 * snap, 0, 0); pb["knee.L"].rotation_euler = (1.7 * chamber * (1 - snap), 0, 0)
         pb["neck"].rotation_euler = (-0.18 * k + 0.5 * bow, 0, 0); pb["head"].rotation_euler = (0.15 * k + 0.2 * bow, 0, 0)
         for sx, n in ((1, "L"), (-1, "R")):
-            pb[f"wing.{n}"].rotation_euler = (-0.25 * k, -sx * (1.35 * k + 0.06 * hold), sx * -1.25 * k); pb[f"tip.{n}"].rotation_euler = (0, -sx * 0.25 * k, sx * -0.2 * k)
+            up = 1.35 * k + 0.06 * hold + 0.25 * air - 0.5 * dip
+            pb[f"wing.{n}"].rotation_euler = (-0.25 * k, -sx * up, sx * -1.25 * k); pb[f"tip.{n}"].rotation_euler = (0, -sx * 0.25 * k, sx * -0.2 * k)
         pb["tail"].rotation_euler = (0.25 * k, 0, 0); P.eyes_open(1 - 0.85 * bow)
+    trick.n = 48
     return B, trick
 
 
 def phoenix_chick():
     FLUFF, WARM, FIRE, HOT, BEAK, DEEP = "#ffd75e", "#ffb23a", "#ff6a2a", "#fff2a0", "#f08a2a", "#e8552a"
     ex = {"crest": ((0, -0.03, 0.44), "head"), "flame.0": ((0, 0.12, 0.17), "tail"), "flame.1": ((0.05, 0.11, 0.16), "tail"), "flame.2": ((-0.05, 0.11, 0.16), "tail"),
-          "ember.A": ((0, 0, 0.26), "base"), "ember.B": ((0, 0, 0.26), "base"), "aura": ((0, 0, 0.2), "base")}
+          "ember.A": ((0, 0, 0.26), "base"), "ember.B": ((0, 0, 0.26), "base"), "aura": ((0, 0, 0.2), "base"),
+          "pyre.A": ((0, 0, 0), None), "pyre.B": ((0, 0, 0), None), "ash": ((0, 0, 0), None)}
     B = Bird(hip=0.06, body_c=(0, 0, 0.17), head_c=(0, -0.04, 0.33), wing=(0.105, 0.0, 0.215), leg_x=0.045, tail=(0, 0.1, 0.15), eye_z=0.345, eye_y=-0.15, extra=ex); P, pb = B.P, B.pb
     P.E((0, 0, 0.17), (0.125, 0.12, 0.12), FLUFF, "body"); P.E((0, -0.04, 0.15), (0.095, 0.09, 0.09), HOT, "body", outline=False)
     for sx in (1, -1):
@@ -204,14 +214,46 @@ def phoenix_chick():
             e = 1 + 0.25 * math.sin(TAU * 3 * u + i) + 0.7 * k; pb[n].scale = (e, e, e)
         g = max(0.01, k if mode == "trick" else 0.0); pb["aura"].scale = (g, g, g * 1.2)
     B.extra = extra
+    for bn, n, rad, h0, ph in (("pyre.A", 6, 0.1, 0.3, 0.0), ("pyre.B", 5, 0.055, 0.42, 0.5)):       # the fire it burns up in: two rings of flames
+        for i in range(n):
+            an = TAU * (i + ph) / n; x, y = math.sin(an) * rad, math.cos(an) * rad; hh = h0 * (0.75 + 0.25 * ((i * 7) % 3) / 2)
+            P.drop((x, y, 0.03), (x * 1.25, y * 1.25, hh), 0.05 if bn == "pyre.A" else 0.045, FIRE if bn == "pyre.A" else WARM, bn, glow=0.9)
+            P.drop((x, y, 0.04), (x * 1.1, y * 1.1, hh * 0.55), 0.024, HOT, bn, outline=False, flat=True)
+    P.halo((0, 0, 0.16), 0.3, FIRE, "pyre.A", 0.35)
+    P.E((0, 0, 0.022), (0.12, 0.12, 0.04), "#8f857c", "ash"); P.E((0.03, -0.02, 0.05), (0.06, 0.06, 0.03), "#a59b92", "ash")   # the little heap of ashes
+    for x, y in ((0.06, -0.06), (-0.05, -0.04), (0.0, -0.09), (-0.03, 0.05)): P.E((x, y, 0.05), (0.012, 0.012, 0.01), FIRE, "ash", outline=False, glow=0.9)
+    P.halo((0, 0, 0.05), 0.1, FIRE, "ash", 0.3)
+    def hide_extras():
+        for n in ("pyre.A", "pyre.B", "ash"): pb[n].scale = (0.01, 0.01, 0.01)
+    old_extra = extra
+    def extra2(u, mode, k):
+        old_extra(u, mode, k)
+        if mode != "trick": hide_extras()
+    B.extra = extra2
     def trick(u):
-        """rises in a swirl of fire with its wings spread, turns once, and settles"""
-        k = math.sin(math.pi * u) ** 0.7 if 0 < u < 1 else 0.0
-        pb["base"].location = (0, 0, 0.2 * k + 0.012 * math.sin(TAU * 4 * u) * k); pb["base"].rotation_euler = (0, 0, TAU * smooth((u - 0.2) / 0.6))
-        pb["body"].rotation_euler = (-0.25 * k, 0, 0); pb["head"].rotation_euler = (-0.1 * k, 0, 0)
-        B.wings((1.0 + 0.25 * math.sin(TAU * 5 * u)) * k, spread=0.5 * k)
+        """burns up in a blaze, leaves a little heap of ashes, then bursts back out of them, rising and spinning with its flames flaring"""
+        burn = smooth((u - 0.06) / 0.2) * (1 - smooth((u - 0.34) / 0.1))                 # the blaze
+        gone = smooth((u - 0.2) / 0.12) * (1 - smooth((u - 0.52) / 0.05))                # the chick is burnt away
+        ash = smooth((u - 0.3) / 0.06) * (1 - smooth((u - 0.52) / 0.04))
+        v = max(0.0, (u - 0.52) / 0.48); k = math.sin(math.pi * v) ** 0.7 if 0 < v < 1 else 0.0   # the rebirth: its rise, spin and flare
+        flash = bump(u, 0.5, 0.64)
+        pb["base"].location = (0, 0, 0.22 * k + 0.012 * math.sin(TAU * 5 * u) * k); pb["base"].rotation_euler = (0, 0, TAU * smooth((v - 0.15) / 0.6))
+        pb["body"].rotation_euler = (-0.25 * k - 0.2 * burn, 0, 0); pb["head"].rotation_euler = (-0.1 * k - 0.3 * burn * (1 - gone), 0, 0)
+        B.wings((1.0 + 0.25 * math.sin(TAU * 6 * u)) * k + 0.6 * burn, spread=0.5 * k)
         for n in ("L", "R"): pb[f"leg.{n}"].rotation_euler = (0.6 * k, 0, 0)
-        pb["tail"].rotation_euler = (0.3 * k, 0, 0); P.eyes_open(1 - smooth(bump(u, 0.1, 0.7) * 1.5)); extra(u, "trick", k)
+        pb["tail"].rotation_euler = (0.3 * k, 0, 0); P.eyes_open(1 - smooth(bump(v, 0.1, 0.7) * 1.5) if v > 0 else 1 - 0.9 * burn)
+        old_extra(u, "trick", max(k, 0.6 * burn))
+        sc = max(0.01, (1 - gone) * (1 + 0.25 * bump(u, 0.52, 0.66)))                   # shrinks into the fire; pops back out a little too big
+        pb["body"].scale = (sc, sc, sc)
+        for n in ("L", "R"): pb[f"leg.{n}"].scale = (sc, sc, sc)
+        for n in ("ember.A", "ember.B"):
+            e = pb[n].scale[0] * (1 - gone); pb[n].scale = (max(0.01, e),) * 3
+        for i, n in enumerate(("pyre.A", "pyre.B")):
+            f = max(0.01, burn + 1.2 * flash); w = TAU * (5 + i) * u
+            pb[n].scale = (f * (1 + 0.1 * math.sin(w)), f * (1 + 0.1 * math.cos(w)), f * (1.0 + 0.22 * math.sin(w * 1.7 + i)) * (1 + 0.5 * flash))
+            pb[n].rotation_euler = (0, 0, (1 if i else -1) * TAU * 1.5 * u)
+        a2 = max(0.01, ash); pb["ash"].scale = (a2, a2, a2 * (1 + 0.5 * bump(u, 0.44, 0.52) * abs(math.sin(TAU * 14 * u))))   # the ashes tremble before the burst
+    trick.n = 56
     return B, trick
 
 
@@ -225,7 +267,7 @@ def lucky_koi():
     bones = {"base": ((0, 0, 0), None), "body": ((0, 0.0, Z), "base"), "head": ((0, -0.07, Z), "body"), "lids": ((0, -0.2, Z + 0.065), "head"),
              "tail.0": ((0, 0.09, Z), "body"), "tail.1": ((0, 0.17, Z), "tail.0"), "fan": ((0, 0.23, Z), "tail.1"),
              "fin.L": ((0.075, -0.04, Z - 0.03), "body"), "fin.R": ((-0.075, -0.04, Z - 0.03), "body"), "dorsal": ((0, 0.0, Z + 0.085), "body"),
-             "ring": ((0, 0, Z - 0.02), "base"), "splash": ((0, 0, 0.03), "base")}
+             "ring": ((0, 0, Z - 0.02), "base"), "splash": ((0, 0, 0.03), "base"), "river": ((0, 0, 0), None), "ripple": ((0, 0, 0), None)}
     P = Pet(bones); pb = P.pb
     P.E((0, 0.0, Z), (0.092, 0.14, 0.092), WH, "body")
     P.E((0, 0.02, Z + 0.05), (0.07, 0.07, 0.05), REDK, "body", outline=False)                          # red saddle and a gold patch
@@ -252,6 +294,16 @@ def lucky_koi():
         P.halo(c, r * 2.2, WATER, "ring", 0.4)
     for i in range(7):                                                                                 # splash drops for the trick
         a = TAU * i / 7; P.drop(Vector((math.sin(a) * 0.07, math.cos(a) * 0.07, 0.03)), Vector((math.sin(a) * 0.2, math.cos(a) * 0.2, 0.2)), 0.026, WATER, "splash", glow=0.5, outline=False)
+    RL = 0.44                                                                                         # the little winding river (half its length)
+    def rpath(q): return Vector((0.13 * math.sin(TAU * q), RL - 2 * RL * q, 0.0))
+    for i in range(15):
+        c = rpath(i / 14); P.E(c + Vector((0, 0, 0.008)), (0.1, 0.075, 0.012), "#3aa8ee", "river", outline=False, glow=0.25)
+    for i in range(15):
+        c = rpath(i / 14); P.E(c + Vector((0, 0, 0.014)), (0.078, 0.065, 0.01), WATER, "river", outline=False, glow=0.35)
+    for i in range(9):                                                                                # light ripples that run down it
+        c = rpath((i + 0.5) / 9); P.E(c + Vector((0.03 * (1 if i % 2 else -1), 0, 0.024)), (0.03, 0.012, 0.004), ICE, "ripple", outline=False, flat=True)
+    for q in (0.0, 1.0):
+        c = rpath(q); P.halo(c + Vector((0, 0, 0.02)), 0.09, WATER, "river", 0.3)
     P.rig.data.pose_position = "POSE"
 
     def swim(u, amp=0.22, speed=1.0, fins=0.25):
@@ -262,7 +314,7 @@ def lucky_koi():
         pb["dorsal"].rotation_euler = (0, 0.12 * math.sin(w - 0.6), 0)
     def ring(u, turns=1, wide=1.0, lift=0.0):
         pb["ring"].rotation_euler = (0, 0, TAU * turns * u); pb["ring"].scale = (wide, wide, 1); pb["ring"].location = (0, 0, lift)
-        pb["splash"].scale = (0.01, 0.01, 0.01)
+        pb["splash"].scale = (0.01, 0.01, 0.01); pb["river"].scale = (0.01, 0.01, 0.01); pb["ripple"].scale = (0.01, 0.01, 0.01)
     def blink(u, at): P.eyes_open(1 - bump(u, at, at + 0.09))
     def idle(u):
         pb["base"].location = (0, 0, 0.02 * math.sin(TAU * u)); swim(u); ring(u); blink(u, 0.3)
@@ -275,19 +327,34 @@ def lucky_koi():
         pb["base"].location = (0, 0, 0.24 * air - 0.03 * bump(u, 0, 0.24)); pb["base"].rotation_euler = (-0.5 * math.cos(math.pi * (u - 0.2) / 0.6) * (1 if air else 0), 0, 0)
         swim(u, amp=0.4, speed=3, fins=0.5); ring(u, turns=2, wide=1 + 0.15 * air); P.eyes_open(1 - smooth(air * 2.2))
     def trick(u):
-        """leaps high out of its ring, turns a full loop and lands with a splash"""
-        air = math.sin(math.pi * (u - 0.15) / 0.6) if 0.15 < u < 0.75 else 0.0; loop = smooth((u - 0.2) / 0.5)
-        pb["base"].location = (0, 0, 0.38 * air - 0.04 * bump(u, 0, 0.18)); swim(u, amp=0.35, speed=3, fins=0.5); ring(u, turns=1, wide=1 + 0.1 * air)
-        pb["body"].rotation_euler = (-TAU * loop, 0, pb["body"].rotation_euler[2])
-        sp = bump(u, 0.72, 1.0); s1 = max(0.01, math.sin(math.pi * min(1, (u - 0.72) / 0.28)) if u > 0.72 else 0.0)
-        pb["splash"].scale = (0.6 + 1.0 * smooth((u - 0.72) / 0.28), 0.6 + 1.0 * smooth((u - 0.72) / 0.28), s1 * 1.3) if u > 0.72 else (0.01, 0.01, 0.01)
-        P.eyes_open(1 - smooth(air * 1.6))
+        """a little winding river appears; the koi hops to the top, slides all the way down it, and leaps back with a splash"""
+        riv = smooth(u / 0.14) * (1 - smooth((u - 0.86) / 0.12))
+        swim(u, amp=0.3, speed=4, fins=0.45); ring(u, turns=1)
+        pb["river"].scale = (max(0.01, riv), max(0.01, riv), 1); pb["ripple"].scale = (max(0.01, riv), max(0.01, riv), 1)
+        pb["ripple"].location = (0, -0.06 * ((u * 9) % 1), 0)
+        low = -(Z - 0.085); top = rpath(0); bot = rpath(1)
+        if u < 0.18:
+            pos = Vector((0, 0, 0)); yaw = 0; pitch = 0.0; small = 0.0
+        elif u < 0.3:                                                    # hops back to the top of the river
+            p = smooth((u - 0.18) / 0.12); pos = Vector((0, top.y * p, low * p + 0.16 * math.sin(math.pi * p))); yaw = 0; pitch = 0.5 * math.sin(math.pi * p); small = p
+        elif u < 0.74:                                                   # slides down
+            q = (u - 0.3) / 0.44; q = q * q * (3 - 2 * q) * 0.5 + q * 0.5; c = rpath(q)
+            pos = Vector((c.x, c.y, low + 0.01 * math.sin(TAU * 6 * u))); yaw = math.atan(0.13 * TAU * math.cos(TAU * q) / (2 * RL)); pitch = 0.0; small = 1.0
+        else:                                                            # leaps back to the middle and turns a loop
+            p = smooth((u - 0.74) / 0.16); pos = Vector((0, bot.y * (1 - p), low * (1 - p) + 0.3 * math.sin(math.pi * p))); yaw = math.pi * p * 2 if False else 0; pitch = -TAU * p; small = 1 - p
+        pb["base"].location = tuple(pos); pb["base"].rotation_euler = (0, 0, yaw)
+        pb["body"].rotation_euler = (pitch, 0, pb["body"].rotation_euler[2])
+        rs = 1 - 0.75 * small; pb["ring"].scale = (rs, rs, rs)
+        if u > 0.86:
+            g = (u - 0.86) / 0.14; pb["splash"].scale = (0.6 + g, 0.6 + g, max(0.01, math.sin(math.pi * g)) * 1.3)
+        P.eyes_open(1 - (0.9 if 0.34 < u < 0.7 else 0.0))
+    trick.n = 46
     class F:
         pass
     f = F(); f.P = P
     def finish(trick_fn, out, name):
         P.action("idle", 24, 12, idle, order=0); P.action("walk", 12, 16, walk, order=1, stride=0.5); P.action("sit", 24, 12, sit, order=2)
-        P.action("happy", 16, 16, happy, loop=False, order=3); P.action("trick", 30, 15, trick_fn, loop=False, order=4); P.save(out); print("PET", name, "v2")
+        P.action("happy", 16, 16, happy, loop=False, order=3); P.action("trick", getattr(trick_fn, "n", 30), 15, trick_fn, loop=False, order=4); P.save(out); print("PET", name, "v2")
     f.finish = finish
     return f, trick
 

@@ -140,6 +140,6 @@ class Quad:
         s.P.action("walk", 12, 16, s.walk, order=1, stride=0.5)
         s.P.action("sit", 24, 12, s.sit, order=2)
         s.P.action("happy", 16, 16, s.happy, loop=False, order=3)
-        s.P.action("trick", 30, 15, tr, loop=False, order=4)
+        s.P.action("trick", getattr(trick, "n", 30), 15, tr, loop=False, order=4)
         s.P.save(out)
         print("PET", name, "v2")

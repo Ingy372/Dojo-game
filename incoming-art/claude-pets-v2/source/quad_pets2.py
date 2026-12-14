@@ -104,14 +104,19 @@ def baby_dragon():
         s = 1 + 0.2 * math.sin(TAU * 3 * u); pb["tail.4"].scale = (1, 1, s)
     Q.extra = extra
     def trick(u):
-        """rears up, spreads its wings and breathes a proud little puff of fire"""
-        k = smooth(u / 0.2) * (1 - smooth((u - 0.84) / 0.16)); breath = bump(u, 0.32, 0.8)
-        pb["body"].rotation_euler = (-0.75 * k, 0, 0); pb["body"].location = (0, 0.02 * k, -0.02 * k)
-        pb["head"].rotation_euler = (0.55 * k - 0.15 * bump(u, 0.18, 0.36), 0, 0)
+        """rears up, spreads its wings, takes a breath and blows a long roaring jet of fire, sweeping it from side to side"""
+        k = smooth(u / 0.14) * (1 - smooth((u - 0.88) / 0.12)); inhale = bump(u, 0.1, 0.26)
+        breath = smooth((u - 0.22) / 0.07) * (1 - smooth((u - 0.76) / 0.1)); sweep = math.sin(TAU * 1.5 * (u - 0.22) / 0.6) * breath
+        pb["body"].rotation_euler = (-0.75 * k - 0.12 * inhale, 0, 0); pb["body"].location = (0, 0.02 * k, -0.02 * k)
+        pb["chest"].scale = (1 + 0.1 * inhale, 1, 1 + 0.1 * inhale)
+        pb["head"].rotation_euler = (0.6 * k - 0.3 * inhale, 0, 0.4 * sweep)
         for n, sx in (("FL", 1), ("FR", -1)): pb[f"leg.{n}"].rotation_euler = (-0.5 * k, sx * -0.4 * k, 0)
-        Q.tail(u, wave=0.12, speed=2, lift=0.5 * k); extra(u, "trick", k)
-        fs = max(0.01, breath * (0.9 + 0.15 * math.sin(TAU * 6 * u))); pb["fire"].scale = (fs * 1.4, fs * 1.7, fs * 1.4)
-        P.eyes_open(1 - 0.8 * smooth(breath * 2))
+        Q.tail(u, wave=0.12, speed=3, lift=0.5 * k); extra(u, "trick", k)
+        pb["tail.4"].scale = (1 + 0.6 * breath, 1 + 0.6 * breath, 1.4 + 0.9 * breath)
+        fs = max(0.01, breath * (1.0 + 0.16 * math.sin(TAU * 11 * u))); pb["fire"].scale = (fs * 2.0, fs * 2.7 * (1 + 0.1 * math.sin(TAU * 7 * u)), fs * 2.0)
+        pb["fire"].rotation_euler = (0, TAU * 2 * u, 0)
+        P.eyes_open(1 - 0.85 * smooth(breath * 2))
+    trick.n = 44
     return Q, trick
 
 
