@@ -1,6 +1,5 @@
 {
-  "_note": "Beta setup (Jay, Dec 14): the first screen a new player sees. They type their own first name and last initial and pick their real belt and stripes, until the DojoForge feed sends them. Saved only on this phone. DRAFT words by Claude; Jay OKs them. 'change' is the Settings button that opens the name step again.",
-  "placeholder": true,
+  "_note": "Beta setup (Jay, Dec 14): the first screen a new player sees. They type their own first name and last initial and pick their real belt and stripes, until the DojoForge feed sends them. Saved only on this phone. DRAFT words by Claude; Jay OKs them. 'change' is the Settings button that opens the name step again. Jay OK'd these words on Dec 14 (\"yes everything is approved\").",
   "nameTitle": "Who's playing?",
   "nameHelp": "Type your first name and the first letter of your last name.",
   "firstName": "First name",

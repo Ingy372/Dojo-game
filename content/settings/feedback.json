@@ -1,11 +1,16 @@
 {
-  "_note": "Beta tracking (Jay, Dec 14, option C): the words of the 'Send feedback' box in Settings. What a tester writes goes only to the game's own database for the game's makers (docs/beta-tracking.md); it is not chat and nobody else sees it. DRAFT words by Claude; Jay OKs them. 'tags' are the quick tap buttons; more than one can be picked.",
-  "placeholder": true,
+  "_note": "Beta tracking (Jay, Dec 14, option C): the words of the 'Send feedback' box in Settings. What a tester writes goes only to the game's own database for the game's makers (docs/beta-tracking.md); it is not chat and nobody else sees it. DRAFT words by Claude; Jay OKs them. 'tags' are the quick tap buttons; more than one can be picked. Jay OK'd these words on Dec 14 (\"yes everything is approved\").",
   "button": "Send feedback",
   "title": "Tell us what you think",
   "help": "Only the people who make the game read this. Please don't write your name.",
   "boxHint": "What did you like? What was hard, confusing or broken?",
-  "tags": ["Bug", "Too hard", "Too easy", "Confusing", "Fun!"],
+  "tags": [
+    "Bug",
+    "Too hard",
+    "Too easy",
+    "Confusing",
+    "Fun!"
+  ],
   "send": "Send",
   "cancel": "Cancel",
   "sending": "Sending...",

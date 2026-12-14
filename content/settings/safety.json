@@ -1,5 +1,5 @@
 {
-  "_note": "B-SAFE. Saved-note lines use the privacy wording from #240 (drafts/planning/BETA-privacy-page.md, 'The short version'). If that page changes, change these too. Dec 14: the beta test sends play notes (docs/beta-tracking.md), so the old lines ('no tracking tools', 'we don't collect') were no longer true. DRAFT lines by Claude until Jay OKs them.",
+  "_note": "B-SAFE. Saved-note lines use the privacy wording from #240 (drafts/planning/BETA-privacy-page.md, 'The short version'). If that page changes, change these too. Dec 14: the beta test sends play notes (docs/beta-tracking.md), so the old lines ('no tracking tools', 'we don't collect') were no longer true. DRAFT lines by Claude until Jay OKs them. Jay OK'd these words on Dec 14 (\"yes everything is approved\").",
   "savedNoteTitle": "Saved on this phone",
   "savedNoteLines": [
     "Your progress is saved only on this device.",
@@ -11,6 +11,5 @@
   "wipeTitle": "Erase all progress on this phone?",
   "wipeHelp": "This removes the dojo, belt, gear and settings. It can't be undone. The game starts fresh.",
   "wipeConfirm": "Erase",
-  "wipeCancel": "Keep",
-  "placeholder": true
+  "wipeCancel": "Keep"
 }
