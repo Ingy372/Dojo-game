@@ -4,14 +4,15 @@
   "packageManager": "npm@10.9.2",
   "workspaces": [
     "packages/*",
-    "apps/client"
+    "apps/client",
+    "apps/server"
   ],
   "scripts": {
     "dev": "npm run dev -w @dojo/client",
     "build": "npm run build -w @dojo/client",
     "build:beta": "npm run build:beta -w @dojo/client",
-    "test": "npm test -w @dojo/sim",
-    "typecheck": "npm run typecheck -w @dojo/sim && npm run typecheck -w @dojo/client"
+    "test": "npm test -w @dojo/sim && npm test -w @dojo/client && npm test -w @dojo/server",
+    "typecheck": "npm run typecheck -w @dojo/sim && npm run typecheck -w @dojo/client && npm run typecheck -w @dojo/server"
   },
   "engines": {
     "node": ">=22"
