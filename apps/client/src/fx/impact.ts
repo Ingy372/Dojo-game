@@ -344,13 +344,14 @@ export class ImpactFx {
     const px = x * T;
     const py = y * T;
     const warm = 0xffe9a0;
-    this.painted('pw-ring', px, py, ((big ? 2.6 : 1.25) * T) / 120, { tint: warm, core: 0xfff6d8, alpha: 0.85 });
-    this.painted('pw-burst', px, py - T * 0.35, (big ? 1.9 : 1.0) * (T / 96), { tint: warm, alpha: 0.9, rot: Math.random() * Math.PI * 2 });
-    const n = big ? 7 : 3;
+    // Turned down about a fifth (Jay, Dec 14): smaller, fainter, one glint fewer.
+    this.painted('pw-ring', px, py, ((big ? 2.15 : 1.02) * T) / 120, { tint: warm, core: 0xfff6d8, alpha: 0.7 });
+    this.painted('pw-burst', px, py - T * 0.35, (big ? 1.55 : 0.82) * (T / 96), { tint: warm, alpha: 0.74, rot: Math.random() * Math.PI * 2 });
+    const n = big ? 6 : 2;
     for (let i = 0; i < n; i++) {
       const gx = px + (Math.random() - 0.5) * T * (big ? 1.8 : 0.9);
       const gy = py - T * (0.2 + Math.random() * (big ? 1.2 : 0.7));
-      this.scene.time.delayedCall(80 + i * 55, () => this.painted('pw-glint', gx, gy, (T / 90) * (0.7 + Math.random() * 0.5), { tint: warm }));
+      this.scene.time.delayedCall(80 + i * 55, () => this.painted('pw-glint', gx, gy, (T / 90) * (0.58 + Math.random() * 0.4), { tint: warm }));
     }
   }
 
