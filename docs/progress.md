@@ -1,5 +1,24 @@
 # Progress
 
+## Dec 13: overnight art in the game (branch claude/art-in-world, not on main)
+Jay approved all 12 overnight batches. Branch `claude/art-in-world` (folder `Desktop/Dojo-game-art-world`) holds the world art (Town v2, Tower floors v2 with torches/banners/lanterns, Home Dojo v3, the Gate, loot pouch, twist icons, spool, bow mat, hold ring, Star Wall), merged with `claude/art-in-ui` (icons B4, move icons, Street Smarts props and badges, birds and butterflies, story characters, auras, effect shapes, Seal medallion and slots, style icons, sharp hero, Sensei portrait, 3x stand). Typecheck, 1907 tests and both builds pass.
+
+**Not yet seen on screen (check first):** the promotion ceremony with the sharp hero, the sharp hero in Equipment, the Seal medallion celebration, the chapter 1 ending, the little shades, the hold ring, and the Loom Keeper spool in a real fight.
+
+**Known leftovers:**
+- The "elite star" now circles dizzy enemies; the game has no elite dots.
+- Turned sideways with a skin worn, the creator shows no skin (as before).
+- The Home Dojo's top wall sits partly under the title bar on a landscape phone (old framing).
+- Street House labels overlap on narrow screens (old).
+- The Sensei goatee looks stepped (it's in the model).
+- Town birds use `Math.random` (client only).
+
+**Next:**
+- Jay tries the preview on his phone.
+- Then copy to `main` with his OK.
+- Decide the sharp test.
+- Fable takes over from here.
+
 ## Dec 12–13 overnight (branch claude/art-polish, not on main)
 Full visual review plus new Blender art for Jay's morning review, all in new `incoming-art/claude-*` folders; no game code touched. Review page with before/after pictures: `docs/art-polish-2026-12-13.md`. Batches: icons (town, home, creator), Tower pieces and promotion Gate, Star Wall, Home Dojo room v3, practice move icons, Street Smarts props, birds/butterflies/Sensei badge, story characters, auras and effects, Town v2, Tower floors v2, sharper hero and Sensei portrait, 3x hero stand. Also a low-resolution audit (most world art is blown up about 3.6x on a phone). Next: Jay reviews; import approved batches; decide the sharp test.
 

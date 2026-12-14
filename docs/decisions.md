@@ -2387,3 +2387,11 @@ Jay: explain every system through the tutorial so nothing is hidden, with a stor
 ## Dec 12: Path Tower and Action Zone entrance approved (Jay)
 
 - Jay approved the Blender Path Tower and the rebuilt Action Zone entrance ("Yes, put both in"). The entrance keeps ribbed metal walls and roof (the real building) and blank notice boards. The old entrance only shows with `?art=old`.
+
+## Dec 13: all overnight art approved and in the game (Jay)
+
+- Jay looked at all 12 batches of overnight art (`docs/art-polish-2026-12-13.md`): "all good, put them in." The open choices keep the defaults as delivered: Star Wall targets stay body-shaped, the Seal medallion rings are bronze, the Advancing slot is cyan. On the town map the small Path Tower icon is used, not the B4 tower (it read as stacked trays).
+- The town pack is now lossy WebP at quality 90 (1.2 MB instead of 5.2 MB lossless). Tower floor tiles are imported with edge padding (`"extrude": true`) so no grid lines show between seamless tiles.
+- The sharper hero loads only the hair and outfit the player wears (one pack per hair and per skin). The normal hero shows until it arrives. It adds about 48 MB to the repository, but a player only downloads a few MB.
+- The sharp test (`?sharp=1`) is still undecided. It needs a check on Jay's phone.
+- Fable takes over after this (Jay, Dec 13).
