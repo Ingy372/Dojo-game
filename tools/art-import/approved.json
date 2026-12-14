@@ -3254,596 +3254,6 @@
         }
       ]
     },
-    "player-a-defense": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "body",
-            "skin",
-            "gi",
-            "belt",
-            "belt-sheen",
-            "belt-center",
-            "belt-rim",
-            "belt-tape1-edge",
-            "belt-tape1",
-            "belt-tape2-edge",
-            "belt-tape2"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-faces": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "face-01",
-            "face-02",
-            "face-03",
-            "face-04",
-            "face-05",
-            "face-06"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-hair-01": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "hair-01"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-hair-02": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "hair-02"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-hair-03": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "hair-03"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-hair-04": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "hair-04"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-hair-05": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "hair-05"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-hair-06": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "hair-06"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-hair-07": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "hair-07"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-hair-08": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "hair-08"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-hair-09": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "hair-09"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-hair-10": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "hair-10"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-hair-11": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "hair-11"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-hair-12": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "hair-12"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-hair-13": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "hair-13"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-hair-14": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "hair-14"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-hair-15": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "hair-15"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-hair-16": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "hair-16"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-hair-17": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "hair-17"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-a-defense-hair-18": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
-          "layers": [
-            "hair-18"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "body",
-            "skin",
-            "gi",
-            "belt",
-            "belt-sheen",
-            "belt-center",
-            "belt-rim",
-            "belt-tape1-edge",
-            "belt-tape1",
-            "belt-tape2-edge",
-            "belt-tape2"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-faces": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "face-01",
-            "face-02",
-            "face-03",
-            "face-04",
-            "face-05",
-            "face-06"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-hair-01": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "hair-01"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-hair-02": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "hair-02"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-hair-03": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "hair-03"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-hair-04": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "hair-04"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-hair-05": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "hair-05"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-hair-06": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "hair-06"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-hair-07": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "hair-07"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-hair-08": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "hair-08"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-hair-09": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "hair-09"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-hair-10": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "hair-10"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-hair-11": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "hair-11"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-hair-12": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "hair-12"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-hair-13": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "hair-13"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-hair-14": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "hair-14"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-hair-15": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "hair-15"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-hair-16": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "hair-16"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-hair-17": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "hair-17"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
-    "player-b-defense-hair-18": {
-      "note": "Self-defense techniques cut from Jay's own videos (the smooth motion; Claude, Dec 13 2026). #16 only so far, as a test Jay asked for; the renders wait on his OK. Loaded only in the Action Zone. Drawn one way only, as filmed.",
-      "sources": [
-        {
-          "id": "player",
-          "type": "character",
-          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
-          "layers": [
-            "hair-18"
-          ]
-        }
-      ],
-      "res": 1.5
-    },
     "player-hairpin-hair-01": {
       "note": "Pinned hair test (Claude, Dec 13 2026, waiting on Jay): this hairstyle drawn once from every head angle (hair_pin.py: 120 turns x 11 tips), for both bodies (their hair differs by under 1% of pixels); the game puts it on the head in moves that carry a head track. Loaded only in the Action Zone.",
       "sources": [
@@ -4091,6 +3501,986 @@
           "json": "incoming-art/claude-smooth-motion/sprites-pin/player.json",
           "layers": [
             "hair-18"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-defense-white": {
+      "note": "Self-defense #1-5 (white belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ],
+          "animations": [
+            "smooth_defense_1_s1",
+            "smooth_defense_1_s2",
+            "smooth_defense_1_s3",
+            "smooth_defense_1_s4",
+            "smooth_defense_2_s1",
+            "smooth_defense_2_s2",
+            "smooth_defense_2_s3",
+            "smooth_defense_2_s4",
+            "smooth_defense_3_s1",
+            "smooth_defense_3_s2",
+            "smooth_defense_3_s3",
+            "smooth_defense_4_s1",
+            "smooth_defense_4_s2",
+            "smooth_defense_4_s3",
+            "smooth_defense_5_s1",
+            "smooth_defense_5_s2",
+            "smooth_defense_5_s3"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-defense-white-faces": {
+      "note": "Self-defense #1-5 (white belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ],
+          "animations": [
+            "smooth_defense_1_s1",
+            "smooth_defense_1_s2",
+            "smooth_defense_1_s3",
+            "smooth_defense_1_s4",
+            "smooth_defense_2_s1",
+            "smooth_defense_2_s2",
+            "smooth_defense_2_s3",
+            "smooth_defense_2_s4",
+            "smooth_defense_3_s1",
+            "smooth_defense_3_s2",
+            "smooth_defense_3_s3",
+            "smooth_defense_4_s1",
+            "smooth_defense_4_s2",
+            "smooth_defense_4_s3",
+            "smooth_defense_5_s1",
+            "smooth_defense_5_s2",
+            "smooth_defense_5_s3"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-defense-yellow": {
+      "note": "Self-defense #6-10 (yellow belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ],
+          "animations": [
+            "smooth_defense_6_s1",
+            "smooth_defense_6_s2",
+            "smooth_defense_6_s3",
+            "smooth_defense_6_s4",
+            "smooth_defense_6_s5",
+            "smooth_defense_7_s1",
+            "smooth_defense_7_s2",
+            "smooth_defense_7_s3",
+            "smooth_defense_8_s1",
+            "smooth_defense_9_s1",
+            "smooth_defense_10_s1",
+            "smooth_defense_10_s2",
+            "smooth_defense_10_s3"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-defense-yellow-faces": {
+      "note": "Self-defense #6-10 (yellow belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ],
+          "animations": [
+            "smooth_defense_6_s1",
+            "smooth_defense_6_s2",
+            "smooth_defense_6_s3",
+            "smooth_defense_6_s4",
+            "smooth_defense_6_s5",
+            "smooth_defense_7_s1",
+            "smooth_defense_7_s2",
+            "smooth_defense_7_s3",
+            "smooth_defense_8_s1",
+            "smooth_defense_9_s1",
+            "smooth_defense_10_s1",
+            "smooth_defense_10_s2",
+            "smooth_defense_10_s3"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-defense-orange": {
+      "note": "Self-defense #11-15 (orange belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ],
+          "animations": [
+            "smooth_defense_11_s1",
+            "smooth_defense_11_s2",
+            "smooth_defense_11_s3",
+            "smooth_defense_12_s1",
+            "smooth_defense_12_s2",
+            "smooth_defense_12_s3",
+            "smooth_defense_12_s4",
+            "smooth_defense_13_s1",
+            "smooth_defense_13_s2",
+            "smooth_defense_13_s3",
+            "smooth_defense_13_s4",
+            "smooth_defense_14_s1",
+            "smooth_defense_14_s2",
+            "smooth_defense_14_s3",
+            "smooth_defense_14_s4",
+            "smooth_defense_15_s1",
+            "smooth_defense_15_s2",
+            "smooth_defense_15_s3",
+            "smooth_defense_15_s4"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-defense-orange-faces": {
+      "note": "Self-defense #11-15 (orange belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ],
+          "animations": [
+            "smooth_defense_11_s1",
+            "smooth_defense_11_s2",
+            "smooth_defense_11_s3",
+            "smooth_defense_12_s1",
+            "smooth_defense_12_s2",
+            "smooth_defense_12_s3",
+            "smooth_defense_12_s4",
+            "smooth_defense_13_s1",
+            "smooth_defense_13_s2",
+            "smooth_defense_13_s3",
+            "smooth_defense_13_s4",
+            "smooth_defense_14_s1",
+            "smooth_defense_14_s2",
+            "smooth_defense_14_s3",
+            "smooth_defense_14_s4",
+            "smooth_defense_15_s1",
+            "smooth_defense_15_s2",
+            "smooth_defense_15_s3",
+            "smooth_defense_15_s4"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-defense-green": {
+      "note": "Self-defense #16-20 (green belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ],
+          "animations": [
+            "smooth_defense_16_s1",
+            "smooth_defense_16_s2",
+            "smooth_defense_16_s3",
+            "smooth_defense_16_s4",
+            "smooth_defense_17_s1",
+            "smooth_defense_17_s2",
+            "smooth_defense_17_s3",
+            "smooth_defense_17_s4",
+            "smooth_defense_18_s1",
+            "smooth_defense_18_s2",
+            "smooth_defense_18_s3",
+            "smooth_defense_19_s1",
+            "smooth_defense_19_s2",
+            "smooth_defense_19_s3",
+            "smooth_defense_20_s1",
+            "smooth_defense_20_s2",
+            "smooth_defense_20_s3",
+            "smooth_defense_20_s4",
+            "smooth_defense_20_s5"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-defense-green-faces": {
+      "note": "Self-defense #16-20 (green belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ],
+          "animations": [
+            "smooth_defense_16_s1",
+            "smooth_defense_16_s2",
+            "smooth_defense_16_s3",
+            "smooth_defense_16_s4",
+            "smooth_defense_17_s1",
+            "smooth_defense_17_s2",
+            "smooth_defense_17_s3",
+            "smooth_defense_17_s4",
+            "smooth_defense_18_s1",
+            "smooth_defense_18_s2",
+            "smooth_defense_18_s3",
+            "smooth_defense_19_s1",
+            "smooth_defense_19_s2",
+            "smooth_defense_19_s3",
+            "smooth_defense_20_s1",
+            "smooth_defense_20_s2",
+            "smooth_defense_20_s3",
+            "smooth_defense_20_s4",
+            "smooth_defense_20_s5"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-defense-blue": {
+      "note": "Self-defense #21-25 (blue belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ],
+          "animations": [
+            "smooth_defense_21_s1",
+            "smooth_defense_21_s2",
+            "smooth_defense_21_s3",
+            "smooth_defense_22_s1",
+            "smooth_defense_22_s2",
+            "smooth_defense_22_s3",
+            "smooth_defense_22_s4",
+            "smooth_defense_22_s5",
+            "smooth_defense_22_s6",
+            "smooth_defense_23_s1",
+            "smooth_defense_23_s2",
+            "smooth_defense_23_s3",
+            "smooth_defense_24_s1",
+            "smooth_defense_24_s2",
+            "smooth_defense_25_s1",
+            "smooth_defense_25_s2",
+            "smooth_defense_25_s3"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-defense-blue-faces": {
+      "note": "Self-defense #21-25 (blue belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ],
+          "animations": [
+            "smooth_defense_21_s1",
+            "smooth_defense_21_s2",
+            "smooth_defense_21_s3",
+            "smooth_defense_22_s1",
+            "smooth_defense_22_s2",
+            "smooth_defense_22_s3",
+            "smooth_defense_22_s4",
+            "smooth_defense_22_s5",
+            "smooth_defense_22_s6",
+            "smooth_defense_23_s1",
+            "smooth_defense_23_s2",
+            "smooth_defense_23_s3",
+            "smooth_defense_24_s1",
+            "smooth_defense_24_s2",
+            "smooth_defense_25_s1",
+            "smooth_defense_25_s2",
+            "smooth_defense_25_s3"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-defense-red": {
+      "note": "Self-defense #26-30 (red belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ],
+          "animations": [
+            "smooth_defense_26_s1",
+            "smooth_defense_26_s2",
+            "smooth_defense_26_s3",
+            "smooth_defense_26_s4",
+            "smooth_defense_27_s1",
+            "smooth_defense_27_s2",
+            "smooth_defense_27_s3",
+            "smooth_defense_27_s4",
+            "smooth_defense_27_s5",
+            "smooth_defense_27_s6",
+            "smooth_defense_28_s1",
+            "smooth_defense_28_s2",
+            "smooth_defense_28_s3",
+            "smooth_defense_29_s1",
+            "smooth_defense_29_s2",
+            "smooth_defense_29_s3",
+            "smooth_defense_30_s1",
+            "smooth_defense_30_s2",
+            "smooth_defense_30_s3"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-defense-red-faces": {
+      "note": "Self-defense #26-30 (red belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-a/player-a.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ],
+          "animations": [
+            "smooth_defense_26_s1",
+            "smooth_defense_26_s2",
+            "smooth_defense_26_s3",
+            "smooth_defense_26_s4",
+            "smooth_defense_27_s1",
+            "smooth_defense_27_s2",
+            "smooth_defense_27_s3",
+            "smooth_defense_27_s4",
+            "smooth_defense_27_s5",
+            "smooth_defense_27_s6",
+            "smooth_defense_28_s1",
+            "smooth_defense_28_s2",
+            "smooth_defense_28_s3",
+            "smooth_defense_29_s1",
+            "smooth_defense_29_s2",
+            "smooth_defense_29_s3",
+            "smooth_defense_30_s1",
+            "smooth_defense_30_s2",
+            "smooth_defense_30_s3"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-defense-white": {
+      "note": "Self-defense #1-5 (white belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ],
+          "animations": [
+            "smooth_defense_1_s1",
+            "smooth_defense_1_s2",
+            "smooth_defense_1_s3",
+            "smooth_defense_1_s4",
+            "smooth_defense_2_s1",
+            "smooth_defense_2_s2",
+            "smooth_defense_2_s3",
+            "smooth_defense_2_s4",
+            "smooth_defense_3_s1",
+            "smooth_defense_3_s2",
+            "smooth_defense_3_s3",
+            "smooth_defense_4_s1",
+            "smooth_defense_4_s2",
+            "smooth_defense_4_s3",
+            "smooth_defense_5_s1",
+            "smooth_defense_5_s2",
+            "smooth_defense_5_s3"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-defense-white-faces": {
+      "note": "Self-defense #1-5 (white belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ],
+          "animations": [
+            "smooth_defense_1_s1",
+            "smooth_defense_1_s2",
+            "smooth_defense_1_s3",
+            "smooth_defense_1_s4",
+            "smooth_defense_2_s1",
+            "smooth_defense_2_s2",
+            "smooth_defense_2_s3",
+            "smooth_defense_2_s4",
+            "smooth_defense_3_s1",
+            "smooth_defense_3_s2",
+            "smooth_defense_3_s3",
+            "smooth_defense_4_s1",
+            "smooth_defense_4_s2",
+            "smooth_defense_4_s3",
+            "smooth_defense_5_s1",
+            "smooth_defense_5_s2",
+            "smooth_defense_5_s3"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-defense-yellow": {
+      "note": "Self-defense #6-10 (yellow belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ],
+          "animations": [
+            "smooth_defense_6_s1",
+            "smooth_defense_6_s2",
+            "smooth_defense_6_s3",
+            "smooth_defense_6_s4",
+            "smooth_defense_6_s5",
+            "smooth_defense_7_s1",
+            "smooth_defense_7_s2",
+            "smooth_defense_7_s3",
+            "smooth_defense_8_s1",
+            "smooth_defense_9_s1",
+            "smooth_defense_10_s1",
+            "smooth_defense_10_s2",
+            "smooth_defense_10_s3"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-defense-yellow-faces": {
+      "note": "Self-defense #6-10 (yellow belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ],
+          "animations": [
+            "smooth_defense_6_s1",
+            "smooth_defense_6_s2",
+            "smooth_defense_6_s3",
+            "smooth_defense_6_s4",
+            "smooth_defense_6_s5",
+            "smooth_defense_7_s1",
+            "smooth_defense_7_s2",
+            "smooth_defense_7_s3",
+            "smooth_defense_8_s1",
+            "smooth_defense_9_s1",
+            "smooth_defense_10_s1",
+            "smooth_defense_10_s2",
+            "smooth_defense_10_s3"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-defense-orange": {
+      "note": "Self-defense #11-15 (orange belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ],
+          "animations": [
+            "smooth_defense_11_s1",
+            "smooth_defense_11_s2",
+            "smooth_defense_11_s3",
+            "smooth_defense_12_s1",
+            "smooth_defense_12_s2",
+            "smooth_defense_12_s3",
+            "smooth_defense_12_s4",
+            "smooth_defense_13_s1",
+            "smooth_defense_13_s2",
+            "smooth_defense_13_s3",
+            "smooth_defense_13_s4",
+            "smooth_defense_14_s1",
+            "smooth_defense_14_s2",
+            "smooth_defense_14_s3",
+            "smooth_defense_14_s4",
+            "smooth_defense_15_s1",
+            "smooth_defense_15_s2",
+            "smooth_defense_15_s3",
+            "smooth_defense_15_s4"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-defense-orange-faces": {
+      "note": "Self-defense #11-15 (orange belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ],
+          "animations": [
+            "smooth_defense_11_s1",
+            "smooth_defense_11_s2",
+            "smooth_defense_11_s3",
+            "smooth_defense_12_s1",
+            "smooth_defense_12_s2",
+            "smooth_defense_12_s3",
+            "smooth_defense_12_s4",
+            "smooth_defense_13_s1",
+            "smooth_defense_13_s2",
+            "smooth_defense_13_s3",
+            "smooth_defense_13_s4",
+            "smooth_defense_14_s1",
+            "smooth_defense_14_s2",
+            "smooth_defense_14_s3",
+            "smooth_defense_14_s4",
+            "smooth_defense_15_s1",
+            "smooth_defense_15_s2",
+            "smooth_defense_15_s3",
+            "smooth_defense_15_s4"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-defense-green": {
+      "note": "Self-defense #16-20 (green belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ],
+          "animations": [
+            "smooth_defense_16_s1",
+            "smooth_defense_16_s2",
+            "smooth_defense_16_s3",
+            "smooth_defense_16_s4",
+            "smooth_defense_17_s1",
+            "smooth_defense_17_s2",
+            "smooth_defense_17_s3",
+            "smooth_defense_17_s4",
+            "smooth_defense_18_s1",
+            "smooth_defense_18_s2",
+            "smooth_defense_18_s3",
+            "smooth_defense_19_s1",
+            "smooth_defense_19_s2",
+            "smooth_defense_19_s3",
+            "smooth_defense_20_s1",
+            "smooth_defense_20_s2",
+            "smooth_defense_20_s3",
+            "smooth_defense_20_s4",
+            "smooth_defense_20_s5"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-defense-green-faces": {
+      "note": "Self-defense #16-20 (green belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ],
+          "animations": [
+            "smooth_defense_16_s1",
+            "smooth_defense_16_s2",
+            "smooth_defense_16_s3",
+            "smooth_defense_16_s4",
+            "smooth_defense_17_s1",
+            "smooth_defense_17_s2",
+            "smooth_defense_17_s3",
+            "smooth_defense_17_s4",
+            "smooth_defense_18_s1",
+            "smooth_defense_18_s2",
+            "smooth_defense_18_s3",
+            "smooth_defense_19_s1",
+            "smooth_defense_19_s2",
+            "smooth_defense_19_s3",
+            "smooth_defense_20_s1",
+            "smooth_defense_20_s2",
+            "smooth_defense_20_s3",
+            "smooth_defense_20_s4",
+            "smooth_defense_20_s5"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-defense-blue": {
+      "note": "Self-defense #21-25 (blue belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ],
+          "animations": [
+            "smooth_defense_21_s1",
+            "smooth_defense_21_s2",
+            "smooth_defense_21_s3",
+            "smooth_defense_22_s1",
+            "smooth_defense_22_s2",
+            "smooth_defense_22_s3",
+            "smooth_defense_22_s4",
+            "smooth_defense_22_s5",
+            "smooth_defense_22_s6",
+            "smooth_defense_23_s1",
+            "smooth_defense_23_s2",
+            "smooth_defense_23_s3",
+            "smooth_defense_24_s1",
+            "smooth_defense_24_s2",
+            "smooth_defense_25_s1",
+            "smooth_defense_25_s2",
+            "smooth_defense_25_s3"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-defense-blue-faces": {
+      "note": "Self-defense #21-25 (blue belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ],
+          "animations": [
+            "smooth_defense_21_s1",
+            "smooth_defense_21_s2",
+            "smooth_defense_21_s3",
+            "smooth_defense_22_s1",
+            "smooth_defense_22_s2",
+            "smooth_defense_22_s3",
+            "smooth_defense_22_s4",
+            "smooth_defense_22_s5",
+            "smooth_defense_22_s6",
+            "smooth_defense_23_s1",
+            "smooth_defense_23_s2",
+            "smooth_defense_23_s3",
+            "smooth_defense_24_s1",
+            "smooth_defense_24_s2",
+            "smooth_defense_25_s1",
+            "smooth_defense_25_s2",
+            "smooth_defense_25_s3"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-defense-red": {
+      "note": "Self-defense #26-30 (red belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ],
+          "animations": [
+            "smooth_defense_26_s1",
+            "smooth_defense_26_s2",
+            "smooth_defense_26_s3",
+            "smooth_defense_26_s4",
+            "smooth_defense_27_s1",
+            "smooth_defense_27_s2",
+            "smooth_defense_27_s3",
+            "smooth_defense_27_s4",
+            "smooth_defense_27_s5",
+            "smooth_defense_27_s6",
+            "smooth_defense_28_s1",
+            "smooth_defense_28_s2",
+            "smooth_defense_28_s3",
+            "smooth_defense_29_s1",
+            "smooth_defense_29_s2",
+            "smooth_defense_29_s3",
+            "smooth_defense_30_s1",
+            "smooth_defense_30_s2",
+            "smooth_defense_30_s3"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-defense-red-faces": {
+      "note": "Self-defense #26-30 (red belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites/body-b/player-b.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ],
+          "animations": [
+            "smooth_defense_26_s1",
+            "smooth_defense_26_s2",
+            "smooth_defense_26_s3",
+            "smooth_defense_26_s4",
+            "smooth_defense_27_s1",
+            "smooth_defense_27_s2",
+            "smooth_defense_27_s3",
+            "smooth_defense_27_s4",
+            "smooth_defense_27_s5",
+            "smooth_defense_27_s6",
+            "smooth_defense_28_s1",
+            "smooth_defense_28_s2",
+            "smooth_defense_28_s3",
+            "smooth_defense_29_s1",
+            "smooth_defense_29_s2",
+            "smooth_defense_29_s3",
+            "smooth_defense_30_s1",
+            "smooth_defense_30_s2",
+            "smooth_defense_30_s3"
           ]
         }
       ],

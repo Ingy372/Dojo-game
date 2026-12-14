@@ -1675,6 +1675,17 @@ Street Smarts lessons 2-5 were built on this branch, then moved to `main` and fi
 - **Filming directions** for the rest of the system are at the end of the smooth-motion README.
 - **Next:** Jay's notes on the three combos; his videos of the first three kata.
 
+## Dec 14: self-defense #1-30 all play Jay's filmed motion in Action Zone practice (branch `claude/drill-anim-fixes-4b598a`, on the phone link, not on `main`)
+
+- **Jay, Dec 14:** "excellent! the hair is smooth now. lets do the rest of 1-30"; later: the beta releases Dec 15, finish what is unfinished; icons go to another session.
+- **What plays:** every technique #1-30 is a tap-the-steps drill playing Jay's own motion, facing the camera as filmed: 104 steps in all. White belt sees #1-5, and so on up to red (#26-30). Sensei Calls uses them too and now starts toward the camera.
+- **How it was made:** each technique built at 20 pictures a second for both bodies (`build/hero_smooth20_a/b.blend`, matches the approved 30-a-second motion), drawn whole once with no hair (58 renders, none failed), then cut into steps by `source/slice_steps.py` from `source/game_steps.json`. **A cut can be moved by editing that file and re-running the slice and import; nothing is drawn again.** Hair is the pinned set (`player-hairpin-*`), blended between pictures. The whole renders stay in the uncommitted `build/full20/`.
+- **Packs:** one per belt and body (`player-a/b-defense-<belt>` and `-faces`), 42 MB for all 30 on both bodies; a student loads only the belts they have reached (`drillPacks(look, belts)`). The old `player-*-defense`, `-defense-faces` and baked `-defense-hair-*` packs and the `?hair=baked` test flag are gone.
+- **Step names:** #1-15 keep their steps (#10's side step is now part of its block, like #16). #17-30 are Claude's drafts from `docs/self-defense.md`, shown to Jay as a list; he changed two: #18 ends with Ridge Hand to Throat, #30 ends with Thumbs to Eyes. 32 new step buttons in `content/dojo/drill-moves.json`.
+- **Make it real is off for filmed techniques** (the partner art stands side on and has no knife, choke or hands-on-hips attack) until the partner's side is filmed.
+- **Icons:** drawn by another session on branch `claude/step-button-icons-6a92c0` (commit 1bd63798, 34 icons, checked on a sheet only). Not merged here yet; waits on Jay's word and his OK of the art.
+- **Checked:** type checks, all tests and the build pass. In the browser as the green-belt test student: all 104 steps show body, gi, face and pinned hair on their first, middle and last picture; #2, #10, #18, #22 and #30 tapped through to "Technique complete! No misses. Clean!"; no console errors. **Not checked:** where each step cuts was marked from small test pictures and the movement's still points, not watched at full speed, so some cuts will be early or late; nothing was seen on a real phone; kick combos still wait.
+
 ## Dec 13: kick combos 1-4 remade from Jay's dojo videos (branch `claude/drill-anim-fixes-4b598a`)
 
 - **Jay re-filmed combos 1-4 in the dojo, side-on, following the filming directions** (`combo 1.mov` to `combo 4.mov`; two takes in each, the first, slower take is used). The kitchen versions of Dec 12 are replaced.

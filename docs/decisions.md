@@ -2363,6 +2363,12 @@ Jay: explain every system through the tutorial so nothing is hidden, with a stor
 - **Combo 1 was made from the first five kicks of the combo 2 video** because its own file arrived empty (Claude; Jay to confirm or re-send).
 - **Jumps and front kicks in the combos are drawn by rule** on top of Jay's tracked motion (Claude; Jay to judge in the viewer).
 
+## Dec 14: strike names stay the real ones in self-defense practice (Jay)
+
+- Jay, Dec 14, on the step buttons for #17-30: "keep it thumbs to eyes. at this point of training we have deep talks about the difference between levels of damage to a person. so the names on the strikes can stay what they are. 18 should be ridge hand to throat".
+- So the step buttons in Action Zone practice use the curriculum's real names (Ridge Hand to Throat, Thumbs to Eyes). This overrides the kid-safe wording rule in `docs/self-defense.md` for these button names only. The pictures stay non-graphic: no injury is ever drawn (Claude's reading; the icons show a hand shape and an arrow, no target).
+- Pinned hair is approved ("the hair is smooth now"): hair is drawn once per head angle and blended, for every filmed move.
+
 ## Dec 13: download as needed, draw shared parts once, no phone-only picture format (Jay)
 
 - Jay: make "download art as needed" happen (its own job, after hair); "do the draw shared parts once"; phone-native picture formats are out because people will play on desktop too.
