@@ -1362,6 +1362,66 @@
         {"id": "tower-light", "type": "character", "json": "incoming-art/claude-story-b7/sprites/tower-light/tower-light.json"}
       ]
     },
+    "aura-ember-ring": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-ember-ring", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-ember-ring": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-ember-ring_back.png", "front": "aura-ember-ring_front.png"}}}}]
+    },
+    "aura-frost-mist": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-frost-mist", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-frost-mist": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-frost-mist_back.png", "front": "aura-frost-mist_front.png"}}}}]
+    },
+    "aura-leaf-dance": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-leaf-dance", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-leaf-dance": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-leaf-dance_back.png", "front": "aura-leaf-dance_front.png"}}}}]
+    },
+    "aura-thunder-spark": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-thunder-spark", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-thunder-spark": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-thunder-spark_back.png", "front": "aura-thunder-spark_front.png"}}}}]
+    },
+    "aura-shadow-smoke": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-shadow-smoke", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-shadow-smoke": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-shadow-smoke_back.png", "front": "aura-shadow-smoke_front.png"}}}}]
+    },
+    "aura-golden-ki": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-golden-ki", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-golden-ki": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-golden-ki_back.png", "front": "aura-golden-ki_front.png"}}}}]
+    },
+    "aura-sakura-swirl": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-sakura-swirl", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-sakura-swirl": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-sakura-swirl_back.png", "front": "aura-sakura-swirl_front.png"}}}}]
+    },
+    "aura-rainbow-halo": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-rainbow-halo", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-rainbow-halo": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-rainbow-halo_back.png", "front": "aura-rainbow-halo_front.png"}}}}]
+    },
+    "aura-koi-ripple": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-koi-ripple", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-koi-ripple": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-koi-ripple_back.png", "front": "aura-koi-ripple_front.png"}}}}]
+    },
+    "aura-starfall": {
+      "note": "Art audit B15 (Claude Code, Dec 12; Jay OK Dec 13: 'all good, put them in'): the shop aura's loop, back layer under the hero and front layer over him. Rendered at 120 px per tile, packed at 0.6 (72 px per tile); one pack per aura so only the worn one loads.",
+      "scale": 0.6,
+      "sources": [{"id": "aura-starfall", "type": "static", "json": "incoming-art/claude-fx-b15/sprites/auras", "sprites": {"aura-starfall": {"size": [256, 256], "frameWidth": 256, "frames": 20, "fps": 10, "loop": true, "anchorPx": [128, 216], "layers": ["back", "front"], "files": {"back": "aura-starfall_back.png", "front": "aura-starfall_front.png"}}}}]
+    },
+    "fx-shapes": {
+      "note": "Art audit B15 (Jay OK Dec 13): the 16 shop effect shapes (white with a 45% grey edge, tinted in the game), 8-frame tumble loops, 64 x 64 at full size. Shape radius 26 px.",
+      "scale": 1,
+      "sources": [{"id": "fx-shapes", "type": "static", "json": "incoming-art/claude-fx-b15/sprites", "sprites": {"fx-petal": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 0, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-leaf": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 1, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-ink": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 2, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-star": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 3, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-bubble": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 4, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-confetti": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 5, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-dot": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 6, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-sparkle": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 7, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-ribbon": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 8, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-heart": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 9, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-puff": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 10, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-blob": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 11, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-ring": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 12, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-spark": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 13, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-lantern": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 14, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}, "fx-firework": {"size": [64, 64], "frameWidth": 64, "frames": 8, "fps": 12, "loop": true, "anchorPx": [32, 32], "row": 15, "layers": ["shape"], "files": {"shape": "fx-shapes.png"}}}}]
+    },
+    "fx-b15-icons": {
+      "note": "Art audit B15 (Jay OK Dec 13; rings bronze, the default as delivered): the Seal medallion's four ring stages and its shine sweep (16 frames, 12 fps, @2x renders: disc radius 88 px) and the gold star over a dizzy enemy (@2x, 24 px).",
+      "scale": 1,
+      "sources": [{"id": "fx-b15-icons", "type": "static", "json": "incoming-art/claude-fx-b15/sprites", "sprites": {"seal-medallion-1": {"size": [256, 256], "frameWidth": 256, "frames": 16, "fps": 12, "loop": true, "anchorPx": [128, 128], "layers": ["medallion"], "files": {"medallion": "seal-medallion-1@2x.png"}}, "seal-medallion-2": {"size": [256, 256], "frameWidth": 256, "frames": 16, "fps": 12, "loop": true, "anchorPx": [128, 128], "layers": ["medallion"], "files": {"medallion": "seal-medallion-2@2x.png"}}, "seal-medallion-3": {"size": [256, 256], "frameWidth": 256, "frames": 16, "fps": 12, "loop": true, "anchorPx": [128, 128], "layers": ["medallion"], "files": {"medallion": "seal-medallion-3@2x.png"}}, "seal-medallion-4": {"size": [256, 256], "frameWidth": 256, "frames": 16, "fps": 12, "loop": true, "anchorPx": [128, 128], "layers": ["medallion"], "files": {"medallion": "seal-medallion-4@2x.png"}}, "seal-medallion-shine": {"size": [256, 256], "frameWidth": 256, "frames": 16, "fps": 12, "loop": true, "anchorPx": [128, 128], "layers": ["medallion"], "files": {"medallion": "seal-medallion-shine@2x.png"}}, "elite-star": {"size": [24, 24], "frames": 1, "anchorPx": [12, 12], "layers": ["star"], "files": {"star": "elite-star@2x.png"}}}}]
+    },
     "path-tower": {
       "note": "Art audit B3 (Claude Code, Dec 12; Jay OK Dec 12): the Path screen's Tower. Belt-tinted tiers (stone, tint, glow layers), the door tier, the spire light, mist and the small Tower icon. Rendered at 120 px per tile, packed at half size (still sharper than drawn: a tier is 228 px wide, shown 94-154).",
       "scale": 0.5,

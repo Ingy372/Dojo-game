@@ -31,7 +31,8 @@ import { addStatic, loadArt, staticArt } from '../art/art';
 import { STAGE_PACK, UI_ICON_PACK, addPackIcon, addStage, addUiIcon, playUiIcon } from '../art/uiIcons';
 import { ICONS_B4_PACK } from '../art/iconsB4';
 import { makeStandingCharacter, ownColor } from '../art/player';
-import { AuraFx } from '../fx/aura';
+import { AuraFx, auraArtPack } from '../fx/aura';
+import { FX_SHAPES_PACK } from '../fx/shopFx';
 import { drawShape, playFx } from '../fx/shopFx';
 import { PETS_BIG_PACK, makePetSprite } from '../game/companion';
 import { loadLook, skinPack, stagePack, stageSkinPack, type PlayerLook } from '../game/look';
@@ -148,7 +149,7 @@ export function openShop(
 
   // Everything the cards and the stage can show: pets, skin icons, decorations. Fetched once, in the background.
   // Nov 22 (Jay: the big preview looked pixelated): the stage draws skins and pets from full-detail packs.
-  const wanted = [ICON_PACK, UI_ICON_PACK, ICONS_B4_PACK, STAGE_PACK, DECOR_PACK, PETS_BIG_PACK, stagePack(body), stageSkinPack(body)];
+  const wanted = [ICON_PACK, UI_ICON_PACK, ICONS_B4_PACK, FX_SHAPES_PACK, STAGE_PACK, DECOR_PACK, PETS_BIG_PACK, stagePack(body), stageSkinPack(body)];
   const missing = wanted.filter((p) => !scene.cache.json.exists(`art:${p}`) && !TRIED.has(p));
   for (const p of missing) TRIED.add(p);
   if (missing.length) {
@@ -320,7 +321,15 @@ export function openShop(
       layer.add(c);
     } else {
       if (item?.aura) {
-        auraFx = new AuraFx(scene, item.aura, { tile: r * 2.4, depth: 0, add: (g) => layer.add(g) });
+        // B15: the aura's Blender loop is fetched the first time it's previewed (one small pack per aura).
+        const pack = auraArtPack(item.id);
+        if (pack && !scene.cache.json.exists(`art:${pack}`) && !TRIED.has(pack)) {
+          TRIED.add(pack);
+          loadArt(scene, [pack]);
+          scene.load.once(Phaser.Loader.Events.COMPLETE, () => layer.active && draw());
+          scene.load.start();
+        }
+        auraFx = new AuraFx(scene, item.aura, { tile: r * 2.4, depth: 0, add: (g) => layer.add(g) }, item.id);
         const fx = auraFx;
         loops.push(scene.time.addEvent({ delay: 16, loop: true, callback: () => fx.draw(cx, feet) }));
         fx.draw(cx, feet);
@@ -328,6 +337,8 @@ export function openShop(
       const ready = ensureSkin(item);
       const shown = ready ? previewLook(look, slot, item) : look;
       layer.add(makeStandingCharacter(scene, cx, top + S2 + r * 1.55, r * 1.05, t.belt, t.stripesThisBelt, shown, true).container);
+      // The aura's front motes go over the hero.
+      if (item?.aura && auraFx?.front) layer.bringToTop(auraFx.front);
       if (item?.pet) {
         const pet = makePetSprite(scene, item.pet, true);
         if (pet) {
@@ -790,7 +801,7 @@ export function openShop(
   /** Plays the picked effect around the stage hero, again and again, the way it shows in the game. */
   const previewFx = (fx: NonNullable<ShopItem['fx']>, slot: ShopSlot, cx: number, feet: number, r: number, leftW: number) => {
     const tile = slot === 'win' ? Math.min(leftW / 3.4, r / 0.42) : r / 0.42;
-    const at = { tile, depth: 0, add: (g: Phaser.GameObjects.Graphics) => layer.add(g) };
+    const at = { tile, depth: 0, add: (g: Phaser.GameObjects.GameObject) => layer.add(g) };
     let step = 0;
     const once = () => {
       if (slot === 'trail') playFx(scene, fx, cx + Math.sin(step++ * 0.9) * r * 0.9, feet, at);

@@ -4,7 +4,22 @@
 import Phaser from 'phaser';
 import type { AuraRecipe } from '@dojo/sim';
 import { reducedMotion } from '../game/motion';
+import { addStatic, setStaticFrame, staticArt } from '../art/art';
 import { drawShape } from './shopFx';
+
+/**
+ * B15 (Jay OK Dec 13): each shop aura modelled in Blender, a 20-frame loop with a back layer (floor glow, rings and
+ * motes behind the hero) and a front layer (motes in front). Each is its own pack, named like its shop item, so only
+ * the worn aura is fetched. The code drawing below stays as the fallback.
+ */
+const AURA_ART = new Set(['aura-ember-ring', 'aura-frost-mist', 'aura-leaf-dance', 'aura-thunder-spark', 'aura-shadow-smoke', 'aura-golden-ki', 'aura-sakura-swirl', 'aura-rainbow-halo', 'aura-koi-ripple', 'aura-starfall']);
+/** The art's pixels per tile (rendered at 120, packed at 0.6). */
+const AURA_ART_TILE = 72;
+
+/** The pack holding a shop aura's art (the item id), or null when it has none. */
+export function auraArtPack(itemId: string | null | undefined): string | null {
+  return itemId && AURA_ART.has(itemId) ? itemId : null;
+}
 
 const hex = (c: string) => parseInt(c.slice(1), 16);
 
@@ -12,7 +27,9 @@ export interface AuraPlace {
   /** Pixels per tile. */
   tile: number;
   depth: number;
-  add?: (o: Phaser.GameObjects.Graphics) => void;
+  add?: (o: Phaser.GameObjects.GameObject) => void;
+  /** Where the art's front layer goes (over the hero); `add` when not given. */
+  addFront?: (o: Phaser.GameObjects.GameObject) => void;
 }
 
 /** Deterministic little hash so each mote has its own phase without Math.random flicker. */
@@ -25,21 +42,51 @@ export class AuraFx {
   readonly g: Phaser.GameObjects.Graphics;
   private readonly cols: number[];
   private readonly still = reducedMotion();
+  /** The Blender aura (back, front), when the item has art and its pack is loaded. */
+  private readonly art: { pack: string; images: Phaser.GameObjects.Image[]; frames: number; fps: number; shown: number } | null = null;
 
   constructor(
     private readonly scene: Phaser.Scene,
     private readonly recipe: AuraRecipe,
     private readonly place: AuraPlace,
+    /** The shop item's id: its Blender art is used when loaded. */
+    itemId?: string | null,
   ) {
     this.cols = recipe.colors.map(hex);
     this.g = scene.add.graphics().setDepth(place.depth);
     place.add?.(this.g);
+    const pack = auraArtPack(itemId);
+    const s = pack ? staticArt(scene, pack, pack) : null;
+    if (pack && s) {
+      const images = addStatic(scene, pack, pack, 0, 0);
+      const [back, front] = images;
+      const k = place.tile / AURA_ART_TILE;
+      images.forEach((im) => im.setScale(k));
+      back?.setDepth(place.depth);
+      if (back) place.add?.(back);
+      if (front) (place.addFront ?? place.add)?.(front);
+      this.art = { pack, images, frames: s.frames, fps: s.fps ?? 10, shown: 0 };
+    }
   }
 
-  /** Draws the aura around feet at (x, y) in pixels; call every frame. */
-  draw(x: number, y: number, timeMs = this.scene.time.now): void {
+  /**
+   * Draws the aura around feet at (x, y) in pixels; call every frame. `frontDepth`: the depth for the art's front
+   * layer (just over the hero) in scenes that sort by depth.
+   */
+  draw(x: number, y: number, timeMs = this.scene.time.now, frontDepth?: number): void {
     const g = this.g;
     g.clear();
+    const art = this.art;
+    if (art) {
+      const f = this.still ? 0 : Math.floor((timeMs / 1000) * art.fps) % art.frames;
+      if (f !== art.shown) {
+        art.shown = f;
+        setStaticFrame(this.scene, art.pack, art.pack, art.images, f);
+      }
+      art.images.forEach((im) => im.setPosition(x, y));
+      if (frontDepth !== undefined) art.images[1]?.setDepth(frontDepth);
+      return;
+    }
     const { tile } = this.place;
     const r = this.recipe;
     const w = r.size * tile;
@@ -127,7 +174,13 @@ export class AuraFx {
     }
   }
 
+  /** The art's front layer (motes over the hero), or null. */
+  get front(): Phaser.GameObjects.Image | null {
+    return this.art?.images[1] ?? null;
+  }
+
   destroy(): void {
     this.g.destroy();
+    this.art?.images.forEach((im) => im.destroy());
   }
 }

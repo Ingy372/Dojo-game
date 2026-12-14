@@ -116,6 +116,8 @@ const TUTORIAL_ROOM_STEPS: Record<string, { from: TutorialStep; until?: Tutorial
 import { type PackName, addStatic, characterArt, characterTop, frameOf, loadArt, setStaticFrame, staticArt, staticCharacter } from '../art/art';
 import { UI_ICON_PACK } from '../art/uiIcons';
 import { STORY_PACK } from '../art/storyArt';
+import { FX_ICONS_PACK, addDizzyStar } from '../art/fxIcons';
+import { FX_SHAPES_PACK } from '../fx/shopFx';
 import { LayeredSprite } from '../art/LayeredSprite';
 import { ICON_PACK } from '../art/icons';
 import { addGearIcon, loadGearIcons } from '../art/gearIcons';
@@ -332,6 +334,8 @@ interface EnemyView {
   hpFill: Phaser.GameObjects.Rectangle;
   hpBack: Phaser.GameObjects.Rectangle;
   stars: Phaser.GameObjects.Arc[];
+  /** B15: the Blender gold stars that circle it when dizzy (null: the gold dots instead). */
+  starArt: (Phaser.GameObjects.Image | null)[];
   /** Its colour, for sparks and rings. */
   color: number;
   /** Its height above the feet (px), for the dizzy stars and sweat drops. */
@@ -587,7 +591,7 @@ export class GameScene extends Phaser.Scene {
     // Elite auras (S1 #3): needed once elites can appear (4th belt on), or for the test links.
     const tier = currentTraining().belt.tier;
     const auras = testAura() || testFlags().has('elite') || (this.run && (tier >= 4 || this.run.elites.length > 0));
-    loadArt(this, [...playerPacks(), ...companionPacks(), 'enemies-t1', this.towerPack, ICON_PACK, UI_ICON_PACK, ...(auras ? ['auras-t1' as const] : []), ...(this.run?.named ? [NAMED_PACK] : []), ...this.enemyPacks(), LID_ICON_PACK, ...(this.run?.tutorial ? [TUTORIAL_PACK, STORY_PACK] : [])]);
+    loadArt(this, [...playerPacks(), ...companionPacks(), 'enemies-t1', this.towerPack, ICON_PACK, UI_ICON_PACK, ...(auras ? ['auras-t1' as const] : []), ...(this.run?.named ? [NAMED_PACK] : []), ...this.enemyPacks(), LID_ICON_PACK, FX_ICONS_PACK, FX_SHAPES_PACK, ...(this.run?.tutorial ? [TUTORIAL_PACK, STORY_PACK] : [])]);
 
     loadGearIcons(this);
   }
@@ -836,6 +840,7 @@ export class GameScene extends Phaser.Scene {
     this.animateHero(p, now);
     if (p.moving) this.trail?.step(x * TILE, (y + 0.15) * TILE);
     // The pet stays under enemy warnings too (FX_DEPTH), so it can never hide a danger mark.
+    // The aura's front layer stays at FX_DEPTH here too (under every danger mark), so it isn't given the hero's depth.
     this.companions?.update(x * TILE, y * TILE, this.game.loop.delta, () => FX_DEPTH);
 
     const r = MOVEMENT.playerRadius * TILE;
@@ -1185,10 +1190,13 @@ export class GameScene extends Phaser.Scene {
     const dizzy = e.mode === 'stagger';
     const winded = e.mode === 'winded';
     v.stars.forEach((st, i) => {
-      st.setVisible(dizzy || winded);
+      const art = v.starArt[i];
+      st.setVisible(winded || (dizzy && !art));
+      art?.setVisible(dizzy);
       if (dizzy) {
         const a = now / 180 + (i * Math.PI * 2) / v.stars.length;
         st.setFillStyle(COLORS.gold).setScale(1).setPosition(Math.cos(a) * r * 0.8, -v.top - 4 + Math.sin(a) * r * 0.25);
+        art?.setPosition(st.x, st.y).setAngle(now / 6 + i * 40);
       } else if (winded) {
         const fall = ((now / 600 + i / v.stars.length) % 1) * r * 0.9;
         st.setFillStyle(0x9ad1ff).setScale(1.5).setPosition((i - 1) * r * 0.7, -v.top * 0.8 + fall);
@@ -1658,6 +1666,7 @@ export class GameScene extends Phaser.Scene {
     const hpBack = this.add.rectangle(0, -top - 8, r * 2, 8, 0x000000, 0.6);
     const hpFill = this.add.rectangle(-r + 2, -top - 8, r * 2 - 4, 4, COLORS.healthLow).setOrigin(0, 0.5);
     const stars = [0, 1, 2].map(() => this.add.circle(0, 0, 4, COLORS.gold).setVisible(false));
+    const starArt = [0, 1, 2].map(() => addDizzyStar(this, 12)?.setVisible(false) ?? null);
     // Elite aura (S1 #3; ?aura= draws one on every enemy for testing): back layer under the creature, front layer over it.
     // Nothing goes above the head.
     const kind = testAura() ?? e.elite;
@@ -1668,7 +1677,7 @@ export class GameScene extends Phaser.Scene {
     const namedDef = e.named ? CONTENT.named.monsters.find((m) => m.id === e.named) : undefined;
     const named = namedDef ? new NamedView(this, e, namedDef) : null;
     const container = this.add
-      .container(e.pos.x * TILE, e.pos.y * TILE, [...(aura?.back ?? []), ...(named?.behind ?? []), sprite.container, ...(aura?.front ?? []), ...(named?.front ?? []), hpBack, hpFill, ...stars])
+      .container(e.pos.x * TILE, e.pos.y * TILE, [...(aura?.back ?? []), ...(named?.behind ?? []), sprite.container, ...(aura?.front ?? []), ...(named?.front ?? []), hpBack, hpFill, ...stars, ...starArt.filter((s): s is Phaser.GameObjects.Image => !!s)])
       .setDepth(4);
     this.uiCamera.ignore(container);
     this.enemyViews.set(e.id, {
@@ -1678,6 +1687,7 @@ export class GameScene extends Phaser.Scene {
       hpBack,
       hpFill,
       stars,
+      starArt,
       color,
       top,
       prev: { ...e.pos },

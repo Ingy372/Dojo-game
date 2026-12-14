@@ -77,6 +77,7 @@ import { TouchControls } from '../input/TouchControls';
 import { addStatic, addTinted, loadArt } from '../art/art';
 import { ICONS_B4_PACK } from '../art/iconsB4';
 import { STORY_PACK } from '../art/storyArt';
+import { FX_ICONS_PACK } from '../art/fxIcons';
 import { prefetchBoardArt } from '../art/boardArt';
 import type { LayeredSprite } from '../art/LayeredSprite';
 import { makePlayerSprite, playLocomotion } from '../art/player';
@@ -232,7 +233,7 @@ export class DojoScene extends Phaser.Scene {
     // B7: the little shades' art only when Chapter 2's visit is coming.
     const story = loadSave().story;
     const shades = chapterReady(story) === 2 || story.step === 'ch2-mess' ? [STORY_PACK] : [];
-    loadArt(this, [...playerPacks(), ...companionPacks(), 'dojo', NAMED_PACK, ICONS_B4_PACK, ...shades, ...new Set(CONTENT.dojo.decorations.flatMap((d) => (d.art ? [d.art] : [])))]);
+    loadArt(this, [...playerPacks(), ...companionPacks(), 'dojo', NAMED_PACK, ICONS_B4_PACK, FX_ICONS_PACK, ...shades, ...new Set(CONTENT.dojo.decorations.flatMap((d) => (d.art ? [d.art] : [])))]);
   }
 
   create(): void {

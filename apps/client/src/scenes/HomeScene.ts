@@ -62,6 +62,8 @@ import { KO, homePointer } from '../game/knockout';
 import { addIcon } from '../art/icons';
 import { STAGE_PACK, UI_ICON_PACK, addPackIcon, addUiIcon } from '../art/uiIcons';
 import { ICONS_B4_PACK } from '../art/iconsB4';
+import { FX_ICONS_PACK } from '../art/fxIcons';
+import { FX_SHAPES_PACK } from '../fx/shopFx';
 import { PATH_TOWER_PACK, drawPathTower, pathTowerIcon } from '../art/pathTower';
 import { addGearIcon } from '../art/gearIcons';
 import { loadBoardArt } from '../art/boardArt';
@@ -231,7 +233,7 @@ export class HomeScene extends Phaser.Scene {
   }
 
   preload(): void {
-    loadArt(this, [...playerPacks(), NAMED_PACK, UI_ICON_PACK, ICONS_B4_PACK, STAGE_PACK, PATH_TOWER_PACK, ...new Set(CONTENT.dojo.decorations.flatMap((d) => (d.art ? [d.art] : [])))]);
+    loadArt(this, [...playerPacks(), NAMED_PACK, UI_ICON_PACK, ICONS_B4_PACK, FX_ICONS_PACK, FX_SHAPES_PACK, STAGE_PACK, PATH_TOWER_PACK, ...new Set(CONTENT.dojo.decorations.flatMap((d) => (d.art ? [d.art] : [])))]);
     loadBoardArt(this);
     // Grok playtest Nov 25 (B3): anything still loading shows a small line instead of a silent black screen.
     if (this.load.list.size > 0) {
@@ -1613,7 +1615,10 @@ export class HomeScene extends Phaser.Scene {
       const iy = top + 4 + icon / 2;
       // Three Powers: the self-defense card shows its power's B11 picture (Jay OK Dec 13) with the level pips.
       const iconId = card.locked ? 'lock' : card.slot === 'defense' ? '' : card.slot === 'kata' ? 'kata' : card.pick?.id ?? '';
-      const img = iconId ? addSlotIcon(this, iconId, 0, iy, icon) : card.slot === 'defense' ? addPackIcon(this, ICONS_B4_PACK, DEFENSE_ICON[card.pick?.id ?? ''] ?? 'defense', 0, iy, icon) : null;
+      // B15 (Jay OK Dec 13): the Stance and Virtue cards' modelled pictures replace the 👣 and ✦ glyphs.
+      const styleArt = card.slot === 'stance' || card.slot === 'virtue' ? `style-${card.slot}` : '';
+      const picId = styleArt && !card.locked ? styleArt : iconId;
+      const img = picId ? addSlotIcon(this, picId, 0, iy, icon) : card.slot === 'defense' ? addPackIcon(this, ICONS_B4_PACK, DEFENSE_ICON[card.pick?.id ?? ''] ?? 'defense', 0, iy, icon) : null;
       if (img) v.add(img);
       else if (card.slot === 'stance' || card.slot === 'virtue') {
         const glyphR = Math.min(16, icon / 2);

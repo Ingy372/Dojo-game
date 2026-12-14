@@ -238,6 +238,9 @@ def load_static(packer: Packer, json_path: str, scale: float, only: list[str] | 
         # A source may keep just some layers (A4-DOJO-ii: day art only, no dusk layers).
         for layer in [l for l in s.get('layers', list(s['files'])) if not only_layers or l in only_layers]:
             im = Image.open(os.path.join(base, s['files'][layer])).convert('RGBA')
+            # A sheet with one sprite per row (B15's fx-shapes): "row" picks the sprite's row of frames.
+            if 'row' in s:
+                im = im.crop((0, s['row'] * fh, im.width, (s['row'] + 1) * fh))
             lw, lh = (fw, fh) if im.size[0] == fw * frames and im.size[1] == fh else (im.size[0] // frames, im.size[1])
             if (lw, lh) != (fw, fh):
                 layer_sizes[layer] = [round(lw * scale), round(lh * scale)]
