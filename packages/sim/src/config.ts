@@ -171,6 +171,26 @@ export const COMBAT = {
 
   /** Only this many enemies may be attacking at once ("kung fu circle"). */
   maxAttackersAtOnce: 2,
+  /**
+   * Dec 15 (Jay: "smooth combat out"; measured with test/balance/crowd-probe): four rules that spread
+   * enemies and their attacks out. Bosses keep their own rhythm and skip the attack rules.
+   */
+  smooth: {
+    /** Enemies keep this much extra room between their bodies (tiles), so they spread around the player instead of clumping. */
+    personalSpace: 0.35,
+    /** ...closing that extra gap by this share each tick (a soft push, so nobody jitters). */
+    personalSpacePush: 0.3,
+    /** A second red circle only starts from an enemy standing at least this many degrees around the player from the first attacker. */
+    sidesApartDegrees: 90,
+    /** A second attack can't start until the first circle is this full (0 to 1)... */
+    firstCircleFilled: 0.5,
+    /** ...and two attacks never land closer together than this (ticks). */
+    landingGapTicks: 6,
+    /** After an attack lands or is countered, no new attack starts for this long (ticks), by difficulty. */
+    breatherTicks: { guided: 8, standard: 7, challenge: 0 },
+    /** Challenge keeps its own tuned attack rhythm: the three attack rules above are off there (personal space stays). */
+    attackRulesOnChallenge: false,
+  },
   /** In floor rooms, the next wave of enemies arrives when this many (or fewer) are left. */
   nextWaveWhenLeft: 1,
   /** Enemies waiting their turn circle the player this far outside their attack range (tiles). */

@@ -308,6 +308,8 @@ export interface WorldState {
   waveCount: number;
   /** Dec 15: set in a gentle first room; otherwise COMBAT.maxAttackersAtOnce. */
   maxAttackers?: number;
+  /** Dec 15 (smooth combat): no enemy starts an attack before this tick (the breather after one lands). */
+  attackBreakUntil?: number;
   /** Enemies still to arrive in later waves. */
   pendingSpawns: PendingSpawn[];
   progress: RoomProgress;
@@ -1424,6 +1426,8 @@ function stepEnemy(world: WorldState, e: EnemyState, room: Room): void {
         e.mode = 'recover';
         e.modeTicks = done.recoverTicks;
         resolveAttack(world, room, e);
+        // Dec 15 (smooth combat): a short breather before the next attack starts.
+        world.attackBreakUntil = world.tick + COMBAT.smooth.breatherTicks[world.difficulty];
         e.attackCenter = null;
         e.attackArea = null;
         if (done.followUp && e.mode === 'recover') {
@@ -1449,10 +1453,43 @@ function stepEnemy(world: WorldState, e: EnemyState, room: Room): void {
 }
 
 /** Start the telegraph. The danger area is fixed now, so the player can step out of it. */
+/** How long this enemy's next wind-up lasts (ticks). */
+function windupTicksOf(world: WorldState, e: EnemyState): number {
+  let ticks = telegraphTicks(currentAttack(e), world.difficulty);
+  if (e.elite && world.elites) ticks = eliteWindup(ticks, e.elite, world.difficulty, world.elites, DIFFICULTY[world.difficulty].counterWindowTicks);
+  return ticks;
+}
+
+/**
+ * Dec 15 (smooth combat): may this enemy start its attack now, given the others? No new attack during the
+ * breather; none until the first circle is half full; never two landing together; and a second red circle
+ * only from another side of the player. Bosses skip all of this (their rhythm is their own).
+ */
+function crowdAllows(world: WorldState, e: EnemyState, target: PlayerState, a: EnemyAttackDef): boolean {
+  const S = COMBAT.smooth;
+  if (e.def.boss || (world.difficulty === 'challenge' && !S.attackRulesOnChallenge)) return true;
+  if (world.attackBreakUntil !== undefined && world.tick < world.attackBreakUntil) return false;
+  const mine = windupTicksOf(world, e);
+  const circle = (x: EnemyAttackDef) => x.counterable !== false && !x.area;
+  for (const o of world.enemies) {
+    if (o === e || o.mode !== 'windup') continue;
+    if (o.modeTicks > o.windupTotal * (1 - S.firstCircleFilled)) return false;
+    if (Math.abs(mine - o.modeTicks) < S.landingGapTicks) return false;
+    if (e.def.stationary || o.def.stationary || !circle(a) || !circle(currentAttack(o))) continue;
+    const ax = e.pos.x - target.pos.x;
+    const ay = e.pos.y - target.pos.y;
+    const bx = o.pos.x - target.pos.x;
+    const by = o.pos.y - target.pos.y;
+    const la = length(ax, ay);
+    const lb = length(bx, by);
+    if (la > 0 && lb > 0 && (ax * bx + ay * by) / (la * lb) > Math.cos((S.sidesApartDegrees * Math.PI) / 180)) return false;
+  }
+  return true;
+}
+
 function startWindup(world: WorldState, e: EnemyState, room: Room): void {
   const a = currentAttack(e);
-  let ticks = telegraphTicks(a, world.difficulty);
-  if (e.elite && world.elites) ticks = eliteWindup(ticks, e.elite, world.difficulty, world.elites, DIFFICULTY[world.difficulty].counterWindowTicks);
+  const ticks = windupTicksOf(world, e);
   e.mode = 'windup';
   e.modeTicks = ticks;
   e.windupTotal = ticks;
@@ -1528,6 +1565,8 @@ function chase(world: WorldState, e: EnemyState, room: Room): void {
     // the player, so the order the enemies step in a tick doesn't matter.
     if (canAttack && a.counterable !== false && flaggedLaneOn(world, e, target.pos)) canAttack = false;
   }
+  // Dec 15 (smooth combat): spread attacks out in time and around the player.
+  if (dist <= a.startRange && canAttack && !crowdAllows(world, e, target, a)) canAttack = false;
   if (dist <= a.startRange && canAttack) {
     startWindup(world, e, room);
     return;
@@ -1868,14 +1907,18 @@ function separateEnemies(world: WorldState, room: Room): void {
     for (let j = i + 1; j < list.length; j++) {
       const b = list[j];
       if (!isEnemyPresent(b)) continue;
-      const min = a.def.radius + b.def.radius;
+      const body = a.def.radius + b.def.radius;
+      // Dec 15 (smooth combat): past their bodies, enemies also keep some personal space (a softer push).
+      // Never around a boss or a thrown enemy, and never for enemies that stand still.
+      const roomy = !a.def.boss && !b.def.boss && !a.def.stationary && !b.def.stationary && a.mode !== 'thrown' && b.mode !== 'thrown';
+      const min = body + (roomy ? COMBAT.smooth.personalSpace : 0);
       const dx = b.pos.x - a.pos.x;
       const dy = b.pos.y - a.pos.y;
       const d = length(dx, dy);
       if (d >= min) continue;
       const nx = d > 0 ? dx / d : 1;
       const ny = d > 0 ? dy / d : 0;
-      const push = (min - d) / 2;
+      const push = (d < body ? body - d + (min - body) * COMBAT.smooth.personalSpacePush : (min - d) * COMBAT.smooth.personalSpacePush) / 2;
       // An enemy winding up holds its ground; the other moves out of the way.
       const aFixed = a.mode === 'windup';
       const bFixed = b.mode === 'windup';

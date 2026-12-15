@@ -12,7 +12,7 @@ describe.skipIf(!enabled)('crowd probe', () => {
   it('measures', () => {
     const content = testContent();
     const per: Record<string, { ticks: number; fight: number; w0: number; w1: number; w2: number; w3: number; stackPairs: number; pairs: number; nearP: number; alive: number; gaps: number[]; same: number; starts: number; overlapCircles: number; dmg: number; n: number; died: number }> = {};
-    for (let seed = 1000; seed < 1040; seed++) {
+    for (let seed = 1000; seed < 1000 + Number((import.meta.env as Record<string, string | undefined>).SEEDS ?? 40); seed++) {
       const run = startRun(content, { seed, dryRuns: 0, difficulty: 'standard' });
       const rng = createRng(seed * 7919 + 13);
       let guard = 0;
@@ -31,9 +31,10 @@ describe.skipIf(!enabled)('crowd probe', () => {
           if (wind.length === 0) s.w0++; else if (wind.length === 1) s.w1++; else if (wind.length === 2) s.w2++; else s.w3++;
           if (wind.length >= 2) {
             const [a, b] = wind;
-            const ca = a.attackCenter ?? a.pos;
-            const cb = b.attackCenter ?? b.pos;
-            if (Math.hypot(ca.x - cb.x, ca.y - cb.y) < 0.6) s.overlapCircles++;
+            // "same side": the two attackers stand less than 70 degrees apart around the player
+            const pl = Object.values(w.players)[0]!;
+            const ax = a.pos.x - pl.pos.x, ay = a.pos.y - pl.pos.y, bx = b.pos.x - pl.pos.x, by = b.pos.y - pl.pos.y;
+            if ((ax * bx + ay * by) / ((Math.hypot(ax, ay) || 1) * (Math.hypot(bx, by) || 1)) > Math.cos((70 * Math.PI) / 180)) s.overlapCircles++;
           }
           const p = Object.values(w.players)[0]!;
           for (let i = 0; i < live.length; i++) {
@@ -61,7 +62,7 @@ describe.skipIf(!enabled)('crowd probe', () => {
       }
     }
     const pct = (a: number, b: number) => `${Math.round((100 * a) / Math.max(1, b))}%`.padStart(4);
-    console.log('room'.padEnd(34), 'n  KO  dmg  secs | red circles: 0    1    2   3+ | same-spot | starts <=3 ticks apart | same tick | enemies looking stacked | avg enemies within 1.3 of player');
+    console.log('room'.padEnd(34), 'n  KO  dmg  secs | red circles: 0    1    2   3+ | same-side | starts <=3 ticks apart | same tick | enemies looking stacked | avg enemies within 1.3 of player');
     for (const [k, s] of Object.entries(per).sort((a, b) => b[1].dmg / b[1].n - a[1].dmg / a[1].n)) {
       if (s.fight === 0) continue;
       const close = s.gaps.filter((g) => g <= 3).length;
