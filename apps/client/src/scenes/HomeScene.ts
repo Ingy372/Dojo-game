@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { button, buttonIcon } from '../ui/button';
-import { GOLD, GREEN, GEAR, MOTION, RADIUS, S1, S2, S3, TYPE, XP_FILL, pageDots, panelSwap, xpFillFrom, BOARD, type PanelChange } from '../ui/tokens';
+import { GREEN, GEAR, MOTION, RADIUS, S1, S2, S3, TYPE, XP_FILL, pageDots, panelSwap, xpFillFrom, BOARD, type PanelChange } from '../ui/tokens';
 import { reducedMotion } from '../game/motion';
 import playTimeText from '../../../../content/settings/play-time.json';
 import BLESS from '../../../../content/settings/blessing.json';
@@ -80,8 +80,7 @@ import { BOOK_TABS, BOOK_WORDS, boardTab, bookCubbies, tabCubbies, type BookTab 
 import { drawMonsterJournal } from '../ui/MonsterJournal';
 import { isOpen } from '../game/unlocks';
 import { NAMED_PACK } from '../game/named';
-import { openShop, type ShopScreen } from '../ui/shop';
-import { SHOP_WORDS, wornShop } from '../game/shop';
+import { wornShop } from '../game/shop';
 import { playFx } from '../fx/shopFx';
 import { EquipmentScreen } from '../ui/equipment';
 import { PATH_LABEL, PATH_LOCK_R, PATH_WORDS as PW, clampStart, fill, pathLayout, towerStart, type Box } from '../ui/pathScreen';
@@ -151,7 +150,6 @@ export class HomeScene extends Phaser.Scene {
   /** L10-B: the Book's Faith page. */
   private faithPage = 0;
   /** LP-B4: the looks shop over the Path, while open. */
-  private shop: ShopScreen | null = null;
   /** LP-B1: the lowest Tower tier shown on the Path (null = around the current tier). */
   private towerFrom: number | null = null;
   /** PB-05: the open Fighting Style card. Null until a card is tapped. Shot scripts may set this. */
@@ -262,7 +260,6 @@ export class HomeScene extends Phaser.Scene {
     this.view = this.openOn ?? (this.fromRun || this.knockout ? 'board' : 'path');
     this.towerFrom = null;
     this.faithPage = 0;
-    this.shop = null;
     this.page = 0;
     this.selected = null;
     this.testing = null;
@@ -291,10 +288,28 @@ export class HomeScene extends Phaser.Scene {
       // of the board, then a small "Tutorial complete!" (smaller than any real promotion).
       const name = this.training.displayName.split(' ')[0];
       const G = STORY.guide;
-      const lines = [G.gear, G.wearBest, G.path, G.style, G.climb, G.done.replace('{player}', name)];
+      // Dec 15 (Jay): Sensei opens each part as he names it: Gear, My Path, Fighting Style, the Book,
+      // then back to the board. `show` runs just before its line.
+      const board = (tab: Tab) => () => {
+        this.equipment?.close();
+        this.setView('board');
+        this.setTab(tab);
+      };
+      const lines: Array<{ line: string; show?: () => void }> = [
+        { line: G.gear, show: () => this.openEquipment() },
+        { line: G.wearBest },
+        { line: G.pathClimb, show: () => { this.equipment?.close(); this.setView('path'); } },
+        { line: G.path },
+        { line: G.style, show: board('style') },
+        { line: G.book, show: () => this.openBook('moves') },
+        { line: G.bookTabs },
+        { line: G.climb, show: board('run') },
+        { line: G.done.replace('{player}', name) },
+      ];
       const say = (i: number): void => {
         if (i >= lines.length) return this.tutorialComplete();
-        senseiBubble(this, lines[i], () => say(i + 1), i === lines.length - 1 ? TOUR.ok : TOUR.next, 'bottom');
+        lines[i].show?.();
+        senseiBubble(this, lines[i].line, () => say(i + 1), i === lines.length - 1 ? TOUR.ok : TOUR.next, 'bottom');
       };
       trackTutorial('board');
       const wait = this.time.addEvent({ delay: 300, loop: true, callback: () => {
@@ -308,6 +323,7 @@ export class HomeScene extends Phaser.Scene {
 
   /** The guide is over: a small gold banner that fades by itself. */
   private tutorialComplete(): void {
+    this.tourEnd = false;
     trackTutorial('complete');
     const { width, height } = this.scale;
     const t = this.add.text(width / 2, height * 0.45, STORY.guide.complete, { fontFamily: FONT, fontSize: '30px', color: '#ffd166', fontStyle: 'bold', backgroundColor: '#14121c', padding: { x: 26, y: 14 } }).setOrigin(0.5).setDepth(5000).setAlpha(0).setScale(0.8);
@@ -481,7 +497,8 @@ export class HomeScene extends Phaser.Scene {
 
   /** LP-B1: "This is your Path." once, for players who had the old screens; it dims all but the class step. */
   private maybePathIntro(): void {
-    if (this.view !== 'path' || this.celebrating || !pathIntroDue(this.profile)) return;
+    // Not while Sensei's guide is showing the screens (it comes on the next visit).
+    if (this.tourEnd || this.view !== 'path' || this.celebrating || !pathIntroDue(this.profile)) return;
     const { width, height } = view(this);
     const c = pathLayout(width, height).classCard;
     const box = this.add.container(0, 0).setDepth(50);
@@ -560,16 +577,16 @@ export class HomeScene extends Phaser.Scene {
     // L10-B: Dojo, Board, Shop and Book, a little narrower so the banner keeps its room.
     // On a small phone the buttons give the banner more room, so its letters stay clear.
     const tight = bar.w < 760 ? 1 : 0;
-    const bw = [PATH_BAR_W - 12 * tight, PATH_BAR_W - 12 * tight, SHOP_BUTTON_W - 12 * tight, SHOP_BUTTON_W - 12 * tight];
+    // Dec 15 (Jay): the old Shop button is gone from here; the Pro Shop is in town, at Action Zone.
+    const bw = [PATH_BAR_W - 12 * tight, PATH_BAR_W - 12 * tight, SHOP_BUTTON_W - 12 * tight];
     const bx = (i: number) => bar.x + bw.slice(0, i).reduce((a, w) => a + w + S2, 0);
     this.button(bx(0), bar.y, bw[0], bar.h, PW.back, 0x8a5a35, TYPE.body, () => this.backToDojo());
     this.button(bx(1), bar.y, bw[1], bar.h, PW.board, 0x3a3a4a, TYPE.body, () => this.setView('board'));
-    this.button(bx(2), bar.y, bw[2], bar.h, SHOP_WORDS.button, GOLD, TYPE.body, () => this.openShop());
-    const book = this.button(bx(3), bar.y, bw[3], bar.h, BOOK_WORDS.button, 0x6b5a2a, TYPE.body, () => this.openBook('moves'));
+    const book = this.button(bx(2), bar.y, bw[2], bar.h, BOOK_WORDS.button, 0x6b5a2a, TYPE.body, () => this.openBook('moves'));
     buttonIcon(book, addPackIcon(this, ICONS_B4_PACK, 'book', 0, 0, bar.h * 0.72));
     const chipW = Math.min(220, Math.round(bar.w * 0.26));
     const chipX = bar.x + bar.w - chipW;
-    const titleL = bx(4);
+    const titleL = bx(3);
     // LP-B2: the FAITH DOES banner takes the title's place; it opens the Book on Faith (L10-B).
     drawBanner(this, (o) => this.ui.add(o), { x: titleL, y: bar.y, w: chipX - titleL - S2, h: bar.h }, t, () => this.openBook('faith'));
     const chip = this.add.graphics();
@@ -584,19 +601,6 @@ export class HomeScene extends Phaser.Scene {
     this.renderPathGate(L.gate);
     this.renderClassStep(L.classCard, pv.classStep);
     this.renderGameStep(L.gameCard, pv.game, level);
-    if (this.shop) this.openShop();
-  }
-
-  /** LP-B4: the looks shop over the Path. */
-  private openShop(): void {
-    if (this.celebrating && !this.shop) return;
-    this.shop?.layer.destroy();
-    const { width, height } = view(this);
-    this.shop = openShop(this, width, height, this.profile, this.training, () => {
-      this.shop?.layer.destroy();
-      this.shop = null;
-      this.renderPathScreen();
-    });
   }
 
   /** L10-B: the Book, on one of its tabs. */

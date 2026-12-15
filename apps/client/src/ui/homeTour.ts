@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import { reducedMotion } from '../game/motion';
 import { button } from './button';
 import { FONT, MIN_TAP, crisp, view } from './theme';
+import { loadSave, writeSave } from '../game/save';
+import GUIDE_JSON from '../../../../content/tutorial/chapters.json';
 import TOUR_JSON from '../../../../content/dojo/action-zone/home-tour.json';
 
 /**
@@ -96,4 +98,27 @@ export function tourGlow(scene: Phaser.Scene, x: number, y: number, r: number, o
     scene.tweens.add({ targets: arrow, y: opts.shortArrow ? -5 : -10, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
   return c;
+}
+
+/** The guide's lines (content/tutorial/chapters.json, approved by Jay Dec 14 and Dec 15). */
+export const GUIDE = GUIDE_JSON.guide;
+
+/**
+ * Dec 15 (Jay): the town part of the guide now goes inside Action Zone and the Street Smarts house.
+ * Where it has got to is kept in the save, so closing the game picks it up again:
+ * '' (just arrived in town), 'town-az' (go into Action Zone), 'town-street' (go to the Street Smarts
+ * house), 'town-home' (walk home). Null when the guide isn't in town.
+ */
+export type TownTourStep = '' | 'town-az' | 'town-street' | 'town-home';
+export function townTourStep(): TownTourStep | null {
+  const save = loadSave();
+  if (save.homeTour !== 'town') return null;
+  const step = save.story.step;
+  return step === 'town-az' || step === 'town-street' || step === 'town-home' ? step : '';
+}
+export function setTownTourStep(step: TownTourStep): void {
+  const save = loadSave();
+  if (save.homeTour !== 'town') return;
+  save.story.step = step || null;
+  writeSave(save);
 }

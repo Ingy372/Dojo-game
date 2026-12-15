@@ -20,11 +20,9 @@ import type { RunState } from '@dojo/sim';
 import { button as roundButton } from '../ui/button';
 import { openShop, type ShopScreen } from '../ui/shop';
 import { SHOP_WORDS } from '../game/shop';
-import { TOUR, senseiBubble, tourGlow, tourLine } from '../ui/homeTour';
-import STORY from '../../../../content/tutorial/chapters.json';
+import { GUIDE, TOUR, senseiBubble, setTownTourStep, tourGlow, tourLine, townTourStep } from '../ui/homeTour';
 import { trackTutorial } from '../game/track';
 
-const GUIDE = STORY.guide;
 import { loadSave, writeSave } from '../game/save';
 import { TILE, WalkScene, inRect, type Facing } from './WalkScene';
 import townWalk from '../../../../content/dojo/action-zone/town-walk.json';
@@ -247,27 +245,38 @@ export class TownScene extends WalkScene {
       glowAt(WALK.homeDoor);
       senseiBubble(this, GUIDE.goHome, undefined, TOUR.next, 'bottom');
     };
-    if (from === 'outside') return goHome();
-    this.paused = true;
-    trackTutorial('town');
-    // Dec 14 (Jay): one guide. The plaza first, then each place gets one line: the real dojo, the Shop
-    // button and the Street Smarts house.
-    this.lookAt = { x: 23, y: 18 };
-    const stops: Array<{ line: string; door?: TownDoor }> = [
-      { line: GUIDE.town },
-      { line: tourLine(GUIDE.realDojo, { dojo: WALK.dojoDoor.label }), door: WALK.dojoDoor },
-      { line: GUIDE.shop, door: WALK.dojoDoor },
-      ...(WALK.streetDoor ? [{ line: GUIDE.street, door: WALK.streetDoor }] : []),
-    ];
-    const say = (i: number, glow?: Phaser.GameObjects.Container): void => {
-      glow?.destroy();
-      const stop = stops[i];
-      if (!stop) return goHome();
-      const g = stop.door ? glowAt(stop.door) : undefined;
-      if (stop.door) this.lookAt = { x: stop.door.cue[0], y: stop.door.cue[1] };
-      senseiBubble(this, stop.line, () => say(i + 1, g), TOUR.next, 'bottom');
+    // Dec 15 (Jay): the guide goes inside Action Zone and the Street Smarts house. A stop with no button
+    // waits for the player to walk through the glowing door.
+    const walkTo = (door: TownDoor, line: string) => {
+      this.paused = false;
+      this.lookAt = null;
+      glowAt(door);
+      senseiBubble(this, line, undefined, TOUR.next, 'bottom');
     };
-    this.time.delayedCall(this.fade(450), () => say(0));
+    const talk = (stops: Array<{ line: string; door?: TownDoor }>, then: () => void) => {
+      this.paused = true;
+      const say = (i: number, glow?: Phaser.GameObjects.Container): void => {
+        glow?.destroy();
+        const stop = stops[i];
+        if (!stop) return then();
+        const g = stop.door ? glowAt(stop.door) : undefined;
+        if (stop.door) this.lookAt = { x: stop.door.cue[0], y: stop.door.cue[1] };
+        senseiBubble(this, stop.line, () => say(i + 1, g), TOUR.next, 'bottom');
+      };
+      this.time.delayedCall(this.fade(450), () => say(0));
+    };
+    void from;
+    const step = townTourStep();
+    const street = WALK.streetDoor;
+    if (step === 'town-home' || (step === 'town-street' && !street)) return goHome();
+    if (step === 'town-street' && street) return talk([{ line: GUIDE.street, door: street }], () => walkTo(street, GUIDE.walkIn));
+    if (step === 'town-az') return walkTo(WALK.dojoDoor, GUIDE.walkIn);
+    trackTutorial('town');
+    this.lookAt = { x: 23, y: 18 };
+    talk([{ line: GUIDE.town }, { line: tourLine(GUIDE.realDojo, { dojo: WALK.dojoDoor.label }), door: WALK.dojoDoor }], () => {
+      setTownTourStep('town-az');
+      walkTo(WALK.dojoDoor, GUIDE.walkIn);
+    });
   }
 
   protected roomPacks(): string[] {
@@ -693,6 +702,7 @@ export class TownScene extends WalkScene {
       const save = loadSave();
       if (save.homeTour === 'town') {
         save.homeTour = 'board';
+        save.story.step = null;
         writeSave(save);
       }
       this.leave('Dojo', { from: 'town' });

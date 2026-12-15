@@ -11,6 +11,7 @@ import { loadSave } from '../game/save';
 import { makeStaffSprite, staffIn, staffLine, type StaffMember } from '../game/staff';
 import { button } from '../ui/button';
 import { addExitCue } from '../ui/exitCue';
+import { GUIDE, TOUR, senseiBubble, setTownTourStep, townTourStep } from '../ui/homeTour';
 import { fill } from '../ui/pathScreen';
 import { speechBubble, type Bubble } from '../ui/speechBubble';
 import { FONT, S2, S3, TYPE, crisp, view } from '../ui/theme';
@@ -78,6 +79,22 @@ export class StreetHouseScene extends WalkScene {
     relayout();
     this.scale.on(Phaser.Scale.Events.RESIZE, relayout);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scale.off(Phaser.Scale.Events.RESIZE, relayout));
+    // Dec 15 (Jay): the guide's stop here: who Grandmaster Michael is, then the way back out.
+    const step = townTourStep();
+    if (step === 'town-home') senseiBubble(this, GUIDE.walkOut, undefined, TOUR.next, 'top');
+    if (step === 'town-street') {
+      this.paused = true;
+      const who = (this.host as { who: StaffMember } | null)?.who;
+      this.time.delayedCall(500, () => {
+        if (who) this.lookAt = { x: who.spot[0], y: who.spot[1] };
+        senseiBubble(this, GUIDE.michael, () => {
+          setTownTourStep('town-home');
+          this.paused = false;
+          this.lookAt = null;
+          senseiBubble(this, GUIDE.walkOut, undefined, TOUR.next, 'top');
+        }, TOUR.next, 'bottom');
+      });
+    }
   }
 
   protected drawRoom(): void {

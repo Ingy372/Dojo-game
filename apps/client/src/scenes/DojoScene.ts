@@ -158,6 +158,9 @@ interface Drag {
 /** How long after the arrival cards close a new press is ignored (Q-PREM-F1). */
 const ARRIVAL_QUIET_MS = 450;
 
+/** Dec 15 (Jay): the hero pauses this long (ms) while cleaning something. */
+const CLEAN_HOLD_MS = 1000;
+
 export class DojoScene extends Phaser.Scene {
   private profile!: Profile;
   private dojo!: DojoState;
@@ -205,6 +208,8 @@ export class DojoScene extends Phaser.Scene {
   private doorArmed = false;
   private boardArmed = true;
   private sweepStreak = 0;
+  /** Dec 15 (Jay): until this time the hero stands still, cleaning. */
+  private cleanHoldUntil = 0;
   private lastSweepAt = 0;
   private drag: Drag | null = null;
   private selected: string | null = null;
@@ -263,6 +268,7 @@ export class DojoScene extends Phaser.Scene {
     this.doorArmed = false;
     this.boardArmed = true;
     this.sweepStreak = 0;
+    this.cleanHoldUntil = 0;
     this.heroAction = null;
 
     this.room = dojoRoom(this.dojo, CONTENT.dojo);
@@ -427,7 +433,9 @@ export class DojoScene extends Phaser.Scene {
       this.elapsed = Math.min(this.elapsed + delta, TICK_MS * MAX_TICKS_PER_FRAME);
       while (this.elapsed >= TICK_MS && this.mode === 'play' && !this.leaving) {
         this.prevPos = { ...this.world.players.p1.pos };
-        const input: PlayerInput = this.controls.takeInput();
+        let input: PlayerInput = this.controls.takeInput();
+        // Dec 15 (Jay): the hero stays put for a second while cleaning (sweep, wipe, straighten).
+        if (time < this.cleanHoldUntil) input = { kind: 'stick', x: 0, y: 0 };
         // Home Tour door stop: the hero arrived standing in the doorway, so a push (or tap) toward the
         // door goes through it straight away. Grok playtest Nov 23 (B3): the same for every arrival on the
         // TOWN mat (before, the hero had to walk away from the door and back).
@@ -1274,6 +1282,10 @@ export class DojoScene extends Phaser.Scene {
 
   /** Starts a one-off move for `ms` milliseconds, optionally facing a direction. */
   private heroDo(name: string, ms: number, face: Vec2 | null = null): void {
+    if (name === 'sweep' || name === 'wipe' || name === 'straighten') {
+      ms = Math.max(ms, CLEAN_HOLD_MS);
+      this.cleanHoldUntil = this.time.now + CLEAN_HOLD_MS;
+    }
     this.heroAction = { name, until: this.time.now + ms, face };
     this.hero.play(name, { restart: this.hero.current !== name || name !== 'sweep' });
   }

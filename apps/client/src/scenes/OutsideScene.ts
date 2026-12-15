@@ -6,6 +6,7 @@ import { addStatic, setStaticFrame, staticArt, staticSprites, type StaticSprite 
 import { testFlags } from '../game/beta';
 import { reducedMotion } from '../game/motion';
 import { addExitCue } from '../ui/exitCue';
+import { GUIDE, TOUR, senseiBubble, tourGlow, townTourStep } from '../ui/homeTour';
 import { TILE, WalkScene, type Facing } from './WalkScene';
 import { TOWN_PACK } from './TownScene';
 
@@ -117,6 +118,22 @@ export class OutsideScene extends WalkScene {
     );
     this.worldLayer.add([ground, ...behind, building, ...front, ...cues, this.standLayer].filter(Boolean));
     return true;
+  }
+
+  create(data?: unknown): void {
+    super.create(data);
+    // Dec 15 (Jay): the guide's stop outside Action Zone: what this place is, then "walk in". On the way
+    // back out, Sensei points to the street.
+    const step = townTourStep();
+    if (step === 'town-az') {
+      this.paused = true;
+      senseiBubble(this, GUIDE.azInside, () => {
+        this.paused = false;
+        const [x, y] = OUTSIDE.frontDoor.approachTile ? [OUTSIDE.frontDoor.approachTile.x, OUTSIDE.frontDoor.approachTile.y] : [7, 6.6];
+        this.worldLayer.add(tourGlow(this, x * TILE, y * TILE, TILE * 0.7, { shortArrow: true }));
+        senseiBubble(this, GUIDE.walkIn, undefined, TOUR.next, 'bottom');
+      }, TOUR.next, 'bottom');
+    } else if (step === 'town-street' || step === 'town-home') senseiBubble(this, GUIDE.walkOut, undefined, TOUR.next, 'top');
   }
 
   /** Going in: the doors swing open, then the screen fades (straight away with reduced motion or the old art). */

@@ -68,6 +68,7 @@ import PRACTICE_WORDS from '../../../../content/dojo/practice-words.json';
 import { PrayerMenu } from '../ui/prayerMenu';
 import { playBow } from '../ui/bow';
 import { addExitCue } from '../ui/exitCue';
+import { GUIDE, TOUR, senseiBubble, setTownTourStep, tourGlow, townTourStep } from '../ui/homeTour';
 import { STAR_WALL_PACK, StarWall } from '../ui/starWall';
 import { FONT, crisp, view } from '../ui/theme';
 import { WalkUpButton } from '../ui/walkUpButton';
@@ -225,6 +226,45 @@ export class InsideScene extends WalkScene {
     relayout();
     this.scale.on(Phaser.Scale.Events.RESIZE, relayout);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scale.off(Phaser.Scale.Events.RESIZE, relayout));
+    this.guideStop();
+  }
+
+  /**
+   * Dec 15 (Jay): the guide's stop inside Action Zone: Miss Hannah and her Pro Shop, then the Heavy Bag,
+   * each shown as Sensei names it. Then the way back out.
+   */
+  private guideStop(): void {
+    const step = townTourStep();
+    if (step === 'town-street' || step === 'town-home') return void senseiBubble(this, GUIDE.walkOut, undefined, TOUR.next, 'top');
+    if (step !== 'town-az') return;
+    this.paused = true;
+    const hannah = staffIn('inside').find((s) => s.role === 'shop');
+    const bag = this.bagSpots()[0];
+    const stops: Array<{ line: string; spot?: Vec2 }> = [
+      { line: GUIDE.hannah, spot: hannah ? { x: hannah.spot[0], y: hannah.spot[1] } : undefined },
+      { line: GUIDE.shop, spot: hannah ? { x: hannah.spot[0], y: hannah.spot[1] } : undefined },
+      { line: GUIDE.bag, spot: bag ? centre(bag) : undefined },
+    ];
+    let glow: Phaser.GameObjects.Container | null = null;
+    const say = (i: number): void => {
+      glow?.destroy();
+      glow = null;
+      const stop = stops[i];
+      if (!stop) {
+        setTownTourStep('town-street');
+        this.paused = false;
+        this.lookAt = null;
+        senseiBubble(this, GUIDE.walkOut, undefined, TOUR.next, 'top');
+        return;
+      }
+      if (stop.spot) {
+        glow = tourGlow(this, stop.spot.x * TILE, (stop.spot.y + 0.4) * TILE, TILE * 0.7, { shortArrow: true });
+        this.worldLayer.add(glow);
+        this.lookAt = stop.spot;
+      }
+      senseiBubble(this, stop.line, () => say(i + 1), TOUR.next, 'bottom');
+    };
+    this.time.delayedCall(500, () => say(0));
   }
 
   protected room(): Room {
