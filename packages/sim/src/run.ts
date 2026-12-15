@@ -3,7 +3,7 @@
 // plain data and uses the seeded random number generator, so a run can be saved
 // and replayed exactly.
 
-import { realSecondsToTicks, BLESSING, byTier, COMBAT, ENEMY_TRAINING_SCALE, DOJO, FLOOR, GRADES, LOOT, TICKS_PER_SECOND, type Difficulty, type Rarity } from './config';
+import { realSecondsToTicks, BLESSING, byTier, COMBAT, ENEMY_TRAINING_SCALE, DOJO, FIRST_CLIMBS, FLOOR, GRADES, LOOT, TICKS_PER_SECOND, type Difficulty, type Rarity } from './config';
 import type { Content } from './content';
 import type { DecorationDef } from './dojo';
 import { modsFrom, type Effect } from './effects';
@@ -91,6 +91,8 @@ export interface RunState {
   difficulty: Difficulty;
   /** The first floor the student plays at this belt tier (no Guarding elites). */
   firstFloorOfTier: boolean;
+  /** Dec 15 (Jay): one of the player's first climbs: its first room is gentler (see FIRST_CLIMBS). */
+  gentleStart?: boolean;
   /** Elites in the current room. */
   elites: EliteSpawn[];
   /** Elites so far on this floor, and how many of them were Guarding. */
@@ -217,6 +219,7 @@ export function startRun(content: Content, options: RunOptions): RunState {
     tier: options.tier ?? 1,
     difficulty: options.difficulty ?? COMBAT.defaultDifficulty,
     firstFloorOfTier: !!options.firstFloorOfTier,
+    ...(!options.tutorial && !options.firstRoomId && options.runsStarted !== undefined && options.runsStarted <= FIRST_CLIMBS.climbs ? { gentleStart: true } : {}),
     elites: [],
     eliteCount: 0,
     guardingCount: 0,
@@ -301,6 +304,7 @@ export function createRunWorld(
     enemyScale: byTier(ENEMY_TRAINING_SCALE, run.tier),
     // R-CHALLENGE P2: tutorial floors never get Challenge patterns.
     challengeAt: run.tutorial ? null : { belt: run.tier, room: run.depth + 1 },
+    ...(run.gentleStart && run.depth === 0 && !run.tutorial ? { maxWaves: FIRST_CLIMBS.firstRoomWaves, maxAttackers: FIRST_CLIMBS.firstRoomAttackers } : {}),
     ...(run.tutorial ? { minHealth: TUTORIAL_FLOOR.minHealth, easyBossHealth: TUTORIAL_FLOOR.bossHealth, gentlePower: TUTORIAL_FLOOR.enemyPower } : {}),
     player: {
       ...player,

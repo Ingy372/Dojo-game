@@ -306,6 +306,8 @@ export interface WorldState {
   /** The wave in progress (floor rooms send enemies in waves). */
   wave: number;
   waveCount: number;
+  /** Dec 15: set in a gentle first room; otherwise COMBAT.maxAttackersAtOnce. */
+  maxAttackers?: number;
   /** Enemies still to arrive in later waves. */
   pendingSpawns: PendingSpawn[];
   progress: RoomProgress;
@@ -405,6 +407,9 @@ export interface WorldOptions {
   easyBossHealth?: number;
   /** The tutorial floor (Dec 14): every enemy hits with this share of its Power, so a first fight never looks scary. Default 1. */
   gentlePower?: number;
+  /** Dec 15 (gentle first room): later waves than this never come, and only this many enemies attack at once. */
+  maxWaves?: number;
+  maxAttackers?: number;
   /** R-CHALLENGE P2: the belt and room number, for enemy Challenge blocks. Missing (practice rooms) = no patterns. */
   challengeAt?: ChallengeAt | null;
   /** R-BAL-12: multiply enemy Health and Power (then round) for the run's belt. Default: none. */
@@ -587,6 +592,7 @@ export function createWorld(room: Room, playerIds: PlayerId[], options: WorldOpt
       return def;
     };
     room.enemySpawns.forEach((spawn, i) => {
+      if (!respawnEnemies && options.maxWaves !== undefined && spawn.wave > options.maxWaves) return;
       const def = typeOf(spawn.enemy);
       // Practice rooms put everyone in at once; floor rooms hold later waves back.
       const elite = eliteOf(i);
@@ -611,7 +617,8 @@ export function createWorld(room: Room, playerIds: PlayerId[], options: WorldOpt
     respawnEnemies,
     nextEnemyNumber: room.enemySpawns.length + 1,
     wave: 1,
-    waveCount: respawnEnemies ? 1 : Math.max(1, waveCount(room)),
+    waveCount: respawnEnemies ? 1 : Math.max(1, Math.min(waveCount(room), options.maxWaves ?? Infinity)),
+    ...(options.maxAttackers !== undefined ? { maxAttackers: options.maxAttackers } : {}),
     pendingSpawns,
     progress: {
       cleared: false,
@@ -1499,7 +1506,7 @@ function chase(world: WorldState, e: EnemyState, room: Room): void {
     e.path = null;
     return;
   }
-  let canAttack = attackersNow(world) < COMBAT.maxAttackersAtOnce && !otherFollowUpPending(world, e);
+  let canAttack = attackersNow(world) < (world.maxAttackers ?? COMBAT.maxAttackersAtOnce) && !otherFollowUpPending(world, e);
   let closer = false;
   if (dist <= a.startRange && canAttack && world.difficulty === 'challenge') {
     // R-CHALLENGE P3: a pattern attack starts only on screen and only one at a time;

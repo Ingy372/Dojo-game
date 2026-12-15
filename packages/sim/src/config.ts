@@ -195,6 +195,19 @@ export const COMBAT = {
   enemyRepathTicks: 10,
 } as const;
 
+/**
+ * Dec 15 (Jay, after his first tracked play: knocked out in the first room in 14 seconds): the first room
+ * of a player's first climbs is gentler. Fewer waves, and enemies attack one at a time.
+ */
+export const FIRST_CLIMBS = {
+  /** How many of a player's first climbs get the gentle first room (the tutorial floor is counted as a climb started, so it is "started so far <= this"). */
+  climbs: 3,
+  /** Waves in that first room (later waves never come). */
+  firstRoomWaves: 2,
+  /** Enemies attacking at once in that first room. */
+  firstRoomAttackers: 1,
+} as const;
+
 /** The floor (core-design section 3): rooms, then the boss. */
 export const FLOOR = {
   /** Rooms before the boss room (so a floor is this + 1 rooms). */
