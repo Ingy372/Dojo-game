@@ -174,7 +174,15 @@ export function messagePage(heading: string, lines: string[]): string {
   return page(heading, `<h1>${escapeHtml(heading)}</h1>${lines.map((l) => `<p>${escapeHtml(l)}</p>`).join('')}`);
 }
 
-export function renderReport(r: Report, now: number): string {
+/** A table from the extra questions (store.ts): whatever came back, with empty cells for missing numbers. */
+export interface ExtraTableView {
+  title: string;
+  note: string;
+  head: string[];
+  rows: Array<Array<string | number | null>>;
+}
+
+export function renderReport(r: Report, now: number, extras: ExtraTableView[] = []): string {
   const e = escapeHtml;
   const share = (n: number) => (r.testerCount ? ` (${Math.round((100 * n) / r.testerCount)}%)` : '');
   const finished = r.runs.won + r.runs.lost + r.runs.rested;
@@ -232,6 +240,17 @@ ${table(
   r.knockOutRooms.map((k) => [e(k.name), String(k.room), String(k.n), String(k.testers)]),
   'No knock-outs yet.',
 )}
+
+${extras
+  .map(
+    (x) =>
+      `<h2>${e(x.title)}</h2><p class="small">${e(x.note)}</p>${table(
+        x.head,
+        x.rows.map((row) => row.map((c) => (c === null || c === undefined ? '' : e(String(c))))),
+        'Nothing yet.',
+      )}`,
+  )
+  .join('\n')}
 
 <h2>Most visited screens</h2>
 ${table(['Screen', 'Visits', 'Testers'], r.scenes.map((s) => [e(s.name), String(s.n), String(s.testers)]), 'No screens yet.')}

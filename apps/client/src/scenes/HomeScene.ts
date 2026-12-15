@@ -43,7 +43,7 @@ import {
   senseiPick,
 } from '@dojo/sim';
 import { sfx } from '../audio/Sfx';
-import { trackTutorial } from '../game/track';
+import { trackTutorial, trackView } from '../game/track';
 import { BOARD_PAPER, KATA_INK, MIN_TAP, TROPHY_UI, cubbyIconSize, cubbyTextW, unlockPopScales, type KataInk } from '../ui/tokens';
 import { STYLE_WORDS, buildStyle, pickLineText, trayDots, trayPage, trayPaging, equipPick, styleScreenLayout, applyStyleTap, type StyleModel, type StylePick, type StyleSlot, type StyleSession } from '../ui/fightingStyle';
 import { LASTRUN_WORDS, LASTRUN_MOTION, bestsRows as lastRunBests, buildLastRun, countAt, foundPage, lastRunLayout, newForYou, pinnedAgain, runId, headingSparkle, sparkleStars, SPARKLE_W, statStack, takeCountUp, takeLevelUpSound, type FoundTile, type KeyStore } from '../ui/lastRun';
@@ -514,6 +514,7 @@ export class HomeScene extends Phaser.Scene {
     if (this.celebrating) return;
     this.view = v;
     if (v === 'board') this.tab = boardTab(this.tab);
+    trackView(v === 'board' ? `board-${this.tab}` : v === 'book' ? `book-${this.tab}` : 'path');
     this.bagOpen = false;
     this.selected = null;
     this.render();
@@ -2628,6 +2629,7 @@ export class HomeScene extends Phaser.Scene {
 
   private setTab(tab: Tab): void {
     // Nov 17: Gear opens the full-screen Equipment view (ui/equipment.ts) over the board.
+    trackView(`board-${tab}`);
     if (tab === 'gear') return this.openEquipment();
     this.tab = tab;
     this.selected = null;

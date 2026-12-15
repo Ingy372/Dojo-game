@@ -46,6 +46,29 @@ Every note carries: the tester number, the session number (1 = the first time th
 | `drill_done` | A drill practice is finished | `id` the technique, `wrong` misses, `watch`. A round of Sensei's calls counts once, under the first technique called |
 | `tut` | A tutorial step is reached | `step` its name, `secs` since the tutorial started. **Not sent yet:** the tutorial session adds these with `trackTutorial('step-name')` |
 
+### Added Dec 15 (Jay: "add what you need to accurately track the play test")
+
+Extra fields on the notes above:
+
+- `run_start` also carries how the player walks in: `level`, `runs` (climbs started), `gear` (pieces worn), `rare` (worn pieces Rare or better), `bag` (pieces owned), the Fighting Style picks (`strike`, `stance`, `virtue`, `kata`, `defense`) and `coins`. Never Power Rating.
+- `room` also carries how the room was fought: `taps` (COUNTER taps), `blocks`, `hits` (attacks that landed in full), `strikes` (kicks landed), `refused` (kick taps with no Focus or no target), `dashes`, `powers` (kata, self-defense and Virtue buttons), `stumbles` (tutorial stones), `low` (lowest health, percent), `fps` and `fpsLow` (frames a second: usual and lowest).
+- `ko` also carries why: `by` (the kind of enemy that landed the last hit), `wave`, `secs` into the room, `perfects`, the player's `level`, and the same fight counts as a room.
+- `run_end` also carries `items` found, `xp` gained, `level`, and how the climb was played: `touch` taps, `mouse` clicks and `keys` pressed (counts only, never which keys). Some testers play on a computer.
+- `session_end` also carries where the player was: `scene`, and in a climb `i`, `room`, `roomSecs`, `wave`, `tutorial`. A climb that is simply closed shows here.
+
+New notes:
+
+| Note | When | Fields |
+| --- | --- | --- |
+| `loaded` | The first screen appears after the game is opened | `ms` milliseconds it took, `scene` |
+| `insight` | An Insight is picked | `pick`, the ones offered `a`, `b`, `c`, room number `i`, `tier` |
+| `ss_pick` | An answer is tapped in a Street Smarts lesson | `id` lesson, `q` question, `pick` the answer's number in the script (0 = best), `of`, `first` try or not, `stars` |
+| `view` | A part of a screen is opened | `name` (board-run, board-gear, board-style, path, book-..., decorate, settings), `scene` |
+
+The report page has new tables for these: every room (cleared, knock-outs, health lost, fight counts, frames a second, by phone and computer), what caused knock-outs, climbs by belt and difficulty, where play stopped, speed on each device, opening time, Insights offered and picked, what players walk in with, level/gear/coins, Street Smarts answers, and parts of the game opened.
+
+Claude can also read the notes without the report code, from the database's Console page in Jay's Cloudflare dashboard (Jay signed in, in the app's browser panel).
+
 ### Feedback
 
 A feedback note carries: the tester number, the screen the player was on, the quick buttons tapped, the words they wrote (1,000 characters at most), the game version, the rough device kind and the server's clock time.

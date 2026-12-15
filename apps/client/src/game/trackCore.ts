@@ -14,7 +14,7 @@ export const TRACK = {
   /** Longest error message. */
   errorChars: 200,
   /** Fields kept on one note. */
-  dataKeys: 12,
+  dataKeys: 24,
   /** Seconds between sends. */
   sendEverySec: 20,
   /** The longest wait between tries when sending keeps failing. */

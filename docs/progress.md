@@ -1875,3 +1875,10 @@ Dec 13 (later): self-defense #16-30, first pass from Jay's video
 - **Not checked:** anything on a real phone; a real play note arriving in the report (needs Jay's report code first).
 - **Waiting on Jay:** add `REPORT_CODE` in Cloudflare (steps in `docs/beta-tracking.md`), then open the report page; send the tester note (`drafts/planning/BETA-tester-note.md`).
 - **Left for later:** a gentler first real Tower room (2 waves for the first climbs) was not built.
+
+## Dec 15: more tracking for the play test (branch `claude/beta-tutorial`; waits on Jay's OK for main)
+
+- Jay set the report code himself in Cloudflare; the report works and his own play was tracked. Claude reads the notes from the database's Console page in the Cloudflare dashboard, so the code never passes through the chat.
+- **Seen in Jay's first tracked play (computer, white belt, Standard):** knocked out in the first room (`w-lantern-room`) after 14 seconds with 5 Perfect Counters; then a full win in about 2 minutes, losing 76 health in `w-shield-wall` and 58 at the boss. The gentler first room is still not built.
+- **Added (Jay: "add what you need"):** fight counts on every room and knock-out (what landed the last hit, wave, COUNTER taps against Perfect Counters, hits, kicks, dashes, lowest health), level/gear/Fighting Style/coins at the start of each climb, where play stopped, frames a second and opening time, touch/mouse/keyboard counts (some testers use a computer), Insight picks, Street Smarts answers, and which parts of the game get opened. Eleven new report tables. List: `docs/beta-tracking.md`.
+- **Checked:** all tests (1,920 rules, 21 game, 24 server, including each new report question run against a sample database) and type checks pass. In the test browser a tutorial fight produced the new notes (room with its fight counts and frames a second, climb start, opening time, where play stopped). **Not checked:** the new report tables on the real report page, a knock-out note in real play, Insight and Street Smarts notes in real play, a real phone.

@@ -1,4 +1,6 @@
-import { trackTutorial } from '../game/track';
+import { track, trackTutorial } from '../game/track';
+import { fightFps, fightNote, fightRoomStart } from '../game/trackFight';
+import { trackRoomOpen } from '../game/trackRun';
 import { bannerKeepOut, leftStripWidth, overArena, pickBannerSpot, senseiFloorY, senseiHomeY, tipSpot, type BannerAsk, type Box } from '../ui/senseiPlace';
 import Phaser from 'phaser';
 import {
@@ -633,6 +635,10 @@ export class GameScene extends Phaser.Scene {
     if (this.run) {
       this.room = currentRoom(CONTENT, this.run);
       this.world = createRunWorld(withForced(CONTENT, testForced()), this.run, this.setup, this.setup.effects, undefined, testGuide() ?? loadSave().guideStep, COUNTER_HINT);
+      // Beta tracking: this room's fight counts start here.
+      // Counted by rooms already finished, the same number the room notes use.
+      fightRoomStart(this.run.results.length, this.world.tick);
+      trackRoomOpen(this.run);
       // K24a: on the tutorial's first room, enemies wait and waves come only when Sensei's step lets them in.
       if (this.run.tutorial && this.room.kind === 'battle') {
         this.world.enemyHold = true;
@@ -809,6 +815,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   update(_time: number, delta: number): void {
+    fightFps(this.game.loop.actualFps, this.time.now);
     // K23: the camera follows the player, so a door can slide under Sensei's banner at any time.
     // TUT-B4: a tip waiting behind a success line pauses play too, so no one walks out before it shows.
     if (this.menuOpen || this.leaving || this.tipQueued) {
@@ -1996,6 +2003,7 @@ export class GameScene extends Phaser.Scene {
     const countered = new Set<string>();
     for (const ev of events) {
       if (ev.kind === 'perfectCounter' || ev.kind === 'block' || ev.kind === 'hit') countered.add(ev.enemyId);
+      fightNote(ev as unknown as { kind: string } & Record<string, unknown>, this.world, this.me);
     }
     for (const ev of events) {
       switch (ev.kind) {
@@ -2698,6 +2706,7 @@ export class GameScene extends Phaser.Scene {
     this.picker = new InsightPicker(this, defs, (id) => {
       if (!this.run) return;
       chooseInsight(this.run, id);
+      track('insight', { pick: id, a: ids[0] ?? '', b: ids[1] ?? '', c: ids[2] ?? '', i: this.run.depth, tier: this.run.tier });
       setPlayerMods(this.world.players[this.me], modsFrom(runEffects(CONTENT, this.run, this.setup.effects), TICKS_PER_SECOND));
       sfx.insight();
       this.picker?.destroy();

@@ -52,6 +52,8 @@ let failures = 0;
 let timer: ReturnType<typeof setTimeout> | null = null;
 let dirty = false;
 let lastScene = '';
+let lastView = '';
+let loadedNoted = false;
 let errorsSeen = new Set<string>();
 let device = 'computer';
 
@@ -130,8 +132,49 @@ export function trackTutorial(step: string): void {
 /** Notes a change of screen (the same screen twice in a row is noted once). */
 export function trackScene(name: string): void {
   if (!opts || name === lastScene) return;
+  // Dec 15: how long the game took to open, once per page load (the first screen to appear).
+  if (!loadedNoted) {
+    loadedNoted = true;
+    try {
+      track('loaded', { ms: Math.round(performance.now()), scene: name });
+    } catch {
+      // No clock: no note.
+    }
+  }
   lastScene = name;
   track('scene', { name });
+}
+
+/**
+ * Dec 15: a part of a screen was opened (a Training Board tab, My Path, the Book, Decorate, Settings),
+ * so we can see which parts of the game are never found.
+ */
+export function trackView(name: string): void {
+  if (!opts || name === lastView) return;
+  lastView = name;
+  track('view', { name, scene: lastScene });
+}
+
+/**
+ * Dec 15 (Jay: some testers play on a computer): how the game is being played: taps on a touch screen,
+ * mouse clicks and key presses. Only counts; never which keys.
+ */
+const input = { touch: 0, mouse: 0, keys: 0 };
+function watchInput(): void {
+  window.addEventListener('pointerdown', (e) => (e.pointerType === 'mouse' ? input.mouse++ : input.touch++), { capture: true, passive: true });
+  window.addEventListener('keydown', (e) => (e.repeat ? 0 : input.keys++), { capture: true, passive: true });
+}
+/** The counts since the last call (then they start again), as note fields. */
+export function inputCounts(): TrackData {
+  const out = { touch: input.touch, mouse: input.mouse, keys: input.keys };
+  input.touch = input.mouse = input.keys = 0;
+  return out;
+}
+
+/** Extra facts for the session_end note: where the player was (set by trackRun.ts). */
+let whereNow: () => TrackData = () => ({});
+export function trackWhere(fn: () => TrackData): void {
+  whereNow = fn;
 }
 
 /** The screen the player is on now (sent with feedback). */
@@ -236,7 +279,14 @@ function onHidden(): void {
   const now = Date.now();
   // Sent every time the game goes to the background (a phone may never tell a page it is closing);
   // the report uses the last one of each session.
-  track('session_end', { secs: playedSeconds(now) });
+  // Dec 15: also where the player was, so a climb that was simply closed shows the room it stopped in.
+  let where: TrackData = {};
+  try {
+    where = whereNow();
+  } catch {
+    // The note goes without it.
+  }
+  track('session_end', { secs: playedSeconds(now), scene: lastScene, ...where });
   activeMs += now - visibleSince;
   visibleSince = null;
   hiddenAt = now;
@@ -273,6 +323,7 @@ export function startTracking(options: TrackOptions): void {
     queue = readQueue(read(QUEUE_KEY));
     tester();
     beginSession();
+    watchInput();
     window.addEventListener('error', (e) => onError(e.message, e.filename, e.lineno));
     window.addEventListener('unhandledrejection', (e) => {
       const r: unknown = e.reason;

@@ -59,7 +59,7 @@ import { track } from '../game/track';
 import { FEEDBACK_TEXT, openFeedback } from '../ui/feedback';
 import { TOUR, senseiBubble, tourGlow, tourLine } from '../ui/homeTour';
 import STORY from '../../../../content/tutorial/chapters.json';
-import { trackTutorial } from '../game/track';
+import { trackTutorial, trackView } from '../game/track';
 import { showChapterCard } from '../ui/chapterCard';
 import { cutsceneFrame } from '../ui/cutscene';
 import { addLittleShade } from '../ui/maskedShade';
@@ -1010,6 +1010,7 @@ export class DojoScene extends Phaser.Scene {
   }
 
   private setDecorating(on: boolean): void {
+    if (on) trackView('decorate');
     sfx.unlock();
     this.controls.reset();
     this.selected = null;
@@ -1484,6 +1485,7 @@ export class DojoScene extends Phaser.Scene {
 
   /** Settings: the difficulty choice (Guided / Steady / Challenge). Picking one makes it the player's own. */
   private openDifficulty(): void {
+    trackView('settings');
     const back = this.mode;
     this.mode = 'menu';
     this.controls.reset();

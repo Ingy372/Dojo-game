@@ -109,3 +109,120 @@ export async function loadReportRows(db: D1Database): Promise<ReportRows> {
   keys.forEach((k, i) => (rows[k] = answers[i]?.results ?? []));
   return rows as unknown as ReportRows;
 }
+
+/**
+ * Dec 15 (Jay: "add what you need to accurately track the play test"): more tables for the report, mostly
+ * for tuning the game. Each is one question the database answers; the page shows the rows as they come.
+ * `j('x')` reads field x of a note.
+ */
+export interface ExtraTable {
+  title: string;
+  note: string;
+  head: string[];
+  rows: Array<Array<string | number | null>>;
+}
+
+const j = (k: string): string => `json_extract(data, '$.${k}')`;
+const avg = (k: string, when = 'room'): string => `ROUND(AVG(CASE WHEN event = '${when}' THEN ${j(k)} END))`;
+
+export const EXTRA_SQL: Array<{ title: string; note: string; head: string[]; sql: string }> = [
+  {
+    title: 'Every room: how hard it is',
+    note: 'One row per room and kind of device. "Lowest health" is the lowest the player got, as a percent. COUNTER taps against Perfect Counters shows whether the timing is being found. Rooms with knock-outs come first.',
+    head: ['Room', 'Kind', 'Device', 'Cleared', 'Knock-outs', 'Health lost', 'Lowest health %', 'Seconds', 'Perfect Counters', 'COUNTER taps', 'Blocks', 'Hits taken', 'Kicks', 'Dashes', 'Frames a second', 'Lowest frames'],
+    sql: `SELECT ${j('room')}, MAX(${j('kind')}), device, SUM(event = 'room'), SUM(event = 'ko'), ${avg('dmg')}, ${avg('low')}, ${avg('secs')}, ${avg('perfects')},
+                 ${avg('taps')}, ${avg('blocks')}, ${avg('hits')}, ${avg('strikes')}, ${avg('dashes')}, ${avg('fps')}, MIN(${j('fpsLow')})
+          FROM events WHERE event IN ('room', 'ko') GROUP BY 1, 3 ORDER BY 5 DESC, 6 DESC LIMIT 300`,
+  },
+  {
+    title: 'Knock-outs: what did it',
+    note: 'The kind of enemy that landed the last hit, the wave, and how the player was fighting when it happened.',
+    head: ['Room', 'Last hit by', 'Wave', 'Times', 'Testers', 'Seconds into the room', 'Perfect Counters', 'COUNTER taps', 'Hits taken', 'Kicks', 'Dashes', 'Player level', 'Difficulty'],
+    sql: `SELECT ${j('room')}, ${j('by')}, ${j('wave')}, COUNT(*), COUNT(DISTINCT tester), ROUND(AVG(${j('secs')})), ROUND(AVG(${j('perfects')})), ROUND(AVG(${j('taps')})),
+                 ROUND(AVG(${j('hits')})), ROUND(AVG(${j('strikes')})), ROUND(AVG(${j('dashes')})), ROUND(AVG(${j('level')})), ${j('diff')}
+          FROM events WHERE event = 'ko' GROUP BY 1, 2, 3, 13 ORDER BY 4 DESC LIMIT 100`,
+  },
+  {
+    title: 'Climbs by belt and difficulty',
+    note: 'How climbs ended. Touch, mouse and keys are the average presses in one climb, so we can see how computer players play.',
+    head: ['Belt', 'Difficulty', 'Device', 'Result', 'Climbs', 'Testers', 'Rooms cleared', 'Seconds', 'Touch taps', 'Mouse clicks', 'Key presses'],
+    sql: `SELECT ${j('tier')}, ${j('diff')}, device, ${j('result')}, COUNT(*), COUNT(DISTINCT tester), ROUND(AVG(${j('rooms')}), 1), ROUND(AVG(${j('secs')})),
+                 ROUND(AVG(${j('touch')})), ROUND(AVG(${j('mouse')})), ROUND(AVG(${j('keys')}))
+          FROM events WHERE event = 'run_end' AND ${j('tutorial')} = 0 GROUP BY 1, 2, 3, 4 ORDER BY 1, 2, 3, 4 LIMIT 100`,
+  },
+  {
+    title: 'Where play stopped',
+    note: 'The screen (and the room, in a climb) each play session was on when the game was last closed or put away.',
+    head: ['Screen', 'Room', 'Sessions', 'Testers'],
+    sql: `SELECT ${j('scene')}, COALESCE(${j('room')}, ''), COUNT(*), COUNT(DISTINCT tester)
+          FROM events WHERE event = 'session_end' AND id IN (SELECT MAX(id) FROM events WHERE event = 'session_end' GROUP BY tester, session)
+          GROUP BY 1, 2 ORDER BY 3 DESC LIMIT 60`,
+  },
+  {
+    title: 'Speed on each device',
+    note: 'Frames a second in fights for each tester (60 is smooth; under 40 feels slow), from their room notes.',
+    head: ['Tester', 'Device', 'Rooms', 'Frames a second', 'Lowest'],
+    sql: `SELECT substr(tester, 1, 4), device, COUNT(*), ROUND(AVG(${j('fps')})), MIN(${j('fpsLow')})
+          FROM events WHERE event = 'room' AND ${j('fps')} IS NOT NULL GROUP BY tester, device ORDER BY 4 LIMIT 300`,
+  },
+  {
+    title: 'Opening the game',
+    note: 'Seconds from tapping the link to the first screen.',
+    head: ['Device', 'Times opened', 'Usual seconds', 'Slowest seconds'],
+    sql: `SELECT device, COUNT(*), ROUND(AVG(${j('ms')}) / 1000.0, 1), ROUND(MAX(${j('ms')}) / 1000.0, 1) FROM events WHERE event = 'loaded' GROUP BY 1 LIMIT 10`,
+  },
+  {
+    title: 'Insights: offered and picked',
+    note: 'An Insight that is offered often and almost never picked is weak or unclear; one that is always picked may be too strong.',
+    head: ['Insight', 'Offered', 'Picked'],
+    sql: `SELECT id, COUNT(*), SUM(picked) FROM (
+            SELECT ${j('a')} AS id, ${j('a')} = ${j('pick')} AS picked FROM events WHERE event = 'insight'
+            UNION ALL SELECT ${j('b')}, ${j('b')} = ${j('pick')} FROM events WHERE event = 'insight'
+            UNION ALL SELECT ${j('c')}, ${j('c')} = ${j('pick')} FROM events WHERE event = 'insight'
+          ) WHERE id <> '' GROUP BY 1 ORDER BY 2 DESC LIMIT 100`,
+  },
+  {
+    title: 'What players walk in with',
+    note: 'Counted at the start of each climb: the Strike, stance, kata power and self-defense power picked.',
+    head: ['Slot', 'Pick', 'Climbs', 'Testers'],
+    sql: ['strike', 'stance', 'kata', 'defense', 'virtue']
+      .map((k) => `SELECT '${k}' AS slot, ${j(k)} AS pick, COUNT(*) AS n, COUNT(DISTINCT tester) AS t FROM events WHERE event = 'run_start' AND ${j(k)} IS NOT NULL GROUP BY 2`)
+      .join(' UNION ALL ') + ' ORDER BY 1, 3 DESC LIMIT 200',
+  },
+  {
+    title: 'Level, gear and coins at the start of climbs',
+    note: 'The newest climb of each tester. "Rare or better" counts worn pieces.',
+    head: ['Tester', 'Belt', 'Level', 'Climbs started', 'Gear worn', 'Rare or better', 'Pieces in the bag', 'Coins', 'Difficulty'],
+    sql: `SELECT substr(tester, 1, 4), ${j('tier')}, ${j('level')}, ${j('runs')}, ${j('gear')}, ${j('rare')}, ${j('bag')}, ${j('coins')}, ${j('diff')}
+          FROM events WHERE event = 'run_start' AND id IN (SELECT MAX(id) FROM events WHERE event = 'run_start' GROUP BY tester) ORDER BY 4 DESC LIMIT 300`,
+  },
+  {
+    title: 'Street Smarts: answers picked',
+    note: 'Answer 0 is the best answer in the script (on screen the order is mixed). "First tries" is how often it was the very first answer picked.',
+    head: ['Lesson', 'Question', 'Answer', 'Stars', 'First tries', 'Times picked'],
+    sql: `SELECT ${j('id')}, ${j('q')}, ${j('pick')}, MAX(${j('stars')}), SUM(${j('first')}), COUNT(*) FROM events WHERE event = 'ss_pick' GROUP BY 1, 2, 3 ORDER BY 1, 2, 3 LIMIT 300`,
+  },
+  {
+    title: 'Parts of the game opened',
+    note: 'Training Board tabs, My Path, the Book, Decorate and Settings. A part few testers open may be hard to find.',
+    head: ['Part', 'Times', 'Testers'],
+    sql: `SELECT ${j('name')}, COUNT(*), COUNT(DISTINCT tester) FROM events WHERE event = 'view' GROUP BY 1 ORDER BY 3 DESC, 2 DESC LIMIT 60`,
+  },
+];
+
+/** Runs the extra questions. One that fails (an old database, say) just shows as empty. */
+export async function loadExtraTables(db: D1Database): Promise<ExtraTable[]> {
+  await ensureTables(db);
+  const out: ExtraTable[] = [];
+  for (const q of EXTRA_SQL) {
+    let rows: Array<Array<string | number | null>> = [];
+    try {
+      const res = await db.prepare(q.sql).all();
+      rows = ((res.results ?? []) as Array<Record<string, string | number | null>>).map((r) => Object.values(r));
+    } catch {
+      rows = [];
+    }
+    out.push({ title: q.title, note: q.note, head: q.head, rows });
+  }
+  return out;
+}

@@ -659,6 +659,14 @@ export class StreetSmartsScene extends Phaser.Scene {
     hush();
     this.token++;
     this.clearTargets();
+    // Beta tracking (Dec 15): which answer was picked on each question (the script's own number, 0 = the best
+    // answer in the script), and whether it was the first try.
+    try {
+      const line = currentLine(this.sc, this.st);
+      if (line?.id) track('ss_pick', { id: this.sc.id, q: line.id, pick: i, of: line.choices?.length ?? 0, first: !this.st.tried.includes(line.id), stars: line.choices?.[i]?.stars ?? 0 });
+    } catch {
+      // Never in the lesson's way.
+    }
     this.st = choose(this.sc, this.st, i);
     void this.playLine();
   }

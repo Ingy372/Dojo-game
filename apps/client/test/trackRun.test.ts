@@ -2,9 +2,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RunState, RunSummary, XpGain } from '@dojo/sim';
 
 const notes: Array<[string, Record<string, unknown>]> = [];
-vi.mock('../src/game/track', () => ({ track: (event: string, data: Record<string, unknown>) => notes.push([event, data]) }));
+vi.mock('../src/game/track', () => ({
+  track: (event: string, data: Record<string, unknown>) => notes.push([event, data]),
+  trackWhere: () => undefined,
+  inputCounts: () => ({ touch: 3, mouse: 0, keys: 0 }),
+}));
 
 const { trackRooms, trackRunEnd, trackRunStart } = await import('../src/game/trackRun');
+const { fightNote, fightRoomStart } = await import('../src/game/trackFight');
 
 const room = (roomId: string, ticks: number) => ({ roomId, name: 'A secret name', kind: 'battle', grade: 'A', ticks, perfects: 2, damageTaken: 12.4, inTime: null });
 const run = (over: Partial<RunState>): RunState =>
@@ -70,5 +75,42 @@ describe('beta tracking: Tower climbs', () => {
     const sent = JSON.stringify(notes);
     expect(sent).not.toContain('A secret name');
     expect(sent.toLowerCase()).not.toMatch(/power|rating|"pr"|name/);
+  });
+
+  // Dec 15: how the room was fought goes on the room and knock-out notes.
+  it('a knock-out says what did it and how the room was fought', () => {
+    const world = { tick: 0, players: { p1: { health: 100, maxHealth: 100 } }, enemies: [{ id: 'e1', def: { id: 'brute' } }] };
+    const r = run({ depth: 0, roomId: 'w-lantern-room' });
+    trackRunStart(r, { level: 4, runsStarted: 2, equipped: { hands: 'g1', gi: null, charm: null }, inventory: [{ uid: 'g1', rarity: 'rare' }], loadout: null, coins: 55 } as never);
+    expect(notes[0][1]).toMatchObject({ level: 4, runs: 2, gear: 1, rare: 1, bag: 1, strike: 'spin-kick', coins: 55 });
+    expect(JSON.stringify(notes[0][1])).not.toMatch(/power|pr\b/i);
+    fightRoomStart(0, 0);
+    const ev = (kind: string, more: Record<string, unknown> = {}) => fightNote({ kind, playerId: 'p1', ...more }, world, 'p1');
+    ev('counterPressed');
+    ev('counterPressed');
+    ev('perfectCounter', { enemyId: 'e1' });
+    ev('dash');
+    ev('playerAttack', { move: 'strike' });
+    ev('playerAttack', { move: 'basic' });
+    fightNote({ kind: 'wave', wave: 2, of: 3 }, world, 'p1');
+    world.tick = 280;
+    world.players.p1.health = 35;
+    ev('hit', { enemyId: 'e1' });
+    ev('playerDown');
+    trackRunEnd(r, summary({}), 'lost', xp(0), 4);
+    const ko = notes.find((n) => n[0] === 'ko')![1];
+    expect(ko).toMatchObject({ room: 'w-lantern-room', by: 'brute', wave: 2, secs: 14, perfects: 1, taps: 2, hits: 1, strikes: 1, dashes: 1, low: 0, level: 4 });
+    expect(notes.find((n) => n[0] === 'run_end')![1]).toMatchObject({ touch: 3, level: 4 });
+  });
+
+  it('a cleared room carries its fight counts', () => {
+    const world = { tick: 0, players: { p1: { health: 60, maxHealth: 100 } }, enemies: [{ id: 'e1', def: { id: 'swarmer' } }] };
+    const r = run({});
+    trackRunStart(r);
+    fightRoomStart(0, 0);
+    fightNote({ kind: 'block', playerId: 'p1', enemyId: 'e1' }, world, 'p1');
+    r.results.push(room('w-first', 200) as never);
+    trackRooms(r);
+    expect(notes[1][1]).toMatchObject({ room: 'w-first', taps: 0, blocks: 1, hits: 0, low: 60 });
   });
 });

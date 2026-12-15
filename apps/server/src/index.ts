@@ -6,7 +6,7 @@
 // Nothing here stores names, internet addresses or browser details. See docs/beta-tracking.md.
 
 import { messagePage, buildReport, renderReport } from './report';
-import { insertEvents, insertFeedback, loadReportRows, type D1Database } from './store';
+import { insertEvents, insertFeedback, loadExtraTables, loadReportRows, type D1Database } from './store';
 import { LIMITS, codeMatches, parseBatch, parseFeedback, readJson, sameOrigin } from './validate';
 
 export interface Env {
@@ -66,7 +66,7 @@ export async function handleApi(request: Request, env: Env, now: number): Promis
       return html(403, messagePage('Report code needed', ['Open this page with your report code at the end of the address: /api/report?code=YOUR-CODE']));
     }
     if (!env.DB) return html(503, messagePage('No database on this link', ['This copy of the game has no beta database, so there is nothing to show. Use the live link.']));
-    return html(200, renderReport(buildReport(await loadReportRows(env.DB)), now));
+    return html(200, renderReport(buildReport(await loadReportRows(env.DB)), now, await loadExtraTables(env.DB)));
   }
 
   return json(404, false);

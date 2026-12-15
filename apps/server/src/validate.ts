@@ -7,7 +7,7 @@ export const LIMITS = {
   /** Events kept from one batch; the rest are dropped. */
   eventsPerBatch: 200,
   /** Fields kept on one event. */
-  dataKeys: 16,
+  dataKeys: 24,
   keyChars: 24,
   /** Longest text value on an event (an error message is the longest the game sends). */
   textChars: 200,

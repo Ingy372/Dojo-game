@@ -73,6 +73,6 @@ export function startTowerRun(profile: Profile, training: TrainingState, opts: {
   // For testing: ?tutroom=1 starts the tutorial floor in its second room (2 = third, and so on).
   const tutRoom = Number(params.get('tutroom'));
   if (run.tutorial && Number.isFinite(tutRoom) && tutRoom > 0) jumpTutorialRoom(CONTENT, run, tutRoom);
-  trackRunStart(run);
+  trackRunStart(run, profile);
   return run;
 }
