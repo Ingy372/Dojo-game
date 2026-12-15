@@ -75,6 +75,6 @@ describe('smooth combat', () => {
 });
 
 function currentAttackOf(e: WorldState['enemies'][number]) {
-  const list = e.def.attacks ?? [e.def.attack];
+  const list = e.def.attacks;
   return list[e.attackIndex ?? 0] ?? list[0];
 }
