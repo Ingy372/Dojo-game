@@ -55,6 +55,8 @@ export abstract class WalkScene extends Phaser.Scene {
   protected paused = false;
   /** While set, the camera looks here (tiles) instead of at the hero (a Home Tour stop showing a place). */
   protected lookAt: Vec2 | null = null;
+  /** Dec 15: set by the guide: the hero starts walking to this tile on the next tick. */
+  protected guideWalk: Vec2 | null = null;
   private armed = new Map<string, boolean>();
   private trail: TrailEmitter | null = null;
   private companions: Companions | null = null;
@@ -97,6 +99,7 @@ export abstract class WalkScene extends Phaser.Scene {
     this.leaving = false;
     this.paused = false;
     this.lookAt = null;
+    this.guideWalk = null;
     this.elapsed = 0;
     this.armed.clear();
 
@@ -170,7 +173,12 @@ export abstract class WalkScene extends Phaser.Scene {
       this.elapsed = Math.min(this.elapsed + delta, TICK_MS * MAX_TICKS_PER_FRAME);
       while (this.elapsed >= TICK_MS && !this.leaving) {
         this.prevPos = { ...this.world.players.p1.pos };
-        const input: PlayerInput = this.controls.takeInput();
+        let input: PlayerInput = this.controls.takeInput();
+        // Dec 15: Sensei's guide can start the hero walking somewhere (the player's own touch still wins).
+        if (this.guideWalk) {
+          if (input.kind === 'none') input = { kind: 'moveTo', x: this.guideWalk.x, y: this.guideWalk.y };
+          this.guideWalk = null;
+        }
         this.onInput(input, this.world.players.p1.pos);
         stepWorld(this.world, this.room(), { p1: input });
         this.elapsed -= TICK_MS;

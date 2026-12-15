@@ -243,6 +243,9 @@ export class TownScene extends WalkScene {
       this.tourHomeWait = true;
       this.lookAt = null;
       glowAt(WALK.homeDoor);
+      // Dec 15: Sensei starts the hero on the way home (it can be across town now).
+      const [hx0, hx1, , hy1] = WALK.homeDoor.enterRect;
+      this.guideWalk = { x: (hx0 + hx1) / 2, y: hy1 - 0.3 };
       senseiBubble(this, GUIDE.goHome, undefined, TOUR.next, 'bottom');
     };
     // Dec 15 (Jay): the guide goes inside Action Zone and the Street Smarts house. A stop with no button
@@ -251,6 +254,9 @@ export class TownScene extends WalkScene {
       this.paused = false;
       this.lookAt = null;
       glowAt(door);
+      // Sensei starts the hero on the way: the door can be across town.
+      const [x0, x1, , y1] = door.enterRect;
+      this.guideWalk = { x: (x0 + x1) / 2, y: y1 - 0.3 };
       senseiBubble(this, line, undefined, TOUR.next, 'bottom');
     };
     const talk = (stops: Array<{ line: string; door?: TownDoor }>, then: () => void) => {
@@ -697,7 +703,9 @@ export class TownScene extends WalkScene {
   }
 
   protected afterTick(p: Vec2): void {
-    if (this.entered('home-door', WALK.homeDoor.enterRect, p)) {
+    // Dec 15: while the guide is on its way to Action Zone or the Street Smarts house, home waits.
+    const guide = townTourStep();
+    if (guide !== 'town-az' && guide !== 'town-street' && this.entered('home-door', WALK.homeDoor.enterRect, p)) {
       // Home Tour: back home, Sensei's last stop is the training station.
       const save = loadSave();
       if (save.homeTour === 'town') {

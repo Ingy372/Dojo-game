@@ -242,7 +242,6 @@ export class InsideScene extends WalkScene {
     const bag = this.bagSpots()[0];
     const stops: Array<{ line: string; spot?: Vec2 }> = [
       { line: GUIDE.hannah, spot: hannah ? { x: hannah.spot[0], y: hannah.spot[1] } : undefined },
-      { line: GUIDE.shop, spot: hannah ? { x: hannah.spot[0], y: hannah.spot[1] } : undefined },
       { line: GUIDE.bag, spot: bag ? centre(bag) : undefined },
     ];
     let glow: Phaser.GameObjects.Container | null = null;

@@ -127,12 +127,14 @@ export class OutsideScene extends WalkScene {
     const step = townTourStep();
     if (step === 'town-az') {
       this.paused = true;
-      senseiBubble(this, GUIDE.azInside, () => {
+      senseiBubble(this, GUIDE.azInside, () => senseiBubble(this, GUIDE.shop, () => {
         this.paused = false;
         const [x, y] = OUTSIDE.frontDoor.approachTile ? [OUTSIDE.frontDoor.approachTile.x, OUTSIDE.frontDoor.approachTile.y] : [7, 6.6];
         this.worldLayer.add(tourGlow(this, x * TILE, y * TILE, TILE * 0.7, { shortArrow: true }));
+        const [x0, x1, y0, y1] = OUTSIDE.frontDoor.enterRect;
+        this.guideWalk = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
         senseiBubble(this, GUIDE.walkIn, undefined, TOUR.next, 'bottom');
-      }, TOUR.next, 'bottom');
+      }, TOUR.next, 'bottom'), TOUR.next, 'bottom');
     } else if (step === 'town-street' || step === 'town-home') senseiBubble(this, GUIDE.walkOut, undefined, TOUR.next, 'top');
   }
 

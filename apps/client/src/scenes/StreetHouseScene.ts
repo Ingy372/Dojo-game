@@ -67,7 +67,11 @@ export class StreetHouseScene extends WalkScene {
     return { pos: ROOM.spawn, facing: 'north' };
   }
 
+  /** Dec 15: the guide is holding the camera on Michael. */
+  private guideLook = false;
+
   create(data?: unknown): void {
+    this.guideLook = false;
     this.host = null;
     this.bubble = null;
     this.panel = null;
@@ -86,9 +90,11 @@ export class StreetHouseScene extends WalkScene {
       this.paused = true;
       const who = (this.host as { who: StaffMember } | null)?.who;
       this.time.delayedCall(500, () => {
-        if (who) this.lookAt = { x: who.spot[0], y: who.spot[1] };
+        this.guideLook = true;
+        if (who) this.lookAt = { x: who.spot[0], y: who.spot[1] + 1 };
         senseiBubble(this, GUIDE.michael, () => {
           setTownTourStep('town-home');
+          this.guideLook = false;
           this.paused = false;
           this.lookAt = null;
           senseiBubble(this, GUIDE.walkOut, undefined, TOUR.next, 'top');
@@ -166,7 +172,8 @@ export class StreetHouseScene extends WalkScene {
       }
     }
     // The camera looks up a little near the back wall, so Michael and the boards are on screen.
-    this.lookAt = p.y < 4 ? { x: p.x, y: p.y - 1.2 } : null;
+    // (While the guide introduces Michael, the camera stays on him.)
+    if (!this.guideLook) this.lookAt = p.y < 4 ? { x: p.x, y: p.y - 1.2 } : null;
     if (!best) {
       this.walkUp.hide();
       if (p.y > 5) this.greeted = false;

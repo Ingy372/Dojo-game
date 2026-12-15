@@ -210,6 +210,7 @@ export class DojoScene extends Phaser.Scene {
   private sweepStreak = 0;
   /** Dec 15 (Jay): until this time the hero stands still, cleaning. */
   private cleanHoldUntil = 0;
+  private sweptWait = false;
   private lastSweepAt = 0;
   private drag: Drag | null = null;
   private selected: string | null = null;
@@ -269,6 +270,7 @@ export class DojoScene extends Phaser.Scene {
     this.boardArmed = true;
     this.sweepStreak = 0;
     this.cleanHoldUntil = 0;
+    this.sweptWait = false;
     this.heroAction = null;
 
     this.room = dojoRoom(this.dojo, CONTENT.dojo);
@@ -921,7 +923,13 @@ export class DojoScene extends Phaser.Scene {
 
   /** Sweeping finished a pile: in the guide's sweep step, one pile is enough. */
   private storyCleaned(): void {
-    if (this.profile.story.step === 'tour-sweep' && this.mode === 'play' && this.dojo.spots.length < this.tourSpots) this.storyNext('tour-decorate', STORY.guide.swept);
+    if (this.profile.story.step !== 'tour-sweep' || this.mode !== 'play' || this.dojo.spots.length >= this.tourSpots || this.sweptWait) return;
+    // Dec 15 (Jay): Sensei's line waits for the cleaning pause, so the sweep is seen first.
+    this.sweptWait = true;
+    this.time.delayedCall(CLEAN_HOLD_MS, () => {
+      this.sweptWait = false;
+      if (this.profile.story.step === 'tour-sweep') this.storyNext('tour-decorate', STORY.guide.swept);
+    });
   }
 
   /** Chapter 2's opening cut scene: the Shades made a mess while the hero climbed, and scurry out the door. */
