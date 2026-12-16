@@ -48,6 +48,8 @@ ap.add_argument("--floor", type=int, default=0)         # 1 = a kata: where the 
 ap.add_argument("--hikite", type=int, default=0)        # 1 = a kata: while one hand blocks or punches, the other fist pulls back to its hip and stays there until its own move
 ap.add_argument("--kata", default="")                  # a kata's written steps (content/katas/<id>.json): each move is cleaned up to its stance (see "the kata's own shape")
 ap.add_argument("--cam", type=float, default=0.0)       # with --floor: degrees the phone looks down; 0 = worked out from the take
+ap.add_argument("--back-ok", type=int, default=0)      # 1 = a hand may go behind the back (Pinon 3); otherwise, with --floor, it never does
+ap.add_argument("--feet-max", type=float, default=0.64)  # with --floor: the feet are never further apart than this on the floor (hero metres)
 ap.add_argument("--posture", type=float, default=0.10)   # the most the trunk may lean or tip (radians)
 A = ap.parse_args(argv)
 
@@ -784,6 +786,28 @@ if A.kata:
         r_ = np.arange(f1 + 1, min(N, f1 + 5)); w_[r_] = 1 - sm_((r_ - f1) / 5.0)
         better = w_ > k_pw[s_]; k_pw[s_][better] = w_[better]; k_pt[s_][better] = loc_
     print("note kata: %d moves set in their stances; the floor pattern ends %.2f m from where it began" % (len(holds), float(np.linalg.norm(holds[-1]["hxy"] - x_hxy[0]))))
+if A.floor and A.feet_max > 0:
+    # Legs too wide (Jay, Dec 17). Between moves the feet read from the picture can spread into a split. The feet are
+    # never further apart on the floor than a front stance is long: the foot that is moving is drawn in toward the
+    # one that is standing. A raised foot (a kick) is given room for its height.
+    c_p = {s_: (g_feet[s_]["p"][:, :2] - ankle_mid0) * S_LEG for s_ in ("L", "R")}
+    c_v = {s_: gauss(np.concatenate([[0.0], np.linalg.norm(np.diff(c_p[s_], axis=0), axis=1)]), 3.0) + 1e-4 for s_ in ("L", "R")}
+    c_up = sum(np.maximum((g_feet[s_]["p"][:, 2] - stand_ankle) * S_LEG * g_ks[s_], 0.0) for s_ in ("L", "R"))
+    c_d = c_p["L"] - c_p["R"]; c_s = np.linalg.norm(c_d, axis=1) + 1e-6
+    c_x = gauss(np.maximum(c_s - (A.feet_max + 1.5 * c_up), 0.0), 1.5)
+    c_x = np.minimum(c_x, np.maximum(c_s - 0.9 * A.feet_max, 0.0)); c_u = c_d / c_s[:, None]
+    if not A.kata:
+        # A kata with no written steps yet: every long stance is made the same length as the written katas' front
+        # stance (0.59 m between the feet). Feet closer than 0.40 m are left alone; from there the gap grows quickly
+        # to 0.59 and stays there, so a stance filmed a little short or long comes out the same every time.
+        c_t = np.where(c_s <= 0.40, c_s, np.minimum(0.40 + (c_s - 0.40) * (0.19 / 0.10), 0.59))
+        c_x = gauss((c_s - c_t) * np.clip(1 - c_up / 0.08, 0, 1) + c_x * np.clip(c_up / 0.08, 0, 1), 1.5)
+    c_wl = gauss(c_v["L"] / (c_v["L"] + c_v["R"]), 4.0)
+    if np.abs(c_x).max() > 0:
+        print("note feet: drawn in on %d frames (the widest was %.2f m, now at most %.2f)" % (int((c_x > 0.005).sum()), float(c_s.max()), A.feet_max))
+        for s_, sg_, w_ in (("L", -1.0, c_wl), ("R", 1.0, 1 - c_wl)):
+            g_feet[s_]["p"] = g_feet[s_]["p"].copy(); g_feet[s_]["p"][:, :2] += sg_ * c_u * (c_x * w_)[:, None] / S_LEG
+        g_hip = g_hip.copy(); g_hip[:, :2] += c_u * (c_x * (0.5 - c_wl))[:, None] / S_LEG      # the hips stay between the feet
 def turn(v, a_):
     """A (left, forward, up) direction turned a_ radians to the left."""
     return np.array([v[0] * math.cos(a_) + v[1] * math.sin(a_), -v[0] * math.sin(a_) + v[1] * math.cos(a_), v[2]])
@@ -957,7 +981,7 @@ for PASS in (0, 1):
                 sg = 1.0 if s == "L" else -1.0; yw = g_hy[i]
                 cp = np.array([hx + sg * 0.15 * math.cos(yw) + (-0.03) * math.sin(yw), hy - sg * 0.15 * math.sin(yw) + (-0.03) * math.cos(yw), hz + 0.10])
                 if A.kata:                                                     # the stance art's fist at the hip, squarely by the belt
-                    yw = g_hy[i] + ct; cp = np.array([hx + sg * 0.15 * math.cos(yw) + (-0.08) * math.sin(yw), hy - sg * 0.15 * math.sin(yw) + (-0.08) * math.cos(yw), hz + 0.145])
+                    yw = g_hy[i] + ct; cp = np.array([hx + sg * 0.17 * math.cos(yw) + (-0.03) * math.sin(yw), hy - sg * 0.17 * math.sin(yw) + (-0.03) * math.cos(yw), hz + 0.145])
                 p = p + (cp - p) * g_ch[s][i] * (1.0 if A.kata else 0.9)
             gw = A.guard * (1 - min(1.0, g_env[s][i] + g_rc[s][i]))
             if gw > 0:                                                         # kicks filmed side-on: the arms cannot be read, so a guard is drawn
@@ -1022,7 +1046,24 @@ for PASS in (0, 1):
                 p = p + (k_mt[s][i] - p) * k_mw[s][i]; v = p - shp; Lv = np.linalg.norm(v)
                 if Lv > full:
                     p = shp + v / Lv * full
-            if A.kata:
+            if A.floor:
+                # Arms (Jay, Dec 17). A hand is never behind the back (unless --back-ok): one the phone reads behind the
+                # body is brought round to the side of it. And the arm never folds flat on itself: the fist keeps at
+                # least a third of the arm's length from its own shoulder.
+                yc = g_hy[i] + ct; fc = np.array([math.sin(yc), math.cos(yc), 0.0]); lc = np.array([math.cos(yc), -math.sin(yc), 0.0])
+                if not A.back_ok:
+                    bk = float((p - np.array([hx, hy, p[2]])) @ fc)
+                    if bk < -0.04:
+                        p = p + fc * (-0.04 - bk)
+                        od = float((p - np.array([hx, hy, p[2]])) @ lc) * side_sign
+                        if od < 0.16 and p[2] < shp[2]:                         # beside the body, not inside it
+                            p = p + lc * side_sign * (0.16 - od)
+                v = p - shp; Lv = np.linalg.norm(v)
+                if Lv > full:
+                    p = shp + v / Lv * full
+                elif Lv < 0.34 * full:
+                    v = v + fc * 1e-3; p = shp + v / np.linalg.norm(v) * 0.34 * full
+            if A.floor:
                 # Elbows (Jay, Dec 16: "broken arms at times"). An elbow only ever points out to its own side, back or
                 # down from the chest, never forward, across the body or far up; and it does not jump from one picture
                 # to the next. The filmed elbow direction is kept inside that range and eased over a few pictures.

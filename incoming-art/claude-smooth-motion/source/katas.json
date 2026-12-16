@@ -78,7 +78,8 @@
     "t1": 43.5,
     "--speed": 1.25,
     "--unswap": 1,
-    "strikes": ""
+    "strikes": "",
+    "--back-ok": 1
   },
   "nihanchi": {
     "_note": "No written steps yet (Jay to send): as filmed, floor reading only.",

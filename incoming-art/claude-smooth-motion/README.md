@@ -136,3 +136,15 @@ Known rough spots: the three punches with the student's back to the phone were m
 ### All the katas (Dec 16 2026)
 
 `source/build_katas.py` builds every kata listed in `source/katas.json` in one step (see the top of the file for the command). A kata with a `kata` entry is cleaned up against its written steps in `content/katas/`; one without is built as filmed (`--floor` only). The `--kata` rules cover low block, punch, reverse punch, inside block, reverse inside block, high block, backfist and spear hand, and park the fists at the hip through a kick (marked `LF`/`RF`). Moves written with no front foot (the break-hold) are left as filmed. Pinon 1, Pinon 2, Pinon 3 (IMG_1127) and Nihanchi (IMG_1128) wait on written steps from Jay.
+
+## Clean-up rules for every kata (Dec 17 2026, Jay's notes)
+
+Jay: "broken arms and legs too wide at certain places... there should never be an arm behind the back (except in
+pinon 3). all front stances should be uniform in how wide the legs are." With `--floor 1` (every kata) the builder now:
+
+- **Feet** (`--feet-max`, 0.64 m): never further apart on the floor than a front stance; the moving foot is drawn in.
+  A kata with no written steps yet also has every long stance set to the same 0.59 m as the written katas.
+- **Hands**: never behind the back; a hand read there is brought round beside the body. `--back-ok 1` turns this off
+  (set for Pinon 3 in `katas.json`). The fist at the hip sits beside the belt (0.17 out, 0.03 back) so it shows.
+- **Arms**: the fist keeps at least a third of the arm's length from its shoulder, and the elbow rules (out, back or
+  down only; eased over a few pictures) now apply to the as-filmed katas too.

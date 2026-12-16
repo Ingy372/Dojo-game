@@ -1910,3 +1910,12 @@ Dec 13 (later): self-defense #16-30, first pass from Jay's video
 - **As filmed only** (no written steps in the repo, so no stance or hand clean-up): Pinon 1, Pinon 2, Pinon 3 (IMG_1127) and Nihanchi (IMG_1128; Jay named both on Dec 16). IMG_1125 and IMG_1127 each hold two runs; the first run is used.
 - **Not checked closely**: the three cleaned-up katas were checked from one still per move, not watched through. Known doubts: in Keon and David and Goliath the tool's reading of the floor looks off (it reads the lens as much longer than in Basic Form 1 and 2), so the distance travelled may be too big; step 9 of David and Goliath is filmed from behind and its four move times are estimates; the tool flagged Keon move 9 (facing) and David and Goliath move 19 (front foot) as not matching the video.
 - **Waiting on Jay**: notes on all the videos; the written steps for Pinon 1 and 2; the written steps for Pinon 3 and Nihanchi.
+
+## Dec 17: kata clean-up rules (Jay's notes on the overnight videos)
+
+- Jay: most is good; broken arms, legs too wide in places, no arm behind the back (except Pinon 3), uniform front stances.
+- Measured every frame of all eight katas, then added rules to the kata builder: feet capped at front-stance length,
+  long stances made one length in the as-filmed katas, no hand behind the back (Pinon 3 exempt), arms cannot fold flat,
+  elbow rules on every kata. Details in `incoming-art/claude-smooth-motion/README.md`.
+- All eight preview videos remade. Still preview only: nothing is in the game.
+- Next: Jay's notes on the new videos; written steps for Pinon 1, 2, 3 and Nihanchi so they get the full clean-up.
