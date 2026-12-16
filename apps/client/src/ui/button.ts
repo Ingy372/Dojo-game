@@ -229,3 +229,15 @@ export function buttonIcon(b: Button, img: Phaser.GameObjects.Image | null, gap 
   label.setX(-total / 2 + img.displayWidth + gap + label.width / 2);
   b.visual.add(img);
 }
+
+/**
+ * MENU POLISH (Dec 16): the one main button on a screen (e.g. Enter the Tower) breathes with a soft light,
+ * so the eye finds it first. Nothing moves with Reduced motion on.
+ */
+export function buttonGlow(scene: Phaser.Scene, b: Button): void {
+  if (reducedMotion()) return;
+  const glow = scene.add.image(0, 0, bakeShine(scene, b.visual.width, b.visual.height)).setScale(1 / BAKE).setAlpha(0);
+  b.visual.addAt(glow, 1);
+  const tween = scene.tweens.add({ targets: glow, alpha: 0.2, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+  glow.once(Phaser.GameObjects.Events.DESTROY, () => tween.remove());
+}

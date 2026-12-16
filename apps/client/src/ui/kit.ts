@@ -137,35 +137,70 @@ type Radius = number | { tl: number; tr: number; bl: number; br: number };
  */
 export function fade(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number, r: Radius, top: number, bottom: number, alpha = 1): Phaser.GameObjects.Graphics {
   g.fillStyle(bottom, alpha).fillRoundedRect(x, y, w, h, r);
-  const n = 7;
+  // MENU POLISH (Dec 16): more, thinner bands whose strengths are worked out so the blend is even from
+  // top to bottom (the old seven equal bands showed as stripes on big panels).
+  const n = Math.max(8, Math.min(22, Math.round(h / 9)));
   const topR = typeof r === 'number' ? { tl: r, tr: r, bl: 0, br: 0 } : { tl: r.tl, tr: r.tr, bl: 0, br: 0 };
   const maxR = Math.max(topR.tl, topR.tr);
+  const share = (m: number): number => (0.96 * m) / (n - 1);
   for (let i = 1; i < n; i++) {
     const hh = (h * (n - i)) / n;
     if (hh < maxR + 1) break;
-    g.fillStyle(top, 0.27 * alpha).fillRoundedRect(x, y, w, hh, topR);
+    const a = 1 - (1 - share(i)) / (1 - share(i - 1));
+    g.fillStyle(top, a * alpha).fillRoundedRect(x, y, w, hh, topR);
   }
   return g;
 }
 
 // ---------------------------------------------------------------- backdrop and panels
 
-/** The menu backdrop: the royal-blue sky gradient, a soft glow and a faint diamond pattern. */
+/**
+ * The menu backdrop: the royal-blue sky, a soft light behind the middle of the screen, darker edges, a very
+ * faint diamond pattern and a few slow drifting lights (MENU POLISH, Dec 16: calmer and deeper, so the
+ * panels stand out; the lights stay still with Reduced motion on).
+ */
 export function kitBackdrop(scene: Phaser.Scene, width: number, height: number): Phaser.GameObjects.GameObject[] {
   const g = scene.add.graphics();
   g.fillGradientStyle(KIT.sky.top, KIT.sky.top, KIT.sky.mid, KIT.sky.mid, 1).fillRect(0, 0, width, height * 0.7);
   g.fillGradientStyle(KIT.sky.mid, KIT.sky.mid, KIT.sky.bottom, KIT.sky.bottom, 1).fillRect(0, height * 0.7 - 1, width, height * 0.3 + 1);
-  for (let i = 6; i >= 1; i--) g.fillStyle(0x78b4ff, 0.03).fillCircle(width * 0.22, height * 0.42, height * (0.1 + i * 0.09));
-  // Diamond pattern: two sets of faint diagonal bands.
-  const step = 28;
-  g.fillStyle(0xffffff, 0.03);
+  // Diamond pattern: two sets of very faint diagonal bands.
+  const step = 34;
+  g.fillStyle(0xffffff, 0.013);
   for (let x = -height; x < width + height; x += step) {
-    g.fillTriangle(x, 0, x + 14, 0, x + 14 + height, height);
-    g.fillTriangle(x, 0, x + height, height, x + 14 + height, height);
-    g.fillTriangle(x + height, 0, x + height + 14, 0, x + 14, height);
-    g.fillTriangle(x + height, 0, x, height, x + 14, height);
+    g.fillTriangle(x, 0, x + 17, 0, x + 17 + height, height);
+    g.fillTriangle(x, 0, x + height, height, x + 17 + height, height);
+    g.fillTriangle(x + height, 0, x + height + 17, 0, x + 17, height);
+    g.fillTriangle(x + height, 0, x, height, x + 17, height);
   }
-  return [g];
+  // The soft light, high and in the middle.
+  for (let i = 12; i >= 1; i--) g.fillStyle(0x8cc2ff, 0.017).fillEllipse(width * 0.5, height * 0.3, width * (0.16 + i * 0.075), height * (0.2 + i * 0.12));
+  // Darker edges and floor.
+  const e = Math.min(width * 0.2, 180);
+  g.fillGradientStyle(0x050822, 0x050822, 0x050822, 0x050822, 0.5, 0, 0.5, 0).fillRect(0, 0, e, height);
+  g.fillGradientStyle(0x050822, 0x050822, 0x050822, 0x050822, 0, 0.5, 0, 0.5).fillRect(width - e, 0, e, height);
+  g.fillGradientStyle(0x050822, 0x050822, 0x050822, 0x050822, 0, 0, 0.45, 0.45).fillRect(0, height * 0.72, width, height * 0.28);
+  // Slow drifting lights. Their places come from the clock, so redrawing the screen never makes them jump.
+  const motes = scene.add.graphics();
+  const drawMotes = (): void => {
+    const t = reducedMotion() ? 0 : scene.time.now / 1000;
+    motes.clear();
+    for (let i = 0; i < 9; i++) {
+      const k = (i * 0.618 + 0.13) % 1;
+      const span = height + 60;
+      const y = height + 30 - ((t * (5 + (i % 4) * 2.5) + k * span * 3.1) % span);
+      const x = ((i + 0.5) / 9) * width + Math.sin(t * 0.25 + i * 1.7) * 16;
+      const r = 3 + (i % 3) * 2.5;
+      const a = 0.05 + 0.035 * Math.sin(t * 0.6 + i * 2.1);
+      motes.fillStyle(0xbfe0ff, a * 0.5).fillCircle(x, y, r * 2.2);
+      motes.fillStyle(0xffffff, a).fillCircle(x, y, r);
+    }
+  };
+  drawMotes();
+  if (!reducedMotion()) {
+    scene.events.on(Phaser.Scenes.Events.UPDATE, drawMotes);
+    motes.once(Phaser.GameObjects.Events.DESTROY, () => scene.events.off(Phaser.Scenes.Events.UPDATE, drawMotes));
+  }
+  return [g, motes];
 }
 
 /** A dark see-through layer behind a pop-up; it swallows taps. */
@@ -198,12 +233,24 @@ export function drawPanel(g: Phaser.GameObjects.Graphics, x: number, y: number, 
   const shrink = (k: number) => (typeof r === 'number' ? Math.max(0, r - k) : { tl: Math.max(0, r.tl - k), tr: Math.max(0, r.tr - k), bl: Math.max(0, r.bl - k), br: Math.max(0, r.br - k) });
   const face = opts.face ?? { top: KIT.panel.top, bottom: KIT.panel.bottom, rim: KIT.panel.rim };
   const a = opts.alpha ?? 1;
-  if (!opts.flat) g.fillStyle(0x05081e, 0.55 * a).fillRoundedRect(x, y + 5, w, h, r);
+  // MENU POLISH (Dec 16): a soft three-layer shadow, so the panel looks raised off the sky.
+  if (!opts.flat) {
+    g.fillStyle(0x03051a, 0.16 * a).fillRoundedRect(x - 2, y + 2, w + 4, h + 9, r);
+    g.fillStyle(0x03051a, 0.22 * a).fillRoundedRect(x - 1, y + 3, w + 2, h + 5, r);
+    g.fillStyle(0x03051a, 0.3 * a).fillRoundedRect(x, y + 4, w, h + 1, r);
+  }
   g.fillStyle(KIT.ink, a).fillRoundedRect(x, y, w, h, r);
   fade(g, x + 3, y + 3, w - 6, h - 6, shrink(3), face.top, face.bottom, a);
   // The shine across the top.
-  g.fillStyle(0xffffff, 0.07 * a).fillRoundedRect(x + 5, y + 5, w - 10, Math.min(h * 0.3, 48), typeof r === 'number' ? { tl: Math.max(0, rn - 5), tr: Math.max(0, rn - 5), bl: 6, br: 6 } : shrink(5));
-  g.lineStyle(2, opts.gold ? 0xffd23f : face.rim, opts.gold ? 1 : 0.9 * a).strokeRoundedRect(x + 4, y + 4, w - 8, h - 8, shrink(4));
+  g.fillStyle(0xffffff, 0.035 * a).fillRoundedRect(x + 5, y + 5, w - 10, Math.min(h * 0.3, 48), typeof r === 'number' ? { tl: Math.max(0, rn - 5), tr: Math.max(0, rn - 5), bl: 6, br: 6 } : shrink(5));
+  g.fillStyle(0xffffff, 0.03 * a).fillRoundedRect(x + 5, y + 5, w - 10, Math.min(h * 0.16, 26), typeof r === 'number' ? { tl: Math.max(0, rn - 5), tr: Math.max(0, rn - 5), bl: 6, br: 6 } : shrink(5));
+  // A darker foot and a bright line along the top edge: light from above.
+  if (h > 40) {
+    g.fillStyle(0x03051a, 0.14 * a).fillRoundedRect(x + 3, y + h - 15, w - 6, 12, typeof r === 'number' ? { tl: 0, tr: 0, bl: Math.max(0, rn - 3), br: Math.max(0, rn - 3) } : { tl: 0, tr: 0, bl: Math.max(0, r.bl - 3), br: Math.max(0, r.br - 3) });
+    g.fillStyle(0xffffff, 0.2 * a).fillRoundedRect(x + rn + 2, y + 6, Math.max(0, w - rn * 2 - 4), 1.5, 0.75);
+  }
+  g.lineStyle(2, opts.gold ? 0xffd23f : face.rim, opts.gold ? 1 : 0.75 * a).strokeRoundedRect(x + 4, y + 4, w - 8, h - 8, shrink(4));
+  if (opts.gold) g.lineStyle(4, 0xffd23f, 0.16 * a).strokeRoundedRect(x + 6, y + 6, w - 12, h - 12, shrink(6));
   return g;
 }
 
@@ -219,7 +266,8 @@ export function kitWell(scene: Phaser.Scene, x: number, y: number, w: number, h:
 /** A tile face (rarity or tone colours) with the dark outline, inner rim, a bottom shade and a drop shadow. */
 export function kitTile(scene: Phaser.Scene, x: number, y: number, w: number, h: number, face: { top: number; bottom: number; rim: number } = KIT.rarity.rare, r = 12): Phaser.GameObjects.Graphics {
   const g = scene.add.graphics();
-  g.fillStyle(0x05081e, 0.55).fillRoundedRect(x, y + 4, w, h, r);
+  g.fillStyle(0x03051a, 0.2).fillRoundedRect(x - 1, y + 2, w + 2, h + 5, r);
+  g.fillStyle(0x03051a, 0.4).fillRoundedRect(x, y + 4, w, h, r);
   g.fillStyle(KIT.ink, 1).fillRoundedRect(x, y, w, h, r);
   fade(g, x + 3, y + 3, w - 6, h - 6, r - 3, face.top, face.bottom);
   g.fillStyle(0x000000, 0.16).fillRoundedRect(x + 3, y + h - 9, w - 6, 6, { tl: 0, tr: 0, bl: r - 3, br: r - 3 });
@@ -272,6 +320,8 @@ export interface KitTab {
   onTap: () => void;
   /** A red alert dot on the tab. */
   alert?: boolean;
+  /** MENU POLISH (Dec 16): a small picture before the words (drawn centred on x, y at `size`); null = words only. */
+  icon?: (x: number, y: number, size: number) => Phaser.GameObjects.Image | null;
 }
 
 /**
@@ -295,7 +345,16 @@ export function kitTabs(scene: Phaser.Scene, x: number, y: number, w: number, h:
       .text(tx + tw / 2, y + h / 2 - lift / 2, tab.label, tab.on ? { fontFamily: TITLE_FONT, fontSize: `${size}px`, color: KIT.brown } : { fontFamily: TITLE_FONT, fontSize: `${size}px`, color: KIT.tabOff.text, stroke: KIT.inkCss, strokeThickness: 3 })
       .setResolution(res())
       .setOrigin(0.5);
-    if (label.width > tw - 10) label.setScale((tw - 10) / label.width);
+    const isz = Math.round(h * 0.7);
+    const pic = tab.icon && tw > 96 ? tab.icon(0, y + h / 2 - lift / 2, isz) : null;
+    const room = tw - 10 - (pic ? isz + 4 : 0);
+    if (label.width > room) label.setScale(room / label.width);
+    if (pic) {
+      const total = isz + 4 + label.displayWidth;
+      pic.setX(tx + tw / 2 - total / 2 + isz / 2).setAlpha(tab.on ? 1 : 0.8);
+      label.setX(tx + tw / 2 - total / 2 + isz + 4 + label.displayWidth / 2);
+      out.push(pic);
+    }
     out.push(label);
     if (tab.alert) out.push(...kitAlertDot(scene, tx + tw - 10, y - lift + 6));
     const hit = scene.add.zone(tx + tw / 2, y + h / 2 - lift / 2, tw, Math.max(44, h + lift)).setInteractive({ useHandCursor: true });

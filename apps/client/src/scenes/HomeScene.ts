@@ -977,7 +977,7 @@ export class HomeScene extends Phaser.Scene {
     // U-KIT: folder tabs on top of the panel; the picked one is gold (the same tabs as the Shop's).
     const { top } = this.panelBox;
     const tw = this.view === 'book' ? this.tabBox.tabW * tabs.length + 6 * (tabs.length - 1) : this.panelBox.rw;
-    this.ui.add(kitTabs(this, rx, top - th + 3, tw, th, tabs.map(([tab, label]) => ({ label, on: this.tab === tab, onTap: () => this.setTab(tab) })), 4, tabs.length > 3 ? 14 : 16));
+    this.ui.add(kitTabs(this, rx, top - th + 3, tw, th, tabs.map(([tab, label]) => ({ label, on: this.tab === tab, onTap: () => this.setTab(tab), icon: (ix: number, iy: number, sz: number) => (tab === 'run' ? pathTowerIcon(this, ix, iy, sz) : addPackIcon(this, ICONS_B4_PACK, tab === 'style' ? 'defense' : 'slot-hands', ix, iy, sz)) })), 4, tabs.length > 3 ? 14 : 16));
     this.underline.setVisible(false);
     void slide;
     void pad;
@@ -1203,6 +1203,19 @@ export class HomeScene extends Phaser.Scene {
       const line = this.profile.lastRun ? LASTRUN_WORDS.newBelt.replace('{belt}', this.training.belt.name) : LASTRUN_WORDS.none;
       this.text(cx0, cy0 + S2, line, TYPE.body, GLASS.ink, true, FONT, cw - 96 - S2);
       button(this, { x: cx0 + cw - 96, y: cy0, w: 96, h: MIN_TAP, label: LASTRUN_WORDS.bests, color: GLASS.tile, size: TYPE.body, onTap: () => this.openBests() }, this.ui);
+      // MENU POLISH (Dec 16): the Tower stands in the empty panel, in a soft light, until there is a climb to show.
+      const ts = Math.min(ch * 0.72, cw * 0.4, 220);
+      const tcx = cx0 + cw / 2;
+      const tcy = cy0 + ch / 2 + 14;
+      const halo = this.add.graphics();
+      for (let i = 16; i >= 1; i--) halo.fillStyle(0x9cc8ff, 0.013).fillCircle(tcx, tcy, ts * (0.28 + i * 0.036));
+      halo.fillStyle(0x03051a, 0.35).fillEllipse(tcx, tcy + ts * 0.47, ts * 0.8, ts * 0.12);
+      this.ui.add(halo);
+      const tower = pathTowerIcon(this, tcx, tcy, ts);
+      if (tower) {
+        this.ui.add(tower);
+        if (!reducedMotion()) this.tweens.add({ targets: tower, y: tower.y - 4, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+      }
       return;
     }
     const m = buildLastRun(last, playTimeText.homeHeadline);
