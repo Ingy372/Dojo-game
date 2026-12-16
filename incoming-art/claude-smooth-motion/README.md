@@ -76,11 +76,23 @@ size needs deciding before the real renders.
 ## Whole katas from video (Dec 15 2026). NOT in the game: waits on Jay
 
 Jay sent six katas filmed on the mat at Action Zone (Basic Form 1 and 2, Keon, David and Goliath, Pinon 1 and 2) and
-asked for them to be mapped the same way. **Basic Form 1 is the first one built: `preview/kata-basic-form-1.html`**
-(the hero doing the whole kata from the front and the corner, slow motion buttons, a slider and a move counter).
-Settings are in `source/katas.json`; the page is made by `source/make_kata_page.py`.
+asked for them to be mapped the same way. **Basic Form 1 is the first one built:
+`preview/kata-basic-form-1-normal.mp4` and `-half-speed.mp4`** (the hero doing the whole kata from the front and the
+corner, the camera following him over a floor of half-metre squares, with a move counter). Plain videos, because the
+review page (`source/make_kata_page.py`) showed blank on Jay's phone. Settings are in `source/katas.json`; the videos
+are made by `source/make_kata_video.py` (pictures from `preview_stills.py --follow`).
 
-Two things are new in `make_from_track.py`, both off unless asked for:
+Three things are new in `make_from_track.py`, all off unless asked for:
+
+- **`--kata content/katas/<id>.json`: the kata's own shape** (Jay, Dec 15, after the first pass: the working hand is
+  tracked well, the free hand and the lower body are not; use the kata's description). The video gives the timing, the
+  turns, the steps and the working hand. Each marked move is matched, in order, to a written move, and lands in the
+  stance art's front stance (`claude-kata-moves`: front foot 0.30 ahead, back foot 0.26 behind, 0.20 apart, back foot
+  turned out 35 degrees, hips 0.11 lower and turned as the technique is taught), facing the way the kata says, held
+  still until the next move begins. The foot that did not step stays exactly where it was, so the steps add up to
+  the kata's floor pattern. Between moves the filmed motion is kept and bent to fit. The tool says so if the video
+  disagrees with the written facing or front foot (for Basic Form 1 all 20 agree). Only front stances so far: horse
+  and cat stances and kicks need adding for the later katas.
 
 - **`--floor 1`: where the hero walks comes from the picture.** A kata walks toward and away from the phone, which the
   tracker cannot follow. The phone is fixed and the floor is flat, so where a planted foot is in the picture says where
@@ -89,11 +101,12 @@ Two things are new in `make_from_track.py`, both off unless asked for:
   long as one facing sideways. For Basic Form 1 it found the phone 0.97 m up, looking down 16 degrees, and the hero
   walks the kata's I shape and ends where he started.
 - **`--hikite 1`: the other fist pulls back to the hip** while one hand blocks or punches, and waits there until its own
-  next move. From the front the phone cannot tell a fist at the hip from one held out.
+  next move. From the front the phone cannot tell a fist at the hip from one held out. With `--kata` the fist sits
+  exactly where the stance art puts it, with the elbow straight back.
 
-Known rough spots in this first pass: moves at the back of the mat are small in the picture and read more roughly;
-the three punches with the student's back to the phone were marked from timing, not seen; stances are scaled to the
-hero's short legs; no "now" column beside it yet.
+Known rough spots: the three punches with the student's back to the phone were marked from timing, not seen; the
+low block's fist is where the video puts it, which on the hero's short arms is higher than "just above the knee";
+the ready stance at the start and end is as filmed; no "now" column beside it yet.
 
 ## How to film a move so it tracks cleanly the first time (for Jay)
 

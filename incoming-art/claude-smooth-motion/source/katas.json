@@ -1,5 +1,5 @@
 {
-  "_about": "Whole katas made from filmed takes (Dec 15 2026). Built with make_from_track.py --floor 1 --hikite 1, pictures by preview_stills.py (--ortho 3.4 --scale 2 --dirs S,SW), page by make_kata_page.py. Strike times are the source second each move lands, marked by eye: c = the punch starts at the hip, f = a straight punch (depth from the arm's length). The videos stay on Jay's PC and are never committed.",
+  "_about": "Whole katas made from filmed takes (Dec 15 2026). Built with make_from_track.py --floor 1 --hikite 1 --kata content/katas/<id>.json, pictures by preview_stills.py (--ortho 2.4 --scale 2 --dirs S,SW --follow <curves>), videos by make_kata_video.py. Strike times are the source second each move lands, marked by eye: c = the punch starts at the hip, f = a straight punch (depth from the arm's length). The videos stay on Jay's PC and are never committed.",
   "basic-form-1": {
     "video": "IMG_1121",
     "name": "smooth_kata_bf1",

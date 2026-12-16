@@ -21,11 +21,26 @@ if A.step == "frames":
         fs = [f for f in os.listdir(A.stills) if f.startswith(A.anim + "__" + d + "__")]
         return sorted(fs, key=lambda f: int(re.findall(r"__(\d+)\.png", f)[0]))
     S, SW = frames_of("S"), frames_of("SW"); BG = np.array([80, 51, 58], np.float32)      # the page's purple, as blue-green-red
+    FJ = os.path.join(A.stills, "follow.json"); FOL = json.load(open(FJ)) if os.path.exists(FJ) else None
+    def floor(shape, i, d):
+        """The floor the hero walks over, as half-metre squares, when the camera follows him (so the footwork shows)."""
+        h, w = shape[:2]; bg = np.empty((h, w, 3), np.float32); bg[:] = BG
+        if FOL is None:
+            return bg
+        fx, fy = FOL["follow"][min(i, len(FOL["follow"]) - 1)]; th = np.radians(FOL["dirs"][d]); ppm = w / FOL["ortho"]; cp = np.cos(np.radians(FOL["pitch"]))
+        def pt(gx, gy):
+            lx, ly = gx - fx, -(gy - fy); wx, wy = lx * np.cos(th) - ly * np.sin(th), lx * np.sin(th) + ly * np.cos(th)
+            return (int(round(w / 2 + wx * ppm)), int(round(h * FOL["anchor"] - wy * cp * ppm)))
+        for g in np.arange(-6, 6.01, 0.5):
+            col = (112, 84, 92) if abs(g) > 1e-6 else (150, 120, 130)
+            cv2.line(bg, pt(g, -6), pt(g, 6), col, 2 if abs(g) < 1e-6 else 1, cv2.LINE_AA); cv2.line(bg, pt(-6, g), pt(6, g), col, 2 if abs(g) < 1e-6 else 1, cv2.LINE_AA)
+        cv2.circle(bg, pt(0, 0), 7, (74, 184, 232), 2, cv2.LINE_AA)     # where the kata starts
+        return bg
     for i, (a, b) in enumerate(zip(S, SW)):
         tiles = []
-        for f, label in ((a, "From the front"), (b, "From the corner")):
+        for f, label, d in ((a, "From the front", "S"), (b, "From the corner", "SW")):
             im = cv2.imread(os.path.join(A.stills, f), cv2.IMREAD_UNCHANGED).astype(np.float32); al = im[:, :, 3:] / 255.0
-            rgb = (im[:, :, :3] * al + BG * (1 - al)).astype(np.uint8); rgb = cv2.resize(rgb, (480, 600), interpolation=cv2.INTER_AREA)
+            rgb = (im[:, :, :3] * al + floor(im.shape, i, d) * (1 - al)).astype(np.uint8); rgb = cv2.resize(rgb, (480, 600), interpolation=cv2.INTER_AREA)
             cv2.putText(rgb, label, (12, 588), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (199, 177, 185), 1, cv2.LINE_AA); tiles.append(rgb)
         pic = np.hstack(tiles); bar = np.full((60, pic.shape[1], 3), (43, 29, 33), np.uint8)
         m = sum(1 for l in lands if i >= l)

@@ -46,6 +46,7 @@ ap.add_argument("--leg-depth", type=int, default=0)     # 1 = work out how far e
 ap.add_argument("--reach-up", type=int, default=0)      # 1 = a hand held above the head keeps its height (the hero's arms are short: it gives up reach forward, not height)
 ap.add_argument("--floor", type=int, default=0)         # 1 = a kata: where the hero walks is read from where the feet stand in the picture (see "the floor")
 ap.add_argument("--hikite", type=int, default=0)        # 1 = a kata: while one hand blocks or punches, the other fist pulls back to its hip and stays there until its own move
+ap.add_argument("--kata", default="")                  # a kata's written steps (content/katas/<id>.json): each move is cleaned up to its stance (see "the kata's own shape")
 ap.add_argument("--cam", type=float, default=0.0)       # with --floor: degrees the phone looks down; 0 = worked out from the take
 ap.add_argument("--posture", type=float, default=0.10)   # the most the trunk may lean or tip (radians)
 A = ap.parse_args(argv)
@@ -525,10 +526,14 @@ if A.hikite:
     for k_, (s_, a, b, ch, fl) in enumerate(hands_):
         o_ = "R" if s_ == "L" else "L"; rel, v = limb_path(s_)
         q = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(rel[a:b + 1], axis=0), axis=1))]); q = q / max(q[-1], 1e-6)
-        nxt = next((st[1] for st in hands_[k_ + 1:] if st[0] == o_), None)
+        nx_ = next((st for st in hands_[k_ + 1:] if st[0] == o_), None)
+        nxt = nx_[1] if nx_ else None
         e_ = min(n, nxt if nxt is not None else b + int(1.0 / dt))
         chamber[o_][a:b + 1] = np.maximum(chamber[o_][a:b + 1], q)
         chamber[o_][b:e_] = 1.0
+        if nx_ and not nx_[3]:                           # its next move is a block: the fist leaves the hip early to wind up
+            k = np.arange(b, e_); chamber[o_][b:e_] = np.minimum(chamber[o_][b:e_], np.clip((t[e_ - 1] - 0.25 - t[k]) / 0.35, 0, 1))
+            chamber[o_][b:min(e_, b + int(0.15 / dt))] = 1.0
         if nxt is None:
             k = np.arange(e_, n); chamber[o_][e_:] = np.maximum(chamber[o_][e_:], np.clip(1 - (t[k] - t[e_ - 1]) / 0.4, 0, 1))
 for s_ in chamber:
@@ -636,6 +641,96 @@ g_feet = {s: {k: samp(v) for k, v in feet[s].items()} for s in feet}
 origin = np.array([hip[0, 0], hip[0, 1]])                # the hero starts on its own spot
 ankle_mid0 = ((feet["L"]["p"][0, :2] + feet["R"]["p"][0, :2]) / 2)
 FIST, OPEN = (1.0, 1.0, 1.0), (0.55, 1.75, 0.95)
+# The kata's own shape (--kata). The video gives the timing, the turns, the steps and the working hand. What the phone
+# reads poorly (how deep the stance is, where the hips sit, how far they turn) comes from the kata's written steps and
+# the stance art (claude-kata-moves): every move lands in a front stance facing the way the kata says, front foot 0.30
+# ahead and back foot 0.26 behind, 0.20 apart side to side, back foot turned out 35 degrees, hips 0.11 lower, turned as
+# the technique is taught, and held still until the next move begins. The foot that did not step stays exactly where
+# it was, so the steps add up to the kata's floor pattern. Between moves the filmed motion is kept, bent to fit.
+g_dyaw = np.zeros(N); g_hw = np.zeros(N)
+if A.kata:
+    KB = [b_ for st_ in json.load(open(A.kata))["steps"] for b_ in st_["beats"]]
+    HS = sorted([st_ for st_ in strikes if st_[0] in ("L", "R")], key=lambda x: x[2])
+    if len(KB) != len(HS):
+        print("note kata: %d written moves but %d marked moves; the first %d are matched" % (len(KB), len(HS), min(len(KB), len(HS))))
+    DIRS = {"F": 0.0, "L": math.pi / 2, "R": -math.pi / 2, "B": math.pi}
+    x_hxy = (g_hip[:, :2] - ankle_mid0) * S_LEG
+    x_hz = np.minimum(H_HIP + g_jump * S_LEG, H_ANKLE + (g_hip[:, 2] - stand_ankle) * S_LEG)
+    x_f = {s_: (g_feet[s_]["p"][:, :2] - ankle_mid0) * S_LEG for s_ in ("L", "R")}
+    x_up = {s_: (g_feet[s_]["p"][:, 2] - stand_ankle) * S_LEG for s_ in ("L", "R")}
+    x_ct = g_sy - g_hy
+    near = lambda tgt, ref: tgt + 2 * math.pi * round((ref - tgt) / (2 * math.pi))
+    lockb = (feet["L"]["lock"] > 0.5) & (feet["R"]["lock"] > 0.5)
+    holds = []; prev = {s_: x_f[s_][0].copy() for s_ in ("L", "R")}; pF = 0
+    for k_, (bt, (hs_, a, b, ch, fl)) in enumerate(zip(KB, HS)):
+        F = int(np.searchsorted(src, b - 1e-6)); nx = HS[k_ + 1][1] if k_ + 1 < len(HS) else n - 1
+        he = b + 2
+        while he < min(nx - 1, b + int(2.0 / dt)) and lockb[he] and abs(hips_yaw[he] - hips_yaw[b]) < 0.25:
+            he += 1
+        H = max(F + A.stick, int(np.searchsorted(src, he, side="right")) - 1)
+        yT = near(DIRS[bt["dir"]], g_hy[F]); sg = 1.0 if bt["lead"] == "L" else -1.0
+        if abs(yT - g_hy[F]) > 1.0:
+            print("note kata: move %d is written facing %s but the video reads %.0f deg off that" % (k_ + 1, bt["dir"], math.degrees(g_hy[F] - yT)))
+        d_ = np.array([math.sin(yT), math.cos(yT)]); l_ = np.array([math.cos(yT), -math.sin(yT)])
+        offs = {"front": 0.30 * d_ + sg * 0.10 * l_, "back": -0.26 * d_ - sg * 0.10 * l_}
+        fs_, bs_ = ("L", "R") if sg > 0 else ("R", "L")
+        seen = float((x_f[fs_][F] - x_f[bs_][F]) @ d_)
+        if seen < 0:
+            print("note kata: move %d is written %s foot forward but the video reads the other foot in front" % (k_ + 1, bt["lead"]))
+        mv = {s_: float(np.linalg.norm(x_f[s_][F] - x_f[s_][pF])) for s_ in ("L", "R")}
+        an = "L" if mv["L"] <= mv["R"] else "R"
+        O = prev[an] - offs["front" if an == fs_ else "back"]
+        tw = math.radians(-22.0 if hs_ != bt["lead"] else (14.0 if "punch" in bt["move"] else 30.0)) * sg      # + = turned to the left
+        tgt = dict(F=F, H=H, hxy=O + 0.05 * d_, hz=H_HIP - 0.11, hy=yT - tw, ct=-0.45 * tw, ey=yT,
+                   f={fs_: O + offs["front"], bs_: O + offs["back"]}, fy={fs_: yT + sg * math.radians(5), bs_: yT - sg * math.radians(35)})
+        holds.append(tgt); prev = {s_: tgt["f"][s_].copy() for s_ in ("L", "R")}; pF = F
+    for k_ in range(len(holds) - 1):                     # a hold never runs into the next move
+        holds[k_]["H"] = max(holds[k_]["F"] + 1, min(holds[k_]["H"], holds[k_ + 1]["F"] - 6))
+    sm_ = lambda u: u * u * (3 - 2 * u)
+    def fit(x, key, sub=None, wrap=False):
+        """The filmed curve x bent so that it is exactly the written value through every hold."""
+        x = np.array(x, float); out_ = x.copy(); val = lambda h_: (h_[key][sub] if sub else h_[key])
+        T_ = [np.asarray(near(val(h_), x[h_["F"]]) if wrap else val(h_), float) for h_ in holds]
+        for k_, h_ in enumerate(holds):
+            out_[h_["F"]:h_["H"] + 1] = T_[k_]
+            a0, o0 = (0, 0.0) if k_ == 0 else (holds[k_ - 1]["H"], T_[k_ - 1] - x[holds[k_ - 1]["H"]])
+            o1 = T_[k_] - x[h_["F"]]
+            for i_ in range(a0 + 1, h_["F"]):
+                u_ = sm_((i_ - a0) / (h_["F"] - a0)); out_[i_] = x[i_] + o0 * (1 - u_) + o1 * u_
+        hl = holds[-1]; o0 = T_[-1] - x[hl["H"]]
+        for i_ in range(hl["H"] + 1, N):
+            out_[i_] = x[i_] + o0 * (1 - sm_(min(1.0, (i_ - hl["H"]) / max(1, min(N - 1 - hl["H"], 45)))))
+        return out_
+    old_yc = g_sy.copy()
+    k_hxy = fit(x_hxy, "hxy"); k_hz = fit(x_hz, "hz"); k_hy = fit(g_hy, "hy", wrap=True); k_ct = fit(x_ct, "ct"); g_ey = fit(g_ey, "ey", wrap=True)
+    g_hip = g_hip.copy(); g_hip[:, :2] = k_hxy / S_LEG + ankle_mid0; g_hip[:, 2] = (k_hz - H_ANKLE) / S_LEG + stand_ankle
+    g_hy = k_hy; g_sy = k_hy + k_ct / (1 + 0.2 * np.maximum(g_env["L"], g_env["R"]))
+    g_dyaw = (k_hy + k_ct) - old_yc
+    for h_ in holds:
+        g_hw[h_["F"]:h_["H"] + 1] = 1.0
+    g_hw = gauss(g_hw, 2.0); g_lean = g_lean * (1 - g_hw); g_tilt = g_tilt * (1 - g_hw)
+    zero = [dict(h_, z=0.0) for h_ in holds]
+    for s_ in ("L", "R"):
+        ft = g_feet[s_]; ft["p"] = ft["p"].copy()
+        ft["p"][:, :2] = fit(x_f[s_], "f", s_) / S_LEG + ankle_mid0
+        ft["yaw"] = fit(ft["yaw"], "fy", s_, wrap=True)
+        holds, keep_ = zero, holds
+        ft["p"][:, 2] = np.maximum(fit(x_up[s_], "z"), 0.0) / S_LEG + stand_ankle; ft["pitch"] = fit(ft["pitch"], "z")
+        holds = keep_
+    # the hands stay where the move landed for as long as it is held (the filmed hand keeps wobbling), then catch up
+    src_h = src.copy()
+    for h_ in holds:
+        m_ = h_["H"] - h_["F"]
+        if m_ > 1:
+            u_ = np.arange(m_ + 1) / m_; src_h[h_["F"]:h_["H"] + 1] = src[h_["F"]] + (src[h_["H"]] - src[h_["F"]]) * u_ ** 3
+    def samp_h(x):
+        x = np.asarray(x, float); i0 = np.clip(np.floor(src_h).astype(int), 0, n - 2); f_ = (src_h - i0).reshape((-1,) + (1,) * (x.ndim - 1))
+        return x[i0] * (1 - f_) + x[i0 + 1] * f_
+    g_W = samp_h(W2); g_el = {s_: samp_h(elbow[s_]) for s_ in ("L", "R")}
+    print("note kata: %d moves set in their stances; the floor pattern ends %.2f m from where it began" % (len(holds), float(np.linalg.norm(holds[-1]["hxy"] - x_hxy[0]))))
+def turn(v, a_):
+    """A (left, forward, up) direction turned a_ radians to the left."""
+    return np.array([v[0] * math.cos(a_) + v[1] * math.sin(a_), -v[0] * math.sin(a_) + v[1] * math.cos(a_), v[2]])
 dump = []
 
 
@@ -781,7 +876,7 @@ for PASS in (0, 1):
         for s, (sh, el, wr, hp, kn, an) in (("L", (SH_L, EL_L, WR_L, HP_L, KN_L, AN_L)), ("R", (SH_R, EL_R, WR_R, HP_R, KN_R, AN_R))):
             # hand: Jay's wrist from his shoulder, scaled to the hero's arm, from the hero's shoulder
             hs = PB["upper_arm." + s].head
-            off = (g_W[i, wr] - g_W[i, sh]) * S_ARM
+            off = turn((g_W[i, wr] - g_W[i, sh]) * S_ARM, g_dyaw[i])
             if A.tuck < 1:                                   # a guard held at the camera reads as arms straight out: draw it in
                 bf = np.array([math.sin(g_hy[i] + ct), math.cos(g_hy[i] + ct), 0.0]); fc = float(off @ bf)
                 if fc > 0:
@@ -796,7 +891,7 @@ for PASS in (0, 1):
             # near the head the hand is placed from the head instead (the hero's head is much bigger than his arms are
             # long), so "by the cheek" or "in front of the face" stays true
             jh = (g_W[i, EAR_L] + g_W[i, EAR_R]) / 2
-            dj = g_W[i, wr] - jh
+            dj = turn(g_W[i, wr] - jh, g_dyaw[i])
             wgt = float(np.clip((0.33 - np.linalg.norm(dj)) / 0.13, 0, 1)); wgt = wgt * wgt * (3 - 2 * wgt)
             hb = PB["head"]; hcn = hb.head + (hb.tail - hb.head) * 0.5
             ph = np.array([hcn.x, -hcn.y, hcn.z]) + dj * 1.6
@@ -804,7 +899,9 @@ for PASS in (0, 1):
             if g_ch[s][i] > 0:                                                 # fist drawn back to the hip before a punch
                 sg = 1.0 if s == "L" else -1.0; yw = g_hy[i]
                 cp = np.array([hx + sg * 0.15 * math.cos(yw) + (-0.03) * math.sin(yw), hy - sg * 0.15 * math.sin(yw) + (-0.03) * math.cos(yw), hz + 0.10])
-                p = p + (cp - p) * g_ch[s][i] * 0.9
+                if A.kata:                                                     # the stance art's fist at the hip, squarely by the belt
+                    yw = g_hy[i] + ct; cp = np.array([hx + sg * 0.15 * math.cos(yw) + (-0.08) * math.sin(yw), hy - sg * 0.15 * math.sin(yw) + (-0.08) * math.cos(yw), hz + 0.145])
+                p = p + (cp - p) * g_ch[s][i] * (1.0 if A.kata else 0.9)
             gw = A.guard * (1 - min(1.0, g_env[s][i] + g_rc[s][i]))
             if gw > 0:                                                         # kicks filmed side-on: the arms cannot be read, so a guard is drawn
                 yc = g_hy[i] + ct; lc = np.array([math.cos(yc), -math.sin(yc), 0.0]); fc = np.array([math.sin(yc), math.cos(yc), 0.0]); sg = 1.0 if s == "L" else -1.0
@@ -824,7 +921,7 @@ for PASS in (0, 1):
             is_open = any(a <= t_src[i] <= b for a, b in open_spans[s])
             PB["hand." + s].scale = OPEN if is_open else FIST
             # elbow: points where Jay's elbow points
-            e = g_el[s][i]
+            e = turn(g_el[s][i], g_dyaw[i])
             bend = np.linalg.norm(e) / (J_ARM / 2)
             e = e / (np.linalg.norm(e) + 1e-6)
             side_sign = 1.0 if s == "L" else -1.0
@@ -836,6 +933,9 @@ for PASS in (0, 1):
             pole = mid + e * 0.5
             if gw > 0:
                 pole = pole + ((np.array([hs.x, -hs.y, hs.z]) + p) / 2 + (lc * sg * 0.3 - fc * 0.2 + np.array([0, 0, -0.9])) * 0.5 - pole) * gw
+            if A.kata and g_ch[s][i] > 0:                                      # fist at the hip: the elbow points straight back
+                yc = g_hy[i] + ct; lc = np.array([math.cos(yc), -math.sin(yc), 0.0]); fc = np.array([math.sin(yc), math.cos(yc), 0.0])
+                pole = pole + ((shp + p) / 2 + (-fc * 0.9 + lc * side_sign * 0.15 + np.array([0, 0, -0.2])) * 0.5 - pole) * g_ch[s][i]
             if PASS == 1:
                 for pn in pins:
                     w = span_w(t_src[i], pn["a"], pn["b"]) if pn["s"] == s else 0.0

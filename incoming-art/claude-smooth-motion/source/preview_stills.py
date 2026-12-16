@@ -14,6 +14,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True); ap.add_argument("--anims", required=True)
 ap.add_argument("--frames", default="all"); ap.add_argument("--dirs", default="S,SE,E,N")
 ap.add_argument("--scale", type=int, default=2); ap.add_argument("--ortho", type=float, default=2.4); ap.add_argument("--anchor", type=float, default=0.72)
+ap.add_argument("--follow", default="")     # a curves dump from make_from_track.py: the camera follows the hero over the floor (a kata walks out of a still picture); writes follow.json for make_kata_video.py
 a = ap.parse_args(argv)
 os.makedirs(a.out, exist_ok=True)
 DIRS = {"N": 180, "NE": 135, "E": 90, "SE": 45, "S": 0, "SW": -45, "W": -90, "NW": -135}
@@ -36,6 +37,13 @@ fwd = Euler((rx, 0, 0)).to_matrix() @ Vector((0, 0, -1)); up = Euler((rx, 0, 0))
 zt = (a.anchor - 0.5) * a.ortho * (160 / 128) / up.z
 cam.location = Vector((0, 0, zt)) - fwd * 20; sc.camera = cam
 root = bpy.data.objects["CHAR_ROOT"]; rig = bpy.data.objects["MartialArtistRig"]
+FOL = None; cam_base = cam.location.copy()
+if a.follow:
+    import json, numpy as np
+    cv_ = json.load(open(a.follow)); hp_ = np.array([r_["hips"][:2] for r_ in cv_["frames"]]); sg_ = 0.5 * cv_["fps"]; rr_ = int(sg_ * 3)
+    k_ = np.exp(-0.5 * (np.arange(-rr_, rr_ + 1) / sg_) ** 2); k_ /= k_.sum()
+    FOL = np.stack([np.convolve(np.pad(hp_[:, c_], rr_, mode="edge"), k_, mode="valid") for c_ in (0, 1)], axis=1)
+    json.dump(dict(follow=FOL.tolist(), ortho=a.ortho, anchor=a.anchor, pitch=55.0, dirs=DIRS), open(os.path.join(a.out, "follow.json"), "w"))
 for name in a.anims.split(","):
     act = bpy.data.actions[name]; rig.animation_data.action = act
     n = int(act.frame_range[1])
@@ -49,6 +57,9 @@ for name in a.anims.split(","):
         root.rotation_euler = (0, 0, math.radians(DIRS[d]))
         for f in frames:
             sc.frame_set(f)
+            if FOL is not None:
+                fx_, fy_ = FOL[min(f - 1, len(FOL) - 1)]; th_ = math.radians(DIRS[d])
+                cam.location = cam_base + Vector((fx_ * math.cos(th_) + fy_ * math.sin(th_), fx_ * math.sin(th_) - fy_ * math.cos(th_), 0.0))
             r.filepath = os.path.join(a.out, f"{name}__{d}__{f:02d}.png")
             bpy.ops.render.render(write_still=True)
 print("DONE")
