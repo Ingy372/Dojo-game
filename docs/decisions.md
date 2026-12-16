@@ -2516,3 +2516,9 @@ Jay's playthrough: the Training Board (violet glass), Practice Kata (purple with
 - **Not changed on purpose:** the in-fight action buttons (STRIKE, COUNTER, DASH; their colours and contrast were tuned in Q-PREM-F9), the game world, and drawings inside menus (the chest icon, the gate doors, the training-board station, the shoji wall preview).
 - Phaser's own gradient fill streaks on rounded shapes, so the kit fades colours with stacked bands (`fade`).
 - Tests: `packages/sim/test/u-kit.test.ts`; older tests that pinned the retired colours now check the kit.
+
+## Dec 16: the one menu look brought onto today's game and upgraded (Jay: "make it look visually appealing and upgrade it from what it was")
+- The Nov 23 menu look (U-KIT, above) was never on `main`. It is now merged onto today's game on branch `claude/menu-look`. Where it clashed with newer work, today's features were kept and the look was put on top: the living title picture, the Blender icons and stages, the Shop's Sell tab and Wish bar, the grown-up keypad, the name step and the town signs all stay.
+- Upgrades, all in the shared kit so every menu gets them: smooth panel shading (the old stripes are gone), soft layered shadows and a light top edge so panels look raised, a calmer background with a soft light, darker edges and a few slow drifting lights (still with Reduced motion on), small pictures on the Training Board tabs, the Tower standing in the empty Last climb panel, Shop locked tiles that still show the look with a padlock badge, the name and belt screens in the menu look, and glossy buttons in Street Smarts.
+- Left as they are: Practice Kata keeps its newer card (made after the kit), and the in-fight buttons and the game world are untouched. No words were changed.
+- Not on `main` until Jay OKs the pictures.

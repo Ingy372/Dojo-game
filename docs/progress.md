@@ -1899,3 +1899,11 @@ Dec 13 (later): self-defense #16-30, first pass from Jay's video
 - Checked in a real browser on a small (667 × 375) and a large (932 × 430) phone: Training Board, My Path, the Book, Equipment, Practice Kata, the Shop, the Look screen, Street Smarts, the title.
 - 1,685 tests pass (16 new); type checks and both builds pass. Not on `main`.
 - **Next:** Jay plays the menus on his phone and says what to change; then copy to `main` with his OK.
+
+## Dec 16: menu look merged and upgraded (branch `claude/menu-look`)
+- Jay asked for the unmerged Nov 23 menu work, then for it to be upgraded before the beta link goes out. Details in decisions.md (Dec 16).
+- Merged `claude/unified-ui` onto `main` (17 files clashed; settled by hand), then the upgrades in `ui/kit.ts`, `ui/button.ts`, `ui/shop.ts`, `HomeScene`, `SetupScene`, `StreetSmartsScene`.
+- All tests pass (1,941 rules, 21 game, 24 server); type checks and the beta build pass. Checked in the test browser at phone size (844 x 390) with no errors: title, name, belt, Look, Training Board (three tabs), My Path, the Book (four tabs), Equipment, Shop, Settings, Practice Kata, Street Smarts, and a Tower room starting.
+- Not checked: a real phone; speed on a slow phone (the drifting lights and extra shading are new drawing work); celebrations and the Insight picker were not opened.
+- Pictures: `drafts/menu-look-dec16/`.
+- **Next:** Jay looks at the pictures; with his OK and green checks, copy to `main`.
