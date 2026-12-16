@@ -48,6 +48,7 @@ ap.add_argument("--floor", type=int, default=0)         # 1 = a kata: where the 
 ap.add_argument("--hikite", type=int, default=0)        # 1 = a kata: while one hand blocks or punches, the other fist pulls back to its hip and stays there until its own move
 ap.add_argument("--kata", default="")                  # a kata's written steps (content/katas/<id>.json): each move is cleaned up to its stance (see "the kata's own shape")
 ap.add_argument("--cam", type=float, default=0.0)       # with --floor: degrees the phone looks down; 0 = worked out from the take
+ap.add_argument("--center", type=int, default=1)       # with --kata: the floor pattern is set evenly either side of where the kata begins
 ap.add_argument("--back-ok", type=int, default=0)      # 1 = a hand may go behind the back (Pinon 3); otherwise, with --floor, it never does
 ap.add_argument("--feet-max", type=float, default=0.64)  # with --floor: the feet are never further apart than this on the floor (hero metres)
 ap.add_argument("--posture", type=float, default=0.10)   # the most the trunk may lean or tip (radians)
@@ -723,11 +724,27 @@ if A.kata:
         hp3 = np.array([*(O + hsg * art[1][0] * l_ + art[1][1] * d_), art[1][2]]) if art[1] else None
         hel = np.array(art[2], float) / np.linalg.norm(art[2]) if art[2] else None
         Fs = max(0, int(np.searchsorted(src, a - 1e-6)))
-        tgt = dict(F=F, H=H, Fs=Fs, hand=hs_, hp=hp3, el=hel, hxy=O + 0.05 * d_, hz=H_HIP - 0.11, hy=yT - tw, ct=-0.45 * tw, ey=yT,
+        tgt = dict(dir=bt["dir"], F=F, H=H, Fs=Fs, hand=hs_, hp=hp3, el=hel, hxy=O + 0.05 * d_, hz=H_HIP - 0.11, hy=yT - tw, ct=-0.45 * tw, ey=yT,
                    f={fs_: O + offs["front"], bs_: O + offs["back"]}, fy={fs_: yT + sg * math.radians(5), bs_: yT - sg * math.radians(35)})
         holds.append(tgt); prev = {s_: tgt["f"][s_].copy() for s_ in ("L", "R")}; pF = F
     if not holds:
         raise SystemExit("kata: no hand moves marked")
+    if A.center:
+        # The floor pattern sits evenly either side of the starting spot (Jay, Dec 16: the hero drifted to one side).
+        # Which foot stays put on the first move decides where the whole pattern lies, and the phone often reads the
+        # wrong one. The line the kata walks up and down (its moves facing front and back) is put through the spot the
+        # hero starts on; every move shifts together. (Front to back is left alone: a kata starts at one end of its line.)
+        for ax_, ds_ in ((0, ("F", "B")),):
+            on_ = [h_["hxy"][ax_] for h_ in holds if h_["dir"] in ds_]
+            if on_:
+                sh_ = float(x_hxy[0][ax_] - (min(on_) + max(on_)) / 2)
+                for h_ in holds:
+                    h_["hxy"] = h_["hxy"].copy(); h_["hxy"][ax_] += sh_
+                    for s_ in ("L", "R"):
+                        h_["f"][s_] = h_["f"][s_].copy(); h_["f"][s_][ax_] += sh_
+                    if h_["hp"] is not None:
+                        h_["hp"] = h_["hp"].copy(); h_["hp"][ax_] += sh_
+                print("note kata: the floor pattern moved %.2f m %s to sit evenly about the start" % (abs(sh_), (("right", "left"), ("back", "forward"))[ax_][sh_ > 0]))
     for k_ in range(len(holds) - 1):                     # a hold never runs into the next move
         holds[k_]["H"] = max(holds[k_]["F"] + 1, min(holds[k_]["H"], holds[k_ + 1]["F"] - 6))
     sm_ = lambda u: u * u * (3 - 2 * u)

@@ -1929,3 +1929,10 @@ Dec 13 (later): self-defense #16-30, first pass from Jay's video
 - **Checked:** type checks, 1970 tests and the build pass. Watch first played all 20 moves in the browser at 844 x 390, hero on the logo throughout, no errors. Not yet on a phone.
 - **Preview link (branch pushed, Jay: "send me the preview link"; GitHub checks and Cloudflare build green):** https://claude-kata-motion-dojo-ascent.jay-lindemuth.workers.dev/ (add `?kata=posed` for the posed moves).
 - **Next:** Jay plays it on the preview link and decides: whole katas, single movements, or the posed moves as they are.
+
+## Dec 16 (late night): Jay on the mapped Basic Form 1: "it increased quality of kata tremendously"; drift fixed
+
+- **Jay's call:** mapping the moves is worth it ("definitely worth mapping the moves"). He noticed the sideways drift and asked for it fixed.
+- **Cause:** the tracker picked the left foot as the one that stays put on move 1, so the whole floor pattern sat half a stance (0.51 m) to the hero's right: the middle line ran 0.43-0.63 m off the start and move 20 ended 0.84 m off.
+- **Fix (`make_from_track.py --center`, on by default with `--kata`):** the line the kata walks up and down is put through the starting spot; every move shifts together, so stances and steps are unchanged. Now the middle line is within 0.1 m of the start and move 20 ends 0.33 m to the side (half a stance, as a front stance does), then the return to ready brings the hero back.
+- All 20 moves redrawn for both bodies and repacked; same preview link. The preview videos of Basic Form 2, Keon and David and Goliath were not remade with the centring yet.
