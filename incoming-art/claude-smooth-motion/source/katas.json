@@ -34,5 +34,17 @@
     "--hold": 0.35,
     "--unswap": 1,
     "strikes": "L:5.00,R:6.72cf,R:8.58,L:9.90cf,L:11.95,R:13.25cf,L:15.99,R:18.00cf,R:20.90,L:22.80cf,R:25.20,L:26.29cf,L:27.80,RF:29.83s@0.48>90,R:31.00cf,R:33.38,LF:35.16s@0.48>-90,L:36.16cf,R:38.78,L:40.45cf"
+  },
+  "david-and-goliath": {
+    "video": "IMG_1124",
+    "name": "smooth_kata_dg",
+    "title": "David and Goliath",
+    "kata": "content/katas/david-and-goliath.json",
+    "t0": 2.0,
+    "t1": 48.2,
+    "--speed": 1.25,
+    "--hold": 0.35,
+    "--unswap": 1,
+    "strikes": "R:6.64,L:8.73,R:10.21cf,L:11.86,R:13.28cf,R:15.03,L:16.48cf,L:18.78,R:20.13cf,L:20.70cf,R:23.10,L:24.82cf,L:27.23,R:29.10cf,R:30.90,L:31.90cf,R:32.72cf,L:34.37cf,L:36.57,RF:39.07s@0.48>-90,R:40.04cf,R:42.21,LF:44.36s@0.48>90,L:45.44cf"
   }
 }
