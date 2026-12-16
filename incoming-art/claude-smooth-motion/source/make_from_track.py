@@ -482,6 +482,10 @@ kept = []
 for st in strikes:                                       # one at a time: drop any that overlaps the one before
     if not kept or st[1] > kept[-1][2] + 2:
         kept.append(st)
+    elif A.kata and st[2] > kept[-1][2] + 6:             # a kata's moves are all kept: one that follows closely starts as the last one lands
+        kept.append((st[0], kept[-1][2] + 3, st[2], st[3], st[4]))
+    elif A.kata:
+        print("note kata: the move marked at %.2f s is too close to the one before and was dropped" % t[st[2]])
 strikes = kept
 chamber = {"L": np.zeros(n), "R": np.zeros(n)}           # 0..1: how much the fist is drawn to the hip before a punch
 env = {"L": np.zeros(n), "R": np.zeros(n)}               # 0..1: how much "strike" each arm has in it
@@ -649,10 +653,20 @@ FIST, OPEN = (1.0, 1.0, 1.0), (0.55, 1.75, 0.95)
 # it was, so the steps add up to the kata's floor pattern. Between moves the filmed motion is kept, bent to fit.
 g_dyaw = np.zeros(N); g_hw = np.zeros(N)
 k_mw = {"L": np.zeros(N), "R": np.zeros(N)}; k_mt = {"L": np.zeros((N, 3)), "R": np.zeros((N, 3))}
+k_ew = {"L": np.zeros(N), "R": np.zeros(N)}; k_el = {"L": np.zeros((N, 3)), "R": np.zeros((N, 3))}
+k_pw = {"L": np.zeros(N), "R": np.zeros(N)}; k_pt = {"L": np.zeros((N, 3)), "R": np.zeros((N, 3))}
 e_prev = {}
 if A.kata:
-    KB = [b_ for st_ in json.load(open(A.kata))["steps"] for b_ in st_["beats"]]
-    HS = sorted([st_ for st_ in strikes if st_[0] in ("L", "R")], key=lambda x: x[2])
+    KB = [b_ for st_ in json.load(open(A.kata))["steps"] for b_ in st_.get("beats", []) if b_.get("lead")]   # a move with no front foot (feet together) is left as filmed
+    HS = sorted(strikes, key=lambda x: x[2])
+    # each technique as the stance art draws it, left foot forward: how far the hips turn (+ = right shoulder forward),
+    # where the working fist stops (out to its own side, ahead, up) and, for the blocks that need it, where the elbow
+    # points (out, ahead, up). "rear" is the same technique done with the back hand.
+    ART = {"low-block": (-30, (0.18, 0.31, 0.45), None), "punch": (-14, (0.02, 0.42, 0.69), None), "punch/rear": (22, (0.02, 0.44, 0.69), None),
+           "inside-block": (-22, (-0.05, 0.25, 0.93), (0.25, 0.2, -0.9)), "inside-block/rear": (12, (-0.05, 0.27, 0.93), (0.25, 0.2, -0.9)),
+           "high-block": (-24, (-0.05, 0.24, 1.07), (0.75, 0.1, 0.35)), "backfist": (-28, (0.15, 0.41, 0.95), (0.6, 0.0, 0.5)),
+           "spear-hand": (-18, (0.01, 0.46, 0.71), None)}
+    parks = []
     if len(KB) != len(HS):
         print("note kata: %d written moves but %d marked moves; the first %d are matched" % (len(KB), len(HS), min(len(KB), len(HS))))
     DIRS = {"F": 0.0, "L": math.pi / 2, "R": -math.pi / 2, "B": math.pi}
@@ -666,6 +680,21 @@ if A.kata:
     holds = []; prev = {s_: x_f[s_][0].copy() for s_ in ("L", "R")}; pF = 0
     for k_, (bt, (hs_, a, b, ch, fl)) in enumerate(zip(KB, HS)):
         F = int(np.searchsorted(src, b - 1e-6)); nx = HS[k_ + 1][1] if k_ + 1 < len(HS) else n - 1
+        if hs_.endswith("F"):
+            # A kick: the legs are the video's (driven out by the kick rules). The hands are the kata's: the fist on
+            # the kicking side waits at its hip, and the other hand either stacks on top of it (where the sheet says
+            # "catch") or comes in front of the belt.
+            if "kick" not in bt["move"]:
+                print("note kata: move %d is written %s but a kick is marked there" % (k_ + 1, bt["move"]))
+            ks = 1.0 if hs_[0] == "L" else -1.0; ot = "R" if hs_[0] == "L" else "L"
+            f0 = holds[-1]["H"] if holds else max(0, F - 20)
+            nh = next((st_ for st_ in HS[k_ + 1:] if st_[0] in ("L", "R")), None)
+            f1 = int(np.searchsorted(src, nh[1] - 1e-6)) if nh else min(N - 1, F + 15)
+            parks.append((hs_[0], f0, f1, np.array([ks * 0.15, -0.08, 0.145])))
+            parks.append((ot, f0, f1, np.array([ks * 0.13, -0.05, 0.24]) if "stacked" in str(bt.get("anim", "")) else np.array([ks * 0.06, 0.05, 0.17])))
+            continue
+        if "kick" in bt["move"]:
+            print("note kata: move %d is written as a kick but a hand move is marked there" % (k_ + 1))
         he = b + 2
         while he < min(nx - 1, b + int(2.0 / dt)) and lockb[he] and abs(hips_yaw[he] - hips_yaw[b]) < 0.25:
             he += 1
@@ -682,19 +711,21 @@ if A.kata:
         mv = {s_: float(np.linalg.norm(x_f[s_][F] - x_f[s_][pF])) for s_ in ("L", "R")}
         an = "L" if mv["L"] <= mv["R"] else "R"
         O = prev[an] - offs["front" if an == fs_ else "back"]
-        tw = math.radians(-22.0 if hs_ != bt["lead"] else (14.0 if "punch" in bt["move"] else 30.0)) * sg      # + = turned to the left
+        base = bt["move"].replace("reverse-", "")
+        art = ART.get(base + "/rear") if hs_ != bt["lead"] else ART.get(base)
+        art = art or ART.get(base) or (-20, None, None)
+        tw = -math.radians(art[0]) * sg                  # + = turned to the left
         # where the working fist stops, from the stance art, the same every time (Jay, Dec 16): a low block out over the
         # front knee, a punch on the middle line at the solar plexus
         hsg = 1.0 if hs_ == "L" else -1.0
-        if "block" in bt["move"]:
-            ho, hf, hz_ = 0.18, 0.31, 0.45
-        else:
-            ho, hf, hz_ = 0.02, (0.42 if hs_ == bt["lead"] else 0.44), 0.69
-        hp3 = np.array([*(O + hsg * ho * l_ + hf * d_), hz_])
+        hp3 = np.array([*(O + hsg * art[1][0] * l_ + art[1][1] * d_), art[1][2]]) if art[1] else None
+        hel = np.array(art[2], float) / np.linalg.norm(art[2]) if art[2] else None
         Fs = max(0, int(np.searchsorted(src, a - 1e-6)))
-        tgt = dict(F=F, H=H, Fs=Fs, hand=hs_, hp=hp3, hxy=O + 0.05 * d_, hz=H_HIP - 0.11, hy=yT - tw, ct=-0.45 * tw, ey=yT,
+        tgt = dict(F=F, H=H, Fs=Fs, hand=hs_, hp=hp3, el=hel, hxy=O + 0.05 * d_, hz=H_HIP - 0.11, hy=yT - tw, ct=-0.45 * tw, ey=yT,
                    f={fs_: O + offs["front"], bs_: O + offs["back"]}, fy={fs_: yT + sg * math.radians(5), bs_: yT - sg * math.radians(35)})
         holds.append(tgt); prev = {s_: tgt["f"][s_].copy() for s_ in ("L", "R")}; pF = F
+    if not holds:
+        raise SystemExit("kata: no hand moves marked")
     for k_ in range(len(holds) - 1):                     # a hold never runs into the next move
         holds[k_]["H"] = max(holds[k_]["F"] + 1, min(holds[k_]["H"], holds[k_ + 1]["F"] - 6))
     sm_ = lambda u: u * u * (3 - 2 * u)
@@ -743,7 +774,15 @@ if A.kata:
         s_ = h_["hand"]; F, H, Fs = h_["F"], h_["H"], min(h_["Fs"], h_["F"] - 1)
         w_ = np.zeros(N); w_[Fs:F + 1] = ((np.arange(Fs, F + 1) - Fs) / max(1, F - Fs)) ** 2; w_[F:H + 1] = 1.0
         r_ = np.arange(H + 1, min(N, H + 9)); w_[r_] = 1 - sm_((r_ - H) / 9.0)
-        better = w_ > k_mw[s_]; k_mw[s_][better] = w_[better]; k_mt[s_][better] = h_["hp"]
+        if h_["hp"] is not None:
+            better = w_ > k_mw[s_]; k_mw[s_][better] = w_[better]; k_mt[s_][better] = h_["hp"]
+        if h_["el"] is not None:
+            better = w_ > k_ew[s_]; k_ew[s_][better] = w_[better]; k_el[s_][better] = h_["el"]
+    for s_, f0, f1, loc_ in parks:
+        w_ = np.zeros(N); f1 = max(f1, f0 + 2); w_[f0:f1 + 1] = 1.0
+        r_ = np.arange(max(0, f0 - 8), f0); w_[r_] = sm_((r_ - (f0 - 8)) / 8.0)
+        r_ = np.arange(f1 + 1, min(N, f1 + 5)); w_[r_] = 1 - sm_((r_ - f1) / 5.0)
+        better = w_ > k_pw[s_]; k_pw[s_][better] = w_[better]; k_pt[s_][better] = loc_
     print("note kata: %d moves set in their stances; the floor pattern ends %.2f m from where it began" % (len(holds), float(np.linalg.norm(holds[-1]["hxy"] - x_hxy[0]))))
 def turn(v, a_):
     """A (left, forward, up) direction turned a_ radians to the left."""
@@ -976,6 +1015,9 @@ for PASS in (0, 1):
                         yc = g_hy[i] + ct; lc = np.array([math.cos(yc), -math.sin(yc), 0.0]); fc = np.array([math.sin(yc), math.cos(yc), 0.0])
                         pl = (shp + pt) / 2 + (lc * side_sign * 0.9 - fc * 0.25 + np.array([0, 0, 0.15])) * 0.5
                         p = p + (pt - p) * w; pole = pole + (pl - pole) * w
+            if k_pw[s][i] > 0:                                                 # through a kick: fists parked at the hip
+                yc = g_hy[i] + ct; lc = np.array([math.cos(yc), -math.sin(yc), 0.0]); fc = np.array([math.sin(yc), math.cos(yc), 0.0]); q_ = k_pt[s][i]
+                p = p + (np.array([hx, hy, hz]) + lc * q_[0] + fc * q_[1] + np.array([0, 0, q_[2]]) - p) * k_pw[s][i]
             if k_mw[s][i] > 0:                                                 # the kata's set stopping place, within the arm's reach
                 p = p + (k_mt[s][i] - p) * k_mw[s][i]; v = p - shp; Lv = np.linalg.norm(v)
                 if Lv > full:
@@ -988,6 +1030,8 @@ for PASS in (0, 1):
                 pd = pole - (shp + p) / 2; pd /= np.linalg.norm(pd) + 1e-6
                 loc = np.array([float(pd @ lc) * side_sign, float(pd @ fc), pd[2]])        # (out, forward, up)
                 loc = np.array([max(loc[0], 0.10), min(loc[1], 0.05), min(loc[2], 0.15)])
+                if k_ew[s][i] > 0:                                             # a block whose elbow is part of its shape (high, inside, backfist)
+                    loc = loc + (k_el[s][i] - loc) * k_ew[s][i]
                 if f > 1 and s in e_prev:
                     loc = e_prev[s] * 0.65 + loc * 0.35
                 loc /= np.linalg.norm(loc) + 1e-6; e_prev[s] = loc
