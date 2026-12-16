@@ -132,3 +132,7 @@ Known rough spots: the three punches with the student's back to the phone were m
    the parts of a combination; the pauses are taken out later.
 9. **Say or show the number first** ("kata one", or fingers), then step back, so each file is known.
 10. **Send the files a second time if one shows as 0 KB;** that is a download that did not finish.
+
+### All the katas (Dec 16 2026)
+
+`source/build_katas.py` builds every kata listed in `source/katas.json` in one step (see the top of the file for the command). A kata with a `kata` entry is cleaned up against its written steps in `content/katas/`; one without is built as filmed (`--floor` only). The `--kata` rules cover low block, punch, reverse punch, inside block, reverse inside block, high block, backfist and spear hand, and park the fists at the hip through a kick (marked `LF`/`RF`). Moves written with no front foot (the break-hold) are left as filmed. Pinon 1, Pinon 2, IMG_1127 and IMG_1128 wait on written steps from Jay.

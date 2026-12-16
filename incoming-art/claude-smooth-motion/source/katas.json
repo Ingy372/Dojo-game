@@ -46,5 +46,49 @@
     "--hold": 0.35,
     "--unswap": 1,
     "strikes": "R:6.64,L:8.73,R:10.21cf,L:11.86,R:13.28cf,R:15.03,L:16.48cf,L:18.78,R:20.13cf,L:20.70cf,R:23.10,L:24.82cf,L:27.23,R:29.10cf,R:30.90,L:31.90cf,R:32.72cf,L:34.37cf,L:36.57,RF:39.07s@0.48>-90,R:40.04cf,R:42.21,LF:44.36s@0.48>90,L:45.44cf"
+  },
+  "pinon-1": {
+    "_note": "No written steps yet (Jay to send): as filmed, floor reading only, no stance or hand clean-up. The video holds two runs; this is the first (the second runs 68-129 s).",
+    "video": "IMG_1125",
+    "name": "smooth_kata_pinon1",
+    "title": "Pinon 1 (as filmed)",
+    "t0": 2.5,
+    "t1": 66.5,
+    "--speed": 1.25,
+    "--unswap": 1,
+    "strikes": ""
+  },
+  "pinon-2": {
+    "_note": "No written steps yet (Jay to send): as filmed, floor reading only, no stance or hand clean-up.",
+    "video": "IMG_1126",
+    "name": "smooth_kata_pinon2",
+    "title": "Pinon 2 (as filmed)",
+    "t0": 2.2,
+    "t1": 57.5,
+    "--speed": 1.25,
+    "--unswap": 1,
+    "strikes": ""
+  },
+  "video-1127": {
+    "_note": "Jay has not named this video yet (a guess from the curriculum order: Pinon 3). As filmed: floor reading only. The video holds two runs; this is the first (the second runs 46-85 s).",
+    "video": "IMG_1127",
+    "name": "smooth_kata_1127",
+    "title": "Video 1127 (as filmed)",
+    "t0": 2.5,
+    "t1": 43.5,
+    "--speed": 1.25,
+    "--unswap": 1,
+    "strikes": ""
+  },
+  "video-1128": {
+    "_note": "Jay has not named this video yet (a guess from the curriculum order and the sideways stance: Nihanchi). As filmed: floor reading only.",
+    "video": "IMG_1128",
+    "name": "smooth_kata_1128",
+    "title": "Video 1128 (as filmed)",
+    "t0": 2.5,
+    "t1": 60.5,
+    "--speed": 1.25,
+    "--unswap": 1,
+    "strikes": ""
   }
 }
