@@ -1133,6 +1133,6 @@ act.frame_range = (1, total); act.use_frame_range = True
 act["sprite_fps"] = A.fps; act["sprite_loop"] = False; act["sprite_tags"] = ""; act["sprite_order"] = 900
 act["sprite_info"] = json.dumps({"holdLastFrame": True, "note": "From Jay's reference video (smooth motion sample)"})
 if A.dump:
-    json.dump({"fps": A.fps, "frames": dump}, open(A.dump, "w"))
+    json.dump({"fps": A.fps, "frames": dump, "holds": [[h_["F"] + 1, h_["H"] + 1] for h_ in holds] if A.kata else []}, open(A.dump, "w"))   # holds: the pictures each kata move lands on and is held to
 bpy.ops.wm.save_as_mainfile(filepath=A.save)
 print("made", A.name, total, "frames; saved", A.save)

@@ -6002,6 +6002,92 @@
       ],
       "res": 1.5
     },
+    "player-a-kata-mapped": {
+      "note": "TEST (Claude, Dec 16 2026; Jay: 'see the mapped basic form 1 imported into the game'): Basic Form 1 mapped from Jay's own video, one clip per move, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). Loaded with the kata moves. Not approved for main.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-kata/body-a/player-a.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-kata-mapped-faces": {
+      "note": "TEST (Claude, Dec 16 2026; Jay: 'see the mapped basic form 1 imported into the game'): Basic Form 1 mapped from Jay's own video, one clip per move, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). Loaded with the kata moves. Not approved for main.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-kata/body-a/player-a.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-kata-mapped": {
+      "note": "TEST (Claude, Dec 16 2026; Jay: 'see the mapped basic form 1 imported into the game'): Basic Form 1 mapped from Jay's own video, one clip per move, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). Loaded with the kata moves. Not approved for main.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-kata/body-b/player-b.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-kata-mapped-faces": {
+      "note": "TEST (Claude, Dec 16 2026; Jay: 'see the mapped basic form 1 imported into the game'): Basic Form 1 mapped from Jay's own video, one clip per move, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). Loaded with the kata moves. Not approved for main.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-kata/body-b/player-b.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
     "player-a-defense-white": {
       "note": "Self-defense #1-5 (white belt) cut from Jay's own videos into tap steps (the smooth motion Jay approved Dec 13; Claude, Dec 14 2026; the step cuts wait on Jay). Drawn one way only, as filmed; no hair (it is pinned: player-hairpin-*). Loaded in the Action Zone for students who have reached this belt.",
       "sources": [

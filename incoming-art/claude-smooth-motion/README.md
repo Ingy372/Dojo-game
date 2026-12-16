@@ -148,3 +148,11 @@ pinon 3). all front stances should be uniform in how wide the legs are." With `-
   (set for Pinon 3 in `katas.json`). The fist at the hip sits beside the belt (0.17 out, 0.03 back) so it shows.
 - **Arms**: the fist keeps at least a third of the arm's length from its shoulder, and the elbow rules (out, back or
   down only; eased over a few pictures) now apply to the as-filmed katas too.
+
+## A mapped kata in the game (Dec 16 2026, a test for Jay; Basic Form 1 only)
+
+1. Build at 20 pictures a second: `make_from_track.py ... --fps 20 --name mapped_bf1 --save build/kata/game_bf1_<a|b>.blend --dump build/kata/game_bf1_<a|b>_curves.json` (same options as `katas.json`).
+2. `make_kata_clips.py -- --anim mapped_bf1 --curves <curves>`: one action per move, each with its `rootTrack`.
+3. Draw: `blender -b game_bf1_a.blend -P kata_follow.py -- <curves> incoming-art/tools/render_sprites.py --out build/kata/game_full/body-a/g0 --name player-a --size 192 --height 240 --ortho 1.6 --anchor-y 0.856 --directions N --anims <some steps> --layers <all but hair>` (several at once, one folder each).
+4. `merge_kata_game.py build/kata/game_full/body-a sprites-kata/body-a player-a`, then the hair track: `kata_follow.py -- <curves> hair_pin.py track --anims <all steps> --directions N --json sprites-kata/body-a/player-a.json`.
+5. `python tools/art-import/import_art.py player-a-kata-mapped` (and `-faces`, and body b).

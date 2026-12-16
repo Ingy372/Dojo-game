@@ -1919,3 +1919,12 @@ Dec 13 (later): self-defense #16-30, first pass from Jay's video
   elbow rules on every kata. Details in `incoming-art/claude-smooth-motion/README.md`.
 - All eight preview videos remade. Still preview only: nothing is in the game.
 - Next: Jay's notes on the new videos; written steps for Pinon 1, 2, 3 and Nihanchi so they get the full clean-up.
+
+## Dec 16 (night): mapped Basic Form 1 in kata practice, as a test (branch `claude/kata-motion`, not on main)
+
+- **Why (Jay):** before deciding between filming whole katas and filming single movements, see the mapped Basic Form 1 in the game and run a practice session with it. "With all the pausing between movement, mapping this level of fluidity might not be needed."
+- **What plays:** kata practice, Basic Form 1: Watch first and tapping both play the motion mapped from Jay's video, one clip per move (20). The turn and the step are inside each clip; the arrow tap does not move the hero. Each clip holds its last picture. The link flag `?kata=posed` plays the posed moves as before, to compare.
+- **How:** the kata rebuilt at 20 pictures a second (`build/kata/game_bf1_a/b.blend`), cut by `make_kata_clips.py` (from each move's last held picture to 3 pictures after the next lands), drawn one way (the kata's front) with the hero kept over the feet point (`kata_follow.py`); each clip's `rootTrack` (tiles, per picture) tells the game where the hero is on the floor (`InsideScene.kataTick`). Hair is the pinned set. Packs `player-a/b-kata-mapped` and `-faces`: 4.4 MB per body, loaded with the kata moves.
+- **Left out of the test:** the training partner (Make it real) is off for the mapped kata; the 0.8 m sideways drift of the filmed floor pattern is still there (the hero ends right of where it began).
+- **Checked:** type checks, 1970 tests and the build pass. Watch first played all 20 moves in the browser at 844 x 390, hero on the logo throughout, no errors. Not yet on a phone.
+- **Next:** Jay plays it on the preview link and decides: whole katas, single movements, or the posed moves as they are.

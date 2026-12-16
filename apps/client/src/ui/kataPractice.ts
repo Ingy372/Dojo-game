@@ -374,6 +374,8 @@ export interface KataPadHooks {
   quit(): void;
   /** Watch first finished showing the kata: the scene bows out, then calls `showWatchEnd`. */
   watched?(): void;
+  /** Dec 16 test: how long the move just started takes to play (a mapped clip), so Watch first waits for it. */
+  clipMs?(): number | undefined;
 }
 
 const ARROW_R = 33;
@@ -434,7 +436,7 @@ export class KataPad extends PracticePad {
       this.hooks.beat(beat, move, index);
       this.refresh();
       // A special turn takes longer to play than a plain move.
-      this.demoTimer = this.scene.time.delayedCall(beat.anim ? 2600 : 1700, () => this.demoBeat());
+      this.demoTimer = this.scene.time.delayedCall(Math.max(beat.anim ? 2600 : 1700, (this.hooks.clipMs?.() ?? 0) + 500), () => this.demoBeat());
     });
   }
 

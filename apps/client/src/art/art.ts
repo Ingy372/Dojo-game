@@ -19,6 +19,11 @@ export interface ArtAnimation {
    * An animation with a track and no hair pictures of its own gets its hair from the pin animations.
    */
   headTrack?: number[][][];
+  /**
+   * A whole kata mapped from Jay's video (Dec 16 test): the hero is drawn over the feet point in every picture, and
+   * this says where it really is on the floor: per picture, tiles right and down the screen from where the kata began.
+   */
+  rootTrack?: number[][];
   /** On a `pin_p<tip>` animation: where the head's pivot is in its pictures, as a share of the frame. */
   pinOrigin?: [number, number];
   /** A Stance idle: the Stance id (content/abilities) this animation replaces `idle` for. */

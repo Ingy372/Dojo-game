@@ -48,7 +48,7 @@ import { PRAYERS } from '../game/prayers';
 import { reducedMotion } from '../game/motion';
 import { loadSave, writeSave } from '../game/save';
 import { currentTraining } from '../game/student';
-import { drillPacks, kataPacks, loadLook } from '../game/look';
+import { MAPPED_KATAS, drillPacks, kataPacks, loadLook } from '../game/look';
 import { addStatic, loadArt, staticArt, staticSprites } from '../art/art';
 import { UI_ICON_PACK } from '../art/uiIcons';
 import { ICONS_B4_PACK } from '../art/iconsB4';
@@ -161,6 +161,8 @@ export class InsideScene extends WalkScene {
   /** Make it real (Dec 3): the training partners for the practice being played, or null in the air. */
   private partner: PracticePartner | null = null;
   private kataTarget: Vec2 | null = null;
+  /** Dec 16 test: a mapped kata is playing; the spot its floor pattern is measured from. */
+  private kataMappedFrom: Vec2 | null = null;
   private kataReady = false;
   /** A front kick's step forward still to hand over to the hero's position when the next move starts (tiles). */
   private kataPendingStep: Vec2 | null = null;
@@ -382,7 +384,7 @@ export class InsideScene extends WalkScene {
         this.kataQueued.shift()!();
       }
       // Dec 13: the steps cut from Jay's video (smooth_...) hold their last picture too: the next step starts from it.
-      const holds = this.heroAction?.startsWith('kata_') || this.heroAction?.startsWith('drill_') || this.heroAction?.startsWith('smooth_');
+      const holds = this.heroAction?.startsWith('kata_') || this.heroAction?.startsWith('drill_') || this.heroAction?.startsWith('smooth_') || this.heroAction?.startsWith('mapped_');
       if (this.heroAction && (this.hero.current !== this.heroAction || (this.hero.finished && !holds))) this.heroAction = null;
       if (!this.heroAction && this.kataReady && this.readyAnim) this.hero.play(this.hero.has(this.readyAnim) ? this.readyAnim : 'idle');
       else if (!this.heroAction && this.kataReady) this.hero.play(this.hero.has(KATA_READY_ANIM) ? KATA_READY_ANIM : this.hero.has(KATA_READY_FALLBACK) ? KATA_READY_FALLBACK : 'idle');
@@ -1026,11 +1028,29 @@ export class InsideScene extends WalkScene {
     this.kataQueued = [];
     this.hero.setMirrored(false);
     this.kataTarget = { ...k.center };
+    this.kataMappedFrom = null;
+    // Dec 16 test: Basic Form 1 mapped from Jay's video, one clip per move (the turn and the step are in the clip).
+    const mapped = testFlags().get('kata') !== 'posed' && this.hero.has(`${MAPPED_KATAS[kata.id]}_s1`) ? MAPPED_KATAS[kata.id] : null;
     // Playtest Nov 22: a move tapped while the special turn is still playing waits for the turn to finish (it cut off
     // the Low Block at the end of the turn).
     const beatFn = (beat: PracticeBeat, move: KataMoveDef, index: number, fromQueue = false): void => {
       if (!fromQueue && (this.kataTurning() || this.kataQueued.length)) {
         this.kataQueued.push(() => beatFn(beat, move, index, true));
+        return;
+      }
+      if (mapped && this.hero.has(`${mapped}_s${index + 1}`)) {
+        // The clip carries the turn, the step and the move; the hero's spot follows the clip's own floor track.
+        me.facing = { ...KATA_VEC.F };
+        this.hero.face(me.facing.x, me.facing.y);
+        this.hero.setMirrored(false);
+        this.kataMappedFrom ??= { ...k.center };
+        this.kataTarget = null;
+        this.heroDo(`${mapped}_s${index + 1}`);
+        this.kataTick();
+        const v = KATA_VEC[beat.dir];
+        this.sparks({ x: me.pos.x + v.x * 0.6, y: me.pos.y + v.y * 0.6 }, beat.kiai ? 14 : 5, beat.kiai ? 0xffd166 : 0xffffff);
+        if (beat.kiai) this.kiai();
+        else if (index % 2 === 1 && !reducedMotion()) this.cameras.main.shake(60, 0.0015);
         return;
       }
       me.facing = { ...KATA_VEC[beat.dir] };
@@ -1082,6 +1102,7 @@ export class InsideScene extends WalkScene {
       };
     const pad = new KataPad(this, kata, KATA_MOVES, timeTrial, {
       face: (d, beat) => {
+        if (mapped) return; // the turn is part of the mapped clip
         // Playtest Nov 22: a special turn plays from the way the hero already faces, so its arrow doesn't turn the
         // hero first (the kiai pose flicked right, then the turn started facing away); and an arrow tapped while a
         // turn is still playing waits (it switched the picture to the end direction mid-spin).
@@ -1112,6 +1133,10 @@ export class InsideScene extends WalkScene {
       },
       done: (wrong, ms) => this.finishKata(kata, timeTrial, wrong, ms),
       quit: () => this.stopKata(),
+      clipMs: () => {
+        const a = mapped && this.heroAction ? this.hero.art.animations[this.heroAction] : undefined;
+        return a?.rootTrack ? (a.frames / a.fps) * 1000 : undefined;
+      },
       // Jay, Nov 24: Watch first ends with the bow out and "Your turn!" (Try it plays the same kata).
       watched: () => this.bowOutKata(() =>
         pad.showWatchEnd({
@@ -1125,7 +1150,7 @@ export class InsideScene extends WalkScene {
     }, watch);
     this.kataPad = pad;
     // Dec 3: Make it real brings training partners, worked out from the kata's beats.
-    this.partner = this.realOn(`kata:${kata.id}`) ? this.makePartner(kataPartnerCues(kata, KATA_MOVES), null) : null;
+    this.partner = !mapped && this.realOn(`kata:${kata.id}`) ? this.makePartner(kataPartnerCues(kata, KATA_MOVES), null) : null;
     // The camera puts the logo's middle in the open space between the arrow pad and the technique buttons.
     this.lookAt = { x: k.center.x + (view(this).width / 2 - pad.freeCenterX) / (TILE * this.zoom), y: k.center.y };
     // Bow in once the hero stands in the middle.
@@ -1167,6 +1192,12 @@ export class InsideScene extends WalkScene {
   private kataTick(): void {
     const me = this.world.players.p1;
     const t = this.kataTarget;
+    const track = this.heroAction ? this.hero.art.animations[this.heroAction]?.rootTrack : undefined;
+    if (!t && this.kataMappedFrom && track && this.hero.current === this.heroAction) {
+      const at = track[Math.min(this.hero.frame, track.length - 1)];
+      me.pos = { x: this.kataMappedFrom.x + at[0], y: this.kataMappedFrom.y + at[1] };
+      return;
+    }
     if (!t) return;
     const dx = t.x - me.pos.x;
     const dy = t.y - me.pos.y;
@@ -1281,6 +1312,7 @@ export class InsideScene extends WalkScene {
     this.kataSettleStep();
     this.hero.setMirrored(false);
     this.kataTarget = null;
+    this.kataMappedFrom = null;
     this.kataReady = false;
     this.heroAction = null;
     this.lookAt = null;

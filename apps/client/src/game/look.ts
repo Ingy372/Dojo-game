@@ -94,7 +94,17 @@ export function lookPacks(look: PlayerLook): PackName[] {
 
 /** The kata practice moves for a look (body, faces, the chosen hair), loaded only when kata practice starts. */
 export function kataPacks(look: PlayerLook): PackName[] {
-  return [`player-${look.body}-kata`, `player-${look.body}-kata-faces`, `player-${look.body}-kata-${look.hair}`];
+  return [`player-${look.body}-kata`, `player-${look.body}-kata-faces`, `player-${look.body}-kata-${look.hair}`, ...mappedKataPacks(look)];
+}
+
+/**
+ * Dec 16 test (Jay: "see the mapped basic form 1 imported into the game"): a kata mapped from Jay's own video, cut
+ * into one clip per move (`<prefix>_s<move number>`). Only Basic Form 1 so far. The link flag ?kata=posed plays the
+ * posed moves instead, to compare.
+ */
+export const MAPPED_KATAS: Record<string, string> = { 'basic-form-1': 'mapped_bf1' };
+export function mappedKataPacks(look: PlayerLook): PackName[] {
+  return [`player-${look.body}-kata-mapped`, `player-${look.body}-kata-mapped-faces`, `player-hairpin-${look.hair}`];
 }
 
 /**
