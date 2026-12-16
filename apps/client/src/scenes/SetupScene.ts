@@ -9,6 +9,7 @@ import { sfx } from '../audio/Sfx';
 import { loadSave, writeSave } from '../game/save';
 import { baseFeed } from '../game/student';
 import { button } from '../ui/button';
+import { kitBackdrop, kitCard } from '../ui/kit';
 import { crisp, FONT, hiDpi, view } from '../ui/theme';
 import { GREEN } from '../ui/tokens';
 
@@ -63,6 +64,11 @@ export class SetupScene extends Phaser.Scene {
 
   private render(): void {
     this.ui.removeAll(true);
+    // MENU POLISH (Dec 16): the first two screens wear the menu look too (the sky, and a card behind the choices).
+    const { width, height } = view(this);
+    this.ui.add(kitBackdrop(this, width, height));
+    const cw = Math.min(680, width - 16);
+    this.ui.add(kitCard(this, (width - cw) / 2, 2, cw, Math.min(height - 8, this.step === 'name' ? Math.round(height * 0.36) + 140 : 312), { topLeft: true, alpha: 0.82 }));
     if (this.step === 'name') this.renderName();
     else {
       this.removeFields();

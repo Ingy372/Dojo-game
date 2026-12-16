@@ -39,14 +39,17 @@ describe('U-KIT: one look for every menu', () => {
   const menus: Array<[string, RegExp]> = [
     ['/scenes/HomeScene.ts', /kitBackdrop\(this, width, height\)/],
     ['/ui/shop.ts', /kitTabs\(scene/],
-    ['/ui/kataPractice.ts', /kitRibbon\(s, width \/ 2, y0 - 16, 'Practice Kata'/],
+    // Dec 16: Practice Kata keeps its newer card (made after the kit); it still takes the kit's well and colours.
+    ['/ui/kataPractice.ts', /kitWell\(/],
     ['/ui/equipment.ts', /kitRibbon\(s, width \/ 2/],
     ['/ui/InsightPicker.ts', /kitRibbon\(scene/],
     ['/ui/Celebrations.ts', /kitBackdrop\(scene, width, height\)/],
     ['/ui/RunOverCard.ts', /kitCard\(scene/],
-    ['/scenes/StreetSmartsScene.ts', /kitBackdrop\(this, width, height\)/],
+    // Dec 16: Street Smarts keeps its picture scenes; its buttons are the shared glossy face.
+    ['/scenes/StreetSmartsScene.ts', /buttonFace\(this/],
     ['/scenes/CreateScene.ts', /drawPanel\(panel/],
-    ['/scenes/TitleScene.ts', /kitBackdrop\(this/],
+    // Dec 16: the title keeps its living picture (Dec 3); its first-time note is a kit screen.
+    ['/scenes/TitleScene.ts', /kitScreen\(this/],
     ['/scenes/DojoScene.ts', /kitScreen\(this, width, height\)/],
   ];
   for (const [file, uses] of menus) {

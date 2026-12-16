@@ -794,11 +794,18 @@ export function openShop(
     }
     if (locked) {
       const l = scene.add.graphics();
-      l.fillStyle(0x0e0c1c, 0.6).fillRoundedRect(x, y, w - 2, h - 4, 10);
+      // MENU POLISH (Dec 16): a lighter navy veil, so the look and its rarity colour still show, and the padlock
+      // on its own round badge at the foot of the tile.
+      l.fillStyle(0x0a0f33, 0.4).fillRoundedRect(x, y, w - 2, h - 4, 10);
+      const ly = y + h - 24;
+      l.fillStyle(0x03051a, 0.4).fillCircle(ix, ly + 2, 17);
+      l.fillStyle(KIT.ink, 1).fillCircle(ix, ly, 17);
+      l.fillStyle(0x24327f, 1).fillCircle(ix, ly, 14.5);
+      l.lineStyle(1.5, 0x7f97ee, 0.9).strokeCircle(ix, ly, 13.5);
       parent.add(l);
-      const lock = addUiIcon(scene, 'padlock-locked', ix, iy + 3, 34);
+      const lock = addUiIcon(scene, 'padlock-locked', ix, ly, 24);
       if (lock) parent.add(lock);
-      else l.fillStyle(0xe8e0f8).fillRoundedRect(ix - 8, iy, 16, 12, 3).lineStyle(3, 0xe8e0f8).strokeCircle(ix, iy - 3, 6);
+      else l.fillStyle(0xe8e0f8).fillRoundedRect(ix - 6, ly - 1, 12, 9, 2).lineStyle(2.5, 0xe8e0f8).strokeCircle(ix, ly - 4, 4.5);
     }
     if (worn) {
       const k = scene.add.graphics();

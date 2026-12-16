@@ -977,7 +977,7 @@ export class HomeScene extends Phaser.Scene {
     // U-KIT: folder tabs on top of the panel; the picked one is gold (the same tabs as the Shop's).
     const { top } = this.panelBox;
     const tw = this.view === 'book' ? this.tabBox.tabW * tabs.length + 6 * (tabs.length - 1) : this.panelBox.rw;
-    this.ui.add(kitTabs(this, rx, top - th + 3, tw, th, tabs.map(([tab, label]) => ({ label, on: this.tab === tab, onTap: () => this.setTab(tab), icon: (ix: number, iy: number, sz: number) => (tab === 'run' ? pathTowerIcon(this, ix, iy, sz) : addPackIcon(this, ICONS_B4_PACK, tab === 'style' ? 'defense' : 'slot-hands', ix, iy, sz)) })), 4, tabs.length > 3 ? 14 : 16));
+    this.ui.add(kitTabs(this, rx, top - th + 3, tw, th, tabs.map(([tab, label]) => ({ label, on: this.tab === tab, onTap: () => this.setTab(tab), icon: this.view === 'book' ? undefined : (ix: number, iy: number, sz: number) => (tab === 'run' ? pathTowerIcon(this, ix, iy, sz) : addPackIcon(this, ICONS_B4_PACK, tab === 'style' ? 'defense' : 'slot-hands', ix, iy, sz)) })), 4, tabs.length > 3 ? 14 : 16));
     this.underline.setVisible(false);
     void slide;
     void pad;

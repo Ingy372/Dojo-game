@@ -4,6 +4,8 @@
 // shows each line as a caption and reads it aloud. A not-best choice never shows danger: Sensei talks it over and the
 // player tries again (retry branches never move anyone, so nothing is acted out).
 
+import { buttonFace } from '../ui/button';
+import { KIT } from '../ui/kit';
 import Phaser from 'phaser';
 import { advance, choose, currentLine, fillLine, loadScenario, recordScenario, scenarioCoins, scenarioStars, startScenario, type Profile, type Scenario, type ScenarioLine, type ScenarioState, type StageCue, choiceOrder } from '@dojo/sim';
 import storeData from '../../../../content/street-smarts/store-separated.json';
@@ -743,7 +745,7 @@ export class StreetSmartsScene extends Phaser.Scene {
     this.ui.removeAll(true);
     const { width } = view(this);
     const pad = 12;
-    const bar = this.add.rectangle(0, 0, width, TOP_H, 0x1c1826, 0.92).setOrigin(0);
+    const bar = this.add.rectangle(0, 0, width, TOP_H, KIT.well, 0.92).setOrigin(0);
     this.ui.add(bar);
     this.text(this.ui, pad, 12, UI.title, 18, '#ffd166', true);
     let x = width - pad - 44;
@@ -860,7 +862,7 @@ export class StreetSmartsScene extends Phaser.Scene {
     const { width, height } = view(this);
     const layer = this.panelLayer;
     layer.removeAll(true);
-    layer.add(this.add.rectangle(0, 0, width, height, 0x1c1826, 0.9).setOrigin(0));
+    layer.add(this.add.rectangle(0, 0, width, height, KIT.well, 0.9).setOrigin(0));
     const ask = UI.pickGrownupAt[this.sc.location] ?? UI.pickGrownup;
     this.text(layer, width / 2, height * 0.3, ask, 22, '#ffffff', true, width - 24).setOrigin(0.5).setAlign('center');
     const w = Math.min(180, (width - 48) / 2);
@@ -885,7 +887,7 @@ export class StreetSmartsScene extends Phaser.Scene {
     const { width, height } = view(this);
     const layer = this.panelLayer;
     layer.removeAll(true);
-    layer.add(this.add.rectangle(0, TOP_H, width, height - TOP_H, 0x1c1826, 0.82).setOrigin(0));
+    layer.add(this.add.rectangle(0, TOP_H, width, height - TOP_H, KIT.well, 0.82).setOrigin(0));
     const stars = scenarioStars(this.sc, this.st);
     const max = this.sc.maxStars;
     const fill = (s: string) => s.replace('{stars}', String(stars)).replace(/\{max\}/g, String(max));
@@ -930,9 +932,11 @@ export class StreetSmartsScene extends Phaser.Scene {
   }
 
   private button(parent: Phaser.GameObjects.Container, x: number, y: number, w: number, h: number, label: string, color: number, size: number, onTap: () => void): void {
-    const bg = this.add.rectangle(x, y, w, h, color).setOrigin(0).setStrokeStyle(2, 0xffffff, 0.35);
+    // MENU POLISH (Dec 16): the shared glossy button face under a see-through tap shape (the tap rules below are unchanged).
+    parent.add(buttonFace(this, x, y, w, h - 6, color));
+    const bg = this.add.rectangle(x, y, w, h, 0xffffff, 0).setOrigin(0);
     parent.add(bg);
-    this.text(parent, x + w / 2, y + h / 2, label, size, '#ffffff', true, w - 12).setOrigin(0.5).setAlign('center');
+    this.text(parent, x + w / 2, y + (h - 6) / 2, label, size, '#ffffff', true, w - 12).setOrigin(0.5).setAlign('center');
     // Grok playtest Nov 23 (B6): a fast tap picked the answer drawn in the same spot. A button only
     // answers a press that started on it, and not in its first moment on screen.
     const shownAt = this.time.now;
