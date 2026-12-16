@@ -73,6 +73,28 @@ Body A only, two test views, plain white test pictures, not split into tap steps
 strike times were marked by eye. The new moves are about three times the pictures of the drill art, so the download
 size needs deciding before the real renders.
 
+## Whole katas from video (Dec 15 2026). NOT in the game: waits on Jay
+
+Jay sent six katas filmed on the mat at Action Zone (Basic Form 1 and 2, Keon, David and Goliath, Pinon 1 and 2) and
+asked for them to be mapped the same way. **Basic Form 1 is the first one built: `preview/kata-basic-form-1.html`**
+(the hero doing the whole kata from the front and the corner, slow motion buttons, a slider and a move counter).
+Settings are in `source/katas.json`; the page is made by `source/make_kata_page.py`.
+
+Two things are new in `make_from_track.py`, both off unless asked for:
+
+- **`--floor 1`: where the hero walks comes from the picture.** A kata walks toward and away from the phone, which the
+  tracker cannot follow. The phone is fixed and the floor is flat, so where a planted foot is in the picture says where
+  it is on the floor. The phone's height and tilt are worked out from the take (the further away the student stands,
+  the smaller he is and the higher up the picture his feet are), and depth is spread so a stance facing the phone is as
+  long as one facing sideways. For Basic Form 1 it found the phone 0.97 m up, looking down 16 degrees, and the hero
+  walks the kata's I shape and ends where he started.
+- **`--hikite 1`: the other fist pulls back to the hip** while one hand blocks or punches, and waits there until its own
+  next move. From the front the phone cannot tell a fist at the hip from one held out.
+
+Known rough spots in this first pass: moves at the back of the mat are small in the picture and read more roughly;
+the three punches with the student's back to the phone were marked from timing, not seen; stances are scaled to the
+hero's short legs; no "now" column beside it yet.
+
 ## How to film a move so it tracks cleanly the first time (for Jay)
 
 1. **Phone still, at waist height, upright (tall) picture.** Prop it on a chair or shelf; do not hold it. Waist height

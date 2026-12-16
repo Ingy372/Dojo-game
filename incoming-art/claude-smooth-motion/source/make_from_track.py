@@ -44,6 +44,9 @@ ap.add_argument("--unswap", type=int, default=0)       # 1 = put right the momen
 ap.add_argument("--guard", type=float, default=0.0)     # 0..1: hands that are not striking are held in a guard (fists up in front of the chest), not traced
 ap.add_argument("--leg-depth", type=int, default=0)     # 1 = work out how far each leg bone points at or away from the phone from its length (takes filmed side-on)
 ap.add_argument("--reach-up", type=int, default=0)      # 1 = a hand held above the head keeps its height (the hero's arms are short: it gives up reach forward, not height)
+ap.add_argument("--floor", type=int, default=0)         # 1 = a kata: where the hero walks is read from where the feet stand in the picture (see "the floor")
+ap.add_argument("--hikite", type=int, default=0)        # 1 = a kata: while one hand blocks or punches, the other fist pulls back to its hip and stays there until its own move
+ap.add_argument("--cam", type=float, default=0.0)       # with --floor: degrees the phone looks down; 0 = worked out from the take
 ap.add_argument("--posture", type=float, default=0.10)   # the most the trunk may lean or tip (radians)
 A = ap.parse_args(argv)
 
@@ -168,6 +171,7 @@ dt = float(np.median(np.diff(t)))
 tu = np.arange(t[0], t[-1], dt)
 J = np.stack([[np.interp(tu, t, J[:, j, c]) for c in range(3)] for j in range(33)], axis=0).transpose(2, 0, 1)
 t = tu; n = len(t)
+Jc = J.copy()                                            # the joints as the phone sees them (before the tip is taken out)
 # the phone looks down a little: tip everything so the trunk is upright in the first half second
 k0 = max(3, int(0.4 / dt))
 trunk = ((J[:k0, SH_L] + J[:k0, SH_R]) / 2 - (J[:k0, HP_L] + J[:k0, HP_R]) / 2).mean(axis=0)
@@ -256,6 +260,79 @@ for i in range(1, n):
         hip[i, 0] = hip[i - 1, 0] + d_ * math.cos(FACE); hip[i, 1] = hip[i - 1, 1] + d_ * math.sin(FACE)
     else:
         hip[i, :2] = hip[i - 1, :2] - (J[i, a, :2] - J[i - 1, a, :2])
+# The floor (--floor 1, for katas). A kata walks toward and away from the phone, which the tracker's own depth cannot
+# follow. But the phone is fixed and the floor is flat, so where a planted foot is in the picture says exactly where it
+# is on the floor. The phone's height and downward look come from the take itself: the further away Jay stands, the
+# smaller he is and the higher up the picture his feet are. How far apart depth is spread (the lens) is set so that a
+# stance facing the phone is as long as a stance facing sideways.
+G = None
+if A.floor:
+    cx_, cy_ = T["size"][0] / 2, T["size"][1] / 2
+    BON = ((11, 12), (23, 24), (11, 23), (12, 24), (23, 25), (25, 27), (24, 26), (26, 28), (11, 13), (13, 15), (12, 14), (14, 16))
+    num_ = sum(np.linalg.norm(Pi[:, a_] - Pi[:, b_], axis=1) for a_, b_ in BON)
+    den_ = sum(np.hypot(Jc[:, a_, 0] - Jc[:, b_, 0], Jc[:, a_, 2] - Jc[:, b_, 2]) for a_, b_ in BON)
+    ppm2 = gauss(num_ / den_, 0.25 / dt)                 # pixels per metre at Jay, from every bone that shows its length
+    CP = [(Pi[:, HE_L] + Pi[:, TO_L]) / 2, (Pi[:, HE_R] + Pi[:, TO_R]) / 2]     # where each foot meets the floor, in the picture
+    both = still[0] & still[1]
+    vv = ((CP[0][:, 1] + CP[1][:, 1]) / 2 - cy_)[both]; pp = ppm2[both]
+    ca, cb = np.polyfit(vv, pp, 1)
+    for _ in range(3):                                   # once more without the worst readings
+        res = pp - (ca * vv + cb); ok_ = np.abs(res) < 2.0 * np.std(res) + 1e-9; ca, cb = np.polyfit(vv[ok_], pp[ok_], 1)
+    def ground(uv, th):
+        h_ = math.cos(th) / ca; f_ = cb * h_ / math.sin(th)
+        yw = (uv[:, 1] - cy_) * math.cos(th) + f_ * math.sin(th); s_ = h_ / np.maximum(yw, 1e-3)
+        return np.stack([s_ * (uv[:, 0] - cx_), -s_ * (-(uv[:, 1] - cy_) * math.sin(th) + f_ * math.cos(th))], axis=1), h_, f_
+    def plants(k_):                                      # stretches a foot stands still for a quarter second or more
+        out_ = []; i_ = 0
+        while i_ < n:
+            if still[k_][i_]:
+                j_ = i_
+                while j_ < n and still[k_][j_]:
+                    j_ += 1
+                if (j_ - i_) * dt >= 0.25:
+                    out_.append((i_, j_))
+                i_ = j_
+            else:
+                i_ += 1
+        return out_
+    PL = [plants(0), plants(1)]
+    d_ = J[:, HP_L] - J[:, HP_R]; yw0 = np.arctan2(-d_[:, 1], d_[:, 0])
+    def stance_gap(th):
+        g_, _, _ = zip(*[ground(CP[k_], th) for k_ in (0, 1)]); side_, deep_ = [], []
+        for a0, a1 in PL[0]:
+            for b0, b1 in PL[1]:
+                lo_, hi_ = max(a0, b0), min(a1, b1)
+                if (hi_ - lo_) * dt >= 0.3:
+                    v_ = np.median(g_[0][a0:a1], axis=0) - np.median(g_[1][b0:b1], axis=0); L_ = float(np.linalg.norm(v_))
+                    yy = float(np.median(yw0[lo_:hi_]))
+                    if L_ > 0.35:                        # a real stance, not feet together
+                        (side_ if abs(math.sin(yy)) > 0.8 else deep_ if abs(math.cos(yy)) > 0.8 else []).append(L_)
+        return (np.median(side_) if side_ else 0.0), (np.median(deep_) if deep_ else 0.0), len(side_), len(deep_)
+    if A.cam > 0:
+        TH = math.radians(A.cam)
+    else:
+        cand = np.radians(np.arange(3.0, 40.01, 0.25)); gaps = [stance_gap(th) for th in cand]
+        if gaps[0][2] >= 2 and gaps[0][3] >= 2:
+            TH = float(cand[int(np.argmin([abs(g_[0] - g_[1]) for g_ in gaps]))])
+        else:
+            TH = float(np.clip(tip, math.radians(3), math.radians(40)))
+    G = []
+    for k_ in (0, 1):
+        g_, CAM_H, CAM_F = ground(CP[k_], TH); G.append(g_)
+    sg_ = stance_gap(TH)
+    print("note floor: phone %.2f m up, looking down %.1f deg, lens %.0f px; stances facing sideways %.2f m (%d), facing the phone %.2f m (%d)" % (CAM_H, math.degrees(TH), CAM_F, sg_[0], sg_[2], sg_[1], sg_[3]))
+    # the hips: from each planted foot, the way to the hips is the tracker's; the foot's place on the floor is the picture's
+    est = np.zeros((n, 2)); wsum = np.zeros(n)
+    for k_, (he_, to_) in enumerate(((HE_L, TO_L), (HE_R, TO_R))):
+        pl_ = np.zeros(n); gm_ = np.zeros((n, 2))
+        for a0, a1 in PL[k_]:
+            pl_[a0:a1] = 1; gm_[a0:a1] = np.median(G[k_][a0:a1], axis=0)
+        w_ = gauss(pl_, 0.08 / dt) * pl_
+        est += w_[:, None] * (gm_ - (J[:, he_, :2] + J[:, to_, :2]) / 2); wsum += w_
+    have = wsum > 0.05
+    corr = est[have] / wsum[have][:, None] - hip[have, :2]
+    idx_ = np.arange(n)
+    hip[:, :2] += gauss(np.stack([np.interp(idx_, idx_[have], corr[:, c_]) for c_ in (0, 1)], axis=1), 0.15 / dt)
 hip[:, 2] = -np.minimum(low[0], low[1])                  # hips above the lowest foot
 hip[:, :2] = gauss(hip[:, :2], 0.10 / dt)
 hip[:, 2] = gauss(hip[:, 2], 0.18 / dt) + jump
@@ -279,7 +356,7 @@ for side, (a, he, to) in (("L", (AN_L, HE_L, TO_L)), ("R", (AN_R, HE_R, TO_R))):
     down = ((p[:, 2] < stand_ankle + 0.05) & (gauss(sp, 0.05 / dt) < 0.30)) | (still[0 if side == "L" else 1] & (gauss(sp, 0.05 / dt) < 0.45))
     down &= jump < 0.02                                  # in a jump no foot is planted
     # close one-frame gaps, drop very short contacts
-    i = 0; lock = np.zeros(n)
+    i = 0; lock = np.zeros(n); segs = []
     while i < n:
         if down[i]:
             j = i
@@ -289,9 +366,20 @@ for side, (a, he, to) in (("L", (AN_L, HE_L, TO_L)), ("R", (AN_R, HE_R, TO_R))):
                 p[i:j, :2] = np.median(p[i:j, :2], axis=0)
                 p[i:j, 2] = stand_ankle
                 lock[i:j] = 1
+                segs.append((i, j))
             i = j
         else:
             i += 1
+    if G is not None and segs:
+        # each plant is moved to where the picture puts that foot on the floor, and the steps between plants are
+        # stretched to match, so a step toward the phone is as long as it really was
+        k_ = 0 if side == "L" else 1; mids, offs = [], []
+        for i_, j_ in segs:
+            an_off = np.median(J[i_:j_, a, :2] - (J[i_:j_, he, :2] + J[i_:j_, to, :2]) / 2, axis=0)
+            o_ = np.median(G[k_][i_:j_], axis=0) + an_off - p[i_, :2]
+            mids += [i_, j_ - 1]; offs += [o_, o_]
+        offs = np.array(offs); o_all = np.stack([np.interp(np.arange(n), mids, offs[:, c_]) for c_ in (0, 1)], axis=1)
+        p[:, :2] += o_all; free[:, :2] += o_all
     w = gauss(lock, 0.05 / dt)[:, None]                  # ease in and out of each plant
     p = free * (1 - w) + p * w
     p = gauss(p, 0.04 / dt)
@@ -429,6 +517,20 @@ for s_, a, b, ch, fl in strikes:
             k = np.arange(0, a); chamber[s_][:a] = np.maximum(chamber[s_][:a], np.clip(1 - (t[a] - t[k]) / 0.45, 0, 1))
             chamber[s_][a:b + 1] = np.maximum(chamber[s_][a:b + 1], (1 - q) ** 2)
     print("strike %s: source %.2f-%.2f s, %.2f s -> %.2f s" % (s_, t[a], t[b], D, D2))
+if A.hikite:
+    # In a kata every block and punch has the other fist pulling back to the hip. Seen from the front the phone cannot
+    # tell a fist at the hip from one held out, so it is drawn: the other fist goes to the hip as the move lands and
+    # waits there until its own next move starts (or for a second after the last move).
+    hands_ = [st for st in strikes if st[0] in ("L", "R")]
+    for k_, (s_, a, b, ch, fl) in enumerate(hands_):
+        o_ = "R" if s_ == "L" else "L"; rel, v = limb_path(s_)
+        q = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(rel[a:b + 1], axis=0), axis=1))]); q = q / max(q[-1], 1e-6)
+        nxt = next((st[1] for st in hands_[k_ + 1:] if st[0] == o_), None)
+        e_ = min(n, nxt if nxt is not None else b + int(1.0 / dt))
+        chamber[o_][a:b + 1] = np.maximum(chamber[o_][a:b + 1], q)
+        chamber[o_][b:e_] = 1.0
+        if nxt is None:
+            k = np.arange(e_, n); chamber[o_][e_:] = np.maximum(chamber[o_][e_:], np.clip(1 - (t[k] - t[e_ - 1]) / 0.4, 0, 1))
 for s_ in chamber:
     chamber[s_] = gauss(chamber[s_], 0.05 / dt)
 # Kicks: while the foot is in the air around the marked peak, the leg is driven right out and (if asked) the kick is
