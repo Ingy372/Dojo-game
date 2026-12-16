@@ -648,6 +648,8 @@ FIST, OPEN = (1.0, 1.0, 1.0), (0.55, 1.75, 0.95)
 # the technique is taught, and held still until the next move begins. The foot that did not step stays exactly where
 # it was, so the steps add up to the kata's floor pattern. Between moves the filmed motion is kept, bent to fit.
 g_dyaw = np.zeros(N); g_hw = np.zeros(N)
+k_mw = {"L": np.zeros(N), "R": np.zeros(N)}; k_mt = {"L": np.zeros((N, 3)), "R": np.zeros((N, 3))}
+e_prev = {}
 if A.kata:
     KB = [b_ for st_ in json.load(open(A.kata))["steps"] for b_ in st_["beats"]]
     HS = sorted([st_ for st_ in strikes if st_[0] in ("L", "R")], key=lambda x: x[2])
@@ -681,7 +683,16 @@ if A.kata:
         an = "L" if mv["L"] <= mv["R"] else "R"
         O = prev[an] - offs["front" if an == fs_ else "back"]
         tw = math.radians(-22.0 if hs_ != bt["lead"] else (14.0 if "punch" in bt["move"] else 30.0)) * sg      # + = turned to the left
-        tgt = dict(F=F, H=H, hxy=O + 0.05 * d_, hz=H_HIP - 0.11, hy=yT - tw, ct=-0.45 * tw, ey=yT,
+        # where the working fist stops, from the stance art, the same every time (Jay, Dec 16): a low block out over the
+        # front knee, a punch on the middle line at the solar plexus
+        hsg = 1.0 if hs_ == "L" else -1.0
+        if "block" in bt["move"]:
+            ho, hf, hz_ = 0.18, 0.31, 0.45
+        else:
+            ho, hf, hz_ = 0.02, (0.42 if hs_ == bt["lead"] else 0.44), 0.69
+        hp3 = np.array([*(O + hsg * ho * l_ + hf * d_), hz_])
+        Fs = max(0, int(np.searchsorted(src, a - 1e-6)))
+        tgt = dict(F=F, H=H, Fs=Fs, hand=hs_, hp=hp3, hxy=O + 0.05 * d_, hz=H_HIP - 0.11, hy=yT - tw, ct=-0.45 * tw, ey=yT,
                    f={fs_: O + offs["front"], bs_: O + offs["back"]}, fy={fs_: yT + sg * math.radians(5), bs_: yT - sg * math.radians(35)})
         holds.append(tgt); prev = {s_: tgt["f"][s_].copy() for s_ in ("L", "R")}; pF = F
     for k_ in range(len(holds) - 1):                     # a hold never runs into the next move
@@ -727,6 +738,12 @@ if A.kata:
         x = np.asarray(x, float); i0 = np.clip(np.floor(src_h).astype(int), 0, n - 2); f_ = (src_h - i0).reshape((-1,) + (1,) * (x.ndim - 1))
         return x[i0] * (1 - f_) + x[i0 + 1] * f_
     g_W = samp_h(W2); g_el = {s_: samp_h(elbow[s_]) for s_ in ("L", "R")}
+    # the working hand follows the video on its way, and is drawn onto its set stopping place as it lands
+    for h_ in holds:
+        s_ = h_["hand"]; F, H, Fs = h_["F"], h_["H"], min(h_["Fs"], h_["F"] - 1)
+        w_ = np.zeros(N); w_[Fs:F + 1] = ((np.arange(Fs, F + 1) - Fs) / max(1, F - Fs)) ** 2; w_[F:H + 1] = 1.0
+        r_ = np.arange(H + 1, min(N, H + 9)); w_[r_] = 1 - sm_((r_ - H) / 9.0)
+        better = w_ > k_mw[s_]; k_mw[s_][better] = w_[better]; k_mt[s_][better] = h_["hp"]
     print("note kata: %d moves set in their stances; the floor pattern ends %.2f m from where it began" % (len(holds), float(np.linalg.norm(holds[-1]["hxy"] - x_hxy[0]))))
 def turn(v, a_):
     """A (left, forward, up) direction turned a_ radians to the left."""
@@ -787,6 +804,7 @@ def from_local(v, hips3, yw):
     return np.array([hips3[0] + v[0] * math.cos(yw) + v[1] * math.sin(yw), hips3[1] - v[0] * math.sin(yw) + v[1] * math.cos(yw), hips3[2] + v[2]])
 ksm_sides = [s_ for s_ in ("L", "R") if kwin[s_].max() > 0]; ksm = {}
 for PASS in (0, 1):
+    e_prev = {}
     if PASS == 1:
         if not pins and not looks and not ksm_sides:
             break
@@ -958,6 +976,22 @@ for PASS in (0, 1):
                         yc = g_hy[i] + ct; lc = np.array([math.cos(yc), -math.sin(yc), 0.0]); fc = np.array([math.sin(yc), math.cos(yc), 0.0])
                         pl = (shp + pt) / 2 + (lc * side_sign * 0.9 - fc * 0.25 + np.array([0, 0, 0.15])) * 0.5
                         p = p + (pt - p) * w; pole = pole + (pl - pole) * w
+            if k_mw[s][i] > 0:                                                 # the kata's set stopping place, within the arm's reach
+                p = p + (k_mt[s][i] - p) * k_mw[s][i]; v = p - shp; Lv = np.linalg.norm(v)
+                if Lv > full:
+                    p = shp + v / Lv * full
+            if A.kata:
+                # Elbows (Jay, Dec 16: "broken arms at times"). An elbow only ever points out to its own side, back or
+                # down from the chest, never forward, across the body or far up; and it does not jump from one picture
+                # to the next. The filmed elbow direction is kept inside that range and eased over a few pictures.
+                yc = g_hy[i] + ct; lc = np.array([math.cos(yc), -math.sin(yc), 0.0]); fc = np.array([math.sin(yc), math.cos(yc), 0.0])
+                pd = pole - (shp + p) / 2; pd /= np.linalg.norm(pd) + 1e-6
+                loc = np.array([float(pd @ lc) * side_sign, float(pd @ fc), pd[2]])        # (out, forward, up)
+                loc = np.array([max(loc[0], 0.10), min(loc[1], 0.05), min(loc[2], 0.15)])
+                if f > 1 and s in e_prev:
+                    loc = e_prev[s] * 0.65 + loc * 0.35
+                loc /= np.linalg.norm(loc) + 1e-6; e_prev[s] = loc
+                pole = (shp + p) / 2 + (lc * side_sign * loc[0] + fc * loc[1] + np.array([0, 0, loc[2]])) * 0.5
             r = REST_HAND[s]
             PB["hand_ik." + s].location = (p[0] - r[0], p[2] - r[2], p[1] - r[1])
             row["hand" + s] = [float(v) for v in p]

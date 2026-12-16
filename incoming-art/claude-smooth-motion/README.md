@@ -93,6 +93,11 @@ Three things are new in `make_from_track.py`, all off unless asked for:
   the kata's floor pattern. Between moves the filmed motion is kept and bent to fit. The tool says so if the video
   disagrees with the written facing or front foot (for Basic Form 1 all 20 agree). Only front stances so far: horse
   and cat stances and kicks need adding for the later katas.
+  **Jay, Dec 16** (second pass: "looking a lot better"): the low block must stop in the same place every time, every
+  punch goes to the solar plexus, and the arms "break" at times. So the working fist is now drawn onto a set stopping
+  place as it lands (the stance art's: low block 0.18 out, 0.31 ahead, 0.45 up; punch on the middle line, 0.69 up),
+  following the video on the way there. Elbows only point out to their own side, back or down from the chest, never
+  forward, across the body or far up, and are eased over a few pictures so they cannot jump.
 
 - **`--floor 1`: where the hero walks comes from the picture.** A kata walks toward and away from the phone, which the
   tracker cannot follow. The phone is fixed and the floor is flat, so where a planted foot is in the picture says where
@@ -104,9 +109,7 @@ Three things are new in `make_from_track.py`, all off unless asked for:
   next move. From the front the phone cannot tell a fist at the hip from one held out. With `--kata` the fist sits
   exactly where the stance art puts it, with the elbow straight back.
 
-Known rough spots: the three punches with the student's back to the phone were marked from timing, not seen; the
-low block's fist is where the video puts it, which on the hero's short arms is higher than "just above the knee";
-the ready stance at the start and end is as filmed; no "now" column beside it yet.
+Known rough spots: the three punches with the student's back to the phone were marked from timing, not seen; the ready stance at the start and end is as filmed; no "now" column beside it yet.
 
 ## How to film a move so it tracks cleanly the first time (for Jay)
 
