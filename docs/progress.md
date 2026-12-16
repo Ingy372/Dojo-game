@@ -1891,3 +1891,11 @@ Dec 13 (later): self-defense #16-30, first pass from Jay's video
 - **Smooth combat built (Jay's OK):** the four rules in `docs/decisions.md` (Dec 15). All tests pass with a new `smooth-combat.test.ts`. On the branch, not on main.
 - **Tutorial notes built (Jay, Dec 15):** see `docs/decisions.md`. Checked in the test browser at phone size: the town stop, the walk into Action Zone, Miss Hannah and the Heavy Bag, the Street Smarts house and Grandmaster Michael, the walk home, every board stop (Gear, My Path, Fighting Style, Book), the missing Shop button, the new swept line and the one-second pause. **Not checked:** on a real phone; the whole tutorial in one unbroken run from a brand-new player (each part was started from a saved state); closing the game in the middle of the town walk.
 - **Live (Dec 15, Jay: "go together"):** the gentle first room, smooth combat and the tutorial notes are on `main`; GitHub's checks and Cloudflare's build were green and the live link serves the new build.
+- **Next:** Jay looks at the previews and plays the preview link; OK (or changes) for the art, names and prices; decide whether the Floor Keeper should also pause (can't be hurt) while it transforms.
+
+## One menu look: U-KIT (2026-11-23, branch `claude/unified-ui`, from `claude/visual-overhaul`)
+- Jay's playthrough note: the menus looked like three different games. Jay approved the unified mockup (Archero 2 / Survivor.io style), the two fonts, and all menus. Details in decisions.md (U-KIT).
+- New `ui/kit.ts` (the one look), Lilita One + Nunito bundled, every button restyled through `button()`, and every menu moved onto the kit (list in decisions.md).
+- Checked in a real browser on a small (667 × 375) and a large (932 × 430) phone: Training Board, My Path, the Book, Equipment, Practice Kata, the Shop, the Look screen, Street Smarts, the title.
+- 1,685 tests pass (16 new); type checks and both builds pass. Not on `main`.
+- **Next:** Jay plays the menus on his phone and says what to change; then copy to `main` with his OK.

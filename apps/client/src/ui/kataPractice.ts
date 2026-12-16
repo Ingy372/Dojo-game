@@ -6,6 +6,7 @@
 // is kept small (real promotions get the big celebrations): misses, time if timed, and the bests. No power,
 // no Experience, no items (the rules are in packages/sim/src/kataPractice.ts).
 
+import { KIT, KIT_TONE, kitWell } from './kit';
 import Phaser from 'phaser';
 import {
   askKataHint,
@@ -88,19 +89,19 @@ export class KataMenu {
     const s = this.scene;
     this.layer.removeAll(true);
     const { width, height } = view(s);
-    this.layer.add(s.add.rectangle(0, 0, width, height, 0x0a0810, 0.82).setOrigin(0).setInteractive());
+    this.layer.add(s.add.rectangle(0, 0, width, height, 0x060a24, 0.82).setOrigin(0).setInteractive());
     const n = this.katas.length;
     const cw = Math.min(width - 2 * MARGIN, 620);
     // Dec 3: with the Make it real switch, up to four katas get one wide column so their names stay readable.
     const cols = n > 2 && cw > 440 && !(this.real && n <= 4) ? 2 : 1;
     const rows = Math.ceil(n / cols);
-    const HEAD = 86;
+    const HEAD = 70;
     const FOOT = 70;
-    const maxCh = height - 2 * MARGIN;
+    const maxCh = height - 2 * MARGIN - 18;
     const rh = Math.max(42, Math.min(58, (maxCh - HEAD - FOOT + GAP) / rows - GAP));
     const ch = Math.min(maxCh, HEAD + rows * (rh + GAP) - GAP + FOOT);
     const x0 = (width - cw) / 2;
-    const y0 = (height - ch) / 2;
+    const y0 = (height - ch) / 2 + 9;
 
     menuCard(s, this.layer, width, x0, y0, cw, ch, HEAD, 'Practice Kata', 'Tap the arrow, then the move.');
 
@@ -150,12 +151,9 @@ export class KataMenu {
     const W = 236;
     const H = 46;
     const c = s.add.container(cx, cy);
+    // U-KIT: a sunk kit well with a stopwatch, the words and a chunky switch (green when on).
+    c.add(kitWell(s, -W / 2, -H / 2, W, H, H / 2));
     const g = s.add.graphics();
-    g.fillStyle(0x000000, 0.4).fillRoundedRect(-W / 2, -H / 2 + 4, W, H, H / 2);
-    g.fillStyle(on ? 0x1f5e44 : 0x2c2440, 1).fillRoundedRect(-W / 2, -H / 2, W, H, H / 2);
-    g.fillStyle(0xffffff, 0.08).fillRoundedRect(-W / 2 + 6, -H / 2 + 3, W - 12, H * 0.4, H * 0.2);
-    g.lineStyle(2, on ? 0x7fe0a8 : GOLD, on ? 0.9 : 0.55).strokeRoundedRect(-W / 2, -H / 2, W, H, H / 2);
-    // Stopwatch.
     const sx = -W / 2 + 26;
     // Art audit B1: the Blender stopwatch (its hand sweeps while the Time Trial is on); drawn if the art isn't loaded.
     const watch = addUiIcon(s, on ? 'stopwatch-tick' : 'stopwatch', sx, 0, 36);
@@ -167,10 +165,10 @@ export class KataMenu {
     }
     // The slider.
     const tx = W / 2 - 34;
-    g.fillStyle(on ? 0x3ad17f : 0x5a5070, 1).fillRoundedRect(tx - 23, -12, 46, 24, 12);
-    g.lineStyle(1.5, 0x14121c, 0.8).strokeRoundedRect(tx - 23, -12, 46, 24, 12);
-    g.fillStyle(0x000000, 0.3).fillCircle(tx + (on ? 11 : -11), 2, 10);
-    g.fillStyle(0xffffff, 1).fillCircle(tx + (on ? 11 : -11), 0, 10);
+    g.fillStyle(KIT.ink, 1).fillRoundedRect(tx - 26, -15, 52, 30, 15);
+    g.fillStyle(on ? KIT_TONE.green.base : 0x2a3478, 1).fillRoundedRect(tx - 23.5, -12.5, 47, 25, 12.5);
+    g.fillStyle(KIT.ink, 1).fillCircle(tx + (on ? 11 : -11), 0, 11.5);
+    g.fillStyle(0xffffff, 1).fillCircle(tx + (on ? 11 : -11), -1, 9);
     c.add(g);
     if (watch) c.add(watch);
     c.add(text(s, -W / 2 + 46, 0, 'Time Trial', 17).setOrigin(0, 0.5));
@@ -358,7 +356,7 @@ export function star(g: Phaser.GameObjects.Graphics, x: number, y: number, r: nu
     const rr = i % 2 === 0 ? r : r * 0.45;
     pts.push({ x: x + Math.cos(a) * rr, y: y + Math.sin(a) * rr });
   }
-  g.fillStyle(color, 1).fillPoints(pts, true).lineStyle(1.5, 0x14121c, 0.9).strokePoints(pts, true);
+  g.fillStyle(color, 1).fillPoints(pts, true).lineStyle(1.5, 0x0d1233, 0.9).strokePoints(pts, true);
 }
 
 // ---------------------------------------------------------------- the pad
@@ -475,9 +473,13 @@ export class KataPad extends PracticePad {
     const s = this.scene;
     const glow = s.add.graphics().fillStyle(GOLD, 0.55).fillCircle(0, 0, ARROW_R + 9).setVisible(false);
     const face = s.add.graphics();
-    face.fillStyle(0x000000, 0.35).fillCircle(0, 4, ARROW_R);
-    face.fillStyle(0x3a3150, 0.95).fillCircle(0, 0, ARROW_R).lineStyle(3, 0xffffff, 0.7).strokeCircle(0, 0, ARROW_R);
-    face.fillStyle(0xffffff, 0.12).fillEllipse(0, -ARROW_R * 0.45, ARROW_R * 1.3, ARROW_R * 0.6);
+    // U-KIT: a chunky round kit button (dark outline, blue face on a darker lip, a shine).
+    face.fillStyle(0x05081e, 0.5).fillCircle(0, 5, ARROW_R);
+    face.fillStyle(KIT.ink, 1).fillCircle(0, 1.5, ARROW_R + 1.5);
+    face.fillStyle(KIT_TONE.blue.lip, 1).fillCircle(0, 1.5, ARROW_R - 1);
+    face.fillStyle(KIT_TONE.blue.base, 1).fillCircle(0, -1, ARROW_R - 2);
+    face.fillStyle(KIT_TONE.blue.hi, 0.75).fillCircle(0, -ARROW_R * 0.18, ARROW_R * 0.72);
+    face.fillStyle(0xffffff, 0.3).fillEllipse(0, -ARROW_R * 0.5, ARROW_R * 1.2, ARROW_R * 0.5);
     const arrow = s.add.graphics().fillStyle(0xfff6e0, 1);
     const a = ARROW_R * 0.5;
     arrow.fillTriangle(a, 0, -a * 0.55, -a * 0.85, -a * 0.55, a * 0.85).fillRect(-a * 1.05, -a * 0.28, a * 0.7, a * 0.56);

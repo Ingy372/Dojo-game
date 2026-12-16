@@ -6,25 +6,16 @@ import Phaser from 'phaser';
 import { sfx } from '../audio/Sfx';
 import { reducedMotion } from '../game/motion';
 import { DPR, FONT, crisp, view } from './theme';
+import { kitClose } from './kit';
 
 const MARGIN = 16;
 const CLOSE_R = 26;
 
 /** The big round X used by the Action Zone's full-screen views, top right. `onTap` runs on a press. */
 export function closeX(scene: Phaser.Scene, onTap: () => void): Phaser.GameObjects.Container {
+  // U-KIT: the kit's round red close button, in the same top-right spot.
   const { width } = view(scene);
-  const ring = scene.add.circle(0, 0, CLOSE_R + 4, 0xffffff, 0.95);
-  const face = scene.add.circle(0, 0, CLOSE_R, 0xc0392b);
-  const g = scene.add.graphics().lineStyle(6, 0xffffff, 1);
-  const k = CLOSE_R * 0.42;
-  g.lineBetween(-k, -k, k, k).lineBetween(-k, k, k, -k);
-  const box = scene.add.container(width - MARGIN - CLOSE_R - 4, MARGIN + CLOSE_R + 4, [ring, face, g]).setDepth(120);
-  ring.setInteractive(new Phaser.Geom.Circle(CLOSE_R + 4, CLOSE_R + 4, CLOSE_R + 12), Phaser.Geom.Circle.Contains);
-  ring.on(Phaser.Input.Events.GAMEOBJECT_POINTER_UP, () => {
-    sfx.tap();
-    onTap();
-  });
-  return box;
+  return kitClose(scene, width - MARGIN - CLOSE_R - 4, MARGIN + CLOSE_R + 4, onTap, CLOSE_R + 2).setDepth(120);
 }
 
 /**
@@ -34,7 +25,7 @@ export function closeX(scene: Phaser.Scene, onTap: () => void): Phaser.GameObjec
 export function openBoardReader(scene: Phaser.Scene, textureKey: string, onClose: () => void): () => void {
   const { width, height } = view(scene);
   const layer = scene.add.container(0, 0).setDepth(110);
-  const dim = scene.add.rectangle(0, 0, width, height, 0x0a0810, 0.86).setOrigin(0).setInteractive();
+  const dim = scene.add.rectangle(0, 0, width, height, 0x060a24, 0.86).setOrigin(0).setInteractive();
   layer.add(dim);
 
   const img = scene.add.image(0, 0, textureKey).setOrigin(0);
@@ -133,7 +124,7 @@ export function openBoardReader(scene: Phaser.Scene, textureKey: string, onClose
     .text(0, 0, 'Drag to read more', { fontFamily: FONT, fontStyle: 'bold', fontSize: '15px', color: '#fff6e0' })
     .setOrigin(0.5)
     .setResolution(crisp());
-  const pill = scene.add.rectangle(0, 0, hintText.width + 28, 34, 0x14121c, 0.88).setStrokeStyle(2, 0xffd166, 0.8);
+  const pill = scene.add.rectangle(0, 0, hintText.width + 28, 34, 0x0d1233, 0.88).setStrokeStyle(2, 0xffd166, 0.8);
   const hint = scene.add.container(MARGIN + pill.width / 2, height - MARGIN - 17, [pill, hintText]).setVisible(ih * scale > height - 2 * MARGIN);
   layer.add(hint);
   scene.time.delayedCall(3000, () => hint.active && scene.tweens.add({ targets: hint, alpha: 0, duration: 400 }));

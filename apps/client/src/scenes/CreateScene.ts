@@ -25,19 +25,19 @@ import { startTowerRun } from '../game/tower';
 import { DPR, FONT, crisp, view, hiDpi } from '../ui/theme';
 import { button } from '../ui/button';
 import { GREEN, MIN_TAP, S2 } from '../ui/tokens';
+import { KIT, KIT_TONE, drawPanel, fade } from '../ui/kit';
 
 export interface CreateSceneData {
   /** True the first time: a welcome, and no way back until the character is made. */
   first?: boolean;
 }
 
-const SKY_TOP = 0x3a2a78;
-const SKY_BOTTOM = 0x140d2b;
-const PANEL = 0x1b1626;
-const PANEL_EDGE = 0x4a3f6e;
+// U-KIT: the kit sky.
+const SKY_TOP = 0x2b4ac4;
+const SKY_BOTTOM = 0x0c1240;
 const GOLD = 0xffd166;
 const INK = '#f6efe2';
-const SOFT = '#c9bfe0';
+const SOFT = '#c9d6ff';
 /** The drifting sparkles' colours: gold, pink, sky blue and mint. */
 const BOKEH = [0xffd166, 0xff8ad8, 0x7fd4ff, 0x8af0c0];
 
@@ -242,7 +242,7 @@ export class CreateScene extends Phaser.Scene {
       this.button(pad + sw + S2, by, row - sw - S2, MIN_TAP, "Let's go!", GREEN, 19, () => this.finish(true));
     } else {
       const bw = (row - 2 * S2) / 3;
-      this.button(pad, by, bw, MIN_TAP, '◀ Back', 0x5b4a3c, 15, () => this.finish(false));
+      this.button(pad, by, bw, MIN_TAP, '◀ Back', 0x3a4790, 15, () => this.finish(false));
       this.diceButton(pad + bw + S2, by, bw, 'Surprise', 14);
       this.button(pad + 2 * (bw + S2), by, bw, MIN_TAP, 'Done', GREEN, 18, () => this.finish(true));
     }
@@ -253,8 +253,7 @@ export class CreateScene extends Phaser.Scene {
     const w = width - x0 - pad;
     const panelH = height - 2 * top;
     const panel = this.add.graphics();
-    panel.fillStyle(PANEL, 0.9).fillRoundedRect(x0, top, w, panelH, 16);
-    panel.lineStyle(2, PANEL_EDGE, 1).strokeRoundedRect(x0, top, w, panelH, 16);
+    drawPanel(panel, x0, top, w, panelH, { radius: 16 });
     panel.lineStyle(1, 0xffffff, 0.08).strokeRoundedRect(x0 + 3, top + 3, w - 6, panelH - 6, 13);
     this.ui.add(panel);
     const tabH = Math.max(MIN_TAP + 8, Math.min(60, panelH * 0.2));
@@ -280,14 +279,16 @@ export class CreateScene extends Phaser.Scene {
       const on = t.id === this.tab;
       const tx = x + i * (cw + gap);
       const g = this.add.graphics();
-      g.fillStyle(on ? 0x4a3a86 : 0x2a2240, 1).fillRoundedRect(tx, y, cw, h, 12);
-      if (on) g.fillStyle(0xffffff, 0.1).fillRoundedRect(tx + 2, y + 2, cw - 4, h * 0.45, 10);
-      g.lineStyle(on ? 3 : 1.5, on ? GOLD : PANEL_EDGE, on ? 1 : 0.9).strokeRoundedRect(tx, y, cw, h, 12);
+      // U-KIT: tab tiles: gold when picked, dark blue otherwise, with the kit outline.
+      g.fillStyle(KIT.ink, 1).fillRoundedRect(tx, y, cw, h, 12);
+      if (on) fade(g, tx + 2.5, y + 2.5, cw - 5, h - 5, 10, 0xfff3a8, KIT_TONE.gold.base);
+      else fade(g, tx + 2.5, y + 2.5, cw - 5, h - 5, 10, KIT.tabOff.top, KIT.tabOff.bottom);
+      g.fillStyle(0xffffff, on ? 0.3 : 0.08).fillRoundedRect(tx + 5, y + 4, cw - 10, h * 0.32, 7);
       this.ui.add(g);
       const art = addPackIcon(this, ICONS_B4_PACK, t.art, tx + cw / 2, y + h * 0.37, Math.min(cw - 4, h * 0.78));
       if (art) this.ui.add(art.setAlpha(on ? 1 : 0.85));
       else this.text(tx + cw / 2, y + h * 0.38, t.icon, Math.round(h * 0.36), '#ffffff').setOrigin(0.5);
-      this.text(tx + cw / 2, y + h * 0.78, t.label, cw < 64 ? 9 : 11, on ? '#ffd166' : SOFT, true).setOrigin(0.5).setWordWrapWidth(cw - 4, true).setAlign('center');
+      this.text(tx + cw / 2, y + h * 0.78, t.label, cw < 64 ? 9 : 11, on ? KIT.brown : SOFT, true).setOrigin(0.5).setWordWrapWidth(cw - 4, true).setAlign('center');
       const hit = this.add.zone(tx + cw / 2, y + h / 2, cw, Math.max(h, MIN_TAP)).setInteractive({ useHandCursor: true });
       hit.on(Phaser.Input.Events.GAMEOBJECT_POINTER_UP, () => {
         if (this.tab === t.id || this.shuffling) return;
@@ -306,7 +307,7 @@ export class CreateScene extends Phaser.Scene {
     const h = Math.max(MIN_TAP, Math.min(at.h * 0.55, 96));
     (['a', 'b'] as const).forEach((b, i) => {
       const on = this.look.body === b;
-      this.button(at.x + i * (half + 12), at.y + (at.h - h) / 2, half, h, b === 'a' ? 'Boy' : 'Girl', on ? 0x3a7bd5 : 0x3a3448, 20, () => this.change({ body: b }), on);
+      this.button(at.x + i * (half + 12), at.y + (at.h - h) / 2, half, h, b === 'a' ? 'Boy' : 'Girl', on ? 0x3a7bd5 : 0x2c3f9e, 20, () => this.change({ body: b }), on);
     });
   }
 
@@ -369,8 +370,8 @@ export class CreateScene extends Phaser.Scene {
     const h = Math.max(MIN_TAP, Math.min(64, at.h * 0.5));
     const y = at.y + (at.h - h) / 2;
     const go = (d: number) => () => pick(list[(i + d + list.length) % list.length]);
-    this.button(at.x, y, bw, h, '◀', 0x5a4a8a, 24, go(-1));
-    this.button(at.x + at.w - bw, y, bw, h, '▶', 0x5a4a8a, 24, go(1));
+    this.button(at.x, y, bw, h, '◀', 0x2e6ae0, 24, go(-1));
+    this.button(at.x + at.w - bw, y, bw, h, '▶', 0x2e6ae0, 24, go(1));
     const n = list.length;
     const gap = Math.min(24, (at.w - 2 * bw - 24) / n);
     const g = this.add.graphics();
@@ -404,7 +405,7 @@ export class CreateScene extends Phaser.Scene {
       const dot = this.add.circle(cx, cy, rad, c.color).setStrokeStyle(on ? 4 : 2, on ? GOLD : 0xf2e9d8, on ? 1 : 0.7);
       this.ui.add(dot);
       this.ui.add(this.add.ellipse(cx - rad * 0.3, cy - rad * 0.38, rad * 0.7, rad * 0.4, 0xffffff, 0.35).setAngle(-20));
-      if (on) this.text(cx, cy, '✓', Math.round(rad * 0.9), '#ffffff', true).setOrigin(0.5).setStroke('#14121c', 4);
+      if (on) this.text(cx, cy, '✓', Math.round(rad * 0.9), '#ffffff', true).setOrigin(0.5).setStroke('#0d1233', 4);
       // The whole cell is the tap target, so small fingers don't miss.
       dot.setInteractive(new Phaser.Geom.Rectangle(rad - cell / 2, rad - cellH / 2, cell, cellH), Phaser.Geom.Rectangle.Contains);
       dot.on(Phaser.Input.Events.GAMEOBJECT_POINTER_UP, () => {

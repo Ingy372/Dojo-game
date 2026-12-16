@@ -25,6 +25,7 @@ import { hex } from './belt';
 import { FONT, crisp, view } from './theme';
 import { FAITH, drawCreed, drawScroll } from './faith';
 import { PATH_WORDS as PW, fill } from './pathScreen';
+import { kitBackdrop, kitCard } from './kit';
 
 type Step =
   /** Sensei's welcome-home line, before the cascade (M7-P4, Manager call). */
@@ -114,9 +115,10 @@ export class Celebrations {
     if (creed) this.steps.push({ kind: 'creed' });
     const { width, height } = view(scene);
     // Opaque (LP-B2 QA): the Path's lower cards showed through the ceremony and met 'Tap to continue'.
-    const shade = scene.add.rectangle(0, 0, width, height, 0x0a0810, 1).setOrigin(0).setInteractive();
+    // U-KIT: the ceremony plays over the kit sky (still opaque), a little darker so the rays and bursts glow.
+    const shade = scene.add.rectangle(0, 0, width, height, 0x060a24, 0.35).setOrigin(0).setInteractive();
     shade.on(Phaser.Input.Events.GAMEOBJECT_POINTER_UP, () => this.next());
-    this.root = scene.add.container(0, 0, [shade]).setDepth(100);
+    this.root = scene.add.container(0, 0, [...kitBackdrop(scene, width, height), shade]).setDepth(100);
     this.next(true);
   }
 
@@ -177,7 +179,7 @@ export class Celebrations {
       addCelebrationLight(this.scene, this.layer, width, height, tier, reducedMotion());
       popIn(this.scene, this.layer, width, height, reducedMotion());
     }
-    const hint = this.text(width / 2, height - 22, 'Tap to continue', 14, '#b9ad99').setOrigin(0.5).setAlpha(0);
+    const hint = this.text(width / 2, height - 22, 'Tap to continue', 14, '#a9b8ee').setOrigin(0.5).setAlpha(0);
     this.scene.tweens.add({ targets: hint, alpha: 1, delay: wait, duration: 300 });
   }
 
@@ -327,7 +329,7 @@ export class Celebrations {
       const t = this.text(rightX, top + 30 + i * lineH, `${r.signedOff ? '✓' : '○'}  ${r.name}`, 15, r.signedOff ? '#5cd65c' : '#f2e9d8', false, FONT, colW).setAlpha(0);
       this.scene.tweens.add({ targets: t, alpha: 1, delay: 200 + i * 90, duration: 250 });
     });
-    this.text(cx, height - 50, `${PW.powersNew} ${PW.powersWhere}`, 13, '#b9ad99', false, FONT, width - 40).setOrigin(0.5).setAlign('center');
+    this.text(cx, height - 50, `${PW.powersNew} ${PW.powersWhere}`, 13, '#a9b8ee', false, FONT, width - 40).setOrigin(0.5).setAlign('center');
     this.burst(cx, height * 0.08, [hex(to.color), GOLD], 40);
     sfx.stripe();
     return 900;
@@ -365,7 +367,7 @@ export class Celebrations {
         const intro = this.text(cx, y, STYLE.welcomeStance, 17, '#f2e9d8', true, FONT, wrap).setOrigin(0.5, 0).setAlign('center');
         if (m.preview.next) {
           const y2 = y + intro.height + 10;
-          this.text(cx, y2, `When Sensei signs off ${m.preview.next.name}, you unlock:`, 15, '#b9ad99', false, FONT, wrap).setOrigin(0.5, 0).setAlign('center');
+          this.text(cx, y2, `When Sensei signs off ${m.preview.next.name}, you unlock:`, 15, '#a9b8ee', false, FONT, wrap).setOrigin(0.5, 0).setAlign('center');
           this.text(cx, y2 + 26, m.preview.ability, 17, '#ffd166', true, FONT, wrap).setOrigin(0.5, 0).setAlign('center');
         }
         break;
@@ -426,7 +428,7 @@ export class Celebrations {
         this.text(cx, height * 0.58, `New Virtue: ${m.virtue}`, 22, '#ffd166', true).setOrigin(0.5);
         const def = this.training.virtues.find((v) => v.word === m.word)?.def;
         if (def) this.text(cx, height * 0.67, m.rank > 1 ? 'Earned again: your Virtue grew stronger!' : 'Use it in a fight when your Focus is full.', 15, '#f2e9d8').setOrigin(0.5);
-        this.text(cx, height * 0.75, `Earned at ${m.belt}`, 13, '#b9ad99').setOrigin(0.5);
+        this.text(cx, height * 0.75, `Earned at ${m.belt}`, 13, '#a9b8ee').setOrigin(0.5);
         this.text(cx, height * 0.83, gainText(GAINS.stripe, stripeGain(this.training, m.belt)), 18, '#5cd65c', true, FONT, width - 40).setOrigin(0.5).setAlign('center');
         this.burst(cx, height * 0.38, [GOLD, 0xffffff], 45);
         break;
@@ -442,7 +444,7 @@ export class Celebrations {
         const gain = signOffGain(this.training, [r]);
         // R-STANCE-d2: a stance sign-off adds no stats, so it shows no gain line.
         if (gain.power || gain.health) this.text(cx, height * 0.45 + 52, gainText(GAINS.signOff, gain), 17, '#5cd65c', true, FONT, Math.min(480, width - 60)).setOrigin(0.5).setAlign('center');
-        if (litGateLock(this.training, r)) this.text(cx, height * 0.45 + 84, 'Gate lock lit.', 14, '#b9ad99').setOrigin(0.5);
+        if (litGateLock(this.training, r)) this.text(cx, height * 0.45 + 84, 'Gate lock lit.', 14, '#a9b8ee').setOrigin(0.5);
         this.burst(cx, height * 0.45 - 28, [0x5cd65c, GOLD], 20);
         break;
       }
@@ -487,7 +489,7 @@ export class Celebrations {
           if (shown <= cols) break;
         }
         const extra = m.list.length - res.made.length;
-        if (extra > 0) this.text(cx, bottom + 2, fill(PW.powersMore, { n: extra }), size, '#b9ad99').setOrigin(0.5, 0);
+        if (extra > 0) this.text(cx, bottom + 2, fill(PW.powersMore, { n: extra }), size, '#a9b8ee').setOrigin(0.5, 0);
         res.made.forEach((t, i) => {
           t.setAlpha(0);
           this.scene.tweens.add({ targets: t, alpha: 1, delay: i * 70, duration: 200 });
@@ -606,7 +608,7 @@ export class Celebrations {
   }
 
   private card(cx: number, cy: number, w: number, h: number): void {
-    this.layer.add(this.scene.add.rectangle(cx, cy, w, h, 0x221d2e).setStrokeStyle(3, 0x5cd65c, 0.7));
+    this.layer.add(kitCard(this.scene, cx, cy, w, h, { face: { top: 0x2c3f9e, bottom: 0x152163, rim: 0x5cd65c } }));
   }
 
   /** Confetti bursting out from a point. */

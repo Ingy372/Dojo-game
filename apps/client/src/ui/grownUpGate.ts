@@ -15,7 +15,7 @@ export function showGrownUpGate(scene: Phaser.Scene, pass: () => void, leave: ()
   const digits = String(q.answer).length;
   const { width, height } = view(scene);
   const box = scene.add.container(0, 0).setDepth(depth);
-  box.add(scene.add.rectangle(0, 0, width, height, 0x0a0810, 0.96).setOrigin(0).setInteractive());
+  box.add(scene.add.rectangle(0, 0, width, height, 0x060a24, 0.96).setOrigin(0).setInteractive());
   const out = (then: () => void) => {
     box.destroy();
     then();
@@ -32,7 +32,7 @@ export function showGrownUpGate(scene: Phaser.Scene, pass: () => void, leave: ()
   const slotY = question.y + question.height + 12;
   const slots = Array.from({ length: digits }, (_, i) => {
     const x = width / 2 - (digits * slotW + (digits - 1) * 8) / 2 + i * (slotW + 8);
-    box.add(scene.add.rectangle(x, slotY, slotW, 48, 0x2a2536).setOrigin(0).setStrokeStyle(2, 0xffd166, 0.7));
+    box.add(scene.add.rectangle(x, slotY, slotW, 48, 0x16206b).setOrigin(0).setStrokeStyle(2, 0xffd166, 0.7));
     const t = scene.add.text(x + slotW / 2, slotY + 24, '', { fontFamily: FONT, fontStyle: 'bold', fontSize: '24px', color: '#ffffff' }).setOrigin(0.5).setResolution(crisp());
     box.add(t);
     return t;
@@ -54,12 +54,12 @@ export function showGrownUpGate(scene: Phaser.Scene, pass: () => void, leave: ()
   ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].forEach((d, i) => {
     const x = x0 + (i % 5) * (bw + gap);
     const y = padTop + Math.floor(i / 5) * (bh + gap);
-    button(scene, { x, y, w: bw, h: bh, label: d, color: 0x2a2536, size: 20, onTap: () => press(d) }, box);
+    button(scene, { x, y, w: bw, h: bh, label: d, color: 0x16206b, size: 20, onTap: () => press(d) }, box);
   });
   const cw = 120;
   const cy = padTop + 2 * (bh + gap) + 4;
-  button(scene, { x: width / 2 - cw - 6, y: cy, w: cw, h: 44, label: pt.gateClear, color: 0x3a3a4a, size: 15, onTap: () => { typed = ''; show(); } }, box);
-  button(scene, { x: width / 2 + 6, y: cy, w: cw, h: 44, label: pt.gateCancel, color: 0x4a4a55, size: 15, onTap: () => out(leave) }, box);
+  button(scene, { x: width / 2 - cw - 6, y: cy, w: cw, h: 44, label: pt.gateClear, color: 0x3a4790, size: 15, onTap: () => { typed = ''; show(); } }, box);
+  button(scene, { x: width / 2 + 6, y: cy, w: cw, h: 44, label: pt.gateCancel, color: 0x3a4790, size: 15, onTap: () => out(leave) }, box);
 }
 
 /** The only way to open a page outside the game: the gate question first, then a new tab. */

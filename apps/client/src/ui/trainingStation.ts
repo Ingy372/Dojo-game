@@ -79,7 +79,7 @@ function stationLabel(scene: Phaser.Scene, y: number, label: string): Phaser.Gam
       fontStyle: 'bold',
       fontSize: '14px',
       color: '#fff6e0',
-      stroke: '#14121c',
+      stroke: '#0d1233',
       strokeThickness: 3,
       backgroundColor: 'rgba(20,18,28,0.75)',
       padding: { x: 7, y: 2 },
@@ -93,7 +93,7 @@ function stationChevron(scene: Phaser.Scene, y: number): Phaser.GameObjects.Grap
   const chevron = scene.add.graphics();
   chevron.fillStyle(0xffd166, 1);
   chevron.fillTriangle(-8, 0, 8, 0, 0, 9);
-  chevron.lineStyle(2, 0x14121c, 1).strokeTriangle(-8, 0, 8, 0, 0, 9);
+  chevron.lineStyle(2, 0x0d1233, 1).strokeTriangle(-8, 0, 8, 0, 0, 9);
   chevron.setPosition(0, y);
   return chevron;
 }
