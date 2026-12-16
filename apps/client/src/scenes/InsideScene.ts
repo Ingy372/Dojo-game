@@ -48,13 +48,13 @@ import { PRAYERS } from '../game/prayers';
 import { reducedMotion } from '../game/motion';
 import { loadSave, writeSave } from '../game/save';
 import { currentTraining } from '../game/student';
-import { MAPPED_KATAS, drillPacks, kataPacks, loadLook } from '../game/look';
+import { MAPPED_KATAS, drillPacks, kataPacks, loadLook, mappedKataPacks } from '../game/look';
 import { addStatic, loadArt, staticArt, staticSprites } from '../art/art';
 import { UI_ICON_PACK } from '../art/uiIcons';
 import { ICONS_B4_PACK } from '../art/iconsB4';
 import { MOVES_B5_PACK } from '../art/moveIcons';
 import { SENSEI_BADGE_PACK } from '../ui/senseiCalls';
-import { addDrillMoves, addKataMoves } from '../art/player';
+import { addDrillMoves, addKataMoves, addMappedKata } from '../art/player';
 import { sfx } from '../audio/Sfx';
 import { ActionButtons } from '../input/ActionButtons';
 import { closeX, openBoardReader } from '../ui/boardReader';
@@ -1004,13 +1004,27 @@ export class InsideScene extends WalkScene {
       katas,
       new Map(katas.map((k) => [k.id, training.belts.find((b) => `${b.id}-kata` === k.requirement)])),
       loadSave().kataBests,
-      (kata, timeTrial, watch) => this.startKata(kata, timeTrial, watch),
+      (kata, timeTrial, watch) => this.withMappedKata(kata, () => this.startKata(kata, timeTrial, watch)),
       () => {
         this.paused = false;
         this.mode = 'walk';
       },
       (k) => this.realRow(`kata:${k.id}`),
     );
+  }
+
+  /** Dec 16: a kata mapped from Jay's video fetches its own clips the first time it is played. */
+  private withMappedKata(kata: KataDef, then: () => void): void {
+    const look = loadLook();
+    const packs = mappedKataPacks(look, kata.id);
+    if (packs.length === 0 || testFlags().get('kata') === 'posed' || addMappedKata(this, this.hero, look, kata.id)) return then();
+    this.say(PRACTICE_WORDS.gettingReady);
+    loadArt(this, packs);
+    this.load.once(Phaser.Loader.Events.COMPLETE, () => {
+      addMappedKata(this, this.hero, look, kata.id);
+      then();
+    });
+    this.load.start();
   }
 
   /** The hero steps to the logo's middle, faces the front, bows in and takes the Open Leg Stance; then the pad shows. */

@@ -669,7 +669,7 @@ if A.kata:
            "inside-block": (-22, (-0.05, 0.25, 0.93), (0.25, 0.2, -0.9)), "inside-block/rear": (12, (-0.05, 0.27, 0.93), (0.25, 0.2, -0.9)),
            "high-block": (-24, (-0.05, 0.24, 1.07), (0.75, 0.1, 0.35)), "backfist": (-28, (0.15, 0.41, 0.95), (0.6, 0.0, 0.5)),
            "spear-hand": (-18, (0.01, 0.46, 0.71), None)}
-    parks = []
+    parks = []; beat_fr = []                             # beat_fr: every marked move in order (kicks too), for the game's step cuts
     if len(KB) != len(HS):
         print("note kata: %d written moves but %d marked moves; the first %d are matched" % (len(KB), len(HS), min(len(KB), len(HS))))
     DIRS = {"F": 0.0, "L": math.pi / 2, "R": -math.pi / 2, "B": math.pi}
@@ -695,6 +695,7 @@ if A.kata:
             f1 = int(np.searchsorted(src, nh[1] - 1e-6)) if nh else min(N - 1, F + 15)
             parks.append((hs_[0], f0, f1, np.array([ks * 0.15, -0.08, 0.145])))
             parks.append((ot, f0, f1, np.array([ks * 0.13, -0.05, 0.24]) if "stacked" in str(bt.get("anim", "")) else np.array([ks * 0.06, 0.05, 0.17])))
+            beat_fr.append(dict(F=F, H=min(N - 1, F + 3)))
             continue
         if "kick" in bt["move"]:
             print("note kata: move %d is written as a kick but a hand move is marked there" % (k_ + 1))
@@ -726,7 +727,7 @@ if A.kata:
         Fs = max(0, int(np.searchsorted(src, a - 1e-6)))
         tgt = dict(dir=bt["dir"], F=F, H=H, Fs=Fs, hand=hs_, hp=hp3, el=hel, hxy=O + 0.05 * d_, hz=H_HIP - 0.11, hy=yT - tw, ct=-0.45 * tw, ey=yT,
                    f={fs_: O + offs["front"], bs_: O + offs["back"]}, fy={fs_: yT + sg * math.radians(5), bs_: yT - sg * math.radians(35)})
-        holds.append(tgt); prev = {s_: tgt["f"][s_].copy() for s_ in ("L", "R")}; pF = F
+        holds.append(tgt); beat_fr.append(tgt); prev = {s_: tgt["f"][s_].copy() for s_ in ("L", "R")}; pF = F
     if not holds:
         raise SystemExit("kata: no hand moves marked")
     if A.center:
@@ -737,7 +738,8 @@ if A.kata:
         for ax_, ds_ in ((0, ("F", "B")),):
             on_ = [h_["hxy"][ax_] for h_ in holds if h_["dir"] in ds_]
             if on_:
-                sh_ = float(x_hxy[0][ax_] - (min(on_) + max(on_)) / 2)
+                # A kata whose first move faces the front starts on that line, so that move stays over the start (no slide).
+                sh_ = float(x_hxy[0][ax_] - (on_[0] if holds[0]["dir"] == "F" else (min(on_) + max(on_)) / 2))
                 for h_ in holds:
                     h_["hxy"] = h_["hxy"].copy(); h_["hxy"][ax_] += sh_
                     for s_ in ("L", "R"):
@@ -1150,6 +1152,6 @@ act.frame_range = (1, total); act.use_frame_range = True
 act["sprite_fps"] = A.fps; act["sprite_loop"] = False; act["sprite_tags"] = ""; act["sprite_order"] = 900
 act["sprite_info"] = json.dumps({"holdLastFrame": True, "note": "From Jay's reference video (smooth motion sample)"})
 if A.dump:
-    json.dump({"fps": A.fps, "frames": dump, "holds": [[h_["F"] + 1, h_["H"] + 1] for h_ in holds] if A.kata else []}, open(A.dump, "w"))   # holds: the pictures each kata move lands on and is held to
+    json.dump({"fps": A.fps, "frames": dump, "holds": [[h_["F"] + 1, h_["H"] + 1] for h_ in holds] if A.kata else [], "beats": [[h_["F"] + 1, h_["H"] + 1] for h_ in beat_fr] if A.kata else []}, open(A.dump, "w"))   # holds: the pictures each kata move lands on and is held to
 bpy.ops.wm.save_as_mainfile(filepath=A.save)
 print("made", A.name, total, "frames; saved", A.save)

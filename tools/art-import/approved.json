@@ -6002,8 +6002,8 @@
       ],
       "res": 1.5
     },
-    "player-a-kata-mapped": {
-      "note": "TEST (Claude, Dec 16 2026; Jay: 'see the mapped basic form 1 imported into the game'): Basic Form 1 mapped from Jay's own video, one clip per move, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). Loaded with the kata moves. Not approved for main.",
+    "player-a-mapped-basic-form-1": {
+      "note": "Katas mapped from Jay's own videos (Claude, Dec 16 2026; Jay: 'it increased quality of kata tremendously'), one clip per tap, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). One pack per kata, loaded when that kata starts. On the test branch; not yet approved for main.",
       "sources": [
         {
           "id": "player",
@@ -6021,13 +6021,35 @@
             "belt-tape1",
             "belt-tape2-edge",
             "belt-tape2"
+          ],
+          "animations": [
+            "mapped_bf1_s1",
+            "mapped_bf1_s2",
+            "mapped_bf1_s3",
+            "mapped_bf1_s4",
+            "mapped_bf1_s5",
+            "mapped_bf1_s6",
+            "mapped_bf1_s7",
+            "mapped_bf1_s8",
+            "mapped_bf1_s9",
+            "mapped_bf1_s10",
+            "mapped_bf1_s11",
+            "mapped_bf1_s12",
+            "mapped_bf1_s13",
+            "mapped_bf1_s14",
+            "mapped_bf1_s15",
+            "mapped_bf1_s16",
+            "mapped_bf1_s17",
+            "mapped_bf1_s18",
+            "mapped_bf1_s19",
+            "mapped_bf1_s20"
           ]
         }
       ],
       "res": 1.5
     },
-    "player-a-kata-mapped-faces": {
-      "note": "TEST (Claude, Dec 16 2026; Jay: 'see the mapped basic form 1 imported into the game'): Basic Form 1 mapped from Jay's own video, one clip per move, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). Loaded with the kata moves. Not approved for main.",
+    "player-a-mapped-basic-form-1-faces": {
+      "note": "Katas mapped from Jay's own videos (Claude, Dec 16 2026; Jay: 'it increased quality of kata tremendously'), one clip per tap, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). One pack per kata, loaded when that kata starts. On the test branch; not yet approved for main.",
       "sources": [
         {
           "id": "player",
@@ -6040,13 +6062,35 @@
             "face-04",
             "face-05",
             "face-06"
+          ],
+          "animations": [
+            "mapped_bf1_s1",
+            "mapped_bf1_s2",
+            "mapped_bf1_s3",
+            "mapped_bf1_s4",
+            "mapped_bf1_s5",
+            "mapped_bf1_s6",
+            "mapped_bf1_s7",
+            "mapped_bf1_s8",
+            "mapped_bf1_s9",
+            "mapped_bf1_s10",
+            "mapped_bf1_s11",
+            "mapped_bf1_s12",
+            "mapped_bf1_s13",
+            "mapped_bf1_s14",
+            "mapped_bf1_s15",
+            "mapped_bf1_s16",
+            "mapped_bf1_s17",
+            "mapped_bf1_s18",
+            "mapped_bf1_s19",
+            "mapped_bf1_s20"
           ]
         }
       ],
       "res": 1.5
     },
-    "player-b-kata-mapped": {
-      "note": "TEST (Claude, Dec 16 2026; Jay: 'see the mapped basic form 1 imported into the game'): Basic Form 1 mapped from Jay's own video, one clip per move, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). Loaded with the kata moves. Not approved for main.",
+    "player-b-mapped-basic-form-1": {
+      "note": "Katas mapped from Jay's own videos (Claude, Dec 16 2026; Jay: 'it increased quality of kata tremendously'), one clip per tap, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). One pack per kata, loaded when that kata starts. On the test branch; not yet approved for main.",
       "sources": [
         {
           "id": "player",
@@ -6064,13 +6108,35 @@
             "belt-tape1",
             "belt-tape2-edge",
             "belt-tape2"
+          ],
+          "animations": [
+            "mapped_bf1_s1",
+            "mapped_bf1_s2",
+            "mapped_bf1_s3",
+            "mapped_bf1_s4",
+            "mapped_bf1_s5",
+            "mapped_bf1_s6",
+            "mapped_bf1_s7",
+            "mapped_bf1_s8",
+            "mapped_bf1_s9",
+            "mapped_bf1_s10",
+            "mapped_bf1_s11",
+            "mapped_bf1_s12",
+            "mapped_bf1_s13",
+            "mapped_bf1_s14",
+            "mapped_bf1_s15",
+            "mapped_bf1_s16",
+            "mapped_bf1_s17",
+            "mapped_bf1_s18",
+            "mapped_bf1_s19",
+            "mapped_bf1_s20"
           ]
         }
       ],
       "res": 1.5
     },
-    "player-b-kata-mapped-faces": {
-      "note": "TEST (Claude, Dec 16 2026; Jay: 'see the mapped basic form 1 imported into the game'): Basic Form 1 mapped from Jay's own video, one clip per move, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). Loaded with the kata moves. Not approved for main.",
+    "player-b-mapped-basic-form-1-faces": {
+      "note": "Katas mapped from Jay's own videos (Claude, Dec 16 2026; Jay: 'it increased quality of kata tremendously'), one clip per tap, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). One pack per kata, loaded when that kata starts. On the test branch; not yet approved for main.",
       "sources": [
         {
           "id": "player",
@@ -6083,6 +6149,646 @@
             "face-04",
             "face-05",
             "face-06"
+          ],
+          "animations": [
+            "mapped_bf1_s1",
+            "mapped_bf1_s2",
+            "mapped_bf1_s3",
+            "mapped_bf1_s4",
+            "mapped_bf1_s5",
+            "mapped_bf1_s6",
+            "mapped_bf1_s7",
+            "mapped_bf1_s8",
+            "mapped_bf1_s9",
+            "mapped_bf1_s10",
+            "mapped_bf1_s11",
+            "mapped_bf1_s12",
+            "mapped_bf1_s13",
+            "mapped_bf1_s14",
+            "mapped_bf1_s15",
+            "mapped_bf1_s16",
+            "mapped_bf1_s17",
+            "mapped_bf1_s18",
+            "mapped_bf1_s19",
+            "mapped_bf1_s20"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-mapped-basic-form-2": {
+      "note": "Katas mapped from Jay's own videos (Claude, Dec 16 2026; Jay: 'it increased quality of kata tremendously'), one clip per tap, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). One pack per kata, loaded when that kata starts. On the test branch; not yet approved for main.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-kata/body-a/player-a.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ],
+          "animations": [
+            "mapped_bf2_s1",
+            "mapped_bf2_s2",
+            "mapped_bf2_s3",
+            "mapped_bf2_s4",
+            "mapped_bf2_s5",
+            "mapped_bf2_s6",
+            "mapped_bf2_s7",
+            "mapped_bf2_s8",
+            "mapped_bf2_s9",
+            "mapped_bf2_s10",
+            "mapped_bf2_s11",
+            "mapped_bf2_s12",
+            "mapped_bf2_s13",
+            "mapped_bf2_s14",
+            "mapped_bf2_s15",
+            "mapped_bf2_s16",
+            "mapped_bf2_s17",
+            "mapped_bf2_s18",
+            "mapped_bf2_s19",
+            "mapped_bf2_s20",
+            "mapped_bf2_s21",
+            "mapped_bf2_s22",
+            "mapped_bf2_s23",
+            "mapped_bf2_s24",
+            "mapped_bf2_s25",
+            "mapped_bf2_s26",
+            "mapped_bf2_s27",
+            "mapped_bf2_s28",
+            "mapped_bf2_s29",
+            "mapped_bf2_s30",
+            "mapped_bf2_s31",
+            "mapped_bf2_s32",
+            "mapped_bf2_s33",
+            "mapped_bf2_s34",
+            "mapped_bf2_s35",
+            "mapped_bf2_s36",
+            "mapped_bf2_s37",
+            "mapped_bf2_s38"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-mapped-basic-form-2-faces": {
+      "note": "Katas mapped from Jay's own videos (Claude, Dec 16 2026; Jay: 'it increased quality of kata tremendously'), one clip per tap, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). One pack per kata, loaded when that kata starts. On the test branch; not yet approved for main.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-kata/body-a/player-a.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ],
+          "animations": [
+            "mapped_bf2_s1",
+            "mapped_bf2_s2",
+            "mapped_bf2_s3",
+            "mapped_bf2_s4",
+            "mapped_bf2_s5",
+            "mapped_bf2_s6",
+            "mapped_bf2_s7",
+            "mapped_bf2_s8",
+            "mapped_bf2_s9",
+            "mapped_bf2_s10",
+            "mapped_bf2_s11",
+            "mapped_bf2_s12",
+            "mapped_bf2_s13",
+            "mapped_bf2_s14",
+            "mapped_bf2_s15",
+            "mapped_bf2_s16",
+            "mapped_bf2_s17",
+            "mapped_bf2_s18",
+            "mapped_bf2_s19",
+            "mapped_bf2_s20",
+            "mapped_bf2_s21",
+            "mapped_bf2_s22",
+            "mapped_bf2_s23",
+            "mapped_bf2_s24",
+            "mapped_bf2_s25",
+            "mapped_bf2_s26",
+            "mapped_bf2_s27",
+            "mapped_bf2_s28",
+            "mapped_bf2_s29",
+            "mapped_bf2_s30",
+            "mapped_bf2_s31",
+            "mapped_bf2_s32",
+            "mapped_bf2_s33",
+            "mapped_bf2_s34",
+            "mapped_bf2_s35",
+            "mapped_bf2_s36",
+            "mapped_bf2_s37",
+            "mapped_bf2_s38"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-mapped-basic-form-2": {
+      "note": "Katas mapped from Jay's own videos (Claude, Dec 16 2026; Jay: 'it increased quality of kata tremendously'), one clip per tap, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). One pack per kata, loaded when that kata starts. On the test branch; not yet approved for main.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-kata/body-b/player-b.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ],
+          "animations": [
+            "mapped_bf2_s1",
+            "mapped_bf2_s2",
+            "mapped_bf2_s3",
+            "mapped_bf2_s4",
+            "mapped_bf2_s5",
+            "mapped_bf2_s6",
+            "mapped_bf2_s7",
+            "mapped_bf2_s8",
+            "mapped_bf2_s9",
+            "mapped_bf2_s10",
+            "mapped_bf2_s11",
+            "mapped_bf2_s12",
+            "mapped_bf2_s13",
+            "mapped_bf2_s14",
+            "mapped_bf2_s15",
+            "mapped_bf2_s16",
+            "mapped_bf2_s17",
+            "mapped_bf2_s18",
+            "mapped_bf2_s19",
+            "mapped_bf2_s20",
+            "mapped_bf2_s21",
+            "mapped_bf2_s22",
+            "mapped_bf2_s23",
+            "mapped_bf2_s24",
+            "mapped_bf2_s25",
+            "mapped_bf2_s26",
+            "mapped_bf2_s27",
+            "mapped_bf2_s28",
+            "mapped_bf2_s29",
+            "mapped_bf2_s30",
+            "mapped_bf2_s31",
+            "mapped_bf2_s32",
+            "mapped_bf2_s33",
+            "mapped_bf2_s34",
+            "mapped_bf2_s35",
+            "mapped_bf2_s36",
+            "mapped_bf2_s37",
+            "mapped_bf2_s38"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-mapped-basic-form-2-faces": {
+      "note": "Katas mapped from Jay's own videos (Claude, Dec 16 2026; Jay: 'it increased quality of kata tremendously'), one clip per tap, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). One pack per kata, loaded when that kata starts. On the test branch; not yet approved for main.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-kata/body-b/player-b.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ],
+          "animations": [
+            "mapped_bf2_s1",
+            "mapped_bf2_s2",
+            "mapped_bf2_s3",
+            "mapped_bf2_s4",
+            "mapped_bf2_s5",
+            "mapped_bf2_s6",
+            "mapped_bf2_s7",
+            "mapped_bf2_s8",
+            "mapped_bf2_s9",
+            "mapped_bf2_s10",
+            "mapped_bf2_s11",
+            "mapped_bf2_s12",
+            "mapped_bf2_s13",
+            "mapped_bf2_s14",
+            "mapped_bf2_s15",
+            "mapped_bf2_s16",
+            "mapped_bf2_s17",
+            "mapped_bf2_s18",
+            "mapped_bf2_s19",
+            "mapped_bf2_s20",
+            "mapped_bf2_s21",
+            "mapped_bf2_s22",
+            "mapped_bf2_s23",
+            "mapped_bf2_s24",
+            "mapped_bf2_s25",
+            "mapped_bf2_s26",
+            "mapped_bf2_s27",
+            "mapped_bf2_s28",
+            "mapped_bf2_s29",
+            "mapped_bf2_s30",
+            "mapped_bf2_s31",
+            "mapped_bf2_s32",
+            "mapped_bf2_s33",
+            "mapped_bf2_s34",
+            "mapped_bf2_s35",
+            "mapped_bf2_s36",
+            "mapped_bf2_s37",
+            "mapped_bf2_s38"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-mapped-keon": {
+      "note": "Katas mapped from Jay's own videos (Claude, Dec 16 2026; Jay: 'it increased quality of kata tremendously'), one clip per tap, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). One pack per kata, loaded when that kata starts. On the test branch; not yet approved for main.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-kata/body-a/player-a.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ],
+          "animations": [
+            "mapped_keon_s1",
+            "mapped_keon_s2",
+            "mapped_keon_s3",
+            "mapped_keon_s4",
+            "mapped_keon_s5",
+            "mapped_keon_s6",
+            "mapped_keon_s7",
+            "mapped_keon_s8",
+            "mapped_keon_s9",
+            "mapped_keon_s10",
+            "mapped_keon_s11",
+            "mapped_keon_s12",
+            "mapped_keon_s13",
+            "mapped_keon_s14",
+            "mapped_keon_s15",
+            "mapped_keon_s16",
+            "mapped_keon_s17",
+            "mapped_keon_s18",
+            "mapped_keon_s19",
+            "mapped_keon_s20"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-mapped-keon-faces": {
+      "note": "Katas mapped from Jay's own videos (Claude, Dec 16 2026; Jay: 'it increased quality of kata tremendously'), one clip per tap, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). One pack per kata, loaded when that kata starts. On the test branch; not yet approved for main.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-kata/body-a/player-a.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ],
+          "animations": [
+            "mapped_keon_s1",
+            "mapped_keon_s2",
+            "mapped_keon_s3",
+            "mapped_keon_s4",
+            "mapped_keon_s5",
+            "mapped_keon_s6",
+            "mapped_keon_s7",
+            "mapped_keon_s8",
+            "mapped_keon_s9",
+            "mapped_keon_s10",
+            "mapped_keon_s11",
+            "mapped_keon_s12",
+            "mapped_keon_s13",
+            "mapped_keon_s14",
+            "mapped_keon_s15",
+            "mapped_keon_s16",
+            "mapped_keon_s17",
+            "mapped_keon_s18",
+            "mapped_keon_s19",
+            "mapped_keon_s20"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-mapped-keon": {
+      "note": "Katas mapped from Jay's own videos (Claude, Dec 16 2026; Jay: 'it increased quality of kata tremendously'), one clip per tap, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). One pack per kata, loaded when that kata starts. On the test branch; not yet approved for main.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-kata/body-b/player-b.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ],
+          "animations": [
+            "mapped_keon_s1",
+            "mapped_keon_s2",
+            "mapped_keon_s3",
+            "mapped_keon_s4",
+            "mapped_keon_s5",
+            "mapped_keon_s6",
+            "mapped_keon_s7",
+            "mapped_keon_s8",
+            "mapped_keon_s9",
+            "mapped_keon_s10",
+            "mapped_keon_s11",
+            "mapped_keon_s12",
+            "mapped_keon_s13",
+            "mapped_keon_s14",
+            "mapped_keon_s15",
+            "mapped_keon_s16",
+            "mapped_keon_s17",
+            "mapped_keon_s18",
+            "mapped_keon_s19",
+            "mapped_keon_s20"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-mapped-keon-faces": {
+      "note": "Katas mapped from Jay's own videos (Claude, Dec 16 2026; Jay: 'it increased quality of kata tremendously'), one clip per tap, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). One pack per kata, loaded when that kata starts. On the test branch; not yet approved for main.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-kata/body-b/player-b.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ],
+          "animations": [
+            "mapped_keon_s1",
+            "mapped_keon_s2",
+            "mapped_keon_s3",
+            "mapped_keon_s4",
+            "mapped_keon_s5",
+            "mapped_keon_s6",
+            "mapped_keon_s7",
+            "mapped_keon_s8",
+            "mapped_keon_s9",
+            "mapped_keon_s10",
+            "mapped_keon_s11",
+            "mapped_keon_s12",
+            "mapped_keon_s13",
+            "mapped_keon_s14",
+            "mapped_keon_s15",
+            "mapped_keon_s16",
+            "mapped_keon_s17",
+            "mapped_keon_s18",
+            "mapped_keon_s19",
+            "mapped_keon_s20"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-mapped-david-and-goliath": {
+      "note": "Katas mapped from Jay's own videos (Claude, Dec 16 2026; Jay: 'it increased quality of kata tremendously'), one clip per tap, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). One pack per kata, loaded when that kata starts. On the test branch; not yet approved for main.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-kata/body-a/player-a.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ],
+          "animations": [
+            "mapped_dg_s1",
+            "mapped_dg_s2",
+            "mapped_dg_s3",
+            "mapped_dg_s4",
+            "mapped_dg_s5",
+            "mapped_dg_s6",
+            "mapped_dg_s7",
+            "mapped_dg_s8",
+            "mapped_dg_s9",
+            "mapped_dg_s10",
+            "mapped_dg_s11",
+            "mapped_dg_s12",
+            "mapped_dg_s13",
+            "mapped_dg_s14",
+            "mapped_dg_s15",
+            "mapped_dg_s16",
+            "mapped_dg_s17",
+            "mapped_dg_s18",
+            "mapped_dg_s19",
+            "mapped_dg_s20",
+            "mapped_dg_s21",
+            "mapped_dg_s22",
+            "mapped_dg_s23",
+            "mapped_dg_s24",
+            "mapped_dg_s25",
+            "mapped_dg_s26"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-a-mapped-david-and-goliath-faces": {
+      "note": "Katas mapped from Jay's own videos (Claude, Dec 16 2026; Jay: 'it increased quality of kata tremendously'), one clip per tap, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). One pack per kata, loaded when that kata starts. On the test branch; not yet approved for main.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-kata/body-a/player-a.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ],
+          "animations": [
+            "mapped_dg_s1",
+            "mapped_dg_s2",
+            "mapped_dg_s3",
+            "mapped_dg_s4",
+            "mapped_dg_s5",
+            "mapped_dg_s6",
+            "mapped_dg_s7",
+            "mapped_dg_s8",
+            "mapped_dg_s9",
+            "mapped_dg_s10",
+            "mapped_dg_s11",
+            "mapped_dg_s12",
+            "mapped_dg_s13",
+            "mapped_dg_s14",
+            "mapped_dg_s15",
+            "mapped_dg_s16",
+            "mapped_dg_s17",
+            "mapped_dg_s18",
+            "mapped_dg_s19",
+            "mapped_dg_s20",
+            "mapped_dg_s21",
+            "mapped_dg_s22",
+            "mapped_dg_s23",
+            "mapped_dg_s24",
+            "mapped_dg_s25",
+            "mapped_dg_s26"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-mapped-david-and-goliath": {
+      "note": "Katas mapped from Jay's own videos (Claude, Dec 16 2026; Jay: 'it increased quality of kata tremendously'), one clip per tap, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). One pack per kata, loaded when that kata starts. On the test branch; not yet approved for main.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-kata/body-b/player-b.json",
+          "layers": [
+            "body",
+            "skin",
+            "gi",
+            "belt",
+            "belt-sheen",
+            "belt-center",
+            "belt-rim",
+            "belt-tape1-edge",
+            "belt-tape1",
+            "belt-tape2-edge",
+            "belt-tape2"
+          ],
+          "animations": [
+            "mapped_dg_s1",
+            "mapped_dg_s2",
+            "mapped_dg_s3",
+            "mapped_dg_s4",
+            "mapped_dg_s5",
+            "mapped_dg_s6",
+            "mapped_dg_s7",
+            "mapped_dg_s8",
+            "mapped_dg_s9",
+            "mapped_dg_s10",
+            "mapped_dg_s11",
+            "mapped_dg_s12",
+            "mapped_dg_s13",
+            "mapped_dg_s14",
+            "mapped_dg_s15",
+            "mapped_dg_s16",
+            "mapped_dg_s17",
+            "mapped_dg_s18",
+            "mapped_dg_s19",
+            "mapped_dg_s20",
+            "mapped_dg_s21",
+            "mapped_dg_s22",
+            "mapped_dg_s23",
+            "mapped_dg_s24",
+            "mapped_dg_s25",
+            "mapped_dg_s26"
+          ]
+        }
+      ],
+      "res": 1.5
+    },
+    "player-b-mapped-david-and-goliath-faces": {
+      "note": "Katas mapped from Jay's own videos (Claude, Dec 16 2026; Jay: 'it increased quality of kata tremendously'), one clip per tap, drawn one way (the kata's front), the hero kept over the feet point (rootTrack puts the travel back). No hair (pinned: player-hairpin-*). One pack per kata, loaded when that kata starts. On the test branch; not yet approved for main.",
+      "sources": [
+        {
+          "id": "player",
+          "type": "character",
+          "json": "incoming-art/claude-smooth-motion/sprites-kata/body-b/player-b.json",
+          "layers": [
+            "face-01",
+            "face-02",
+            "face-03",
+            "face-04",
+            "face-05",
+            "face-06"
+          ],
+          "animations": [
+            "mapped_dg_s1",
+            "mapped_dg_s2",
+            "mapped_dg_s3",
+            "mapped_dg_s4",
+            "mapped_dg_s5",
+            "mapped_dg_s6",
+            "mapped_dg_s7",
+            "mapped_dg_s8",
+            "mapped_dg_s9",
+            "mapped_dg_s10",
+            "mapped_dg_s11",
+            "mapped_dg_s12",
+            "mapped_dg_s13",
+            "mapped_dg_s14",
+            "mapped_dg_s15",
+            "mapped_dg_s16",
+            "mapped_dg_s17",
+            "mapped_dg_s18",
+            "mapped_dg_s19",
+            "mapped_dg_s20",
+            "mapped_dg_s21",
+            "mapped_dg_s22",
+            "mapped_dg_s23",
+            "mapped_dg_s24",
+            "mapped_dg_s25",
+            "mapped_dg_s26"
           ]
         }
       ],

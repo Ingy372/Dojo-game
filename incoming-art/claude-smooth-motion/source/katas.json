@@ -9,7 +9,8 @@
     "--speed": 1.25,
     "--hold": 0.35,
     "strikes": "L:6.02,R:7.60cf,R:10.07,L:11.59cf,L:14.09,R:15.30cf,L:17.07cf,R:18.42cf,L:22.00,R:23.84cf,R:26.96,L:28.58cf,L:31.55,R:33.10cf,L:34.60cf,R:35.90cf,L:39.52,R:41.10cf,R:43.20,L:44.95cf",
-    "kata": "content/katas/basic-form-1.json"
+    "kata": "content/katas/basic-form-1.json",
+    "game": "mapped_bf1"
   },
   "basic-form-2": {
     "video": "IMG_1122",
@@ -21,7 +22,8 @@
     "--speed": 1.25,
     "--hold": 0.35,
     "--unswap": 1,
-    "strikes": "L:5.35,RF:7.89s@0.48>90,L:9.02cf,R:9.40cf,R:11.78,LF:14.00s@0.48>-90,R:15.11cf,L:15.58cf,L:17.85,RF:20.18s@0.48>0,R:21.23cf,LF:22.73s@0.48>0,L:23.80cf,RF:25.17s@0.48>0,R:26.25cf,L:29.25,RF:31.40s@0.48>-90,L:32.55cf,R:33.00cf,R:35.65,LF:37.67s@0.48>90,R:38.70cf,L:39.05cf,L:41.25,RF:43.18s@0.48>180,R:44.28cf,LF:45.86s@0.48>180,L:46.95cf,RF:48.41s@0.48>180,R:49.45cf,L:51.96,RF:53.65s@0.48>90,L:54.50cf,R:54.93cf,R:56.77,LF:58.50s@0.48>-90,R:59.35cf,L:59.78cf"
+    "strikes": "L:5.35,RF:7.89s@0.48>90,L:9.02cf,R:9.40cf,R:11.78,LF:14.00s@0.48>-90,R:15.11cf,L:15.58cf,L:17.85,RF:20.18s@0.48>0,R:21.23cf,LF:22.73s@0.48>0,L:23.80cf,RF:25.17s@0.48>0,R:26.25cf,L:29.25,RF:31.40s@0.48>-90,L:32.55cf,R:33.00cf,R:35.65,LF:37.67s@0.48>90,R:38.70cf,L:39.05cf,L:41.25,RF:43.18s@0.48>180,R:44.28cf,LF:45.86s@0.48>180,L:46.95cf,RF:48.41s@0.48>180,R:49.45cf,L:51.96,RF:53.65s@0.48>90,L:54.50cf,R:54.93cf,R:56.77,LF:58.50s@0.48>-90,R:59.35cf,L:59.78cf",
+    "game": "mapped_bf2"
   },
   "keon": {
     "video": "IMG_1123",
@@ -33,7 +35,8 @@
     "--speed": 1.25,
     "--hold": 0.35,
     "--unswap": 1,
-    "strikes": "L:5.00,R:6.72cf,R:8.58,L:9.90cf,L:11.95,R:13.25cf,L:15.99,R:18.00cf,R:20.90,L:22.80cf,R:25.20,L:26.29cf,L:27.80,RF:29.83s@0.48>90,R:31.00cf,R:33.38,LF:35.16s@0.48>-90,L:36.16cf,R:38.78,L:40.45cf"
+    "strikes": "L:5.00,R:6.72cf,R:8.58,L:9.90cf,L:11.95,R:13.25cf,L:15.99,R:18.00cf,R:20.90,L:22.80cf,R:25.20,L:26.29cf,L:27.80,RF:29.83s@0.48>90,R:31.00cf,R:33.38,LF:35.16s@0.48>-90,L:36.16cf,R:38.78,L:40.45cf",
+    "game": "mapped_keon"
   },
   "david-and-goliath": {
     "video": "IMG_1124",
@@ -45,7 +48,8 @@
     "--speed": 1.25,
     "--hold": 0.35,
     "--unswap": 1,
-    "strikes": "R:6.64,L:8.73,R:10.21cf,L:11.86,R:13.28cf,R:15.03,L:16.48cf,L:18.78,R:20.13cf,L:20.70cf,R:23.10,L:24.82cf,L:27.23,R:29.10cf,R:30.90,L:31.90cf,R:32.72cf,L:34.37cf,L:36.57,RF:39.07s@0.48>-90,R:40.04cf,R:42.21,LF:44.36s@0.48>90,L:45.44cf"
+    "strikes": "R:6.64,L:8.73,R:10.21cf,L:11.86,R:13.28cf,R:15.03,L:16.48cf,L:18.78,R:20.13cf,L:20.70cf,R:23.10,L:24.82cf,L:27.23,R:29.10cf,R:30.90,L:31.90cf,R:32.72cf,L:34.37cf,L:36.57,RF:39.07s@0.48>-90,R:40.04cf,R:42.21,LF:44.36s@0.48>90,L:45.44cf",
+    "game": "mapped_dg"
   },
   "pinon-1": {
     "_note": "No written steps yet (Jay to send): as filmed, floor reading only, no stance or hand clean-up. The video holds two runs; this is the first (the second runs 68-129 s).",
@@ -85,7 +89,7 @@
     "_note": "No written steps yet (Jay to send): as filmed, floor reading only.",
     "video": "IMG_1128",
     "name": "smooth_kata_nihanchi",
-    "title": "Nihanchi (as filmed)",
+    "title": "Nahanchi (as filmed)",
     "t0": 2.5,
     "t1": 60.5,
     "--speed": 1.25,

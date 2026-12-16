@@ -2,7 +2,7 @@
 
     python merge_kata_game.py <build/kata/game_full/body-a> <sprites-kata/body-a> player-a
 
-Each <in>/g*/ holds render_sprites.py output for some of the steps. The pictures are copied into <out>, the animations
+Each folder in <in> holds render_sprites.py output for some of the steps of some kata. The pictures are copied into <out>, the animations
 joined into <out>/<name>.json, and each step's rootTrack turned from frame pixels into tiles (the game moves the hero
 in tiles). Run hair_pin.py track on the result next (through kata_follow.py).
 """
@@ -21,6 +21,6 @@ for d in sorted(os.listdir(src)):
         meta = m
     else:
         meta["animations"].update(m["animations"])
-meta["animations"] = dict(sorted(meta["animations"].items(), key=lambda kv: int(kv[0].rsplit("_s", 1)[1])))
+meta["animations"] = dict(sorted(meta["animations"].items(), key=lambda kv: (kv[0].rsplit("_s", 1)[0], int(kv[0].rsplit("_s", 1)[1]))))
 json.dump(meta, open(os.path.join(out, name + ".json"), "w", newline="\n"), indent=2)
 print("merged", len(meta["animations"]), "steps ->", out)

@@ -94,17 +94,23 @@ export function lookPacks(look: PlayerLook): PackName[] {
 
 /** The kata practice moves for a look (body, faces, the chosen hair), loaded only when kata practice starts. */
 export function kataPacks(look: PlayerLook): PackName[] {
-  return [`player-${look.body}-kata`, `player-${look.body}-kata-faces`, `player-${look.body}-kata-${look.hair}`, ...mappedKataPacks(look)];
+  return [`player-${look.body}-kata`, `player-${look.body}-kata-faces`, `player-${look.body}-kata-${look.hair}`];
 }
 
 /**
- * Dec 16 test (Jay: "see the mapped basic form 1 imported into the game"): a kata mapped from Jay's own video, cut
- * into one clip per move (`<prefix>_s<move number>`). Only Basic Form 1 so far. The link flag ?kata=posed plays the
- * posed moves instead, to compare.
+ * Dec 16 (Jay: "it increased quality of kata tremendously"): katas mapped from Jay's own videos, cut into one clip
+ * per tap (`<prefix>_s<beat number>`). The link flag ?kata=posed plays the posed moves instead, to compare.
  */
-export const MAPPED_KATAS: Record<string, string> = { 'basic-form-1': 'mapped_bf1' };
-export function mappedKataPacks(look: PlayerLook): PackName[] {
-  return [`player-${look.body}-kata-mapped`, `player-${look.body}-kata-mapped-faces`, `player-hairpin-${look.hair}`];
+export const MAPPED_KATAS: Record<string, string> = {
+  'basic-form-1': 'mapped_bf1',
+  'basic-form-2': 'mapped_bf2',
+  keon: 'mapped_keon',
+  'david-and-goliath': 'mapped_dg',
+};
+/** One kata's mapped clips (body, faces, the pinned hair), loaded when that kata starts. Empty if it has none. */
+export function mappedKataPacks(look: PlayerLook, kataId: string): PackName[] {
+  if (!MAPPED_KATAS[kataId]) return [];
+  return [`player-${look.body}-mapped-${kataId}`, `player-${look.body}-mapped-${kataId}-faces`, `player-hairpin-${look.hair}`];
 }
 
 /**

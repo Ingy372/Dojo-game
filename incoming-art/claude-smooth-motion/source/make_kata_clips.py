@@ -1,34 +1,53 @@
 """Cuts a whole mapped kata into the game's tap steps, one per move (Claude, Dec 16 2026; a test for Jay).
 
-    blender -b build/kata/game_bf1_a.blend -P make_kata_clips.py -- --anim mapped_bf1 --curves build/kata/game_bf1_a_curves.json [--dir N]
+    blender -b build/kata/game_bf1_a.blend -P make_kata_clips.py -- --anim mapped_bf1 --curves build/kata/game_bf1_a_curves.json --kata content/katas/basic-form-1.json [--dir N]
 
-The curves file (make_from_track.py --dump) lists the pictures each move lands on and is held to ("holds"). Step k
-runs from the last held picture of the move before (picture 1 for the first move) to three pictures after its own move
-lands, and holds its last picture. The pictures in between, where the hero only stands still, are left out, so the
-motion starts the moment the move is tapped.
+The curves file (make_from_track.py --dump) lists, for every marked move in order (kicks too), the picture it lands on
+and the picture it is held to ("beats"). The game taps one step per written beat, so step k is that beat's clip: from
+the last held picture of the move before (picture 1 for the first) to three pictures after its own move lands. It
+holds its last picture. The pictures in between, where the hero only stands still, are left out, so the motion starts
+the moment the move is tapped.
+
+A written beat with no front foot (feet together: Break the Hold) has no mark in the video. Before a marked move its
+clip is the first part of the motion leading up to that move, cut at the stillest picture; after the last marked move
+it is the rest of the take.
 
 A kata walks over the floor and a sprite frame is small, so the hero is drawn with its hips kept over the frame's feet
 point (kata_follow.py) and each step carries "rootTrack": per picture, how far (frame pixels: right, down) the game
 must shift the sprite so the hero is where it really is on the floor, measured from the kata's first picture.
 """
 import bpy, sys, json, math, argparse
-ap = argparse.ArgumentParser(); ap.add_argument("--anim", required=True); ap.add_argument("--curves", required=True); ap.add_argument("--dir", default="N")
+ap = argparse.ArgumentParser(); ap.add_argument("--anim", required=True); ap.add_argument("--curves", required=True); ap.add_argument("--kata", required=True); ap.add_argument("--dir", default="N")
 ap.add_argument("--ppt", type=float, default=120.0); ap.add_argument("--elev", type=float, default=35.0)
 A = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
-C = json.load(open(A.curves)); hips = [r["hips"][:2] for r in C["frames"]]; holds = C["holds"]
+C = json.load(open(A.curves)); FR = C["frames"]; hips = [r["hips"][:2] for r in FR]; marks = C.get("beats") or C["holds"]; total = len(FR)
+written = [b for st in json.load(open(A.kata, encoding="utf-8"))["steps"] for b in st.get("beats", [])]
+assert sum(1 for b in written if b.get("lead")) == len(marks), "the written moves and the marked moves do not match"
 th = math.radians({"N": 180, "S": 0}[A.dir])
 def shift(f):                                            # frame f (from 1) -> sprite shift in frame pixels
     l, fw = hips[f - 1][0] - hips[0][0], hips[f - 1][1] - hips[0][1]; x, y = l, -fw
     wx, wy = x * math.cos(th) - y * math.sin(th), x * math.sin(th) + y * math.cos(th)
     return [round(wx * A.ppt, 2), round(-wy * A.ppt * math.sin(math.radians(A.elev)), 2)]
-src = bpy.data.actions[A.anim]; prev = 1; names = []
-for i, (F, H) in enumerate(holds, 1):
-    a, b = prev, min(F + 3, H); name = "%s_s%d" % (A.anim, i)
+def still(a, b):                                         # the stillest picture in the middle of a..b
+    lo, hi = a + max(2, int((b - a) * 0.25)), b - max(2, int((b - a) * 0.35))
+    sp = lambda f: sum(math.dist(FR[f - 1][k][:3], FR[f - 2][k][:3]) + math.dist(FR[f][k][:3], FR[f - 1][k][:3]) for k in ("hips", "handL", "handR"))
+    return min(range(lo, max(lo + 1, hi)), key=sp)
+cuts = []; prev = 1; m = 0
+for b in written:
+    if b.get("lead"):
+        F, H = marks[m]; m += 1; cuts.append((prev, min(F + 3, H))); prev = H
+    elif m < len(marks):
+        e = still(prev, marks[m][0]); cuts.append((prev, e)); prev = e
+    else:
+        cuts.append((prev, total)); prev = total
+src = bpy.data.actions[A.anim]; names = []
+for i, (a, b) in enumerate(cuts, 1):
+    b = max(b, a + 1); name = "%s_s%d" % (A.anim, i)
     if name in bpy.data.actions:
         bpy.data.actions.remove(bpy.data.actions[name])
     act = src.copy(); act.name = name; act.use_fake_user = True; act.frame_range = (a, b); act.use_frame_range = True
     act["sprite_fps"] = int(src["sprite_fps"]); act["sprite_loop"] = False; act["sprite_tags"] = ""; act["sprite_order"] = 900 + i
     act["sprite_info"] = json.dumps({"holdLastFrame": True, "note": "Move %d of %s, from Jay's video" % (i, A.anim), "rootTrack": [shift(f) for f in range(a, b + 1)]})
-    print("clip", name, a, b); prev = H; names.append(name)
+    print("clip", name, a, b); names.append(name)
 bpy.ops.wm.save_mainfile()
 print("CLIPS " + ",".join(names))

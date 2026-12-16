@@ -156,3 +156,11 @@ pinon 3). all front stances should be uniform in how wide the legs are." With `-
 3. Draw: `blender -b game_bf1_a.blend -P kata_follow.py -- <curves> incoming-art/tools/render_sprites.py --out build/kata/game_full/body-a/g0 --name player-a --size 192 --height 240 --ortho 1.6 --anchor-y 0.856 --directions N --anims <some steps> --layers <all but hair>` (several at once, one folder each).
 4. `merge_kata_game.py build/kata/game_full/body-a sprites-kata/body-a player-a`, then the hair track: `kata_follow.py -- <curves> hair_pin.py track --anims <all steps> --directions N --json sprites-kata/body-a/player-a.json`.
 5. `python tools/art-import/import_art.py player-a-kata-mapped` (and `-faces`, and body b).
+
+## More mapped katas in the game (Dec 16 2026)
+
+`source/build_kata_game.py --tracks build/kata --heroes <folder with hero_drill_a/b.blend> --only basic-form-2,keon`
+builds every kata in `katas.json` that has a `"game"` prefix: the motion at 20 pictures a second, one clip per tap
+(`make_kata_clips.py --kata`, kicks included), drawn for both bodies into `build/kata/game_full/`. Then, per body:
+`merge_kata_game.py`, `hair_pin.py track` through `kata_follow.py`, and `tools/art-import/import_art.py
+player-<body>-mapped-<kata id>` (and `-faces`). The raw frames in `sprites-kata/` are only in git for Basic Form 1.

@@ -2,7 +2,7 @@
 
 import Phaser from 'phaser';
 import { MOVEMENT, type BeltInfo } from '@dojo/sim';
-import { DEFAULT_LOOK, FACES, HAIRS, bigLookPack, drillPacks, sharpPacks, stagePack, stageSkinPack, kataPacks, lookPacks, skinLayers, type PlayerLook } from '../game/look';
+import { DEFAULT_LOOK, FACES, HAIRS, bigLookPack, drillPacks, mappedKataPacks, sharpPacks, stagePack, stageSkinPack, kataPacks, lookPacks, skinLayers, type PlayerLook } from '../game/look';
 import { drawBelt, makeCharacter } from '../ui/belt';
 import { type CharacterArt, addAnimations, characterArt, characterTop, combineArt, loadArt } from './art';
 import { LayeredSprite } from './LayeredSprite';
@@ -102,6 +102,14 @@ export function addKataMoves(scene: Phaser.Scene, sprite: LayeredSprite, look: P
   addAnimations(sprite.art, parts);
   // Skins have no kata art: kata practice is done in the plain gi, so the hair under a hood shows again.
   if (look.wear?.hidesHair) sprite.setLayer(look.hair, true);
+  return true;
+}
+
+/** Dec 16: adds one kata's mapped clips (from `mappedKataPacks`) to the hero. False if a pack isn't loaded yet. */
+export function addMappedKata(scene: Phaser.Scene, sprite: LayeredSprite, look: PlayerLook, kataId: string): boolean {
+  const parts = mappedKataPacks(look, kataId).map((pack) => characterArt(scene, pack, 'player'));
+  if (!parts.every((p): p is CharacterArt => !!p)) return false;
+  addAnimations(sprite.art, parts);
   return true;
 }
 
