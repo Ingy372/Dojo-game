@@ -1911,7 +1911,7 @@ Dec 13 (later): self-defense #16-30, first pass from Jay's video
 - **Not checked closely**: the three cleaned-up katas were checked from one still per move, not watched through. Known doubts: in Keon and David and Goliath the tool's reading of the floor looks off (it reads the lens as much longer than in Basic Form 1 and 2), so the distance travelled may be too big; step 9 of David and Goliath is filmed from behind and its four move times are estimates; the tool flagged Keon move 9 (facing) and David and Goliath move 19 (front foot) as not matching the video.
 - **Waiting on Jay**: notes on all the videos; the written steps for Pinon 1 and 2; the written steps for Pinon 3 and Nihanchi.
 
-## Dec 17: kata clean-up rules (Jay's notes on the overnight videos)
+## Dec 16 (night): kata clean-up rules (Jay's notes on the overnight videos)
 
 - Jay: most is good; broken arms, legs too wide in places, no arm behind the back (except Pinon 3), uniform front stances.
 - Measured every frame of all eight katas, then added rules to the kata builder: feet capped at front-stance length,

@@ -787,7 +787,7 @@ if A.kata:
         better = w_ > k_pw[s_]; k_pw[s_][better] = w_[better]; k_pt[s_][better] = loc_
     print("note kata: %d moves set in their stances; the floor pattern ends %.2f m from where it began" % (len(holds), float(np.linalg.norm(holds[-1]["hxy"] - x_hxy[0]))))
 if A.floor and A.feet_max > 0:
-    # Legs too wide (Jay, Dec 17). Between moves the feet read from the picture can spread into a split. The feet are
+    # Legs too wide (Jay, Dec 16). Between moves the feet read from the picture can spread into a split. The feet are
     # never further apart on the floor than a front stance is long: the foot that is moving is drawn in toward the
     # one that is standing. A raised foot (a kick) is given room for its height.
     c_p = {s_: (g_feet[s_]["p"][:, :2] - ankle_mid0) * S_LEG for s_ in ("L", "R")}
@@ -1047,7 +1047,7 @@ for PASS in (0, 1):
                 if Lv > full:
                     p = shp + v / Lv * full
             if A.floor:
-                # Arms (Jay, Dec 17). A hand is never behind the back (unless --back-ok): one the phone reads behind the
+                # Arms (Jay, Dec 16). A hand is never behind the back (unless --back-ok): one the phone reads behind the
                 # body is brought round to the side of it. And the arm never folds flat on itself: the fist keeps at
                 # least a third of the arm's length from its own shoulder.
                 yc = g_hy[i] + ct; fc = np.array([math.sin(yc), math.cos(yc), 0.0]); lc = np.array([math.cos(yc), -math.sin(yc), 0.0])
