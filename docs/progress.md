@@ -1908,3 +1908,4 @@ Dec 13 (later): self-defense #16-30, first pass from Jay's video
 - Pictures: `drafts/menu-look-dec16/`.
 - **Next:** Jay looks at the pictures; with his OK and green checks, copy to `main`.
 - **Live (Dec 16, Jay: "Put it live"):** the menu look is on `main`; GitHub's checks and Cloudflare's build were green on the branch first. Still to do: Jay plays it on his phone before the beta link goes out.
+- **Practice menus restyled (later Dec 16):** `ui/kataPractice.ts` (`menuCard`, `practiceRow`) and `ui/drillPractice.ts`. Seen at phone size: Practice Kata and the Practice chooser. Not seen: the self-defense and kick lists (same card and rows; my new white-belt test player had none to list). All tests pass. On the branch; waits on Jay's OK for `main`.

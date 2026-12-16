@@ -6,7 +6,7 @@
 // is kept small (real promotions get the big celebrations): misses, time if timed, and the bests. No power,
 // no Experience, no items (the rules are in packages/sim/src/kataPractice.ts).
 
-import { KIT, KIT_TONE, kitWell } from './kit';
+import { KIT, KIT_TONE, drawPanel, kitRibbon, kitWell } from './kit';
 import Phaser from 'phaser';
 import {
   askKataHint,
@@ -172,7 +172,7 @@ export class KataMenu {
     c.add(g);
     if (watch) c.add(watch);
     c.add(text(s, -W / 2 + 46, 0, 'Time Trial', 17).setOrigin(0, 0.5));
-    c.add(text(s, tx - 34, 0, on ? 'ON' : 'OFF', 12, on ? '#7fe0a8' : '#b8acd0').setOrigin(1, 0.5));
+    c.add(text(s, tx - 34, 0, on ? 'ON' : 'OFF', 12, on ? '#7fe0a8' : KIT.faint).setOrigin(1, 0.5));
     const zone = s.add.zone(cx, cy, W, H + 8).setInteractive({ useHandCursor: true });
     zone.on(Phaser.Input.Events.GAMEOBJECT_POINTER_UP, () => {
       sfx.unlock();
@@ -213,14 +213,11 @@ export function practiceRow(
   const { x, y, w, h } = o;
   const c = s.add.container(x + w / 2, y + h / 2);
   const g = s.add.graphics();
-  g.fillStyle(0x000000, 0.4).fillRoundedRect(-w / 2, -h / 2 + 4, w, h, 12);
-  g.fillStyle(0x45297a, 1).fillRoundedRect(-w / 2, -h / 2, w, h, 12);
-  g.fillStyle(0x6a3fb0, 1).fillRoundedRect(-w / 2, -h / 2, w, h - 4, 12);
-  g.fillStyle(0xffffff, 0.13).fillRoundedRect(-w / 2 + 4, -h / 2 + 3, w - 8, h * 0.38, 9);
-  g.lineStyle(2, 0xffffff, 0.5).strokeRoundedRect(-w / 2, -h / 2, w, h, 12);
+  // MENU POLISH (Dec 16, Jay: "make practice kata match the new menu look"): a blue kit tile.
+  drawPanel(g, -w / 2, -h / 2, w, h, { radius: 12, face: { top: 0x4a74ea, bottom: 0x2547b4, rim: 0x9dbaff } });
   // A round badge holding a little belt in this item's belt colour.
   const bx = -w / 2 + 26;
-  g.fillStyle(0x1b1429, 0.85).fillCircle(bx, -2, 18).lineStyle(2, GOLD, 0.7).strokeCircle(bx, -2, 18);
+  g.fillStyle(KIT.ink, 1).fillCircle(bx, -1, 19).fillStyle(KIT.well, 1).fillCircle(bx, -1, 16.5).lineStyle(2, GOLD, 0.85).strokeCircle(bx, -1, 16.5);
   c.add(g);
   const belt = o.belt;
   if (belt) {
@@ -234,7 +231,7 @@ export function practiceRow(
   const left = -w / 2 + 52;
   const avail = w - 52 - 34;
   const name = text(s, left, -h / 2 + h * 0.34 - 2, o.name, h < 50 ? 16 : 18).setOrigin(0, 0.5);
-  const info = text(s, left, h / 2 - h * 0.28, o.info, 11, '#e3d9f5').setOrigin(0, 0.5);
+  const info = text(s, left, h / 2 - h * 0.28, o.info, 11, KIT.soft).setOrigin(0, 0.5);
   for (const t of [name, info]) if (t.width > avail) t.setScale(avail / t.width);
   c.add([name, info]);
   if (o.star) {
@@ -255,7 +252,7 @@ export function practiceRow(
   const wh = Math.min(34, h - 12);
   const wx = w / 2 - 34 - ww / 2;
   const wg = s.add.graphics();
-  wg.fillStyle(0x1b1429, 0.9).fillRoundedRect(wx - ww / 2, -wh / 2, ww, wh, wh / 2).lineStyle(2, GOLD, 0.85).strokeRoundedRect(wx - ww / 2, -wh / 2, ww, wh, wh / 2);
+  wg.fillStyle(KIT.ink, 1).fillRoundedRect(wx - ww / 2 - 1.5, -wh / 2 - 1.5, ww + 3, wh + 3, wh / 2 + 1.5).fillStyle(KIT.well, 1).fillRoundedRect(wx - ww / 2, -wh / 2, ww, wh, wh / 2).lineStyle(2, GOLD, 0.9).strokeRoundedRect(wx - ww / 2 + 1, -wh / 2 + 1, ww - 2, wh - 2, wh / 2 - 1);
   c.add([wg, text(s, wx, 0, VOICE.watchButton, 14, '#ffd166').setOrigin(0.5)]);
   let room = avail - ww - 8;
   // Dec 3: the Make it real switch, left of Watch (a padlock until the first clean run).
@@ -264,8 +261,9 @@ export function practiceRow(
   if (o.real) {
     const r = o.real;
     const rg = s.add.graphics();
-    rg.fillStyle(r.on ? 0x1f5e44 : 0x1b1429, 0.9).fillRoundedRect(rx - rw / 2, -wh / 2, rw, wh, wh / 2);
-    rg.lineStyle(2, r.unlocked ? (r.on ? 0x7fe0a8 : GOLD) : 0x7a6f90, 0.85).strokeRoundedRect(rx - rw / 2, -wh / 2, rw, wh, wh / 2);
+    rg.fillStyle(KIT.ink, 1).fillRoundedRect(rx - rw / 2 - 1.5, -wh / 2 - 1.5, rw + 3, wh + 3, wh / 2 + 1.5);
+    rg.fillStyle(r.on ? KIT_TONE.green.lip : KIT.well, 1).fillRoundedRect(rx - rw / 2, -wh / 2, rw, wh, wh / 2);
+    rg.lineStyle(2, r.unlocked ? (r.on ? 0x7fe0a8 : GOLD) : KIT.wellRim, 0.9).strokeRoundedRect(rx - rw / 2 + 1, -wh / 2 + 1, rw - 2, wh - 2, wh / 2 - 1);
     c.add(rg);
     if (!r.unlocked) {
       // A small padlock (art audit B1: the Blender one; drawn if the art isn't loaded).
@@ -311,36 +309,13 @@ export function practiceRow(
 
 /** A practice menu's card: a drop shadow, a header band, a gold frame with corner studs, and the title with flourishes. */
 export function menuCard(s: Phaser.Scene, layer: Phaser.GameObjects.Container, width: number, x0: number, y0: number, cw: number, ch: number, HEAD: number, titleText: string, subtitle: string): void {
-  // The card: a drop shadow, a lighter header band, a gold frame with a thin inner line and gold corner studs.
+  // MENU POLISH (Dec 16): the kit's navy panel with a gold rim, and the gold ribbon title sitting on its top edge.
   const g = s.add.graphics();
-  g.fillStyle(0x000000, 0.45).fillRoundedRect(x0 + 3, y0 + 9, cw, ch, 20);
-  g.fillStyle(0x1b1429, 0.98).fillRoundedRect(x0, y0, cw, ch, 20);
-  g.fillStyle(0x2d2245, 1).fillRoundedRect(x0, y0, cw, HEAD - 10, { tl: 20, tr: 20, bl: 0, br: 0 });
-  g.fillStyle(0xffffff, 0.05).fillRoundedRect(x0 + 8, y0 + 6, cw - 16, 24, 12);
-  g.lineStyle(3, GOLD, 0.9).strokeRoundedRect(x0, y0, cw, ch, 20);
-  g.lineStyle(1, GOLD, 0.35).strokeRoundedRect(x0 + 7, y0 + 7, cw - 14, ch - 14, 14);
-  g.lineStyle(1.5, GOLD, 0.45).lineBetween(x0 + 18, y0 + HEAD - 10, x0 + cw - 18, y0 + HEAD - 10);
-  for (const [dx, dy] of [
-    [x0 + 16, y0 + 16],
-    [x0 + cw - 16, y0 + 16],
-    [x0 + 16, y0 + ch - 16],
-    [x0 + cw - 16, y0 + ch - 16],
-  ])
-    diamond(g, dx, dy, 4, GOLD, 0.85);
+  drawPanel(g, x0, y0, cw, ch, { radius: 18, gold: true });
+  g.lineStyle(1.5, KIT.panel.rim, 0.5).lineBetween(x0 + 18, y0 + HEAD - 10, x0 + cw - 18, y0 + HEAD - 10);
   layer.add(g);
-
-  // The title, with a gold flourish on each side.
-  const title = text(s, width / 2, y0 + 12, titleText, 26, '#ffd166').setOrigin(0.5, 0);
-  const fl = s.add.graphics();
-  const ty = y0 + 12 + title.height / 2;
-  for (const side of [-1, 1]) {
-    const a = width / 2 + side * (title.width / 2 + 10);
-    const b = a + side * 46;
-    fl.lineStyle(2, GOLD, 0.7).lineBetween(a, ty, b, ty);
-    diamond(fl, b + side * 5, ty, 5, GOLD, 0.9);
-  }
-  layer.add([fl, title]);
-  layer.add(text(s, width / 2, y0 + 48, subtitle, 13, '#d8cdee').setOrigin(0.5, 0));
+  layer.add(kitRibbon(s, width / 2, y0 - 16, titleText, 22, 190).parts);
+  layer.add(text(s, width / 2, y0 + 34, subtitle, 13, KIT.soft).setOrigin(0.5, 0));
 }
 
 export const INK_NUM = 0xfff6e0;
