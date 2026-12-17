@@ -67,7 +67,7 @@ import type { PracticePad } from '../ui/practicePad';
 import PRACTICE_WORDS from '../../../../content/dojo/practice-words.json';
 import { PrayerMenu } from '../ui/prayerMenu';
 import { playBow } from '../ui/bow';
-import { addExitCue } from '../ui/exitCue';
+import { addExitCue, addStandMarker } from '../ui/exitCue';
 import { GUIDE, TOUR, senseiBubble, setTownTourStep, tourGlow, townTourStep } from '../ui/homeTour';
 import { STAR_WALL_PACK, StarWall } from '../ui/starWall';
 import { FONT, crisp, view } from '../ui/theme';
@@ -103,6 +103,8 @@ export const EXIT_CUE_H = 0.8;
 
 /** How close (tiles, from the hero's feet to the thing's footprint) the hero must be for its button. */
 const NEAR = 1.3;
+/** The kinds of spot that offer a button when the hero stands by them. */
+const USED_KINDS = new Set(['read', 'target-wall', 'heavy-bag', 'shop']);
 /** The Bible on the red box (Jay, Nov 25): its picture is drawn at 160 px per tile, and heights show at cos(35 deg). */
 const BIBLE_TEX = 'prop-bible';
 const BIBLE_PPT = 160;
@@ -243,6 +245,9 @@ export class InsideScene extends WalkScene {
     const stops: Array<{ line: string; spot?: Vec2 }> = [
       { line: GUIDE.hannah, spot: hannah ? { x: hannah.spot[0], y: hannah.spot[1] } : undefined },
       { line: GUIDE.bag, spot: bag ? centre(bag) : undefined },
+      // Dec 17 (Jay): the practice spot on the logo, and the gold rings that mark every spot with something to do.
+      { line: GUIDE.practice, spot: INSIDE.kataSpot ? { ...INSIDE.kataSpot.center } : undefined },
+      { line: GUIDE.rings },
     ];
     let glow: Phaser.GameObjects.Container | null = null;
     const say = (i: number): void => {
@@ -259,7 +264,8 @@ export class InsideScene extends WalkScene {
       if (stop.spot) {
         glow = tourGlow(this, stop.spot.x * TILE, (stop.spot.y + 0.4) * TILE, TILE * 0.7, { shortArrow: true });
         this.worldLayer.add(glow);
-        this.lookAt = stop.spot;
+        // Look a little below the spot, so it sits above Sensei's words instead of behind them.
+        this.lookAt = { x: stop.spot.x, y: stop.spot.y + 1.7 };
       }
       senseiBubble(this, stop.line, () => say(i + 1), TOUR.next, 'bottom');
     };
@@ -317,7 +323,18 @@ export class InsideScene extends WalkScene {
     // Bottom to top: floor, walls, props; the exit cue; what stands and the hero; seat backs and
     // bag tops; the front wall.
     const topLayer = this.add.container(0, 0, tops.flat());
-    this.worldLayer.add([floorImg, wallsImg, propsImg, cue, this.standLayer, topLayer, frontWall].filter(Boolean));
+    this.worldLayer.add([floorImg, wallsImg, propsImg, cue, ...this.standMarkers(), this.standLayer, topLayer, frontWall].filter(Boolean));
+  }
+
+  /**
+   * Dec 17 (Jay): a gold "stand here" ring at every spot that offers a button (Pro Shop, star wall, the two
+   * boards, each Heavy Bag, the practice spot on the logo, the Bible), so little kids find every feature.
+   */
+  private standMarkers(): Phaser.GameObjects.Image[] {
+    const at: Vec2[] = INSIDE.spots.filter((s) => USED_KINDS.has(s.kind)).map((s) => ({ x: s.approachTile.x + 0.5, y: s.approachTile.y + 0.5 }));
+    if (INSIDE.kataSpot) at.push({ ...INSIDE.kataSpot.center });
+    if (INSIDE.prayerSpot) at.push({ ...INSIDE.prayerSpot.approach });
+    return at.map((p) => addStandMarker(this, p.x * TILE, p.y * TILE, TILE * 0.46));
   }
 
   /** The Bible lies in the middle of the red box's top, with a soft gold glow so it reads as something to walk up to. */
@@ -469,7 +486,7 @@ export class InsideScene extends WalkScene {
     let best: WalkUpSpot | null = null;
     let bestD = NEAR;
     for (const s of INSIDE.spots) {
-      if (s.kind !== 'read' && s.kind !== 'target-wall' && s.kind !== 'heavy-bag' && s.kind !== 'shop') continue;
+      if (!USED_KINDS.has(s.kind)) continue;
       const d = distToRect(pos, s.footprint);
       if (d < bestD) {
         best = s;

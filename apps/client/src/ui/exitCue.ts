@@ -67,3 +67,34 @@ function bakeArrow(scene: Phaser.Scene, s: number): string {
   g.destroy();
   return key;
 }
+
+/**
+ * Dec 17 (Jay): a "stand here" marker for every spot in a room that offers a button, so nothing is a mystery:
+ * a gold ring on the floor with two small footprints in it. (cx, cy) is its centre and `r` its radius, in world
+ * pixels. Drawn once into a texture, then shown as one image that breathes gently (still with reduced motion).
+ */
+export function addStandMarker(scene: Phaser.Scene, cx: number, cy: number, r: number): Phaser.GameObjects.Image {
+  const key = `stand-marker2-${Math.round(r)}`;
+  if (!scene.textures.exists(key)) {
+    const pad = 3;
+    const R = r * BAKE;
+    const c = (r + pad) * BAKE;
+    const g = scene.make.graphics({}, false);
+    // The floor is seen from above at a slant, so the ring is a flat oval.
+    g.fillStyle(GOLD, 0.4).fillEllipse(c, c, R * 2, R * 1.3);
+    g.lineStyle(2.5 * BAKE, 0x3b2a14, 0.45).strokeEllipse(c, c, R * 2 + BAKE * 2, R * 1.3 + BAKE * 2);
+    g.lineStyle(3 * BAKE, GOLD, 1).strokeEllipse(c, c, R * 2, R * 1.3);
+    // Two footprints: a sole and a heel each.
+    for (const side of [-1, 1]) {
+      const fx = c + side * R * 0.27;
+      g.fillStyle(0x3b2a14, 0.4).fillEllipse(fx, c - R * 0.05, R * 0.34, R * 0.5);
+      g.fillStyle(0xfff1c9, 0.95).fillEllipse(fx, c - R * 0.1, R * 0.26, R * 0.36);
+      g.fillStyle(0xfff1c9, 0.95).fillEllipse(fx, c + R * 0.2, R * 0.2, R * 0.18);
+    }
+    g.generateTexture(key, Math.ceil((r + pad) * 2 * BAKE), Math.ceil((r + pad) * 2 * BAKE));
+    g.destroy();
+  }
+  const img = scene.add.image(cx, cy, key).setScale(1 / BAKE);
+  if (!reducedMotion()) scene.tweens.add({ targets: img, alpha: { from: 0.6, to: 1 }, duration: 1000, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  return img;
+}
