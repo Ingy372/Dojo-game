@@ -1973,3 +1973,9 @@ Jay: "do another pass on refinement matching up kata description to mapping for 
 - **Move 5 (steps 6-7)** is read from the second run too: feet together, then a right front kick with a right outside block at the same time, left fist on the hip (Jay's words and the video; Toni's sheet says backfist and LF).
 - **Front kicks snap:** the knee comes up bent, the foot shoots out, comes back to the bent knee, then goes down (any kata step whose move name has `front-kick`). A standing foot that the video puts out of the leg's reach is brought in under the hip.
 - The floor pattern now ends 0.35 m from where it began. Checked on still pictures; Jay watches the video.
+
+### Dec 17 (fourth pass on Pinon 1; Jay: sliding "like crazy", the first three counts wrong, the kick's block should be a backfist)
+- **Sliding:** measured as floor travel of a foot that is down: about 9-11 m per foot over the kata before, about 1.3 m now. Three causes fixed in `make_from_track.py`: (1) between positions that share one stance (block, trap, punch) the feet and hips now stay put instead of following the video's legs; (2) where the hips end up out of the short leg's reach of a standing foot (kicks), the hips come over the foot, the foot is not dragged; (3) a foot that travels is lifted into a low step; and the last position's place is kept to the end instead of drifting back.
+- **First three counts** (block, trap, punch to the left): the video's legs are misread there (side-on, legs named the wrong way round), so the holds were cut to a few frames and the filmed arms showed through. The steps now say how long each is held (`"hold"`, seconds), the same for the right-hand set.
+- **Move 5:** the hand with the kick is a backfist to the bridge of the nose (arm out at face height as the kick lands), not an outside block.
+- Checked on still pictures and by the slide measure; Jay watches the video.

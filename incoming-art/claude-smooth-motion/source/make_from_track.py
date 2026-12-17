@@ -659,6 +659,7 @@ k_mw = {"L": np.zeros(N), "R": np.zeros(N)}; k_mt = {"L": np.zeros((N, 3)), "R":
 k_ew = {"L": np.zeros(N), "R": np.zeros(N)}; k_el = {"L": np.zeros((N, 3)), "R": np.zeros((N, 3))}
 k_pw = {"L": np.zeros(N), "R": np.zeros(N)}; k_pt = {"L": np.zeros((N, 3)), "R": np.zeros((N, 3))}
 k_op = {"L": np.zeros(N, bool), "R": np.zeros(N, bool)}
+n_reach = [0]
 k_fw = {"L": np.zeros(N), "R": np.zeros(N)}; k_fq = {"L": np.zeros(N), "R": np.zeros(N)}; k_fd = {"L": np.zeros(N), "R": np.zeros(N)}   # a front kick's snap
 e_prev = {}
 if A.kata:
@@ -721,7 +722,7 @@ if A.kata:
             f1 = int(np.searchsorted(src, nh[1] - 1e-6)) if nh else min(N - 1, F + 15)
             if bt.get("hands"):                           # this kick has its own hands (a block thrown with the kick): they arrive as the leg goes out
                 for k2, v2 in bt["hands"].items():
-                    parks.append((k2, max(0, F - 6), f1, np.array([(1.0 if k2 == "L" else -1.0) * v2[0], v2[1], v2[2] - H_HIP])))
+                    parks.append((k2, max(0, F - 1), f1, np.array([(1.0 if k2 == "L" else -1.0) * v2[0], v2[1], v2[2] - H_HIP])))
             else:
                 parks.append((hs_[0], f0, f1, np.array([ks * 0.15, -0.08, 0.145])))
                 parks.append((ot, f0, f1, np.array([ks * 0.13, -0.05, 0.24]) if "stacked" in str(bt.get("anim", "")) else np.array([ks * 0.06, 0.05, 0.17])))
@@ -745,6 +746,8 @@ if A.kata:
         while he < min(nx - 1, b + int(2.0 / dt)) and lockb[he] and abs(hips_yaw[he] - hips_yaw[b]) < 0.25:
             he += 1
         H = max(F + A.stick, int(np.searchsorted(src, he, side="right")) - 1)
+        if bt.get("hold"):                                # the video's legs could not show how long it is held: the steps say (seconds)
+            H = max(H, F + int(round(bt["hold"] * A.fps)))
         yT = near(DIRS[bt["dir"]], g_hy[F]); sg = 1.0 if bt["lead"] == "L" else -1.0
         if abs(yT - g_hy[F]) > 1.0:
             print("note kata: move %d is written facing %s but the video reads %.0f deg off that" % (k_ + 1, bt["dir"], math.degrees(g_hy[F] - yT)))
@@ -814,8 +817,12 @@ if A.kata:
     for k_ in range(len(holds) - 1):                     # a hold never runs into the next move
         holds[k_]["H"] = max(holds[k_]["F"] + 1, min(holds[k_]["H"], holds[k_ + 1]["F"] - 6))
     sm_ = lambda u: u * u * (3 - 2 * u)
-    def fit(x, key, sub=None, wrap=False):
-        """The filmed curve x bent so that it is exactly the written value through every hold."""
+    def fit(x, key, sub=None, wrap=False, pin=False):
+        """The filmed curve x bent so that it is exactly the written value through every hold. pin: between two holds
+        that stand on the same spot (a block, a trap and a punch in one stance) it does not leave the written value
+        at all, and after the last hold it keeps its place instead of drifting back to the filmed one, so the feet
+        do not slide."""
+        same_ = lambda k_: pin and k_ > 0 and all(np.allclose(holds[k_]["f"][q_], holds[k_ - 1]["f"][q_], atol=0.02) for q_ in ("L", "R"))
         x = np.array(x, float); out_ = x.copy(); val = lambda h_: (h_[key][sub] if sub else h_[key])
         T_ = [np.asarray(near(val(h_), x[h_["F"]]) if wrap else val(h_), float) for h_ in holds]
         for k_, h_ in enumerate(holds):
@@ -823,13 +830,13 @@ if A.kata:
             a0, o0 = (0, 0.0) if k_ == 0 else (holds[k_ - 1]["H"], T_[k_ - 1] - x[holds[k_ - 1]["H"]])
             o1 = T_[k_] - x[h_["F"]]
             for i_ in range(a0 + 1, h_["F"]):
-                u_ = sm_((i_ - a0) / (h_["F"] - a0)); out_[i_] = x[i_] + o0 * (1 - u_) + o1 * u_
+                u_ = sm_((i_ - a0) / (h_["F"] - a0)); out_[i_] = (T_[k_ - 1] * (1 - u_) + T_[k_] * u_) if same_(k_) else x[i_] + o0 * (1 - u_) + o1 * u_
         hl = holds[-1]; o0 = T_[-1] - x[hl["H"]]
         for i_ in range(hl["H"] + 1, N):
-            out_[i_] = x[i_] + o0 * (1 - sm_(min(1.0, (i_ - hl["H"]) / max(1, min(N - 1 - hl["H"], 45)))))
+            out_[i_] = x[i_] + o0 * (1.0 if pin else 1 - sm_(min(1.0, (i_ - hl["H"]) / max(1, min(N - 1 - hl["H"], 45)))))
         return out_
     old_yc = g_sy.copy()
-    k_hxy = fit(x_hxy, "hxy"); k_hz = fit(x_hz, "hz"); k_hy = fit(g_hy, "hy", wrap=True); k_ct = fit(x_ct, "ct"); g_ey = fit(g_ey, "ey", wrap=True)
+    k_hxy = fit(x_hxy, "hxy", pin=True); k_hz = fit(x_hz, "hz"); k_hy = fit(g_hy, "hy", wrap=True); k_ct = fit(x_ct, "ct"); g_ey = fit(g_ey, "ey", wrap=True)
     g_hip = g_hip.copy(); g_hip[:, :2] = k_hxy / S_LEG + ankle_mid0; g_hip[:, 2] = (k_hz - H_ANKLE) / S_LEG + stand_ankle
     g_hy = k_hy; g_sy = k_hy + k_ct / (1 + 0.2 * np.maximum(g_env["L"], g_env["R"]))
     g_dyaw = (k_hy + k_ct) - old_yc
@@ -839,11 +846,37 @@ if A.kata:
     zero = [dict(h_, z=0.0) for h_ in holds]
     for s_ in ("L", "R"):
         ft = g_feet[s_]; ft["p"] = ft["p"].copy()
-        ft["p"][:, :2] = fit(x_f[s_], "f", s_) / S_LEG + ankle_mid0
-        ft["yaw"] = fit(ft["yaw"], "fy", s_, wrap=True)
+        ft["p"][:, :2] = fit(x_f[s_], "f", s_, pin=True) / S_LEG + ankle_mid0
+        ft["yaw"] = fit(ft["yaw"], "fy", s_, wrap=True, pin=True)
         holds, keep_ = zero, holds
-        ft["p"][:, 2] = np.maximum(fit(x_up[s_], "z"), 0.0) / S_LEG + stand_ankle; ft["pitch"] = fit(ft["pitch"], "z")
+        ft["p"][:, 2] = np.maximum(fit(x_up[s_], "z", pin=True), 0.0) / S_LEG + stand_ankle; ft["pitch"] = fit(ft["pitch"], "z", pin=True)
         holds = keep_
+    # A standing foot stays where it stands (Jay, Dec 17: "sliding around like crazy"). Where the hips, bent to the
+    # written stances on their own, end up further from a standing foot than the short leg reaches (through a kick,
+    # mostly), it is the hips that come over the foot, eased over a few pictures, never the foot that is dragged.
+    for _ in range(2):
+        sh_ = np.zeros((N, 2))
+        for i_ in range(N):
+            need = []
+            for q_, sg_ in (("L", 1.0), ("R", -1.0)):
+                fz_ = (g_feet[q_]["p"][i_, 2] - stand_ankle) * S_LEG
+                if fz_ <= 0.03:
+                    j_ = k_hxy[i_] + sg_ * 0.085 * np.array([math.cos(k_hy[i_]), -math.sin(k_hy[i_])])
+                    mx_ = math.sqrt(max(1e-6, (H_LEG * 0.97) ** 2 - (k_hz[i_] - 0.02 - fz_ - H_ANKLE) ** 2))
+                    v_ = (g_feet[q_]["p"][i_, :2] - ankle_mid0) * S_LEG - j_; hd_ = float(np.linalg.norm(v_))
+                    if hd_ > mx_:
+                        need.append(v_ / hd_ * (hd_ - mx_))
+            if need:
+                sh_[i_] = np.mean(need, axis=0)
+        if not sh_.any():
+            break
+        k_hxy = k_hxy + gauss(sh_, 2.5) * 1.15
+    g_hip[:, :2] = k_hxy / S_LEG + ankle_mid0
+    # A foot that travels is in the air: one the video reads as dragged along the floor is lifted into a low step.
+    for q_ in ("L", "R"):
+        pq_ = g_feet[q_]["p"]; v_ = np.concatenate([[0.0], np.linalg.norm(np.diff(pq_[:, :2], axis=0), axis=1)]) * S_LEG
+        lift_ = gauss(np.clip((v_ - 0.006) / 0.02, 0, 1), 1.5) * 0.045
+        pq_[:, 2] = np.maximum(pq_[:, 2], stand_ankle + lift_ / S_LEG)
     # the hands stay where the move landed for as long as it is held (the filmed hand keeps wobbling), then catch up
     src_h = src.copy()
     for h_ in holds:
@@ -1036,6 +1069,8 @@ for PASS in (0, 1):
                 jx, jy, jz = hx + sg * 0.085 * math.cos(g_hy[i]), hy - sg * 0.085 * math.sin(g_hy[i]), hz - 0.02
                 mx = math.sqrt(max(1e-6, (H_LEG * 0.985) ** 2 - (jz - up - H_ANKLE) ** 2)); hd = math.hypot(px - jx, py - jy)
                 if hd > mx:
+                    n_reach[0] += 1
+                    n_reach.append((f, s, round(hd - mx, 2)))
                     px, py = jx + (px - jx) * mx / hd, jy + (py - jy) * mx / hd
             if g_kw[s][i] > 0:                               # the straight part of a swinging kick
                 th = PB["thigh." + s].head; j3 = np.array([th.x, -th.y, th.z])
@@ -1234,6 +1269,15 @@ act.frame_range = (1, total); act.use_frame_range = True
 act["sprite_fps"] = A.fps; act["sprite_loop"] = False; act["sprite_tags"] = ""; act["sprite_order"] = 900
 act["sprite_info"] = json.dumps({"holdLastFrame": True, "note": "From Jay's reference video (smooth motion sample)"})
 if A.dump:
+    if n_reach[0]:
+        print("note feet: a standing foot was out of the leg's reach and brought in on %d foot-frames" % n_reach[0])
+        r0_ = None
+        for q_ in sorted(set(n_reach[1:]), key=lambda z_: (z_[1], z_[0])) + [(10 ** 9, "", 0)]:
+            if r0_ and (q_[1] != r0_[1] or q_[0] > r1_[0] + 2):
+                print("note reach %s foot frames %d-%d, at most %.2f m" % (r0_[1], r0_[0], r1_[0], mxr_)); r0_ = None
+            if r0_ is None:
+                r0_ = q_; mxr_ = 0.0
+            r1_ = q_; mxr_ = max(mxr_, q_[2])
     json.dump({"fps": A.fps, "frames": dump, "holds": [[h_["F"] + 1, h_["H"] + 1] for h_ in holds] if A.kata else [], "beats": [[h_["F"] + 1, h_["H"] + 1] for h_ in beat_fr] if A.kata else []}, open(A.dump, "w"))   # holds: the pictures each kata move lands on and is held to
 bpy.ops.wm.save_as_mainfile(filepath=A.save)
 print("made", A.name, total, "frames; saved", A.save)
