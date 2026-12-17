@@ -228,24 +228,7 @@
      "stance": "front",
      "move": "high-block",
      "mark": "R:20.82",
-     "text": "RF step forward, RH overhead block",
-     "hands": {
-      "R": [
-       -0.07,
-       0.24,
-       1.05,
-       0,
-       1.0,
-       -0.1,
-       0.2
-      ],
-      "L": [
-       0.17,
-       0.0,
-       0.56,
-       0
-      ]
-     }
+     "text": "RF step forward, RH overhead block"
     },
     {
      "n": 3,
@@ -254,24 +237,7 @@
      "stance": "front",
      "move": "high-block",
      "mark": "L:22.38",
-     "text": "LF step forward, LH overhead block",
-     "hands": {
-      "L": [
-       -0.07,
-       0.24,
-       1.05,
-       0,
-       1.0,
-       -0.1,
-       0.2
-      ],
-      "R": [
-       0.17,
-       0.0,
-       0.56,
-       0
-      ]
-     }
+     "text": "LF step forward, LH overhead block"
     },
     {
      "n": 3,
@@ -280,24 +246,7 @@
      "stance": "front",
      "move": "high-block",
      "mark": "R:24.30",
-     "text": "RF step forward, RH overhead block",
-     "hands": {
-      "R": [
-       -0.07,
-       0.24,
-       1.05,
-       0,
-       1.0,
-       -0.1,
-       0.2
-      ],
-      "L": [
-       0.17,
-       0.0,
-       0.56,
-       0
-      ]
-     }
+     "text": "RF step forward, RH overhead block"
     },
     {
      "n": 4,

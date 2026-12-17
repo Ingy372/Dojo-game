@@ -655,6 +655,14 @@ FIST, OPEN = (1.0, 1.0, 1.0), (0.55, 1.75, 0.95)
 # the technique is taught, and held still until the next move begins. The foot that did not step stays exactly where
 # it was, so the steps add up to the kata's floor pattern. Between moves the filmed motion is kept, bent to fit.
 g_dyaw = np.zeros(N); g_hw = np.zeros(N)
+# A high block's arm is drawn longer (Jay, Dec 17: "there still isn't much slant on the elbow for the high block ... all high
+# blocks should look uniform"). The hero's arm is too short to hold a fist in front of the forehead with the elbow
+# bent, so for the block the upper arm and forearm stretch by ARM_HIGH along their length, which lets the elbow rise
+# out to the side and the forearm lie on a slant. k_as: how much of that stretch each arm has on each picture.
+ARM_HIGH = 1.8
+k_as = {"L": np.zeros(N), "R": np.zeros(N)}
+for s_ in ("L", "R"):
+    rig.data.bones["forearm." + s_].inherit_scale = "NONE"; rig.data.bones["hand." + s_].inherit_scale = "NONE"
 k_mw = {"L": np.zeros(N), "R": np.zeros(N)}; k_mt = {"L": np.zeros((N, 3)), "R": np.zeros((N, 3))}
 k_ew = {"L": np.zeros(N), "R": np.zeros(N)}; k_el = {"L": np.zeros((N, 3)), "R": np.zeros((N, 3))}
 k_pw = {"L": np.zeros(N), "R": np.zeros(N)}; k_pt = {"L": np.zeros((N, 3)), "R": np.zeros((N, 3))}
@@ -685,7 +693,7 @@ if A.kata:
             "outside-block-hip": {"lead": (0.15, 0.24, 0.94, 0, 0.3, 0.0, -0.9), "rear": HIP_},
             "spear-hand": {"lead": (0.01, 0.46, 0.71, 1), "rear": (-0.05, 0.24, 0.62, 1)},
             "punch": {"lead": (0.02, 0.42, 0.69, 0), "rear": HIP_}, "low-block": {"lead": (0.18, 0.31, 0.45, 0), "rear": HIP_},
-            "high-block": {"lead": (0.0, 0.31, 1.10, 0, 0.75, 0.1, 0.35), "rear": HIP_},   # out in front of the forehead, clear of the head (Jay, Dec 17)
+            "high-block": {"lead": (0.0, 0.33, 1.16, 0, 0.8, -0.1, 0.5), "rear": HIP_},   # out in front of the forehead, clear of the head (Jay, Dec 17)
             "reinforced-block": {"lead": (0.16, 0.25, 0.96, 0, 0.3, 0.0, -0.9), "rear": (-0.09, 0.17, 0.76, 0)}}
     ART.update({"knife-hand": (-35, None, None), "outside-block": (15, None, None), "outside-block-hip": (-15, None, None), "reinforced-block": (-20, None, None), "body-block": (-25, (0.10, 0.28, 0.92), None),
                 "hammer-fist": (-25, (0.10, 0.36, 0.62), None), "face-punch": (-14, (0.02, 0.42, 0.90), None), "face-punch/rear": (22, (0.02, 0.44, 0.90), None)})
@@ -823,7 +831,7 @@ if A.kata:
                 ph[side_] = POSE[base][nm_]
         ph.update({k2: tuple(v2) for k2, v2 in bt.get("hands", {}).items()})
         tgt["hp2"] = {k2: (np.array([*(O + (1.0 if k2 == "L" else -1.0) * v2[0] * l_ + v2[1] * d_), v2[2]]), bool(v2[3]) if len(v2) > 3 else False) for k2, v2 in ph.items()}
-        tgt["early"] = bt.get("early", "")
+        tgt["early"] = bt.get("early", ""); tgt["move"] = bt["move"]
         if bt.get("step"):                                # "step": lift (m): the foot that moves goes straight to its new spot, drawn (the filmed legs crossed)
             crescents.append(("R" if an == "L" else "L", F - 10, len(holds), float(bt["step"]), 0.0))
         tgt["wind"] = int(bt.get("wind", 0))
@@ -965,6 +973,8 @@ if A.kata:
                         u_ = sm_((i_ - Fs) / float(F - Fs)); k_mw[s2_][i_] = 1.0; k_mt[s2_][i_] = q0_ * (1 - u_) + p2_ * u_
         w_ = np.zeros(N); w_[Fs:F + 1] = ((np.arange(Fs, F + 1) - Fs) / max(1, F - Fs)) ** 2; w_[F:H + 1] = 1.0
         r_ = np.arange(H + 1, min(N, H + 9)); w_[r_] = 1 - sm_((r_ - H) / 9.0)
+        if "high-block" in h_.get("move", ""):
+            k_as[s_] = np.maximum(k_as[s_], w_)
         if h_["hp"] is not None:
             better = w_ > k_mw[s_]; k_mw[s_][better] = w_[better]; k_mt[s_][better] = h_["hp"]
         for s2_, (p2_, op_) in h_.get("hp2", {}).items():
@@ -1272,6 +1282,7 @@ for PASS in (0, 1):
                 yc = g_hy[i] + ct; lc = np.array([math.cos(yc), -math.sin(yc), 0.0]); fc = np.array([math.sin(yc), math.cos(yc), 0.0]); q_ = k_pt[s][i]
                 p = p + (np.array([hx, hy, hz]) + lc * q_[0] + fc * q_[1] + np.array([0, 0, q_[2]]) - p) * k_pw[s][i]
             if k_mw[s][i] > 0:                                                 # the kata's set stopping place, within the arm's reach
+                full = full * (1 + (ARM_HIGH - 1) * k_as[s][i])
                 p = p + (k_mt[s][i] - p) * k_mw[s][i]; v = p - shp; Lv = np.linalg.norm(v)
                 if Lv > full:
                     p = shp + v / Lv * full
@@ -1355,6 +1366,9 @@ for PASS in (0, 1):
         for s in ("L", "R"):
             key("foot_ik." + s, "location", "rotation_euler", frame=f)
             key("hand_ik." + s, "location", frame=f)
+            a_ = 1 + (ARM_HIGH - 1) * float(k_as[s][i])
+            PB["upper_arm." + s].scale = (1, a_, 1); PB["forearm." + s].scale = (1, a_, 1)
+            key("upper_arm." + s, "scale", frame=f); key("forearm." + s, "scale", frame=f)
             key("hand." + s, "scale", "rotation_euler", frame=f)
             key("elbow_pole." + s, "location", frame=f); key("knee_pole." + s, "location", frame=f)
         for prop in ("broom", "rag", "stick"):
