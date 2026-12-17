@@ -1001,6 +1001,17 @@ def to_local(v, hips3, yw):
     return np.array([d0 * math.cos(yw) - d1 * math.sin(yw), d0 * math.sin(yw) + d1 * math.cos(yw), v[2] - hips3[2]])
 def from_local(v, hips3, yw):
     return np.array([hips3[0] + v[0] * math.cos(yw) + v[1] * math.sin(yw), hips3[1] - v[0] * math.sin(yw) + v[1] * math.cos(yw), hips3[2] + v[2]])
+# A kata's knees (Jay, Dec 17: "wobble specifically in the knees ... jelly legs"). The tracked knee direction shakes a
+# little on every picture, even while the hero stands still in a stance. A foot that is on the floor has its knee over
+# its toes, which is how a stance is taught and does not shake; only a leg in the air (a kick, a step) follows the
+# video's knee, and that is smoothed harder.
+g_kl = {s_: np.ones(N) for s_ in ("L", "R")}
+if A.kata:
+    for s_ in ("L", "R"):
+        g_kl[s_] = gauss(np.clip(((g_feet[s_]["p"][:, 2] - stand_ankle) * S_LEG - 0.03) / 0.06, 0, 1), 2.0)
+        g_kn[s_] = gauss(g_kn[s_], 2.5)
+        cy_, sy_ = gauss(np.cos(g_feet[s_]["yaw"]), 2.0), gauss(np.sin(g_feet[s_]["yaw"]), 2.0)
+        g_feet[s_]["yaw"] = np.arctan2(sy_, cy_)
 ksm_sides = [s_ for s_ in ("L", "R") if kwin[s_].max() > 0]; ksm = {}
 for PASS in (0, 1):
     e_prev = {}
@@ -1245,6 +1256,7 @@ for PASS in (0, 1):
             kf = kf - ax * float(kf @ ax); upv = np.array([0.0, 0.0, 1.0]); upv = upv - ax * float(upv @ ax)
             kf = kf + upv * max(0.0, 1 - np.linalg.norm(kf)); kf /= np.linalg.norm(kf) + 1e-6
             k *= 1 - g_kw[s][i]
+            k *= g_kl[s][i]
             kd = kd - ax * float(kd @ ax); kd = kd / (np.linalg.norm(kd) + 1e-6) if np.linalg.norm(kd) > 0.25 else kf
             kd = kd * k + kf * (1 - k); kd /= np.linalg.norm(kd)
             if s in g_sk and g_sk[s]["w"][i] > 0:                              # side kick: the knee comes up at the target
