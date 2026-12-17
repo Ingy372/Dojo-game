@@ -20,6 +20,29 @@
      "dir": "L",
      "lead": "L",
      "stance": "cat",
+     "move": "catch",
+     "mark": "R:9.79",
+     "text": "Remaining in cat stance, catch hands on L hip, in fists RH over LH (the trap)",
+     "hands": {
+      "L": [
+       0.16,
+       0.02,
+       0.55,
+       0
+      ],
+      "R": [
+       -0.13,
+       0.08,
+       0.63,
+       0
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "dir": "L",
+     "lead": "L",
+     "stance": "cat",
      "move": "punch",
      "mark": "L:10.52",
      "text": "LH punch across the body, RH to R hip"
@@ -38,9 +61,65 @@
      "dir": "R",
      "lead": "R",
      "stance": "cat",
+     "move": "catch",
+     "mark": "L:15.27",
+     "text": "Remaining in cat stance, catch hands on R hip, in fists LH over RH (the trap)",
+     "hands": {
+      "R": [
+       0.16,
+       0.02,
+       0.55,
+       0
+      ],
+      "L": [
+       -0.13,
+       0.08,
+       0.63,
+       0
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "dir": "R",
+     "lead": "R",
+     "stance": "cat",
      "move": "punch",
      "mark": "R:16.46",
      "text": "RH punch across the body, LH to L hip"
+    },
+    {
+     "n": 6,
+     "dir": "B",
+     "lead": "R",
+     "stance": "together",
+     "move": "feet-together",
+     "mark": "R:19.98",
+     "anchor": "R",
+     "text": "Stepping forward with RF onto a 45-degree angle, ending with both feet together (hands as filmed)"
+    },
+    {
+     "n": 7,
+     "dir": "B",
+     "lead": "R",
+     "stance": "front",
+     "move": "front-kick",
+     "mark": "RF:20.88",
+     "text": "Front kick to the rear with an outside block at the same time (Jay, Dec 17; as filmed: R leg, R arm, L fist on the hip)",
+     "hands": {
+      "R": [
+       0.15,
+       0.24,
+       0.94,
+       0
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
     },
     {
      "n": 8,
@@ -48,7 +127,7 @@
      "lead": "L",
      "stance": "cat",
      "move": "knife-hand",
-     "mark": "L:21.75",
+     "mark": "L:22.87",
      "text": "Face forward, cat stance LF in front, LH knife-hand block"
     },
     {
@@ -57,7 +136,7 @@
      "lead": "R",
      "stance": "cat",
      "move": "knife-hand",
-     "mark": "R:24.54",
+     "mark": "R:24.91",
      "text": "RF step forward, cat stance, RH knife-hand block"
     },
     {
@@ -66,7 +145,7 @@
      "lead": "L",
      "stance": "cat",
      "move": "knife-hand",
-     "mark": "L:27.30",
+     "mark": "L:27.67",
      "text": "LF step forward, cat stance, LH knife-hand block"
     },
     {
@@ -75,7 +154,7 @@
      "lead": "R",
      "stance": "front",
      "move": "spear-hand",
-     "mark": "R:29.83",
+     "mark": "R:30.20",
      "text": "LH parry down, RF step forward, RH nukite to the solar plexus. Kiai"
     },
     {
@@ -84,7 +163,7 @@
      "lead": "L",
      "stance": "cat",
      "move": "knife-hand",
-     "mark": "L:33.11",
+     "mark": "L:33.48",
      "text": "Big special turn into cat stance facing R, LF forward, LH knife-hand block"
     },
     {
@@ -93,7 +172,7 @@
      "lead": "R",
      "stance": "cat",
      "move": "knife-hand",
-     "mark": "R:35.00",
+     "mark": "R:35.37",
      "text": "RF step into cat stance on a 45-degree angle, RH knife-hand block"
     },
     {
@@ -102,7 +181,7 @@
      "lead": "R",
      "stance": "cat",
      "move": "knife-hand",
-     "mark": "R:37.82",
+     "mark": "R:38.19",
      "text": "180-degree turn leading with RF, cat stance RF in front, RH knife-hand block"
     },
     {
@@ -111,7 +190,7 @@
      "lead": "L",
      "stance": "cat",
      "move": "knife-hand",
-     "mark": "L:39.93",
+     "mark": "L:40.30",
      "text": "LF step into cat stance on a 45-degree angle, LH knife-hand block"
     },
     {
@@ -120,7 +199,7 @@
      "lead": "L",
      "stance": "cross",
      "move": "outside-block-hip",
-     "mark": "R:42.27",
+     "mark": "R:42.64",
      "text": "With LF remaining in front, pivot into crossed-legged stance, LH goes to L hip and RH outside block (shoulder high) with fist facing you",
      "anchor": "L"
     },
@@ -130,7 +209,7 @@
      "lead": "R",
      "stance": "front",
      "move": "rear-leg-front-kick",
-     "mark": "RF:43.66",
+     "mark": "RF:44.03",
      "text": "RL straightforward kick, RF lands in front"
     },
     {
@@ -139,7 +218,7 @@
      "lead": "R",
      "stance": "front",
      "move": "reverse-punch",
-     "mark": "L:44.92",
+     "mark": "L:45.29",
      "text": "LH reverse punch",
      "anchor": "L"
     },
@@ -149,7 +228,7 @@
      "lead": "R",
      "stance": "cross",
      "move": "outside-block-hip",
-     "mark": "L:47.49",
+     "mark": "L:47.86",
      "text": "Pivot into crossed-legged stance with RF forward, RH goes to R hip and LH outside block (shoulder high) with fist facing you",
      "anchor": "R"
     },
@@ -159,7 +238,7 @@
      "lead": "L",
      "stance": "front",
      "move": "rear-leg-front-kick",
-     "mark": "LF:48.96",
+     "mark": "LF:49.33",
      "text": "LL straightforward kick, LF lands in front"
     },
     {
@@ -168,7 +247,7 @@
      "lead": "L",
      "stance": "front",
      "move": "reverse-punch",
-     "mark": "R:49.99",
+     "mark": "R:50.36",
      "text": "RH reverse punch",
      "anchor": "R"
     },
@@ -178,7 +257,7 @@
      "lead": "R",
      "stance": "front",
      "move": "reinforced-block",
-     "mark": "R:52.34",
+     "mark": "R:52.71",
      "text": "RF step onto 45-degree angle into slightly longer forward stance, reinforced block to the R (as filmed: RH outside block with the L fist pushed against the R elbow)",
      "anchor": "L"
     },
@@ -188,7 +267,7 @@
      "lead": "L",
      "stance": "front",
      "move": "low-block",
-     "mark": "L:55.58",
+     "mark": "L:55.95",
      "text": "Big special turn to the front, 45 degrees to the L, LF in front, LH downward block"
     },
     {
@@ -197,7 +276,7 @@
      "lead": "R",
      "stance": "front",
      "move": "high-block",
-     "mark": "R:57.68",
+     "mark": "R:58.05",
      "text": "RF slides forward, RH high block"
     },
     {
@@ -206,7 +285,7 @@
      "lead": "R",
      "stance": "front",
      "move": "low-block",
-     "mark": "R:60.19",
+     "mark": "R:60.56",
      "text": "RF steps 45 degrees to the R, RH downward block"
     },
     {
@@ -215,7 +294,7 @@
      "lead": "L",
      "stance": "front",
      "move": "high-block",
-     "mark": "L:62.02",
+     "mark": "L:62.39",
      "text": "LF slides forward, LH high block"
     }
    ]

@@ -1965,3 +1965,11 @@ Jay: "do another pass on refinement matching up kata description to mapping for 
 - **The big head hides a fist held over it,** so the high block in steps 2 and 4 stops in front of the forehead, where it shows.
 - **Step 20 for Jay to confirm:** the sheet has the left arm blocking with the right fist at its elbow; the video shows the right arm blocking with the left fist at its elbow, toward the rear-left. Drawn as filmed.
 - **Known:** the floor pattern ends about 1 m from where it began (was 0.66 m). Not looked into yet. Checked on still pictures only; Jay watches the video.
+
+### Dec 17 (third pass on Pinon 1; Jay: "MUCH better", five things left)
+- **High blocks** stop further out in front of the forehead, clear of the head (steps 2, 4, 22, 24).
+- **Knife hands:** the free hand sits palm up at the ribs.
+- **The trap** is in before both punches (steps 3 and 5): fists stacked on the hip, then the punch across the body.
+- **Move 5 (steps 6-7)** is read from the second run too: feet together, then a right front kick with a right outside block at the same time, left fist on the hip (Jay's words and the video; Toni's sheet says backfist and LF).
+- **Front kicks snap:** the knee comes up bent, the foot shoots out, comes back to the bent knee, then goes down (any kata step whose move name has `front-kick`). A standing foot that the video puts out of the leg's reach is brought in under the hip.
+- The floor pattern now ends 0.35 m from where it began. Checked on still pictures; Jay watches the video.

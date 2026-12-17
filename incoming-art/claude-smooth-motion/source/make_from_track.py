@@ -659,6 +659,7 @@ k_mw = {"L": np.zeros(N), "R": np.zeros(N)}; k_mt = {"L": np.zeros((N, 3)), "R":
 k_ew = {"L": np.zeros(N), "R": np.zeros(N)}; k_el = {"L": np.zeros((N, 3)), "R": np.zeros((N, 3))}
 k_pw = {"L": np.zeros(N), "R": np.zeros(N)}; k_pt = {"L": np.zeros((N, 3)), "R": np.zeros((N, 3))}
 k_op = {"L": np.zeros(N, bool), "R": np.zeros(N, bool)}
+k_fw = {"L": np.zeros(N), "R": np.zeros(N)}; k_fq = {"L": np.zeros(N), "R": np.zeros(N)}; k_fd = {"L": np.zeros(N), "R": np.zeros(N)}   # a front kick's snap
 e_prev = {}
 if A.kata:
     KB = [b_ for st_ in json.load(open(A.kata))["steps"] for b_ in st_.get("beats", []) if b_.get("lead")]   # a move with no front foot (feet together) is left as filmed
@@ -668,7 +669,7 @@ if A.kata:
     # points (out, ahead, up). "rear" is the same technique done with the back hand.
     ART = {"low-block": (-30, (0.18, 0.31, 0.45), None), "punch": (-14, (0.02, 0.42, 0.69), None), "punch/rear": (22, (0.02, 0.44, 0.69), None),
            "inside-block": (-22, (-0.05, 0.25, 0.93), (0.25, 0.2, -0.9)), "inside-block/rear": (12, (-0.05, 0.27, 0.93), (0.25, 0.2, -0.9)),
-           "high-block": (-24, (-0.05, 0.24, 1.07), (0.75, 0.1, 0.35)), "backfist": (-28, (0.15, 0.41, 0.95), (0.6, 0.0, 0.5)),
+           "high-block": (-38, (-0.05, 0.24, 1.07), (0.75, 0.1, 0.35)), "backfist": (-28, (0.15, 0.41, 0.95), (0.6, 0.0, 0.5)),
            "spear-hand": (-18, (0.01, 0.46, 0.71), None)}
     # Techniques that use both hands (Dec 17, the Pinons and Nahanchi): where each hand stops, for the hand on the lead
     # foot's side and for the other one: (out to its own side, ahead, up, open hand?). A beat's own "hands"
@@ -676,15 +677,16 @@ if A.kata:
     # A hand may also say where its elbow points (out, ahead, up) as three more numbers. The big head hides a fist held
     # over it, so a high block stops in front of the forehead, where it can be seen.
     HIP_ = (0.17, 0.0, 0.56, 0)
-    POSE = {"knife-hand": {"lead": (0.10, 0.31, 0.88, 1, 0.35, 0.0, -0.9), "rear": (0.02, 0.19, 0.69, 1)},
-            "outside-block": {"lead": (0.15, 0.30, 0.86, 0, 0.3, 0.05, -0.9), "rear": (0.04, 0.21, 1.10, 0, 0.8, 0.1, 0.35)},
+    POSE = {"knife-hand": {"lead": (0.10, 0.31, 0.88, 1, 0.35, 0.0, -0.9), "rear": (0.12, 0.10, 0.68, 1)},          # the free hand palm up at the ribs (Jay, Dec 17)
+            "outside-block": {"lead": (0.15, 0.30, 0.86, 0, 0.3, 0.05, -0.9), "rear": (0.02, 0.31, 1.06, 0, 0.8, 0.1, 0.35)},
             "outside-block-hip": {"lead": (0.15, 0.24, 0.94, 0, 0.3, 0.0, -0.9), "rear": HIP_},
             "spear-hand": {"lead": (0.01, 0.46, 0.71, 1), "rear": (-0.05, 0.24, 0.62, 1)},
             "punch": {"lead": (0.02, 0.42, 0.69, 0), "rear": HIP_}, "low-block": {"lead": (0.18, 0.31, 0.45, 0), "rear": HIP_},
-            "high-block": {"lead": (-0.05, 0.24, 1.07, 0, 0.75, 0.1, 0.35), "rear": HIP_},
+            "high-block": {"lead": (0.0, 0.31, 1.10, 0, 0.75, 0.1, 0.35), "rear": HIP_},   # out in front of the forehead, clear of the head (Jay, Dec 17)
             "reinforced-block": {"lead": (0.16, 0.25, 0.96, 0, 0.3, 0.0, -0.9), "rear": (-0.09, 0.17, 0.76, 0)}}
-    ART.update({"knife-hand": (-35, None, None), "outside-block": (-8, None, None), "outside-block-hip": (-15, None, None), "reinforced-block": (-20, None, None), "body-block": (-25, (0.10, 0.28, 0.92), None),
+    ART.update({"knife-hand": (-35, None, None), "outside-block": (15, None, None), "outside-block-hip": (-15, None, None), "reinforced-block": (-20, None, None), "body-block": (-25, (0.10, 0.28, 0.92), None),
                 "hammer-fist": (-25, (0.10, 0.36, 0.62), None), "face-punch": (-14, (0.02, 0.42, 0.90), None), "face-punch/rear": (22, (0.02, 0.44, 0.90), None)})
+    sm_ = lambda u: u * u * (3 - 2 * u)
     parks = []; beat_fr = []                             # beat_fr: every marked move in order (kicks too), for the game's step cuts
     if len(KB) != len(HS):
         print("note kata: %d written moves but %d marked moves; the first %d are matched" % (len(KB), len(HS), min(len(KB), len(HS))))
@@ -717,8 +719,24 @@ if A.kata:
             f0 = holds[-1]["H"] if holds else max(0, F - 20)
             nh = next((st_ for st_ in HS[k_ + 1:] if st_[0] in ("L", "R")), None)
             f1 = int(np.searchsorted(src, nh[1] - 1e-6)) if nh else min(N - 1, F + 15)
-            parks.append((hs_[0], f0, f1, np.array([ks * 0.15, -0.08, 0.145])))
-            parks.append((ot, f0, f1, np.array([ks * 0.13, -0.05, 0.24]) if "stacked" in str(bt.get("anim", "")) else np.array([ks * 0.06, 0.05, 0.17])))
+            if bt.get("hands"):                           # this kick has its own hands (a block thrown with the kick): they arrive as the leg goes out
+                for k2, v2 in bt["hands"].items():
+                    parks.append((k2, max(0, F - 6), f1, np.array([(1.0 if k2 == "L" else -1.0) * v2[0], v2[1], v2[2] - H_HIP])))
+            else:
+                parks.append((hs_[0], f0, f1, np.array([ks * 0.15, -0.08, 0.145])))
+                parks.append((ot, f0, f1, np.array([ks * 0.13, -0.05, 0.24]) if "stacked" in str(bt.get("anim", "")) else np.array([ks * 0.06, 0.05, 0.17])))
+            if "front-kick" in bt["move"]:
+                # A front kick snaps (Jay, Dec 17: "a bend at the knee and then extension, not just a straight lifting
+                # of the leg"): the knee comes up with the foot hanging under it, the foot shoots out, comes back to
+                # the bent knee, and only then goes down. q: 0 = knee up and bent, 1 = leg out.
+                s0 = hs_[0]; yk = near(DIRS[bt["dir"]], g_hy[F]) if bt.get("dir") else g_hy[F]
+                for i_ in range(max(0, F - 13), min(N, F + 15)):
+                    u_ = i_ - F
+                    w_ = sm_((u_ + 13) / 6.0) if u_ < -7 else (1.0 if u_ <= 8 else 1 - sm_((u_ - 8) / 6.0))
+                    q_ = 0.0 if u_ <= -4 else (((u_ + 4) / 4.0) ** 2 if u_ < 0 else (1.0 if u_ <= 2 else max(0.0, 1 - (u_ - 2) / 4.0)))
+                    if w_ > k_fw[s0][i_]:
+                        k_fw[s0][i_] = w_; k_fq[s0][i_] = q_; k_fd[s0][i_] = yk
+                g_ke[s0][max(0, F - 16):min(N, F + 18)] = 0.0
             beat_fr.append(dict(F=F, H=min(N - 1, F + 3)))
             continue
         if "kick" in bt["move"]:
@@ -1007,6 +1025,18 @@ for PASS in (0, 1):
                     v = v / Lv * Ln; px, py, up = jx + v[0], jy + v[1], max(0.0, jz + v[2] - H_ANKLE)
             if s in ksm:
                 px, py, up = (float(v) for v in ksm[s][0][f - 1])
+            if k_fw[s][i] > 0:                                # a front kick's snap: knee up and bent, out, back, down
+                sg = 1.0 if s == "L" else -1.0; yk = k_fd[s][i]; q_ = k_fq[s][i]
+                jx, jy, jz = hx + sg * 0.085 * math.cos(g_hy[i]), hy - sg * 0.085 * math.sin(g_hy[i]), hz - 0.02
+                a_ = 0.20 + (0.45 - 0.20) * q_; u_ = -0.16 + (0.10 + 0.16) * q_
+                tx, ty, tz = jx + math.sin(yk) * a_, jy + math.cos(yk) * a_, jz + u_
+                px += (tx - px) * k_fw[s][i]; py += (ty - py) * k_fw[s][i]; up += (max(0.0, tz - H_ANKLE) - up) * k_fw[s][i]
+            if A.kata and up <= 0.03:                        # a standing foot never leaves its leg either: one out of reach comes in under the hip
+                sg = 1.0 if s == "L" else -1.0
+                jx, jy, jz = hx + sg * 0.085 * math.cos(g_hy[i]), hy - sg * 0.085 * math.sin(g_hy[i]), hz - 0.02
+                mx = math.sqrt(max(1e-6, (H_LEG * 0.985) ** 2 - (jz - up - H_ANKLE) ** 2)); hd = math.hypot(px - jx, py - jy)
+                if hd > mx:
+                    px, py = jx + (px - jx) * mx / hd, jy + (py - jy) * mx / hd
             if g_kw[s][i] > 0:                               # the straight part of a swinging kick
                 th = PB["thigh." + s].head; j3 = np.array([th.x, -th.y, th.z])
                 v = np.array([px, py, up + H_ANKLE]) - j3; Lv = np.linalg.norm(v)
