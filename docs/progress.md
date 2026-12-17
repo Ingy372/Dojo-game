@@ -1916,3 +1916,4 @@ Dec 13 (later): self-defense #16-30, first pass from Jay's video
 - Not checked: a real iPhone.
 - Preview: https://claude-name-keyboard-fix-dojo-ascent.jay-lindemuth.workers.dev/
 - **Next:** Jay tries the name screen on his phone; with his OK and green checks, copy to `main`.
+- **Live (Dec 17, Jay: "Put it live"):** the fix is on `main`; GitHub's checks and Cloudflare's build were green on the branch first, and the live link serves the fixed build. Still to do: Jay tries the name screen on his iPhone.
