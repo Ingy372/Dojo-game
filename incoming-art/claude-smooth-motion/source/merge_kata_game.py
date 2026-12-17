@@ -5,9 +5,13 @@
 Each folder in <in> holds render_sprites.py output for some of the steps of some kata. The pictures are copied into <out>, the animations
 joined into <out>/<name>.json, and each step's rootTrack turned from frame pixels into tiles (the game moves the hero
 in tiles). Run hair_pin.py track on the result next (through kata_follow.py).
+Dec 17: an existing <out>/<name>.json is kept and the new steps are added to it (other katas' steps stay listed).
 """
 import json, os, shutil, sys
 src, out, name = sys.argv[1:4]; os.makedirs(out, exist_ok=True); meta = None
+old = os.path.join(out, name + ".json")
+if os.path.exists(old):
+    meta = json.load(open(old))
 for d in sorted(os.listdir(src)):
     p = os.path.join(src, d, name + ".json")
     if not os.path.exists(p):
