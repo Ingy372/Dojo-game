@@ -1,0 +1,496 @@
+{
+ "id": "nihanchi",
+ "name": "Nahanchi",
+ "from": "Toni Kennerson's written steps (email to Jay, 'Naihanchi.docx, Nov 25 2026'), matched to Jay's video IMG_1128 by Claude, Dec 17 2026. For the motion clean-up only: NOT game content and not yet checked by Jay. Each beat is one landed position: the way the body faces (F = front of the school; FL, BR... = 45 degrees), the foot in front (or the foot that stepped), the stance, the technique, 'mark' = the hand and the second of the video where it lands, and 'hands' = where each hand stops ([out to its own side, ahead, up, open]). Where the video and the written steps differ, the note says so. The salutation at the start and end is left as filmed. The sheet's second double punch of each half is 'straight forward'; in the video both go to the side, drawn as filmed.",
+ "steps": [
+  {
+   "n": 1,
+   "beats": [
+    {
+     "n": 4,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "ridge-hand",
+     "mark": "R:11.54",
+     "text": "LH fist to the hip, RH shoulder-high block with a palm-up ridge hand",
+     "hands": {
+      "R": [
+       0.4,
+       0.06,
+       0.8,
+       1
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     },
+     "look": "R",
+     "travel": [
+      "R",
+      0.45
+     ]
+    },
+    {
+     "n": 4,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "elbow-strike",
+     "mark": "L:13.65",
+     "text": "L elbow up and across the body, striking the open RH",
+     "hands": {
+      "L": [
+       -0.12,
+       0.2,
+       0.86,
+       0
+      ],
+      "R": [
+       -0.06,
+       0.24,
+       0.86,
+       1
+      ]
+     },
+     "look": "R"
+    },
+    {
+     "n": 4,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "chamber",
+     "mark": "R:15.25",
+     "text": "Both fists drop into chamber on the R hip",
+     "hands": {
+      "R": [
+       0.16,
+       0.0,
+       0.55,
+       0
+      ],
+      "L": [
+       -0.14,
+       0.06,
+       0.6,
+       0
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "low-block",
+     "mark": "L:16.85",
+     "text": "Look L, LH downward block to the L",
+     "hands": {
+      "L": [
+       0.32,
+       0.08,
+       0.45,
+       0
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     },
+     "look": "L"
+    },
+    {
+     "n": 5,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "cross-punch",
+     "mark": "R:17.54",
+     "text": "RH cross-body punch to the L",
+     "hands": {
+      "R": [
+       -0.22,
+       0.22,
+       0.68,
+       0
+      ],
+      "L": [
+       0.12,
+       0.26,
+       0.72,
+       0
+      ]
+     },
+     "look": "L"
+    },
+    {
+     "n": 6,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "body-block",
+     "mark": "R:21.82",
+     "text": "RF steps across to the L, the other foot sweeps up and lands. RH outside block",
+     "hands": {
+      "R": [
+       0.08,
+       0.26,
+       0.92,
+       0
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     },
+     "travel": [
+      "L",
+      0.58
+     ]
+    },
+    {
+     "n": 6,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "double-block",
+     "mark": "L:23.71",
+     "text": "Double block: LH outside block and RH low block",
+     "hands": {
+      "L": [
+       0.08,
+       0.26,
+       0.92,
+       0
+      ],
+      "R": [
+       0.14,
+       0.2,
+       0.45,
+       0
+      ]
+     }
+    },
+    {
+     "n": 6,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "backfist",
+     "mark": "R:26.04",
+     "text": "LH backfist to the face (arm upright), RH fist under the L elbow",
+     "hands": {
+      "L": [
+       0.02,
+       0.3,
+       0.98,
+       0
+      ],
+      "R": [
+       -0.12,
+       0.18,
+       0.7,
+       0
+      ]
+     }
+    },
+    {
+     "n": 7,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "double-punch",
+     "mark": "L:28.63",
+     "text": "LF sweeps up and back. Fists chamber, then double punch to the L",
+     "hands": {
+      "L": [
+       0.4,
+       0.06,
+       0.72,
+       0
+      ],
+      "R": [
+       -0.25,
+       0.22,
+       0.7,
+       0
+      ]
+     },
+     "look": "L"
+    },
+    {
+     "n": 8,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "double-punch",
+     "mark": "L:32.88",
+     "text": "RF sweeps up and back, fists chamber, then the double punch again",
+     "hands": {
+      "L": [
+       0.4,
+       0.06,
+       0.72,
+       0
+      ],
+      "R": [
+       -0.25,
+       0.22,
+       0.7,
+       0
+      ]
+     },
+     "look": "L"
+    },
+    {
+     "n": 9,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "ridge-hand",
+     "mark": "L:34.66",
+     "text": "RH fist to the hip, LH shoulder-high block with a palm-up ridge hand",
+     "hands": {
+      "L": [
+       0.4,
+       0.06,
+       0.8,
+       1
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     },
+     "look": "L"
+    },
+    {
+     "n": 9,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "elbow-strike",
+     "mark": "R:36.80",
+     "text": "R elbow up and across the body, striking the open LH",
+     "hands": {
+      "R": [
+       -0.12,
+       0.2,
+       0.86,
+       0
+      ],
+      "L": [
+       -0.06,
+       0.24,
+       0.86,
+       1
+      ]
+     },
+     "look": "L"
+    },
+    {
+     "n": 9,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "chamber",
+     "mark": "L:38.25",
+     "text": "Both fists drop into chamber on the L hip",
+     "hands": {
+      "L": [
+       0.16,
+       0.0,
+       0.55,
+       0
+      ],
+      "R": [
+       -0.14,
+       0.06,
+       0.6,
+       0
+      ]
+     }
+    },
+    {
+     "n": 10,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "low-block",
+     "mark": "R:39.80",
+     "text": "Look R, RH downward block to the R",
+     "hands": {
+      "R": [
+       0.32,
+       0.08,
+       0.45,
+       0
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     },
+     "look": "R"
+    },
+    {
+     "n": 10,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "cross-punch",
+     "mark": "L:40.61",
+     "text": "LH cross-body punch to the R",
+     "hands": {
+      "L": [
+       -0.22,
+       0.22,
+       0.68,
+       0
+      ],
+      "R": [
+       0.12,
+       0.26,
+       0.72,
+       0
+      ]
+     },
+     "look": "R"
+    },
+    {
+     "n": 11,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "body-block",
+     "mark": "L:45.38",
+     "text": "LF steps across to the R, the other foot sweeps up and lands. LH outside block",
+     "hands": {
+      "L": [
+       0.08,
+       0.26,
+       0.92,
+       0
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     },
+     "travel": [
+      "R",
+      0.58
+     ]
+    },
+    {
+     "n": 11,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "double-block",
+     "mark": "R:46.27",
+     "text": "Double block: RH outside block and LH low block",
+     "hands": {
+      "R": [
+       0.08,
+       0.26,
+       0.92,
+       0
+      ],
+      "L": [
+       0.14,
+       0.2,
+       0.45,
+       0
+      ]
+     }
+    },
+    {
+     "n": 11,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "backfist",
+     "mark": "R:47.27",
+     "text": "RH backfist to the face (arm upright), LH fist under the R elbow",
+     "hands": {
+      "R": [
+       0.02,
+       0.3,
+       0.98,
+       0
+      ],
+      "L": [
+       -0.12,
+       0.18,
+       0.7,
+       0
+      ]
+     }
+    },
+    {
+     "n": 12,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "double-punch",
+     "mark": "R:52.22",
+     "text": "RF sweeps up and back. Fists chamber, then double punch to the R",
+     "hands": {
+      "R": [
+       0.4,
+       0.06,
+       0.72,
+       0
+      ],
+      "L": [
+       -0.25,
+       0.22,
+       0.7,
+       0
+      ]
+     },
+     "look": "R"
+    },
+    {
+     "n": 13,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "double-punch",
+     "mark": "R:55.99",
+     "text": "LF sweeps up and back, fists chamber, then the double punch again",
+     "hands": {
+      "R": [
+       0.4,
+       0.06,
+       0.72,
+       0
+      ],
+      "L": [
+       -0.25,
+       0.22,
+       0.7,
+       0
+      ]
+     },
+     "look": "R"
+    }
+   ]
+  }
+ ]
+}

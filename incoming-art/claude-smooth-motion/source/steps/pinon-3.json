@@ -1,0 +1,414 @@
+{
+ "id": "pinon-3",
+ "name": "Pinon 3",
+ "from": "Toni Kennerson's written steps (email to Jay, 'Pinan 3.docx, Nov 7 2026'), matched to Jay's video IMG_1127 by Claude, Dec 17 2026. For the motion clean-up only: NOT game content and not yet checked by Jay. Each beat is one landed position: the way the body faces (F = front of the school; FL, BR... = 45 degrees), the foot in front (or the foot that stepped), the stance, the technique, 'mark' = the hand and the second of the video where it lands, and 'hands' = where each hand stops ([out to its own side, ahead, up, open]). Where the video and the written steps differ, the note says so. Step 8: the sheet says 'now facing front'; the video shows the body side-on with the downward block toward the front, drawn that way.",
+ "steps": [
+  {
+   "n": 1,
+   "beats": [
+    {
+     "n": 1,
+     "dir": "L",
+     "lead": "L",
+     "stance": "cat",
+     "move": "body-block",
+     "mark": "L:4.75",
+     "text": "90-degree turn to L into cat stance LF forward, RH parry across the body, then LH outside block"
+    },
+    {
+     "n": 2,
+     "dir": "L",
+     "lead": "R",
+     "stance": "together",
+     "move": "double-block",
+     "mark": "L:6.92",
+     "text": "Step up RF (feet together): RH outside block and LH downward block",
+     "hands": {
+      "R": [
+       0.1,
+       0.26,
+       0.92,
+       0
+      ],
+      "L": [
+       0.14,
+       0.2,
+       0.45,
+       0
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "dir": "L",
+     "lead": "R",
+     "stance": "together",
+     "move": "double-block",
+     "mark": "L:8.12",
+     "text": "Then LH outside block and RH downward block",
+     "hands": {
+      "L": [
+       0.1,
+       0.26,
+       0.92,
+       0
+      ],
+      "R": [
+       0.14,
+       0.2,
+       0.45,
+       0
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "dir": "R",
+     "lead": "R",
+     "stance": "cat",
+     "move": "body-block",
+     "mark": "R:10.86",
+     "text": "180-degree turn to R into cat stance RF forward, LH parry, then RH outside block"
+    },
+    {
+     "n": 4,
+     "dir": "R",
+     "lead": "L",
+     "stance": "together",
+     "move": "double-block",
+     "mark": "L:13.06",
+     "text": "Step up LF (feet together): LH outside block and RH downward block",
+     "hands": {
+      "L": [
+       0.1,
+       0.26,
+       0.92,
+       0
+      ],
+      "R": [
+       0.14,
+       0.2,
+       0.45,
+       0
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "dir": "R",
+     "lead": "L",
+     "stance": "together",
+     "move": "double-block",
+     "mark": "R:14.16",
+     "text": "Then RH outside block and LH downward block",
+     "hands": {
+      "R": [
+       0.1,
+       0.26,
+       0.92,
+       0
+      ],
+      "L": [
+       0.14,
+       0.2,
+       0.45,
+       0
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "dir": "F",
+     "lead": "L",
+     "stance": "cat",
+     "move": "body-block",
+     "mark": "L:16.71",
+     "text": "90-degree turn to the front into cat stance LF forward, RH parry, then LH outside block"
+    },
+    {
+     "n": 6,
+     "dir": "F",
+     "lead": "R",
+     "stance": "front",
+     "move": "spear-hand",
+     "mark": "R:19.16",
+     "text": "RF step forward, LH downward parry, RH spear hand stab over the L forearm. KIAI"
+    },
+    {
+     "n": 7,
+     "dir": "B",
+     "lead": "L",
+     "stance": "front",
+     "move": "hand-to-back",
+     "mark": "R:21.25",
+     "text": "180-degree turn to the rear, forward stance LF forward, open RH to the small of the back, LH fist on L hip",
+     "hands": {
+      "R": [
+       -0.04,
+       -0.13,
+       0.62,
+       1
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
+    },
+    {
+     "n": 8,
+     "dir": "R",
+     "lead": "L",
+     "stance": "horse",
+     "move": "low-block",
+     "mark": "L:23.41",
+     "text": "90-degree turn, LF moves forward into horse stance, LH downward block",
+     "hands": {
+      "L": [
+       0.32,
+       0.06,
+       0.45,
+       0
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
+    },
+    {
+     "n": 9,
+     "dir": "F",
+     "lead": "R",
+     "stance": "front",
+     "move": "punch",
+     "mark": "R:25.41",
+     "text": "RF step forward into forward stance, RH straight punch to the solar plexus"
+    },
+    {
+     "n": 10,
+     "dir": "B",
+     "lead": "R",
+     "stance": "open",
+     "move": "fists-on-hips",
+     "mark": "R:27.60",
+     "text": "180-degree turn to the rear with RF, feet shoulder width apart, fists on hips",
+     "hands": {
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
+    },
+    {
+     "n": 11,
+     "dir": "R",
+     "lead": "R",
+     "stance": "horse",
+     "move": "wing-block",
+     "mark": "R:29.87",
+     "text": "RF step forward into horse stance, RH wing block (fist stays on the hip, the elbow blocks)",
+     "hands": {
+      "R": [
+       0.14,
+       0.08,
+       0.58,
+       0
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
+    },
+    {
+     "n": 11,
+     "dir": "R",
+     "lead": "R",
+     "stance": "horse",
+     "move": "hammer-fist-side",
+     "mark": "R:30.67",
+     "text": "RH lateral hammer fist",
+     "hands": {
+      "R": [
+       0.4,
+       0.02,
+       0.74,
+       0
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     },
+     "look": "B"
+    },
+    {
+     "n": 12,
+     "dir": "L",
+     "lead": "L",
+     "stance": "horse",
+     "move": "wing-block",
+     "mark": "L:32.93",
+     "text": "LF step forward into horse stance, LH wing block",
+     "hands": {
+      "L": [
+       0.14,
+       0.08,
+       0.58,
+       0
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
+    },
+    {
+     "n": 12,
+     "dir": "L",
+     "lead": "L",
+     "stance": "horse",
+     "move": "hammer-fist-side",
+     "mark": "L:33.37",
+     "text": "LH lateral hammer fist",
+     "hands": {
+      "L": [
+       0.4,
+       0.02,
+       0.74,
+       0
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     },
+     "look": "B"
+    },
+    {
+     "n": 13,
+     "dir": "R",
+     "lead": "R",
+     "stance": "horse",
+     "move": "wing-block",
+     "mark": "R:35.42",
+     "text": "RF step forward into horse stance, RH wing block",
+     "hands": {
+      "R": [
+       0.14,
+       0.08,
+       0.58,
+       0
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
+    },
+    {
+     "n": 13,
+     "dir": "R",
+     "lead": "R",
+     "stance": "horse",
+     "move": "hammer-fist-side",
+     "mark": "R:35.85",
+     "text": "RH lateral hammer fist",
+     "hands": {
+      "R": [
+       0.4,
+       0.02,
+       0.74,
+       0
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     },
+     "look": "B"
+    },
+    {
+     "n": 14,
+     "dir": "B",
+     "lead": "L",
+     "stance": "front",
+     "move": "punch",
+     "mark": "L:37.98",
+     "text": "LF step forward into front stance, LH straight punch"
+    },
+    {
+     "n": 15,
+     "dir": "F",
+     "lead": "L",
+     "stance": "together",
+     "move": "elbow-and-cross-punch",
+     "mark": "R:40.17",
+     "text": "Rotate 180 degrees to face the front. LH elbow to the rear, RH cross-body punch over the L shoulder",
+     "hands": {
+      "R": [
+       -0.24,
+       0.08,
+       0.92,
+       0
+      ],
+      "L": [
+       0.16,
+       -0.12,
+       0.62,
+       0
+      ]
+     }
+    },
+    {
+     "n": 15,
+     "dir": "F",
+     "lead": "L",
+     "stance": "together",
+     "move": "elbow-and-cross-punch",
+     "mark": "L:41.64",
+     "text": "RH elbow to the rear, LH cross-body punch over the R shoulder",
+     "hands": {
+      "L": [
+       -0.24,
+       0.08,
+       0.92,
+       0
+      ],
+      "R": [
+       0.16,
+       -0.12,
+       0.62,
+       0
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

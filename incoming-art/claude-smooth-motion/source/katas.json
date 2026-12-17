@@ -52,48 +52,57 @@
     "game": "mapped_dg"
   },
   "pinon-1": {
-    "_note": "No written steps yet (Jay to send): as filmed, floor reading only, no stance or hand clean-up. The video holds two runs; this is the first (the second runs 68-129 s).",
+    "_note": "Written steps from Toni Kennerson (source/steps/pinon-1.json). The video holds two runs; this is the first (the second runs 68-129 s).",
     "video": "IMG_1125",
     "name": "smooth_kata_pinon1",
-    "title": "Pinon 1 (as filmed)",
+    "title": "Pinon 1",
     "t0": 2.5,
     "t1": 66.5,
     "--speed": 1.25,
     "--unswap": 1,
-    "strikes": ""
+    "strikes": "L:7.99,L:10.52,R:13.82,R:16.46,L:21.75,R:24.54,L:27.30,R:29.83,L:33.11,R:35.00,R:37.82,L:39.93,RF:43.60,L:44.23,LF:49.75,R:51.10,L:53.42,L:56.37,R:58.47,R:60.98,L:62.81",
+    "kata": "incoming-art/claude-smooth-motion/source/steps/pinon-1.json",
+    "--hold": 0.35
   },
   "pinon-2": {
-    "_note": "No written steps yet (Jay to send): as filmed, floor reading only, no stance or hand clean-up.",
+    "_note": "Written steps from Toni Kennerson (source/steps/pinon-2.json).",
     "video": "IMG_1126",
     "name": "smooth_kata_pinon2",
-    "title": "Pinon 2 (as filmed)",
+    "title": "Pinon 2",
     "t0": 2.2,
     "t1": 57.5,
     "--speed": 1.25,
     "--unswap": 1,
-    "strikes": ""
+    "strikes": "L:7.93,R:9.61,R:12.19,R:14.76,L:16.58,L:18.98,R:20.82,L:22.38,R:24.30,L:27.18,R:29.22,R:31.52,L:33.37,L:35.14,R:37.64,L:39.37,R:40.91,L:44.84,R:46.98,R:51.26,L:54.08",
+    "kata": "incoming-art/claude-smooth-motion/source/steps/pinon-2.json",
+    "--hold": 0.35
   },
   "pinon-3": {
-    "_note": "No written steps yet (Jay to send): as filmed, floor reading only. The video holds two runs; this is the first (the second runs 46-85 s).",
+    "_note": "Written steps from Toni Kennerson (source/steps/pinon-3.json). The video holds two runs; this is the first.",
     "video": "IMG_1127",
     "name": "smooth_kata_pinon3",
-    "title": "Pinon 3 (as filmed)",
+    "title": "Pinon 3",
     "t0": 2.5,
     "t1": 43.5,
     "--speed": 1.25,
     "--unswap": 1,
-    "strikes": "",
-    "--back-ok": 1
+    "strikes": "L:4.75,L:6.92,L:8.12,R:10.86,L:13.06,R:14.16,L:16.71,R:19.16,R:21.25,L:23.41,R:25.41,R:27.60,R:29.87,R:30.67,L:32.93,L:33.37,R:35.42,R:35.85,L:37.98,R:40.17,L:41.64",
+    "--back-ok": 1,
+    "kata": "incoming-art/claude-smooth-motion/source/steps/pinon-3.json",
+    "--hold": 0.35
   },
   "nihanchi": {
-    "_note": "No written steps yet (Jay to send): as filmed, floor reading only.",
+    "_note": "Written steps from Toni Kennerson (source/steps/nihanchi.json).",
     "video": "IMG_1128",
     "name": "smooth_kata_nihanchi",
-    "title": "Nahanchi (as filmed)",
+    "title": "Nahanchi",
     "t0": 2.5,
     "t1": 60.5,
     "--speed": 1.25,
     "--unswap": 1,
-    "strikes": ""
+    "strikes": "R:11.54,L:13.65,R:15.25,L:16.85,R:17.54,R:21.82,L:23.71,R:26.04,L:28.63,L:32.88,L:34.66,R:36.80,L:38.25,R:39.80,L:40.61,L:45.38,R:46.27,R:47.27,R:52.22,R:55.99",
+    "kata": "incoming-art/claude-smooth-motion/source/steps/nihanchi.json",
+    "--hold": 0.35,
+    "--center": 0
   }
 }

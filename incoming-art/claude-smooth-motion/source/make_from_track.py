@@ -658,6 +658,7 @@ g_dyaw = np.zeros(N); g_hw = np.zeros(N)
 k_mw = {"L": np.zeros(N), "R": np.zeros(N)}; k_mt = {"L": np.zeros((N, 3)), "R": np.zeros((N, 3))}
 k_ew = {"L": np.zeros(N), "R": np.zeros(N)}; k_el = {"L": np.zeros((N, 3)), "R": np.zeros((N, 3))}
 k_pw = {"L": np.zeros(N), "R": np.zeros(N)}; k_pt = {"L": np.zeros((N, 3)), "R": np.zeros((N, 3))}
+k_op = {"L": np.zeros(N, bool), "R": np.zeros(N, bool)}
 e_prev = {}
 if A.kata:
     KB = [b_ for st_ in json.load(open(A.kata))["steps"] for b_ in st_.get("beats", []) if b_.get("lead")]   # a move with no front foot (feet together) is left as filmed
@@ -669,10 +670,24 @@ if A.kata:
            "inside-block": (-22, (-0.05, 0.25, 0.93), (0.25, 0.2, -0.9)), "inside-block/rear": (12, (-0.05, 0.27, 0.93), (0.25, 0.2, -0.9)),
            "high-block": (-24, (-0.05, 0.24, 1.07), (0.75, 0.1, 0.35)), "backfist": (-28, (0.15, 0.41, 0.95), (0.6, 0.0, 0.5)),
            "spear-hand": (-18, (0.01, 0.46, 0.71), None)}
+    # Techniques that use both hands (Dec 17, the Pinons and Nahanchi): where each hand stops, for the hand on the lead
+    # foot's side and for the other one: (out to its own side, ahead, up, open hand?). A beat's own "hands"
+    # ({"L": [out, ahead, up, open], ...}) is used before these.
+    POSE = {"knife-hand": {"lead": (0.07, 0.33, 0.88, 1), "rear": (-0.12, 0.15, 0.66, 1)},
+            "outside-block": {"lead": (0.10, 0.28, 0.92, 0), "rear": (-0.04, 0.14, 1.07, 0)},
+            "spear-hand": {"lead": (0.01, 0.46, 0.71, 1), "rear": (-0.15, 0.24, 0.62, 1)}}
+    ART.update({"knife-hand": (-35, None, None), "outside-block": (-25, None, None), "body-block": (-25, (0.10, 0.28, 0.92), None),
+                "hammer-fist": (-25, (0.10, 0.36, 0.62), None), "face-punch": (-14, (0.02, 0.42, 0.90), None), "face-punch/rear": (22, (0.02, 0.44, 0.90), None)})
     parks = []; beat_fr = []                             # beat_fr: every marked move in order (kicks too), for the game's step cuts
     if len(KB) != len(HS):
         print("note kata: %d written moves but %d marked moves; the first %d are matched" % (len(KB), len(HS), min(len(KB), len(HS))))
-    DIRS = {"F": 0.0, "L": math.pi / 2, "R": -math.pi / 2, "B": math.pi}
+    DIRS = {"F": 0.0, "L": math.pi / 2, "R": -math.pi / 2, "B": math.pi, "FL": math.pi / 4, "FR": -math.pi / 4, "BL": 3 * math.pi / 4, "BR": -3 * math.pi / 4}
+    # Stances other than the front stance (a beat's "stance"; Dec 17, for the Pinons and Nahanchi, from Toni Kennerson's
+    # written steps): where the lead foot and the other foot stand from the stance's own spot (ahead, to the lead side),
+    # where the hips sit (ahead), how far they drop, and how far the lead / other foot turns out (degrees).
+    STANCES = {"front": ((0.30, 0.10), (-0.26, -0.10), 0.05, 0.11, 5, 35), "cat": ((0.21, 0.03), (-0.05, -0.06), -0.03, 0.10, 0, 45),
+               "horse": ((0.0, 0.29), (0.0, -0.29), 0.0, 0.15, 12, 12), "together": ((0.0, 0.07), (0.0, -0.07), 0.0, 0.0, 8, 8),
+               "open": ((0.0, 0.16), (0.0, -0.16), 0.0, 0.0, 8, 8)}
     x_hxy = (g_hip[:, :2] - ankle_mid0) * S_LEG
     x_hz = np.minimum(H_HIP + g_jump * S_LEG, H_ANKLE + (g_hip[:, 2] - stand_ankle) * S_LEG)
     x_f = {s_: (g_feet[s_]["p"][:, :2] - ankle_mid0) * S_LEG for s_ in ("L", "R")}
@@ -707,17 +722,24 @@ if A.kata:
         if abs(yT - g_hy[F]) > 1.0:
             print("note kata: move %d is written facing %s but the video reads %.0f deg off that" % (k_ + 1, bt["dir"], math.degrees(g_hy[F] - yT)))
         d_ = np.array([math.sin(yT), math.cos(yT)]); l_ = np.array([math.cos(yT), -math.sin(yT)])
-        offs = {"front": 0.30 * d_ + sg * 0.10 * l_, "back": -0.26 * d_ - sg * 0.10 * l_}
+        stn = bt.get("stance", "front"); SF, SB, s_fw, s_drop, s_yf, s_yb = STANCES[stn]
+        offs = {"front": SF[0] * d_ + sg * SF[1] * l_, "back": SB[0] * d_ + sg * SB[1] * l_}
         fs_, bs_ = ("L", "R") if sg > 0 else ("R", "L")
         seen = float((x_f[fs_][F] - x_f[bs_][F]) @ d_)
-        if seen < 0:
+        if seen < 0 and stn in ("front", "cat"):
             print("note kata: move %d is written %s foot forward but the video reads the other foot in front" % (k_ + 1, bt["lead"]))
         mv = {s_: float(np.linalg.norm(x_f[s_][F] - x_f[s_][pF])) for s_ in ("L", "R")}
         an = "L" if mv["L"] <= mv["R"] else "R"
         O = prev[an] - offs["front" if an == fs_ else "back"]
+        if bt.get("travel") and holds:                    # both feet moved (a cross step): the stance is this far on from the last one
+            O = holds[-1]["O"] + bt["travel"][1] * np.array([math.sin(DIRS[bt["travel"][0]]), math.cos(DIRS[bt["travel"][0]])])
+        elif bt.get("travel"):
+            O = x_hxy[0] + bt["travel"][1] * np.array([math.sin(DIRS[bt["travel"][0]]), math.cos(DIRS[bt["travel"][0]])])
         base = bt["move"].replace("reverse-", "")
         art = ART.get(base + "/rear") if hs_ != bt["lead"] else ART.get(base)
-        art = art or ART.get(base) or (-20, None, None)
+        art = art or ART.get(base) or ((-20 if stn == "front" else 0), None, None)
+        if stn in ("horse", "together", "open"):          # square stances: the hips face the way the beat says
+            art = (0, art[1], art[2])
         tw = -math.radians(art[0]) * sg                  # + = turned to the left
         # where the working fist stops, from the stance art, the same every time (Jay, Dec 16): a low block out over the
         # front knee, a punch on the middle line at the solar plexus
@@ -725,8 +747,16 @@ if A.kata:
         hp3 = np.array([*(O + hsg * art[1][0] * l_ + art[1][1] * d_), art[1][2]]) if art[1] else None
         hel = np.array(art[2], float) / np.linalg.norm(art[2]) if art[2] else None
         Fs = max(0, int(np.searchsorted(src, a - 1e-6)))
-        tgt = dict(dir=bt["dir"], F=F, H=H, Fs=Fs, hand=hs_, hp=hp3, el=hel, hxy=O + 0.05 * d_, hz=H_HIP - 0.11, hy=yT - tw, ct=-0.45 * tw, ey=yT,
-                   f={fs_: O + offs["front"], bs_: O + offs["back"]}, fy={fs_: yT + sg * math.radians(5), bs_: yT - sg * math.radians(35)})
+        tgt = dict(O=O.copy(), dir=bt["dir"], F=F, H=H, Fs=Fs, hand=hs_, hp=hp3, el=hel, hxy=O + s_fw * d_, hz=H_HIP - s_drop, hy=yT - tw, ct=-0.45 * tw, ey=near(DIRS[bt["look"]], yT) if bt.get("look") else yT,
+                   f={fs_: O + offs["front"], bs_: O + offs["back"]}, fy={fs_: yT + sg * math.radians(s_yf), bs_: yT - sg * math.radians(s_yb)})
+        ph = {}
+        for nm_, side_ in (("lead", fs_), ("rear", bs_)):
+            if nm_ in POSE.get(bt["move"], {}):
+                ph[side_] = POSE[bt["move"]][nm_]
+        ph.update({k2: tuple(v2) for k2, v2 in bt.get("hands", {}).items()})
+        tgt["hp2"] = {k2: (np.array([*(O + (1.0 if k2 == "L" else -1.0) * v2[0] * l_ + v2[1] * d_), v2[2]]), bool(v2[3]) if len(v2) > 3 else False) for k2, v2 in ph.items()}
+        if tgt["hp2"]:
+            tgt["hp"] = None
         holds.append(tgt); beat_fr.append(tgt); prev = {s_: tgt["f"][s_].copy() for s_ in ("L", "R")}; pF = F
     if not holds:
         raise SystemExit("kata: no hand moves marked")
@@ -746,6 +776,9 @@ if A.kata:
                         h_["f"][s_] = h_["f"][s_].copy(); h_["f"][s_][ax_] += sh_
                     if h_["hp"] is not None:
                         h_["hp"] = h_["hp"].copy(); h_["hp"][ax_] += sh_
+                    h_["O"][ax_] += sh_
+                    for k2 in h_.get("hp2", {}):
+                        h_["hp2"][k2][0][ax_] += sh_
                 print("note kata: the floor pattern moved %.2f m %s to sit evenly about the start" % (abs(sh_), (("right", "left"), ("back", "forward"))[ax_][sh_ > 0]))
     for k_ in range(len(holds) - 1):                     # a hold never runs into the next move
         holds[k_]["H"] = max(holds[k_]["F"] + 1, min(holds[k_]["H"], holds[k_ + 1]["F"] - 6))
@@ -797,6 +830,10 @@ if A.kata:
         r_ = np.arange(H + 1, min(N, H + 9)); w_[r_] = 1 - sm_((r_ - H) / 9.0)
         if h_["hp"] is not None:
             better = w_ > k_mw[s_]; k_mw[s_][better] = w_[better]; k_mt[s_][better] = h_["hp"]
+        for s2_, (p2_, op_) in h_.get("hp2", {}).items():
+            better = w_ > k_mw[s2_]; k_mw[s2_][better] = w_[better]; k_mt[s2_][better] = p2_
+            if op_:
+                k_op[s2_][max(0, Fs + (F - Fs) // 2):min(N, H + 5)] = True
         if h_["el"] is not None:
             better = w_ > k_ew[s_]; k_ew[s_][better] = w_[better]; k_el[s_][better] = h_["el"]
     for s_, f0, f1, loc_ in parks:
@@ -1018,7 +1055,7 @@ for PASS in (0, 1):
                     vz = min(v[2], full * 0.97); hh = math.hypot(v[0], v[1]) + 1e-6; hr = math.sqrt(full ** 2 - vz ** 2)
                     v = np.array([v[0] / hh * hr, v[1] / hh * hr, vz]); Lv = full
                 p = push_out(shp + v / Lv * full, (hx, hy, -drop), look_dir)
-            is_open = any(a <= t_src[i] <= b for a, b in open_spans[s])
+            is_open = any(a <= t_src[i] <= b for a, b in open_spans[s]) or bool(k_op[s][i])
             PB["hand." + s].scale = OPEN if is_open else FIST
             # elbow: points where Jay's elbow points
             e = turn(g_el[s][i], g_dyaw[i])

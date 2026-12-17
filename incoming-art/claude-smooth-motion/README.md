@@ -164,3 +164,11 @@ builds every kata in `katas.json` that has a `"game"` prefix: the motion at 20 p
 (`make_kata_clips.py --kata`, kicks included), drawn for both bodies into `build/kata/game_full/`. Then, per body:
 `merge_kata_game.py`, `hair_pin.py track` through `kata_follow.py`, and `tools/art-import/import_art.py
 player-<body>-mapped-<kata id>` (and `-faces`). The raw frames in `sprites-kata/` are only in git for Basic Form 1.
+
+## Written steps for Pinon 1-3 and Nahanchi (Dec 17 2026)
+
+`source/steps/<kata>.json` holds Toni Kennerson's written steps, matched by hand to Jay's videos (NOT game content).
+A beat may now carry: `"stance"` (`front`, `cat`, `horse`, `together`, `open`; see `STANCES` in `make_from_track.py`),
+a 45-degree `"dir"` (`FL`, `FR`, `BL`, `BR`), `"look"` (where the head turns), `"hands": {"L": [out, ahead, up, open], "R": [...]}`
+(where each hand stops, in metres from the hips, relative to the way the body faces), and `"travel": [dir, metres]`
+for a stance both feet moved into (Nahanchi's cross steps). The `mark` of each beat is copied into `strikes` in `katas.json`.
