@@ -95,6 +95,10 @@ export class SetupScene extends Phaser.Scene {
   }
 
   private showFields(topShare: number): void {
+    // Dec 17 (Jay's phone): the phone keyboard opening changes the screen size, which redraws this
+    // screen. The boxes must survive that: making new ones drops the typing focus and the keyboard
+    // closes again at once. They are placed in percentages, so they need no move either.
+    if (this.fields?.isConnected) return;
     this.removeFields();
     const host = document.getElementById('game') ?? document.body;
     const row = document.createElement('div');

@@ -1908,3 +1908,11 @@ Dec 13 (later): self-defense #16-30, first pass from Jay's video
 - Pictures: `drafts/menu-look-dec16/`.
 - **Next:** Jay looks at the pictures; with his OK and green checks, copy to `main`.
 - **Live (Dec 16, Jay: "Put it live"):** the menu look is on `main`; GitHub's checks and Cloudflare's build were green on the branch first. Still to do: Jay plays it on his phone before the beta link goes out.
+
+## Dec 17: name screen keyboard fix (branch `claude/name-keyboard-fix`)
+- Jay's phone (Chrome app on iPhone): on the name screen the keyboard opened and closed again at once.
+- Cause: the keyboard opening changes the screen size; the name screen redrew and replaced its two typing boxes with new ones, so the tapped box was gone. Fix in `SetupScene.showFields`: the boxes are kept while they are on screen.
+- Checked: all tests (1,941 rules, 21 game, 24 server), type checks and both builds pass. In the test browser the selected box now survives a size change (before the fix it was deleted). No automatic test was added: a test of page typing boxes needs a new tool (a pretend browser page), which needs Jay's OK.
+- Not checked: a real iPhone.
+- Preview: https://claude-name-keyboard-fix-dojo-ascent.jay-lindemuth.workers.dev/
+- **Next:** Jay tries the name screen on his phone; with his OK and green checks, copy to `main`.
