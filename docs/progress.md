@@ -2017,3 +2017,32 @@ Jay: "do another pass on refinement matching up kata description to mapping for 
 - **Download:** 41 MB of new kata art in the app (both bodies). A player loads only their own body's pack for the kata they start: Pinon 1 6.0 MB, Pinon 2 5.1, Pinon 3 4.4-4.5, Nahanchi 3.8-3.9. Keon and David and Goliath stay about the same size.
 - **Waiting on Jay:** the tap lists and arrows (45-degree lines shown as front/back), the 14 new button names, Nahanchi count 3 (the motion has no position for it), and kiai: only where the sheets say (Pinon 1 count 11, Pinon 3 count 6; none in Pinon 2 or Nahanchi). Nahanchi's first tap is long (the salutation plays in it, about 7 s).
 - **Not checked:** on a real phone; the pictures only as still frames and sheets, not watched as video.
+- **Next:** Jay looks at the previews and plays the preview link; OK (or changes) for the art, names and prices; decide whether the Floor Keeper should also pause (can't be hurt) while it transforms.
+
+## One menu look: U-KIT (2026-11-23, branch `claude/unified-ui`, from `claude/visual-overhaul`)
+- Jay's playthrough note: the menus looked like three different games. Jay approved the unified mockup (Archero 2 / Survivor.io style), the two fonts, and all menus. Details in decisions.md (U-KIT).
+- New `ui/kit.ts` (the one look), Lilita One + Nunito bundled, every button restyled through `button()`, and every menu moved onto the kit (list in decisions.md).
+- Checked in a real browser on a small (667 × 375) and a large (932 × 430) phone: Training Board, My Path, the Book, Equipment, Practice Kata, the Shop, the Look screen, Street Smarts, the title.
+- 1,685 tests pass (16 new); type checks and both builds pass. Not on `main`.
+- **Next:** Jay plays the menus on his phone and says what to change; then copy to `main` with his OK.
+
+## Dec 16: menu look merged and upgraded (branch `claude/menu-look`)
+- Jay asked for the unmerged Nov 23 menu work, then for it to be upgraded before the beta link goes out. Details in decisions.md (Dec 16).
+- Merged `claude/unified-ui` onto `main` (17 files clashed; settled by hand), then the upgrades in `ui/kit.ts`, `ui/button.ts`, `ui/shop.ts`, `HomeScene`, `SetupScene`, `StreetSmartsScene`.
+- All tests pass (1,941 rules, 21 game, 24 server); type checks and the beta build pass. Checked in the test browser at phone size (844 x 390) with no errors: title, name, belt, Look, Training Board (three tabs), My Path, the Book (four tabs), Equipment, Shop, Settings, Practice Kata, Street Smarts, and a Tower room starting.
+- Not checked: a real phone; speed on a slow phone (the drifting lights and extra shading are new drawing work); celebrations and the Insight picker were not opened.
+- Pictures: `drafts/menu-look-dec16/`.
+- **Next:** Jay looks at the pictures; with his OK and green checks, copy to `main`.
+- **Live (Dec 16, Jay: "Put it live"):** the menu look is on `main`; GitHub's checks and Cloudflare's build were green on the branch first. Still to do: Jay plays it on his phone before the beta link goes out.
+- **Practice menus restyled (later Dec 16):** `ui/kataPractice.ts` (`menuCard`, `practiceRow`) and `ui/drillPractice.ts`. Seen at phone size: Practice Kata and the Practice chooser. Not seen: the self-defense and kick lists (same card and rows; my new white-belt test player had none to list). All tests pass. On the branch; waits on Jay's OK for `main`.
+- **Dojo markers and the practice step in the guide (Dec 17):** gold "stand here" rings at every spot with a button in Action Zone (`addStandMarker` in `ui/exitCue.ts`, placed by `InsideScene.standMarkers`), and two new guide lines in `content/tutorial/chapters.json` (`practice`, `rings`; words wait on Jay's OK). Seen at phone size with no errors: the rings at the logo, Bible, bags, boards, star wall and Pro Shop, and the whole guide stop. All tests pass. Not checked: a real phone. On the branch; waits on Jay's OK for `main`.
+
+## Dec 17: name screen keyboard fix (branch `claude/name-keyboard-fix`)
+- Jay's phone (Chrome app on iPhone): on the name screen the keyboard opened and closed again at once.
+- Cause: the keyboard opening changes the screen size; the name screen redrew and replaced its two typing boxes with new ones, so the tapped box was gone. Fix in `SetupScene.showFields`: the boxes are kept while they are on screen.
+- Checked: all tests (1,941 rules, 21 game, 24 server), type checks and both builds pass. In the test browser the selected box now survives a size change (before the fix it was deleted). No automatic test was added: a test of page typing boxes needs a new tool (a pretend browser page), which needs Jay's OK.
+- Not checked: a real iPhone.
+- Preview: https://claude-name-keyboard-fix-dojo-ascent.jay-lindemuth.workers.dev/
+- **Next:** Jay tries the name screen on his phone; with his OK and green checks, copy to `main`.
+- **Live (Dec 17, Jay: "Put it live"):** the fix is on `main`; GitHub's checks and Cloudflare's build were green on the branch first, and the live link serves the fixed build. Still to do: Jay tries the name screen on his iPhone.
+- **Live (Dec 17, Jay: "Words OK, go live"):** the dojo markers, the two new guide lines (approved by Jay) and the Practice Kata restyle are on `main`, merged with the name screen keyboard fix that was already there. GitHub's checks and Cloudflare's build were green; the live build contains the new lines and the marker. Still to do: Jay plays it on his phone.

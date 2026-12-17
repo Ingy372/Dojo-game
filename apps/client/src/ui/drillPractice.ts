@@ -4,6 +4,7 @@
 // right button, Watch shows it and says each step, Hint lights the next step. The rules are in
 // packages/sim/src/drills.ts; every word is in content/dojo/practice-words.json.
 
+import { drawPanel } from './kit';
 import Phaser from 'phaser';
 import { askDrillHint, drillDone, drillHint, newDrillRun, tapDrillMove, type DrillBeat, type DrillDef, type DrillMoveDef, type DrillRun } from '@dojo/sim';
 import { sfx } from '../audio/Sfx';
@@ -57,17 +58,20 @@ export class PracticeMenu {
     menuCard(s, this.layer, width, x0, y0, cw, ch, HEAD, WORDS.menuTitle, WORDS.menuLine);
     const cols = n === 1 ? 1 : 2;
     const tw = (cw - 36 - (cols - 1) * GAP) / cols;
-    const COLORS: Record<PracticeKind, number> = { kata: 0x6a3fb0, defense: 0x2f6fb5, kick: 0xc97a16, calls: 0x2a8a6a };
+    const FACES: Record<PracticeKind, { top: number; bottom: number; rim: number }> = {
+      kata: { top: 0xa86bf0, bottom: 0x6a2fc0, rim: 0xe2c4ff },
+      defense: { top: 0x5aa2ff, bottom: 0x2456c8, rim: 0xb7dcff },
+      kick: { top: 0xffc24a, bottom: 0xd9800f, rim: 0xfff1b0 },
+      calls: { top: 0x5fd88a, bottom: 0x239a52, rim: 0xc8ffd8 },
+    };
     const NAMES: Record<PracticeKind, [string, string]> = { kata: [WORDS.kata, WORDS.kataLine], defense: [WORDS.defense, WORDS.defenseLine], kick: [WORDS.kick, WORDS.kickLine], calls: [WORDS.calls, WORDS.callsLine] };
     this.kinds.forEach((k, i) => {
       const x = x0 + 18 + (i % cols) * (tw + GAP);
       const y = y0 + HEAD + Math.floor(i / cols) * (tileH + GAP);
       const c = s.add.container(x + tw / 2, y + tileH / 2);
       const g = s.add.graphics();
-      g.fillStyle(0x000000, 0.4).fillRoundedRect(-tw / 2, -tileH / 2 + 4, tw, tileH, 14);
-      g.fillStyle(COLORS[k], 1).fillRoundedRect(-tw / 2, -tileH / 2, tw, tileH, 14);
-      g.fillStyle(0xffffff, 0.13).fillRoundedRect(-tw / 2 + 4, -tileH / 2 + 3, tw - 8, tileH * 0.4, 10);
-      g.lineStyle(2, 0xffffff, 0.6).strokeRoundedRect(-tw / 2, -tileH / 2, tw, tileH, 14);
+      // MENU POLISH (Dec 16): each choice is a kit tile in its own colour (the colours keep their meaning).
+      drawPanel(g, -tw / 2, -tileH / 2, tw, tileH, { radius: 14, face: FACES[k] });
       c.add(g);
       const name = text(s, 0, -10, NAMES[k][0], 20).setOrigin(0.5);
       const line = text(s, 0, 16, NAMES[k][1], 11, '#f1ead8').setOrigin(0.5);

@@ -24,6 +24,7 @@ import { loadSave } from './game/save';
 import { startTracking, trackScene } from './game/track';
 
 declare const __BUILD_TIME__: string;
+import { installKitText } from './ui/kit';
 
 // B-SAFE: a grown-up's wipe finishes here, before anything reads the save.
 finishPendingWipe();
@@ -56,6 +57,13 @@ function screenSize(): { width: number; height: number } {
 }
 
 setScreenSize(screenSize().width, screenSize().height);
+
+// U-KIT: one look for all words; wait (at most 2 s) for the bundled fonts so no menu draws in a stand-in font.
+installKitText();
+await Promise.race([
+  Promise.all([document.fonts.load("20px 'Lilita One'"), document.fonts.load("14px 'Nunito'"), document.fonts.load("bold 14px 'Nunito'")]).catch(() => undefined),
+  new Promise((done) => setTimeout(done, 2000)),
+]);
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,

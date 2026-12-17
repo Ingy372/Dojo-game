@@ -9,6 +9,7 @@ import { sfx } from '../audio/Sfx';
 import { loadSave, writeSave } from '../game/save';
 import { baseFeed } from '../game/student';
 import { button } from '../ui/button';
+import { kitBackdrop, kitCard } from '../ui/kit';
 import { crisp, FONT, hiDpi, view } from '../ui/theme';
 import { GREEN } from '../ui/tokens';
 
@@ -63,6 +64,11 @@ export class SetupScene extends Phaser.Scene {
 
   private render(): void {
     this.ui.removeAll(true);
+    // MENU POLISH (Dec 16): the first two screens wear the menu look too (the sky, and a card behind the choices).
+    const { width, height } = view(this);
+    this.ui.add(kitBackdrop(this, width, height));
+    const cw = Math.min(680, width - 16);
+    this.ui.add(kitCard(this, (width - cw) / 2, 2, cw, Math.min(height - 8, this.step === 'name' ? Math.round(height * 0.36) + 140 : 312), { topLeft: true, alpha: 0.82 }));
     if (this.step === 'name') this.renderName();
     else {
       this.removeFields();
@@ -89,6 +95,10 @@ export class SetupScene extends Phaser.Scene {
   }
 
   private showFields(topShare: number): void {
+    // Dec 17 (Jay's phone): the phone keyboard opening changes the screen size, which redraws this
+    // screen. The boxes must survive that: making new ones drops the typing focus and the keyboard
+    // closes again at once. They are placed in percentages, so they need no move either.
+    if (this.fields?.isConnected) return;
     this.removeFields();
     const host = document.getElementById('game') ?? document.body;
     const row = document.createElement('div');

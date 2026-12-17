@@ -191,6 +191,7 @@ import { addRoomLife } from '../fx/roomLife';
 
 /** MOTION TEST (Jay, Nov 26): livelier enemies and a living room, only with ?motion=new in the address. */
 const MOTION_TEST = motionTestOn();
+import { TITLE_FONT } from '../ui/kit';
 
 /** Pixels per tile in the world (before camera zoom). */
 const TILE = 48;
@@ -1837,23 +1838,23 @@ export class GameScene extends Phaser.Scene {
     const res = crisp();
     this.hud = this.add.graphics();
     this.comboText = this.add
-      .text(0, 14, '', { fontFamily: 'system-ui, sans-serif', fontStyle: 'bold', fontSize: '26px', color: '#ffd166', stroke: '#14121c', strokeThickness: 5 })
+      .text(0, 14, '', { fontFamily: 'system-ui, sans-serif', fontStyle: 'bold', fontSize: '26px', color: '#ffd166', stroke: '#0d1233', strokeThickness: 5 })
       .setOrigin(0.5, 0)
       .setResolution(res)
       .setVisible(false);
     this.comboBonusText = this.add
-      .text(0, 46, '', { fontFamily: 'system-ui, sans-serif', fontSize: '15px', color: '#f2e9d8', stroke: '#14121c', strokeThickness: 4 })
+      .text(0, 46, '', { fontFamily: 'system-ui, sans-serif', fontSize: '15px', color: '#f2e9d8', stroke: '#0d1233', strokeThickness: 4 })
       .setOrigin(0.5, 0)
       .setResolution(res)
       .setVisible(false);
     this.chainText = this.add
-      .text(0, 68, '', { fontFamily: 'system-ui, sans-serif', fontStyle: 'bold', fontSize: '20px', color: RATING.color, stroke: '#14121c', strokeThickness: 5 })
+      .text(0, 68, '', { fontFamily: 'system-ui, sans-serif', fontStyle: 'bold', fontSize: '20px', color: RATING.color, stroke: '#0d1233', strokeThickness: 5 })
       .setOrigin(0.5, 0)
       .setResolution(res)
       .setAlpha(RATING.alpha)
       .setVisible(false);
     this.message = this.add
-      .text(0, 0, '', { fontFamily: 'system-ui, sans-serif', fontStyle: 'bold', fontSize: '28px', color: '#f2e9d8', stroke: '#14121c', strokeThickness: 6, align: 'center' })
+      .text(0, 0, '', { fontFamily: 'system-ui, sans-serif', fontStyle: 'bold', fontSize: '28px', color: '#f2e9d8', stroke: '#0d1233', strokeThickness: 6, align: 'center' })
       .setOrigin(0.5)
       .setResolution(res)
       .setVisible(false);
@@ -1864,7 +1865,7 @@ export class GameScene extends Phaser.Scene {
       .setVisible(false);
     this.doorArrow = this.add.graphics();
     this.screenFlash = this.add.rectangle(0, 0, 10, 10, 0xffffff).setOrigin(0).setAlpha(0);
-    const small = { fontFamily: FONT, fontSize: '15px', color: '#f2e9d8', stroke: '#14121c', strokeThickness: 4 };
+    const small = { fontFamily: FONT, fontSize: '15px', color: '#f2e9d8', stroke: '#0d1233', strokeThickness: 4 };
     this.roomLabel = this.add.text(0, 14, '', { ...small, align: 'right' }).setOrigin(1, 0).setResolution(crisp());
     // Grok playtest Nov 25 (idea 2): on a run it is two lines (floor, then room), so it starts higher and packs a little tighter.
     if (this.run) this.roomLabel.setY(ROOM_LABEL_TOP).setLineSpacing(-3);
@@ -1874,7 +1875,9 @@ export class GameScene extends Phaser.Scene {
         .setText('◀ Home')
         .setFontSize(18)
         .setPadding(10, 6, 10, 6)
-        .setBackgroundColor('#2a2536')
+        .setBackgroundColor('#2e6ae0')
+        .setFontFamily(TITLE_FONT)
+        .setFontStyle('')
         .setInteractive()
         .on(Phaser.Input.Events.GAMEOBJECT_POINTER_UP, () => {
           if (this.leaving) return;
@@ -3111,7 +3114,7 @@ export class GameScene extends Phaser.Scene {
   private showStory(done: () => void): void {
     this.menuOpen = true;
     const { width, height } = view(this);
-    const back = this.add.rectangle(0, 0, width, height, 0x14121c, 0.94).setOrigin(0, 0).setInteractive();
+    const back = this.add.rectangle(0, 0, width, height, 0x060a24, 0.94).setOrigin(0, 0).setInteractive();
     const text = this.add
       .text(width / 2, height * 0.42, '', { fontFamily: FONT, fontStyle: 'bold', fontSize: width < 720 ? '26px' : '30px', color: '#ffffff', align: 'center', wordWrap: { width: width * 0.8 } })
       .setOrigin(0.5)
@@ -3427,7 +3430,7 @@ export class GameScene extends Phaser.Scene {
     if (!twist?.bells || !this.twistBadge) return;
     this.twistBadge.list.slice(1).forEach((o) => o.destroy());
     const text = this.add
-      .text(22, 0, `${this.world.bells}/${twist.bells}`, { fontFamily: FONT, fontStyle: 'bold', fontSize: '16px', color: '#ffd166', stroke: '#14121c', strokeThickness: 4 })
+      .text(22, 0, `${this.world.bells}/${twist.bells}`, { fontFamily: FONT, fontStyle: 'bold', fontSize: '16px', color: '#ffd166', stroke: '#0d1233', strokeThickness: 4 })
       .setOrigin(0, 0.5)
       .setResolution(crisp());
     this.cameras.main.ignore(text);
@@ -3451,7 +3454,7 @@ export class GameScene extends Phaser.Scene {
         const look = DOOR_LOOK[kind];
         // TUT-B4: the tutorial's doors lead one way, so only the Keep's BOSS door carries a room-type word.
         const label = this.add
-          .text(at.x * TILE, (at.y + 0.55) * TILE, this.run?.tutorial && kind !== 'boss' ? '' : look.label, { fontFamily: FONT, fontStyle: 'bold', fontSize: '13px', color: css(look.color), stroke: '#14121c', strokeThickness: 4 })
+          .text(at.x * TILE, (at.y + 0.55) * TILE, this.run?.tutorial && kind !== 'boss' ? '' : look.label, { fontFamily: FONT, fontStyle: 'bold', fontSize: '13px', color: css(look.color), stroke: '#0d1233', strokeThickness: 4 })
           .setOrigin(0.5, 0)
           .setResolution(crisp())
           .setDepth(6);
@@ -3638,7 +3641,7 @@ export class GameScene extends Phaser.Scene {
         fontStyle: 'bold',
         fontSize: width < 720 ? '16px' : '18px',
         color: '#ffffff',
-        backgroundColor: '#2a2440ee',
+        backgroundColor: '#16206bee',
         padding: { x: 12, y: 8 },
         wordWrap: { width: Math.min(width * 0.4, 300), useAdvancedWrap: true },
       })
@@ -3866,7 +3869,7 @@ export class GameScene extends Phaser.Scene {
     const y = 64 + this.toastY * 26;
     this.toastY++;
     const t = this.add
-      .text(width - 16, y, `${rarityName(rarity)}: ${name}`, { fontFamily: FONT, fontStyle: 'bold', fontSize: '16px', color: css(color), stroke: '#14121c', strokeThickness: 4 })
+      .text(width - 16, y, `${rarityName(rarity)}: ${name}`, { fontFamily: FONT, fontStyle: 'bold', fontSize: '16px', color: css(color), stroke: '#0d1233', strokeThickness: 4 })
       .setOrigin(1, 0)
       .setResolution(crisp())
       .setAlpha(0);
@@ -3954,7 +3957,7 @@ export class GameScene extends Phaser.Scene {
     const { width, height } = view(this);
     const cx = width / 2;
     const cy = height * 0.4;
-    const shade = this.add.rectangle(0, 0, width, height, 0x0a0810, 0.6).setOrigin(0).setInteractive();
+    const shade = this.add.rectangle(0, 0, width, height, 0x060a24, 0.6).setOrigin(0).setInteractive();
     const rays = this.add.graphics({ x: cx, y: cy });
     const count = 10 + rank * 2;
     const reach = Math.min(width, height) * 0.62;
@@ -3968,11 +3971,11 @@ export class GameScene extends Phaser.Scene {
     const disc = this.add.circle(cx, cy, 52, 0x1b1530, 1).setStrokeStyle(5, color, 1);
     const icon = addGearIcon(this, item, cx, cy, 96);
     const title = this.add
-      .text(cx, cy + 66, rank === 0 ? 'NEW GEAR!' : `${rarityName(rarity).toUpperCase()}!`, { fontFamily: FONT, fontStyle: 'bold', fontSize: width < 720 ? '30px' : '36px', color: css(color), stroke: '#14121c', strokeThickness: 7 })
+      .text(cx, cy + 66, rank === 0 ? 'NEW GEAR!' : `${rarityName(rarity).toUpperCase()}!`, { fontFamily: FONT, fontStyle: 'bold', fontSize: width < 720 ? '30px' : '36px', color: css(color), stroke: '#0d1233', strokeThickness: 7 })
       .setOrigin(0.5, 0)
       .setResolution(crisp());
     const label = this.add
-      .text(cx, title.y + title.height, name, { fontFamily: FONT, fontStyle: 'bold', fontSize: '19px', color: '#ffffff', stroke: '#14121c', strokeThickness: 5 })
+      .text(cx, title.y + title.height, name, { fontFamily: FONT, fontStyle: 'bold', fontSize: '19px', color: '#ffffff', stroke: '#0d1233', strokeThickness: 5 })
       .setOrigin(0.5, 0)
       .setResolution(crisp());
     const hint = this.add.text(cx, label.y + label.height + 6, 'Tap to keep it!', { fontFamily: FONT, fontSize: '15px', color: '#ffd166' }).setOrigin(0.5, 0).setResolution(crisp()).setAlpha(0);
@@ -4040,7 +4043,7 @@ export class GameScene extends Phaser.Scene {
     const y = 64 + this.toastY * 26;
     this.toastY++;
     const t = this.add
-      .text(width - 16, y, surprise ? `A surprise! ${name}` : `Decoration: ${name}`, { fontFamily: FONT, fontStyle: 'bold', fontSize: '16px', color: '#ffd166', stroke: '#14121c', strokeThickness: 4 })
+      .text(width - 16, y, surprise ? `A surprise! ${name}` : `Decoration: ${name}`, { fontFamily: FONT, fontStyle: 'bold', fontSize: '16px', color: '#ffd166', stroke: '#0d1233', strokeThickness: 4 })
       .setOrigin(1, 0)
       .setResolution(crisp());
     this.cameras.main.ignore(t);
@@ -4096,7 +4099,7 @@ export class GameScene extends Phaser.Scene {
     const graded = showGrades(this.world.difficulty);
     if (graded) sfx.grade(grade);
     const letter = this.add
-      .text(width / 2, height * 0.36, grade, { fontFamily: 'Georgia, serif', fontStyle: 'bold', fontSize: '84px', color: GRADE_COLOR[grade], stroke: '#14121c', strokeThickness: 9 })
+      .text(width / 2, height * 0.36, grade, { fontFamily: 'Georgia, serif', fontStyle: 'bold', fontSize: '84px', color: GRADE_COLOR[grade], stroke: '#0d1233', strokeThickness: 9 })
       .setOrigin(0.5)
       .setResolution(crisp())
       .setScale(2.2)
@@ -4109,7 +4112,7 @@ export class GameScene extends Phaser.Scene {
     // A missed time gets its own line: the full sentence doesn't fit beside the stats at 667.
     const missed = ch && inTime === false ? `\n${ch.outOfTimeText}` : '';
     const line = this.add
-      .text(width / 2, height * 0.36 + 48, `${BOSS_WIN.roomClear}  ${parts.join('  ·  ')}${missed}`, { fontFamily: FONT, fontSize: '17px', color: '#f2e9d8', stroke: '#14121c', strokeThickness: 4, align: 'center', wordWrap: { width: width - 32 } })
+      .text(width / 2, height * 0.36 + 48, `${BOSS_WIN.roomClear}  ${parts.join('  ·  ')}${missed}`, { fontFamily: FONT, fontSize: '17px', color: '#f2e9d8', stroke: '#0d1233', strokeThickness: 4, align: 'center', wordWrap: { width: width - 32 } })
       .setOrigin(0.5, 0)
       .setResolution(crisp())
       .setAlpha(0);
@@ -4411,7 +4414,7 @@ export class GameScene extends Phaser.Scene {
   private focusPop(at: Vec2, text: string): void {
     const t = this.addWorld(
       this.add
-        .text(at.x * TILE, (at.y - 1.3) * TILE, text, { fontFamily: 'system-ui, sans-serif', fontStyle: 'bold', fontSize: '24px', color: '#cfeaff', stroke: '#14121c', strokeThickness: 6 })
+        .text(at.x * TILE, (at.y - 1.3) * TILE, text, { fontFamily: 'system-ui, sans-serif', fontStyle: 'bold', fontSize: '24px', color: '#cfeaff', stroke: '#0d1233', strokeThickness: 6 })
         .setOrigin(0.5)
         .setResolution(crisp())
         .setDepth(12)
@@ -4442,7 +4445,7 @@ export class GameScene extends Phaser.Scene {
           fontStyle: 'bold',
           fontSize: `${size}px`,
           color,
-          stroke: '#14121c',
+          stroke: '#0d1233',
           strokeThickness: 5,
         })
         .setOrigin(0.5)
@@ -4679,7 +4682,7 @@ export class GameScene extends Phaser.Scene {
         fontSize: width < 720 ? '20px' : '26px',
         color: '#ffffff',
         // K24a: on the tutorial floor the box is see-through (about 65%) and the text has an outline and shadow.
-        backgroundColor: this.run?.tutorial ? '#2a2440a6' : '#2a2440dd',
+        backgroundColor: this.run?.tutorial ? '#16206ba6' : '#16206bdd',
         ...(this.run?.tutorial ? { stroke: '#120e1c', strokeThickness: 4, shadow: { offsetX: 0, offsetY: 2, color: '#000000', blur: 4, fill: true, stroke: true } } : {}),
         padding: { x: 16, y: 8 },
         align: 'center',
@@ -4726,7 +4729,7 @@ export class GameScene extends Phaser.Scene {
     const { width, height } = view(this);
     const rating = color === RATING.color;
     const t = this.add
-      .text(width / 2, 0, text, { fontFamily: 'system-ui, sans-serif', fontStyle: 'bold', fontSize: `${size}px`, color, stroke: '#14121c', strokeThickness: rating ? RATING.stroke : 8 })
+      .text(width / 2, 0, text, { fontFamily: 'system-ui, sans-serif', fontStyle: 'bold', fontSize: `${size}px`, color, stroke: '#0d1233', strokeThickness: rating ? RATING.stroke : 8 })
       .setOrigin(0.5)
       .setResolution(crisp())
       .setAlpha(rating ? RATING.alpha : 1);

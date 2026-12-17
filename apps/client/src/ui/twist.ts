@@ -14,7 +14,7 @@ const TWIST_ART: Record<TwistIcon, string> = { lantern: 'twist-lantern-sway', ic
 export function twistIcon(scene: Phaser.Scene, icon: TwistIcon, size: number): Phaser.GameObjects.Container {
   const g = scene.add.graphics();
   const s = size / 2;
-  g.fillStyle(0x14121c, 0.85).fillCircle(0, 0, s);
+  g.fillStyle(0x0d1233, 0.85).fillCircle(0, 0, s);
   g.lineStyle(3, 0xf2e9d8, 1).strokeCircle(0, 0, s);
   const id = TWIST_ART[icon];
   const art = staticArt(scene, TOWER_BITS_PACK, id);
@@ -59,7 +59,7 @@ export function twistBanner(scene: Phaser.Scene, twist: TwistDef, width: number,
   const w = text.width + 48 + 40;
   const h = Math.max(64, text.height + 20);
   const back = scene.add.graphics();
-  back.fillStyle(0x14121c, 0.88).fillRoundedRect(-w / 2, -h / 2, w, h, 14);
+  back.fillStyle(0x0d1233, 0.88).fillRoundedRect(-w / 2, -h / 2, w, h, 14);
   back.lineStyle(3, 0xffd166, 1).strokeRoundedRect(-w / 2, -h / 2, w, h, 14);
   icon.setPosition(-w / 2 + 12 + 24, 0);
   text.setPosition(-w / 2 + 12 + 48 + 14, 0);

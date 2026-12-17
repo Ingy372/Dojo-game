@@ -405,7 +405,7 @@ export class ActionButtons {
     // Glossy buttons (Jay, Nov 18): a soft shadow and a dark rim under the face so it looks raised,
     // and a glossy shine on its top half. The face's colour still changes with ready / not ready.
     const shadow = this.scene.add.circle(0, 5, radius + 2, 0x08060e, 0.4);
-    const rim = this.scene.add.circle(0, 3, radius + 1, 0x14121c, 0.75);
+    const rim = this.scene.add.circle(0, 3, radius + 1, 0x0d1233, 0.75);
     const face = this.scene.add.circle(0, 0, radius, color, FACE_ALPHA).setStrokeStyle(4, 0xffffff, 0.8);
     const gloss = this.scene.add.ellipse(0, -radius * 0.42, radius * 1.45, radius * 0.85, 0xffffff, 0.22);
     const spark = this.scene.add.ellipse(-radius * 0.38, -radius * 0.52, radius * 0.32, radius * 0.18, 0xffffff, 0.5).setAngle(-25);
