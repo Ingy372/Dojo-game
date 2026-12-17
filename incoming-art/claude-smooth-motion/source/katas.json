@@ -79,18 +79,19 @@
     "--hold": 0.35
   },
   "pinon-3": {
-    "_note": "Written steps from Toni Kennerson (source/steps/pinon-3.json). The video holds two runs; this is the first.",
+    "_note": "Written steps from Toni Kennerson (source/steps/pinon-3.json). The video holds two runs, the second (44-85 s) facing the other way: the turn to the rear with the hand to the back and the horse-stance low block (steps 7-8), and fists on hips through the three wing blocks to the left punch (steps 10-14), where the hero's back is to the phone in the first run, come from the second (\"splice\": from:to:turn). t0, t1 and the marks are in the joined take's time.",
     "video": "IMG_1127",
     "name": "smooth_kata_pinon3",
     "title": "Pinon 3",
     "t0": 2.5,
-    "t1": 43.5,
+    "t1": 41.95,
     "--speed": 1.25,
     "--unswap": 1,
-    "strikes": "L:4.75,L:6.92,L:8.12,R:10.86,L:13.06,R:14.16,L:16.71,R:19.16,R:21.25,L:23.41,R:25.41,R:27.60,R:29.87,R:30.67,L:32.93,L:33.37,R:35.42,R:35.85,L:37.98,R:40.17,L:41.64",
+    "strikes": "L:4.75,L:6.92,L:8.12,R:10.86,L:13.06,R:14.16,L:16.71,R:19.16,R:21.06,L:23.27,R:25.67,R:27.76,RF:29.45,R:30.06,R:30.60,LF:31.78,L:32.44,L:32.94,RF:33.78,R:34.83,R:35.23,L:36.71,R:38.62,L:40.09",
     "--back-ok": 1,
     "kata": "incoming-art/claude-smooth-motion/source/steps/pinon-3.json",
-    "--hold": 0.35
+    "--hold": 0.35,
+    "splice": "2.5:19.95:0,62.6:66.9:180,24.0:26.4:0,68.7:79.4:180,38.9:43.5:0"
   },
   "nihanchi": {
     "_note": "Written steps from Toni Kennerson (source/steps/nihanchi.json).",

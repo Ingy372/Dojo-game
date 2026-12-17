@@ -26,7 +26,7 @@
      "hands": {
       "R": [
        0.1,
-       0.26,
+       0.3,
        0.92,
        0
       ],
@@ -49,7 +49,7 @@
      "hands": {
       "L": [
        0.1,
-       0.26,
+       0.3,
        0.92,
        0
       ],
@@ -81,7 +81,7 @@
      "hands": {
       "L": [
        0.1,
-       0.26,
+       0.3,
        0.92,
        0
       ],
@@ -104,7 +104,7 @@
      "hands": {
       "R": [
        0.1,
-       0.26,
+       0.3,
        0.92,
        0
       ],
@@ -140,7 +140,7 @@
      "lead": "L",
      "stance": "front",
      "move": "hand-to-back",
-     "mark": "R:21.25",
+     "mark": "R:21.06",
      "text": "180-degree turn to the rear, forward stance LF forward, open RH to the small of the back, LH fist on L hip",
      "hands": {
       "R": [
@@ -155,7 +155,8 @@
        0.56,
        0
       ]
-     }
+     },
+     "hold": 0.35
     },
     {
      "n": 8,
@@ -163,7 +164,7 @@
      "lead": "L",
      "stance": "horse",
      "move": "low-block",
-     "mark": "L:23.41",
+     "mark": "L:23.27",
      "text": "90-degree turn, LF moves forward into horse stance, LH downward block",
      "hands": {
       "L": [
@@ -178,7 +179,9 @@
        0.56,
        0
       ]
-     }
+     },
+     "look": "F",
+     "hold": 0.35
     },
     {
      "n": 9,
@@ -186,7 +189,7 @@
      "lead": "R",
      "stance": "front",
      "move": "punch",
-     "mark": "R:25.41",
+     "mark": "R:25.67",
      "text": "RF step forward into forward stance, RH straight punch to the solar plexus"
     },
     {
@@ -195,13 +198,43 @@
      "lead": "R",
      "stance": "open",
      "move": "fists-on-hips",
-     "mark": "R:27.60",
+     "mark": "R:27.76",
      "text": "180-degree turn to the rear with RF, feet shoulder width apart, fists on hips",
      "hands": {
       "L": [
        0.17,
        0.0,
        0.56,
+       0,
+       1,
+       -0.15,
+       0.0
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.56,
+       0,
+       1,
+       -0.15,
+       0.0
+      ]
+     },
+     "anchor": "L"
+    },
+    {
+     "n": 11,
+     "dir": "R",
+     "lead": "R",
+     "stance": "horse",
+     "move": "crescent-kick",
+     "mark": "RF:29.45",
+     "text": "(As filmed, not in the written steps: the stepping foot lifts and swings in before it comes down into the horse stance; fists stay on the hips)",
+     "hands": {
+      "L": [
+       0.17,
+       0.0,
+       0.56,
        0
       ],
       "R": [
@@ -218,14 +251,17 @@
      "lead": "R",
      "stance": "horse",
      "move": "wing-block",
-     "mark": "R:29.87",
+     "mark": "R:30.06",
      "text": "RF step forward into horse stance, RH wing block (fist stays on the hip, the elbow blocks)",
      "hands": {
       "R": [
-       0.14,
-       0.08,
+       0.15,
+       0.06,
        0.58,
-       0
+       0,
+       1,
+       0.35,
+       0.1
       ],
       "L": [
        0.17,
@@ -233,7 +269,9 @@
        0.56,
        0
       ]
-     }
+     },
+     "look": "B",
+     "anchor": "L"
     },
     {
      "n": 11,
@@ -241,13 +279,13 @@
      "lead": "R",
      "stance": "horse",
      "move": "hammer-fist-side",
-     "mark": "R:30.67",
+     "mark": "R:30.60",
      "text": "RH lateral hammer fist",
      "hands": {
       "R": [
-       0.4,
-       0.02,
-       0.74,
+       0.44,
+       0.03,
+       0.8,
        0
       ],
       "L": [
@@ -257,7 +295,32 @@
        0
       ]
      },
-     "look": "B"
+     "look": "B",
+     "hold": 0.3,
+     "anchor": "L"
+    },
+    {
+     "n": 12,
+     "dir": "L",
+     "lead": "L",
+     "stance": "horse",
+     "move": "crescent-kick",
+     "mark": "LF:31.78",
+     "text": "(As filmed, not in the written steps: the stepping foot lifts and swings in before it comes down into the horse stance; fists stay on the hips)",
+     "hands": {
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
     },
     {
      "n": 12,
@@ -265,14 +328,17 @@
      "lead": "L",
      "stance": "horse",
      "move": "wing-block",
-     "mark": "L:32.93",
+     "mark": "L:32.44",
      "text": "LF step forward into horse stance, LH wing block",
      "hands": {
       "L": [
-       0.14,
-       0.08,
+       0.15,
+       0.06,
        0.58,
-       0
+       0,
+       1,
+       0.35,
+       0.1
       ],
       "R": [
        0.17,
@@ -280,7 +346,9 @@
        0.56,
        0
       ]
-     }
+     },
+     "look": "B",
+     "anchor": "R"
     },
     {
      "n": 12,
@@ -288,13 +356,13 @@
      "lead": "L",
      "stance": "horse",
      "move": "hammer-fist-side",
-     "mark": "L:33.37",
+     "mark": "L:32.94",
      "text": "LH lateral hammer fist",
      "hands": {
       "L": [
-       0.4,
-       0.02,
-       0.74,
+       0.44,
+       0.03,
+       0.8,
        0
       ],
       "R": [
@@ -304,24 +372,26 @@
        0
       ]
      },
-     "look": "B"
+     "look": "B",
+     "hold": 0.3,
+     "anchor": "R"
     },
     {
      "n": 13,
      "dir": "R",
      "lead": "R",
      "stance": "horse",
-     "move": "wing-block",
-     "mark": "R:35.42",
-     "text": "RF step forward into horse stance, RH wing block",
+     "move": "crescent-kick",
+     "mark": "RF:33.78",
+     "text": "(As filmed, not in the written steps: the stepping foot lifts and swings in before it comes down into the horse stance; fists stay on the hips)",
      "hands": {
-      "R": [
-       0.14,
-       0.08,
-       0.58,
+      "L": [
+       0.17,
+       0.0,
+       0.56,
        0
       ],
-      "L": [
+      "R": [
        0.17,
        0.0,
        0.56,
@@ -334,14 +404,42 @@
      "dir": "R",
      "lead": "R",
      "stance": "horse",
+     "move": "wing-block",
+     "mark": "R:34.83",
+     "text": "RF step forward into horse stance, RH wing block",
+     "hands": {
+      "R": [
+       0.15,
+       0.06,
+       0.58,
+       0,
+       1,
+       0.35,
+       0.1
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     },
+     "look": "B",
+     "anchor": "L"
+    },
+    {
+     "n": 13,
+     "dir": "R",
+     "lead": "R",
+     "stance": "horse",
      "move": "hammer-fist-side",
-     "mark": "R:35.85",
+     "mark": "R:35.23",
      "text": "RH lateral hammer fist",
      "hands": {
       "R": [
-       0.4,
-       0.02,
-       0.74,
+       0.44,
+       0.03,
+       0.8,
        0
       ],
       "L": [
@@ -351,7 +449,9 @@
        0
       ]
      },
-     "look": "B"
+     "look": "B",
+     "hold": 0.3,
+     "anchor": "L"
     },
     {
      "n": 14,
@@ -359,8 +459,10 @@
      "lead": "L",
      "stance": "front",
      "move": "punch",
-     "mark": "L:37.98",
-     "text": "LF step forward into front stance, LH straight punch"
+     "mark": "L:36.71",
+     "text": "LF step forward into front stance, LH straight punch",
+     "anchor": "R",
+     "hold": 0.35
     },
     {
      "n": 15,
@@ -368,22 +470,26 @@
      "lead": "L",
      "stance": "together",
      "move": "elbow-and-cross-punch",
-     "mark": "R:40.17",
+     "mark": "R:38.62",
      "text": "Rotate 180 degrees to face the front. LH elbow to the rear, RH cross-body punch over the L shoulder",
      "hands": {
       "R": [
-       -0.24,
-       0.08,
-       0.92,
+       -0.17,
+       0.12,
+       0.93,
        0
       ],
       "L": [
        0.16,
-       -0.12,
-       0.62,
-       0
+       -0.08,
+       0.64,
+       0,
+       0.1,
+       -1,
+       0.1
       ]
-     }
+     },
+     "anchor": "R"
     },
     {
      "n": 15,
@@ -391,22 +497,26 @@
      "lead": "L",
      "stance": "together",
      "move": "elbow-and-cross-punch",
-     "mark": "L:41.64",
+     "mark": "L:40.09",
      "text": "RH elbow to the rear, LH cross-body punch over the R shoulder",
      "hands": {
       "L": [
-       -0.24,
-       0.08,
-       0.92,
+       -0.17,
+       0.12,
+       0.93,
        0
       ],
       "R": [
        0.16,
-       -0.12,
-       0.62,
-       0
+       -0.08,
+       0.64,
+       0,
+       0.1,
+       -1,
+       0.1
       ]
-     }
+     },
+     "anchor": "R"
     }
    ]
   }
