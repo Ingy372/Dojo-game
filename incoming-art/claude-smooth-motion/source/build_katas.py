@@ -23,11 +23,22 @@ def run(args, keep=("note", "source", "made", "strike", "kick", "frames", "wrote
     return [l for l in out.splitlines() if l.startswith(keep)]
 
 
+def track_of(c):
+    """The kata's tracked video; one filmed in two runs ("splice" in katas.json) is first joined into a single take."""
+    src = os.path.join(A.tracks, c["video"].replace("IMG_", "") + ".json")
+    if not c.get("splice"):
+        return src
+    sys.path.insert(0, HERE); import splice_track
+    dst = os.path.join(build, c["video"].replace("IMG_", "") + "_spliced.json")
+    out, _ = splice_track.splice(json.load(open(src)), splice_track.parse(c["splice"])); json.dump(out, open(dst, "w"))
+    return dst
+
+
 for kid, c in K.items():
     if A.only and kid not in A.only.split(","):
         continue
     name = c["name"]; blend = os.path.join(build, name + ".blend").replace("\\", "/"); curves = os.path.join(build, name + "_curves.json")
-    args = [A.blender, "-b", A.hero, "-P", os.path.join(HERE, "make_from_track.py"), "--", "--track", os.path.join(A.tracks, c["video"].replace("IMG_", "") + ".json"),
+    args = [A.blender, "-b", A.hero, "-P", os.path.join(HERE, "make_from_track.py"), "--", "--track", track_of(c),
             "--name", name, "--t0", str(c["t0"]), "--t1", str(c["t1"]), "--floor", "1", "--strikes", c.get("strikes", ""), "--save", blend, "--dump", curves]
     if c.get("strikes"):
         args += ["--hikite", "1"]

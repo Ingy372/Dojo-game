@@ -52,17 +52,18 @@
     "game": "mapped_dg"
   },
   "pinon-1": {
-    "_note": "Written steps from Toni Kennerson (source/steps/pinon-1.json). The video holds two runs; this is the first (the second runs 68-129 s).",
+    "_note": "Written steps from Toni Kennerson (source/steps/pinon-1.json). The video holds two runs, the second (68-129 s) facing the other way: steps 16-20, where the hero's back is to the phone in the first run, come from the second (\"splice\": from:to:turn). t0, t1 and the marks are in the joined take's time.",
     "video": "IMG_1125",
     "name": "smooth_kata_pinon1",
     "title": "Pinon 1",
     "t0": 2.5,
-    "t1": 66.5,
+    "t1": 65.7,
     "--speed": 1.25,
     "--unswap": 1,
-    "strikes": "L:7.99,L:10.52,R:13.82,R:16.46,L:21.75,R:24.54,L:27.30,R:29.83,L:33.11,R:35.00,R:37.82,L:39.93,RF:43.60,L:44.23,LF:49.75,R:51.10,L:53.42,L:56.37,R:58.47,R:60.98,L:62.81",
+    "strikes": "L:7.99,L:10.52,R:13.82,R:16.46,L:21.75,R:24.54,L:27.30,R:29.83,L:33.11,R:35.00,R:37.82,L:39.93,R:42.27,RF:43.66,L:44.92,L:47.49,LF:48.96,R:49.99,R:52.34,L:55.58,R:57.68,R:60.19,L:62.02",
     "kata": "incoming-art/claude-smooth-motion/source/steps/pinon-1.json",
-    "--hold": 0.35
+    "--hold": 0.35,
+    "splice": "2.5:40.83:0,105.64:118.57:180,54.59:66.5:0"
   },
   "pinon-2": {
     "_note": "Written steps from Toni Kennerson (source/steps/pinon-2.json).",

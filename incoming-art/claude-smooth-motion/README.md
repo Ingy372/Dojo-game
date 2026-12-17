@@ -172,3 +172,11 @@ A beat may now carry: `"stance"` (`front`, `cat`, `horse`, `together`, `open`; s
 a 45-degree `"dir"` (`FL`, `FR`, `BL`, `BR`), `"look"` (where the head turns), `"hands": {"L": [out, ahead, up, open], "R": [...]}`
 (where each hand stops, in metres from the hips, relative to the way the body faces), and `"travel": [dir, metres]`
 for a stance both feet moved into (Nahanchi's cross steps). The `mark` of each beat is copied into `strikes` in `katas.json`.
+
+### A kata filmed twice, once facing each way (Dec 17 2026)
+
+`"splice": "from:to:turn,..."` in `katas.json` joins parts of the video into one take before the build
+(`source/splice_track.py`; turn 180 for the run filmed the other way round). `t0`, `t1` and the marks are then in the
+joined take's time; the tool prints the shift for each part. Put the joins at the end of a held position both runs share.
+Beats may also carry `"anchor": "L"|"R"` (the foot that stays put), `"twist"` (hip turn, degrees) and three more numbers
+on a hand (where its elbow points: out, ahead, up). Stance `cross` is Pinon 1's crossed-leg stance.

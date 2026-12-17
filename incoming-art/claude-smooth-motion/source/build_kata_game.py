@@ -19,12 +19,20 @@ def run(args):
     if "Traceback" in out or "Error:" in out or r.returncode:
         print(out[-3000:]); sys.exit(1)
     return out
+def track_of(c):
+    src = os.path.join(A.tracks, c["video"].replace("IMG_", "") + ".json")
+    if not c.get("splice"):
+        return src
+    sys.path.insert(0, HERE); import splice_track
+    dst = os.path.join(build, c["video"].replace("IMG_", "") + "_spliced.json")
+    out, _ = splice_track.splice(json.load(open(src)), splice_track.parse(c["splice"])); json.dump(out, open(dst, "w"))
+    return dst
 jobs = []
 for kid in A.only.split(","):
     c = K[kid]; pre = c["game"]
     for b in "ab":
         blend = "%s/game_%s_%s.blend" % (build, pre, b); curves = "%s/game_%s_%s_curves.json" % (build, pre, b)
-        args = [A.blender, "-b", "%s/hero_drill_%s.blend" % (A.heroes, b), "-P", HERE + "/make_from_track.py", "--", "--track", os.path.join(A.tracks, c["video"].replace("IMG_", "") + ".json"),
+        args = [A.blender, "-b", "%s/hero_drill_%s.blend" % (A.heroes, b), "-P", HERE + "/make_from_track.py", "--", "--track", track_of(c),
                 "--name", pre, "--t0", str(c["t0"]), "--t1", str(c["t1"]), "--floor", "1", "--hikite", "1", "--strikes", c["strikes"], "--kata", ROOT + "/" + c["kata"], "--fps", "20", "--save", blend, "--dump", curves]
         args += [x for kk in c if kk.startswith("--") for x in (kk, str(c[kk]))]
         print("\n".join(l for l in run(args).splitlines() if l.startswith(("note kata", "note feet", "made"))))

@@ -673,10 +673,17 @@ if A.kata:
     # Techniques that use both hands (Dec 17, the Pinons and Nahanchi): where each hand stops, for the hand on the lead
     # foot's side and for the other one: (out to its own side, ahead, up, open hand?). A beat's own "hands"
     # ({"L": [out, ahead, up, open], ...}) is used before these.
-    POSE = {"knife-hand": {"lead": (0.07, 0.33, 0.88, 1), "rear": (-0.12, 0.15, 0.66, 1)},
-            "outside-block": {"lead": (0.10, 0.28, 0.92, 0), "rear": (-0.04, 0.14, 1.07, 0)},
-            "spear-hand": {"lead": (0.01, 0.46, 0.71, 1), "rear": (-0.15, 0.24, 0.62, 1)}}
-    ART.update({"knife-hand": (-35, None, None), "outside-block": (-25, None, None), "body-block": (-25, (0.10, 0.28, 0.92), None),
+    # A hand may also say where its elbow points (out, ahead, up) as three more numbers. The big head hides a fist held
+    # over it, so a high block stops in front of the forehead, where it can be seen.
+    HIP_ = (0.17, 0.0, 0.56, 0)
+    POSE = {"knife-hand": {"lead": (0.10, 0.31, 0.88, 1, 0.35, 0.0, -0.9), "rear": (0.02, 0.19, 0.69, 1)},
+            "outside-block": {"lead": (0.15, 0.30, 0.86, 0, 0.3, 0.05, -0.9), "rear": (0.04, 0.21, 1.10, 0, 0.8, 0.1, 0.35)},
+            "outside-block-hip": {"lead": (0.15, 0.24, 0.94, 0, 0.3, 0.0, -0.9), "rear": HIP_},
+            "spear-hand": {"lead": (0.01, 0.46, 0.71, 1), "rear": (-0.05, 0.24, 0.62, 1)},
+            "punch": {"lead": (0.02, 0.42, 0.69, 0), "rear": HIP_}, "low-block": {"lead": (0.18, 0.31, 0.45, 0), "rear": HIP_},
+            "high-block": {"lead": (-0.05, 0.24, 1.07, 0, 0.75, 0.1, 0.35), "rear": HIP_},
+            "reinforced-block": {"lead": (0.16, 0.25, 0.96, 0, 0.3, 0.0, -0.9), "rear": (-0.09, 0.17, 0.76, 0)}}
+    ART.update({"knife-hand": (-35, None, None), "outside-block": (-8, None, None), "outside-block-hip": (-15, None, None), "reinforced-block": (-20, None, None), "body-block": (-25, (0.10, 0.28, 0.92), None),
                 "hammer-fist": (-25, (0.10, 0.36, 0.62), None), "face-punch": (-14, (0.02, 0.42, 0.90), None), "face-punch/rear": (22, (0.02, 0.44, 0.90), None)})
     parks = []; beat_fr = []                             # beat_fr: every marked move in order (kicks too), for the game's step cuts
     if len(KB) != len(HS):
@@ -687,7 +694,9 @@ if A.kata:
     # where the hips sit (ahead), how far they drop, and how far the lead / other foot turns out (degrees).
     STANCES = {"front": ((0.30, 0.10), (-0.26, -0.10), 0.05, 0.11, 5, 35), "cat": ((0.21, 0.03), (-0.05, -0.06), -0.03, 0.10, 0, 45),
                "horse": ((0.0, 0.29), (0.0, -0.29), 0.0, 0.15, 12, 12), "together": ((0.0, 0.07), (0.0, -0.07), 0.0, 0.0, 8, 8),
-               "open": ((0.0, 0.16), (0.0, -0.16), 0.0, 0.0, 8, 8)}
+               "open": ((0.0, 0.16), (0.0, -0.16), 0.0, 0.0, 8, 8),
+               # crossed legs (Pinon 1): the lead foot set down across the other, both knees bent, the back heel up
+               "cross": ((0.08, -0.05), (-0.09, 0.05), 0.0, 0.09, 40, 0)}
     x_hxy = (g_hip[:, :2] - ankle_mid0) * S_LEG
     x_hz = np.minimum(H_HIP + g_jump * S_LEG, H_ANKLE + (g_hip[:, 2] - stand_ankle) * S_LEG)
     x_f = {s_: (g_feet[s_]["p"][:, :2] - ankle_mid0) * S_LEG for s_ in ("L", "R")}
@@ -729,7 +738,7 @@ if A.kata:
         if seen < 0 and stn in ("front", "cat"):
             print("note kata: move %d is written %s foot forward but the video reads the other foot in front" % (k_ + 1, bt["lead"]))
         mv = {s_: float(np.linalg.norm(x_f[s_][F] - x_f[s_][pF])) for s_ in ("L", "R")}
-        an = "L" if mv["L"] <= mv["R"] else "R"
+        an = bt.get("anchor") or ("L" if mv["L"] <= mv["R"] else "R")   # the foot that stayed where it was ("anchor" names it when the video cannot tell)
         O = prev[an] - offs["front" if an == fs_ else "back"]
         if bt.get("travel") and holds:                    # both feet moved (a cross step): the stance is this far on from the last one
             O = holds[-1]["O"] + bt["travel"][1] * np.array([math.sin(DIRS[bt["travel"][0]]), math.cos(DIRS[bt["travel"][0]])])
@@ -738,6 +747,8 @@ if A.kata:
         base = bt["move"].replace("reverse-", "")
         art = ART.get(base + "/rear") if hs_ != bt["lead"] else ART.get(base)
         art = art or ART.get(base) or ((-20 if stn == "front" else 0), None, None)
+        if "twist" in bt:
+            art = (bt["twist"], art[1], art[2])
         if stn in ("horse", "together", "open"):          # square stances: the hips face the way the beat says
             art = (0, art[1], art[2])
         tw = -math.radians(art[0]) * sg                  # + = turned to the left
@@ -750,13 +761,15 @@ if A.kata:
         tgt = dict(O=O.copy(), dir=bt["dir"], F=F, H=H, Fs=Fs, hand=hs_, hp=hp3, el=hel, hxy=O + s_fw * d_, hz=H_HIP - s_drop, hy=yT - tw, ct=-0.45 * tw, ey=near(DIRS[bt["look"]], yT) if bt.get("look") else yT,
                    f={fs_: O + offs["front"], bs_: O + offs["back"]}, fy={fs_: yT + sg * math.radians(s_yf), bs_: yT - sg * math.radians(s_yb)})
         ph = {}
-        for nm_, side_ in (("lead", fs_), ("rear", bs_)):
-            if nm_ in POSE.get(bt["move"], {}):
-                ph[side_] = POSE[bt["move"]][nm_]
+        # "lead" is the hand that does the technique (the marked one); "rear" is the other hand
+        for nm_, side_ in (("lead", hs_), ("rear", "R" if hs_ == "L" else "L")):
+            if nm_ in POSE.get(base if bt.get("pose", 1) else "", {}):
+                ph[side_] = POSE[base][nm_]
         ph.update({k2: tuple(v2) for k2, v2 in bt.get("hands", {}).items()})
         tgt["hp2"] = {k2: (np.array([*(O + (1.0 if k2 == "L" else -1.0) * v2[0] * l_ + v2[1] * d_), v2[2]]), bool(v2[3]) if len(v2) > 3 else False) for k2, v2 in ph.items()}
+        tgt["el2"] = {k2: np.array(v2[4:7], float) / np.linalg.norm(v2[4:7]) for k2, v2 in ph.items() if len(v2) >= 7}
         if tgt["hp2"]:
-            tgt["hp"] = None
+            tgt["hp"] = None; tgt["el"] = None
         holds.append(tgt); beat_fr.append(tgt); prev = {s_: tgt["f"][s_].copy() for s_ in ("L", "R")}; pF = F
     if not holds:
         raise SystemExit("kata: no hand moves marked")
@@ -834,6 +847,8 @@ if A.kata:
             better = w_ > k_mw[s2_]; k_mw[s2_][better] = w_[better]; k_mt[s2_][better] = p2_
             if op_:
                 k_op[s2_][max(0, Fs + (F - Fs) // 2):min(N, H + 5)] = True
+        for s2_, e2_ in h_.get("el2", {}).items():
+            better = w_ > k_ew[s2_]; k_ew[s2_][better] = w_[better]; k_el[s2_][better] = e2_
         if h_["el"] is not None:
             better = w_ > k_ew[s_]; k_ew[s_][better] = w_[better]; k_el[s_][better] = h_["el"]
     for s_, f0, f1, loc_ in parks:
