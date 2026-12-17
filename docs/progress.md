@@ -1979,3 +1979,11 @@ Jay: "do another pass on refinement matching up kata description to mapping for 
 - **First three counts** (block, trap, punch to the left): the video's legs are misread there (side-on, legs named the wrong way round), so the holds were cut to a few frames and the filmed arms showed through. The steps now say how long each is held (`"hold"`, seconds), the same for the right-hand set.
 - **Move 5:** the hand with the kick is a backfist to the bridge of the nose (arm out at face height as the kick lands), not an outside block.
 - Checked on still pictures and by the slide measure; Jay watches the video.
+
+### Dec 17 (fifth pass on Pinon 1; Jay: "almost there, 90%") and three more sessions
+- **Knife-hand line (steps 8-11) travels forward now.** Facing the phone, the video cannot tell which foot moved, and the builder had picked the stepping foot as the one that stayed, so step 9 went backwards. The steps now name the foot that stays (`anchor`).
+- **Spear hand (step 11):** the palm-down parry hand is in place before the strike and stays under the spear hand (`"early"`).
+- **Kicks after the crossed-leg blocks (steps 17, 19):** both hands stay where the block left them until the foot is down, then the punch fires (`"hands": "keep"` on the kick; a move after a kick never starts before the foot is down).
+- The floor pattern now ends 0.77 m from its start (0.35 m before the knife-hand line was put right). Not looked into.
+- The checking scripts are in `incoming-art/claude-smooth-motion/source/check/`.
+- **Jay asked for three more sessions** (Pinon 2, Pinon 3, Nahanchi), each on its own branch cut from `claude/kata-motion` at f47b4a6c, with the Pinon 1 standards as their brief. They are told to keep changes to `make_from_track.py` small and additive and not to edit this file; their branches need merging back into `claude/kata-motion` afterwards.
