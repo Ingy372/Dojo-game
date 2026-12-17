@@ -661,6 +661,7 @@ k_pw = {"L": np.zeros(N), "R": np.zeros(N)}; k_pt = {"L": np.zeros((N, 3)), "R":
 k_op = {"L": np.zeros(N, bool), "R": np.zeros(N, bool)}
 n_reach = [0]
 k_fw = {"L": np.zeros(N), "R": np.zeros(N)}; k_fq = {"L": np.zeros(N), "R": np.zeros(N)}; k_fd = {"L": np.zeros(N), "R": np.zeros(N)}   # a front kick's snap
+k_sw = {"L": np.zeros(N), "R": np.zeros(N)}              # a foot sweep (Nahanchi): 0..1, how far the foot is drawn up in front of the other knee
 e_prev = {}
 drawn_legs = []                                          # (side, first frame, last frame): a leg whose step is drawn, not traced
 if A.kata:
@@ -754,6 +755,16 @@ if A.kata:
                 # swings round in an arc and comes down on its spot in the stance that follows.
                 crescents.append((hs_[0], F, len(holds), bt.get("lift", 0.26), bt.get("arc", 0.20)))   # a beat may say how high and how wide
                 g_ke[hs_[0]][max(0, F - 16):min(N, F + 18)] = 0.0; g_ks[hs_[0]][max(0, F - 16):min(N, F + 18)] = 1.0
+            if "sweep" in bt["move"]:
+                # Nahanchi's foot sweep (Dec 17): the foot is drawn up in front of the other knee, the knee out to its
+                # own side, and set down again; the video's own lift is small on the hero's short legs and is flattened
+                # between two positions that share a stance. "sweep": [frames up, held, down] changes its timing.
+                s0 = hs_[0]; su_, sh_, sd_ = bt.get("sweep", (8, 4, 8))
+                for i_ in range(max(0, F - su_ - 1), min(N, F + sh_ + sd_ + 1)):
+                    u_ = i_ - F
+                    w_ = sm_(max(0.0, (u_ + su_) / float(su_))) if u_ < 0 else (1.0 if u_ <= sh_ else 1 - sm_(min(1.0, (u_ - sh_) / float(sd_))))
+                    k_sw[s0][i_] = max(k_sw[s0][i_], w_)
+                g_ke[s0][max(0, F - su_ - 3):min(N, F + sh_ + sd_ + 3)] = 0.0
             beat_fr.append(dict(F=F, H=min(N - 1, F + 3)))
             continue
         if "kick" in bt["move"]:
@@ -799,6 +810,10 @@ if A.kata:
         Fs = max(0, int(np.searchsorted(src, a - 1e-6)))
         if last_kick[0] is not None:                      # the move after a kick does not start before the kicking foot is down
             Fs = max(Fs, min(F - 3, last_kick[0] + 10)); last_kick[0] = None
+        if bt.get("wind"):                                # the hands set off at least this many pictures before they land (a move the video's speed reads as only a flick)
+            Fs = min(Fs, max(holds[-1]["F"] + 2 if holds else 0, F - int(bt["wind"])))
+            if holds:
+                holds[-1]["H"] = max(holds[-1]["F"] + 1, min(holds[-1]["H"], Fs))
         tgt = dict(O=O.copy(), dir=bt["dir"], F=F, H=H, Fs=Fs, hand=hs_, hp=hp3, el=hel, hxy=O + s_fw * d_, hz=H_HIP - s_drop, hy=yT - tw, ct=-0.45 * tw, ey=near(DIRS[bt["look"]], yT) if bt.get("look") else yT,
                    f={fs_: O + offs["front"], bs_: O + offs["back"]}, fy={fs_: yT + sg * math.radians(s_yf), bs_: yT - sg * math.radians(s_yb)})
         ph = {}
@@ -811,6 +826,7 @@ if A.kata:
         tgt["early"] = bt.get("early", "")
         if bt.get("step"):                                # "step": lift (m): the foot that moves goes straight to its new spot, drawn (the filmed legs crossed)
             crescents.append(("R" if an == "L" else "L", F - 10, len(holds), float(bt["step"]), 0.0))
+        tgt["wind"] = int(bt.get("wind", 0))
         tgt["el2"] = {k2: np.array(v2[4:7], float) / np.linalg.norm(v2[4:7]) for k2, v2 in ph.items() if len(v2) >= 7}
         if tgt["hp2"]:
             tgt["hp"] = None; tgt["el"] = None
@@ -939,8 +955,14 @@ if A.kata:
         return x[i0] * (1 - f_) + x[i0 + 1] * f_
     g_W = samp_h(W2); g_el = {s_: samp_h(elbow[s_]) for s_ in ("L", "R")}
     # the working hand follows the video on its way, and is drawn onto its set stopping place as it lands
-    for h_ in holds:
+    for hi_, h_ in enumerate(holds):
         s_ = h_["hand"]; F, H, Fs = h_["F"], h_["H"], min(h_["Fs"], h_["F"] - 1)
+        if h_.get("wind") and hi_ > 0:                    # "wind": each hand glides from where the last position set it to its new place, with no jump between the two
+            for s2_, (p2_, op_) in h_.get("hp2", {}).items():
+                if s2_ in holds[hi_ - 1].get("hp2", {}):
+                    q0_ = holds[hi_ - 1]["hp2"][s2_][0]
+                    for i_ in range(Fs, F):
+                        u_ = sm_((i_ - Fs) / float(F - Fs)); k_mw[s2_][i_] = 1.0; k_mt[s2_][i_] = q0_ * (1 - u_) + p2_ * u_
         w_ = np.zeros(N); w_[Fs:F + 1] = ((np.arange(Fs, F + 1) - Fs) / max(1, F - Fs)) ** 2; w_[F:H + 1] = 1.0
         r_ = np.arange(H + 1, min(N, H + 9)); w_[r_] = 1 - sm_((r_ - H) / 9.0)
         if h_["hp"] is not None:
@@ -1131,6 +1153,10 @@ for PASS in (0, 1):
                 a_ = 0.20 + (0.45 - 0.20) * q_; u_ = -0.16 + (0.10 + 0.16) * q_
                 tx, ty, tz = jx + math.sin(yk) * a_, jy + math.cos(yk) * a_, jz + u_
                 px += (tx - px) * k_fw[s][i]; py += (ty - py) * k_fw[s][i]; up += (max(0.0, tz - H_ANKLE) - up) * k_fw[s][i]
+            if k_sw[s][i] > 0:                                # a foot sweep: up in front of the other knee and down again
+                sg = 1.0 if s == "L" else -1.0; yk = g_hy[i]; w_ = k_sw[s][i]
+                tx = hx - sg * 0.02 * math.cos(yk) + 0.11 * math.sin(yk); ty = hy + sg * 0.02 * math.sin(yk) + 0.11 * math.cos(yk)
+                px += (tx - px) * w_; py += (ty - py) * w_; up = max(up, 0.24 * math.sin(min(1.0, w_ * 1.15) * math.pi / 2))
             if A.kata and up <= 0.03:                        # a standing foot never leaves its leg either: one out of reach comes in under the hip
                 sg = 1.0 if s == "L" else -1.0
                 jx, jy, jz = hx + sg * 0.085 * math.cos(g_hy[i]), hy - sg * 0.085 * math.sin(g_hy[i]), hz - 0.02
@@ -1304,6 +1330,10 @@ for PASS in (0, 1):
             if s in g_sk and g_sk[s]["w"][i] > 0:                              # side kick: the knee comes up at the target
                 kv = upv / (np.linalg.norm(upv) + 1e-6)                        # the knee bends upwards, across the leg
                 kd = kd * (1 - g_sk[s]["w"][i]) + kv * g_sk[s]["w"][i]; kd /= np.linalg.norm(kd)
+            if k_sw[s][i] > 0:                                                 # a foot sweep: the knee opens out to its own side
+                sg_ = 1.0 if s == "L" else -1.0; kv = np.array([sg_ * math.cos(g_hy[i]) * 0.85 + math.sin(g_hy[i]) * 0.5, -sg_ * math.sin(g_hy[i]) * 0.85 + math.cos(g_hy[i]) * 0.5, 0.15])
+                kv = kv - ax * float(kv @ ax); kv /= np.linalg.norm(kv) + 1e-6
+                kd = kd * (1 - k_sw[s][i]) + kv * k_sw[s][i]; kd /= np.linalg.norm(kd) + 1e-6
             row["kd" + s] = [float(v) for v in kd]
             if s in ksm:
                 k2 = ksm[s][1][f - 1]; k2 = k2 - ax * float(k2 @ ax)

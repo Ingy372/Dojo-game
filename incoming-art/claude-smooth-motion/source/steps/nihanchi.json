@@ -1,11 +1,74 @@
 {
  "id": "nihanchi",
  "name": "Nahanchi",
- "from": "Toni Kennerson's written steps (email to Jay, 'Naihanchi.docx, Nov 25 2026'), matched to Jay's video IMG_1128 by Claude, Dec 17 2026. For the motion clean-up only: NOT game content and not yet checked by Jay. Each beat is one landed position: the way the body faces (F = front of the school; FL, BR... = 45 degrees), the foot in front (or the foot that stepped), the stance, the technique, 'mark' = the hand and the second of the video where it lands, and 'hands' = where each hand stops ([out to its own side, ahead, up, open]). Where the video and the written steps differ, the note says so. The salutation at the start and end is left as filmed. The sheet's second double punch of each half is 'straight forward'; in the video both go to the side, drawn as filmed.",
+ "from": "Toni Kennerson's written steps (email to Jay, 'Naihanchi.docx, Nov 25 2026'), matched to Jay's video IMG_1128 by Claude, Dec 17 2026. For the motion clean-up only: NOT game content and not yet checked by Jay. Each beat is one landed position: the way the body faces (F = front of the school; FL, BR... = 45 degrees), the foot in front (or the foot that stepped), the stance, the technique, 'mark' = the hand and the second of the video where it lands, and 'hands' = where each hand stops ([out to its own side, ahead, up, open]). Where the video and the written steps differ, the note says so. The salutation at the start and end is left as filmed. The sheet's second double punch of each half is 'straight forward'; in the video both go to the side, drawn as filmed. Jay, Dec 17 2026: the motion is approved once the hands meet at the end as they do at the beginning (done in this version). Still not game content.",
  "steps": [
   {
    "n": 1,
    "beats": [
+    {
+     "n": 1,
+     "dir": "F",
+     "lead": "L",
+     "stance": "together",
+     "move": "salute",
+     "mark": "L:4.40",
+     "hands": {
+      "R": [
+       0.0,
+       0.25,
+       0.91,
+       0
+      ],
+      "L": [
+       0.0,
+       0.29,
+       0.92,
+       1
+      ]
+     },
+     "hold": 0.5,
+     "text": "(Salutation, from the video: the L hand circles over and meets the R fist in front of the chin)"
+    },
+    {
+     "n": 2,
+     "dir": "F",
+     "lead": "L",
+     "stance": "together",
+     "move": "salute-low",
+     "mark": "L:6.68",
+     "hands": {
+      "R": [
+       0.0,
+       0.14,
+       0.5,
+       0
+      ],
+      "L": [
+       0.0,
+       0.17,
+       0.52,
+       1
+      ]
+     },
+     "hold": 0.4,
+     "text": "(From the video: the hands lower together in front of the belt and stay together through the step)"
+    },
+    {
+     "n": 4,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "foot-sweep",
+     "mark": "RF:10.45",
+     "text": "(Step to the R: LF crosses over, RF sweeps up and lands in horse stance)",
+     "hands": "keep",
+     "sweep": [
+      8,
+      16,
+      8
+     ]
+    },
     {
      "n": 4,
      "dir": "F",
@@ -31,7 +94,7 @@
      "look": "R",
      "travel": [
       "R",
-      0.45
+      0.4
      ]
     },
     {
@@ -44,19 +107,23 @@
      "text": "L elbow up and across the body, striking the open RH",
      "hands": {
       "L": [
-       -0.12,
-       0.2,
-       0.86,
-       0
+       -0.03,
+       0.13,
+       0.7,
+       0,
+       -0.3,
+       0.9,
+       0.15
       ],
       "R": [
-       -0.06,
+       0.0,
        0.24,
-       0.86,
+       0.7,
        1
       ]
      },
-     "look": "R"
+     "look": "R",
+     "wind": 10
     },
     {
      "n": 4,
@@ -79,7 +146,9 @@
        0.6,
        0
       ]
-     }
+     },
+     "look": "L",
+     "hold": 0.6
     },
     {
      "n": 5,
@@ -112,22 +181,61 @@
      "stance": "horse",
      "move": "cross-punch",
      "mark": "R:17.54",
-     "text": "RH cross-body punch to the L",
+     "text": "RH cross-body punch to the L (as filmed: low; the low-block hand pulls back to the hip first)",
      "hands": {
       "R": [
-       -0.22,
-       0.22,
-       0.68,
+       -0.17,
+       0.23,
+       0.5,
        0
       ],
       "L": [
-       0.12,
-       0.26,
-       0.72,
+       0.17,
+       0.0,
+       0.55,
        0
       ]
      },
      "look": "L"
+    },
+    {
+     "n": 5,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "hand-on-top",
+     "mark": "L:18.25",
+     "look": "L",
+     "hands": {
+      "R": [
+       -0.17,
+       0.23,
+       0.5,
+       0
+      ],
+      "L": [
+       0.17,
+       0.24,
+       0.57,
+       0
+      ]
+     },
+     "text": "(Jay, Dec 17, from the video: the punch stays out and the LH, the hand that blocked, is placed on top of it)"
+    },
+    {
+     "n": 6,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "foot-sweep",
+     "mark": "LF:20.72",
+     "text": "(RF steps across to the L, LF sweeps up and lands)",
+     "hands": "keep",
+     "sweep": [
+      8,
+      16,
+      8
+     ]
     },
     {
      "n": 6,
@@ -139,15 +247,18 @@
      "text": "RF steps across to the L, the other foot sweeps up and lands. RH outside block",
      "hands": {
       "R": [
-       0.08,
-       0.26,
-       0.92,
-       0
+       0.17,
+       0.24,
+       0.9,
+       0,
+       0.3,
+       0.0,
+       -0.9
       ],
       "L": [
        0.17,
        0.0,
-       0.56,
+       0.55,
        0
       ]
      },
@@ -166,10 +277,13 @@
      "text": "Double block: LH outside block and RH low block",
      "hands": {
       "L": [
-       0.08,
-       0.26,
-       0.92,
-       0
+       0.17,
+       0.24,
+       0.9,
+       0,
+       0.3,
+       0.0,
+       -0.9
       ],
       "R": [
        0.14,
@@ -189,18 +303,31 @@
      "text": "LH backfist to the face (arm upright), RH fist under the L elbow",
      "hands": {
       "L": [
-       0.02,
+       0.13,
        0.3,
-       0.98,
-       0
+       0.95,
+       0,
+       0.2,
+       0.2,
+       -0.95
       ],
       "R": [
-       -0.12,
-       0.18,
-       0.7,
+       -0.14,
+       0.2,
+       0.68,
        0
       ]
      }
+    },
+    {
+     "n": 7,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "foot-sweep",
+     "mark": "LF:27.79",
+     "text": "LF sweeps up and back",
+     "hands": "keep"
     },
     {
      "n": 7,
@@ -225,6 +352,44 @@
       ]
      },
      "look": "L"
+    },
+    {
+     "n": 8,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "foot-sweep",
+     "mark": "RF:30.34",
+     "text": "RF sweeps up and back",
+     "hands": "keep"
+    },
+    {
+     "n": 8,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "inside-block",
+     "mark": "L:31.59",
+     "look": "F",
+     "hands": {
+      "L": [
+       -0.11,
+       0.21,
+       0.84,
+       0,
+       0.05,
+       0.2,
+       -0.95
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.55,
+       0
+      ]
+     },
+     "text": "(Jay, Dec 17: part of the kata, not on the sheet) After the sweep an inside block with the LH across the body, RH fist on the hip, before the fists chamber",
+     "wind": 16
     },
     {
      "n": 8,
@@ -284,19 +449,23 @@
      "text": "R elbow up and across the body, striking the open LH",
      "hands": {
       "R": [
-       -0.12,
-       0.2,
-       0.86,
-       0
+       -0.03,
+       0.13,
+       0.7,
+       0,
+       -0.3,
+       0.9,
+       0.15
       ],
       "L": [
-       -0.06,
+       0.0,
        0.24,
-       0.86,
+       0.7,
        1
       ]
      },
-     "look": "L"
+     "look": "L",
+     "wind": 10
     },
     {
      "n": 9,
@@ -319,7 +488,9 @@
        0.6,
        0
       ]
-     }
+     },
+     "look": "R",
+     "hold": 0.6
     },
     {
      "n": 10,
@@ -352,22 +523,61 @@
      "stance": "horse",
      "move": "cross-punch",
      "mark": "L:40.61",
-     "text": "LH cross-body punch to the R",
+     "text": "LH cross-body punch to the R (as filmed: low; the low-block hand pulls back to the hip first)",
      "hands": {
       "L": [
-       -0.22,
-       0.22,
-       0.68,
+       -0.17,
+       0.23,
+       0.5,
        0
       ],
       "R": [
-       0.12,
-       0.26,
-       0.72,
+       0.17,
+       0.0,
+       0.55,
        0
       ]
      },
      "look": "R"
+    },
+    {
+     "n": 10,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "hand-on-top",
+     "mark": "R:41.53",
+     "look": "R",
+     "hands": {
+      "L": [
+       -0.17,
+       0.23,
+       0.5,
+       0
+      ],
+      "R": [
+       0.17,
+       0.24,
+       0.57,
+       0
+      ]
+     },
+     "text": "(Jay, Dec 17, from the video: the punch stays out and the RH, the hand that blocked, is placed on top of it)"
+    },
+    {
+     "n": 11,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "foot-sweep",
+     "mark": "RF:44.25",
+     "text": "(LF steps across to the R, RF sweeps up and lands)",
+     "hands": "keep",
+     "sweep": [
+      8,
+      16,
+      8
+     ]
     },
     {
      "n": 11,
@@ -379,15 +589,18 @@
      "text": "LF steps across to the R, the other foot sweeps up and lands. LH outside block",
      "hands": {
       "L": [
-       0.08,
-       0.26,
-       0.92,
-       0
+       0.17,
+       0.24,
+       0.9,
+       0,
+       0.3,
+       0.0,
+       -0.9
       ],
       "R": [
        0.17,
        0.0,
-       0.56,
+       0.55,
        0
       ]
      },
@@ -406,10 +619,13 @@
      "text": "Double block: RH outside block and LH low block",
      "hands": {
       "R": [
-       0.08,
-       0.26,
-       0.92,
-       0
+       0.17,
+       0.24,
+       0.9,
+       0,
+       0.3,
+       0.0,
+       -0.9
       ],
       "L": [
        0.14,
@@ -429,18 +645,31 @@
      "text": "RH backfist to the face (arm upright), LH fist under the R elbow",
      "hands": {
       "R": [
-       0.02,
+       0.13,
        0.3,
-       0.98,
-       0
+       0.95,
+       0,
+       0.2,
+       0.2,
+       -0.95
       ],
       "L": [
-       -0.12,
-       0.18,
-       0.7,
+       -0.14,
+       0.2,
+       0.68,
        0
       ]
      }
+    },
+    {
+     "n": 12,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "foot-sweep",
+     "mark": "RF:51.17",
+     "text": "RF sweeps up and back",
+     "hands": "keep"
     },
     {
      "n": 12,
@@ -471,6 +700,44 @@
      "dir": "F",
      "lead": "R",
      "stance": "horse",
+     "move": "foot-sweep",
+     "mark": "LF:53.67",
+     "text": "LF sweeps up and back",
+     "hands": "keep"
+    },
+    {
+     "n": 13,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "inside-block",
+     "mark": "R:54.97",
+     "look": "F",
+     "hands": {
+      "R": [
+       -0.11,
+       0.21,
+       0.84,
+       0,
+       0.05,
+       0.2,
+       -0.95
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.55,
+       0
+      ]
+     },
+     "text": "(Jay, Dec 17: part of the kata, not on the sheet) After the sweep an inside block with the RH across the body, LH fist on the hip, before the fists chamber",
+     "wind": 16
+    },
+    {
+     "n": 13,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
      "move": "double-punch",
      "mark": "R:55.99",
      "text": "LF sweeps up and back, fists chamber, then the double punch again",
@@ -489,6 +756,59 @@
       ]
      },
      "look": "R"
+    },
+    {
+     "n": 14,
+     "dir": "F",
+     "lead": "R",
+     "stance": "together",
+     "move": "close",
+     "mark": "R:57.65",
+     "travel": [
+      "L",
+      0.4
+     ],
+     "hands": {
+      "R": [
+       0.0,
+       0.25,
+       0.91,
+       0
+      ],
+      "L": [
+       0.0,
+       0.29,
+       0.92,
+       1
+      ]
+     },
+     "text": "(Close: the feet come together on the starting spot and the hands meet in front of the chest, as at the beginning)",
+     "hold": 0.6
+    },
+    {
+     "n": 14,
+     "dir": "F",
+     "lead": "R",
+     "stance": "together",
+     "move": "salute-low",
+     "mark": "L:59.50",
+     "wind": 12,
+     "hold": 0.3,
+     "hands": {
+      "R": [
+       0.0,
+       0.14,
+       0.5,
+       0
+      ],
+      "L": [
+       0.0,
+       0.17,
+       0.52,
+       1
+      ]
+     },
+     "text": "(The hands lower together in front of the belt, as at the beginning)"
     }
    ]
   }
