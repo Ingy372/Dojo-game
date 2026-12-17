@@ -11,6 +11,58 @@
      "dir": "L",
      "lead": "L",
      "stance": "front",
+     "move": "wind-up",
+     "mark": "L:7.19",
+     "text": "(The lasso: the L elbow comes across in front of the head with the hand below it; Jay, Dec 17)",
+     "hands": {
+      "L": [
+       -0.02,
+       0.2,
+       0.88,
+       0,
+       0.4,
+       0.3,
+       0.85
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "dir": "L",
+     "lead": "L",
+     "stance": "front",
+     "move": "wind-up",
+     "mark": "L:7.39",
+     "text": "(The lasso: clear of the head, the fist rises beside it before the strike)",
+     "hands": {
+      "L": [
+       0.2,
+       0.1,
+       1.1,
+       0,
+       0.9,
+       -0.1,
+       0.2
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "dir": "L",
+     "lead": "L",
+     "stance": "front",
      "move": "hammer-fist",
      "mark": "L:7.93",
      "text": "Step forward RF, pivot to face L in a front stance, LH downward hammer hand (lasso)",
@@ -53,18 +105,45 @@
      "lead": "R",
      "stance": "cat",
      "move": "wind-up",
+     "mark": "R:13.70",
+     "text": "(The lasso: the R elbow comes across in front of the head with the hand below it)",
+     "anchor": "L",
+     "hands": {
+      "R": [
+       -0.02,
+       0.2,
+       0.88,
+       0,
+       0.4,
+       0.3,
+       0.85
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "dir": "R",
+     "lead": "R",
+     "stance": "cat",
+     "move": "wind-up",
      "mark": "R:14.10",
      "text": "(Retract RF: the R fist winds up beside the head before the hammer hand)",
      "anchor": "L",
      "hands": {
       "R": [
-       0.06,
-       0.26,
-       1.08,
-       0,
-       0.8,
+       0.2,
        0.1,
-       0.35
+       1.1,
+       0,
+       0.9,
+       -0.1,
+       0.2
       ],
       "L": [
        0.17,
@@ -149,7 +228,24 @@
      "stance": "front",
      "move": "high-block",
      "mark": "R:20.82",
-     "text": "RF step forward, RH overhead block"
+     "text": "RF step forward, RH overhead block",
+     "hands": {
+      "R": [
+       -0.06,
+       0.21,
+       1.0,
+       0,
+       1.0,
+       -0.1,
+       0.2
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
     },
     {
      "n": 3,
@@ -158,7 +254,24 @@
      "stance": "front",
      "move": "high-block",
      "mark": "L:22.38",
-     "text": "LF step forward, LH overhead block"
+     "text": "LF step forward, LH overhead block",
+     "hands": {
+      "L": [
+       -0.06,
+       0.21,
+       1.0,
+       0,
+       1.0,
+       -0.1,
+       0.2
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
     },
     {
      "n": 3,
@@ -167,7 +280,24 @@
      "stance": "front",
      "move": "high-block",
      "mark": "R:24.30",
-     "text": "RF step forward, RH overhead block"
+     "text": "RF step forward, RH overhead block",
+     "hands": {
+      "R": [
+       -0.06,
+       0.21,
+       1.0,
+       0,
+       1.0,
+       -0.1,
+       0.2
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
     },
     {
      "n": 4,
@@ -366,7 +496,8 @@
        0.63,
        1
       ]
-     }
+     },
+     "hold": 0.5
     },
     {
      "n": 9,
