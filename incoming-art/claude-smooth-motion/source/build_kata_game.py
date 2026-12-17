@@ -8,7 +8,7 @@ build/kata/game_full/body-<a|b>/<prefix>_g<N>/ (never committed). Afterwards run
 the importer (see the README).
 """
 import argparse, json, os, subprocess, sys
-ap = argparse.ArgumentParser(); ap.add_argument("--tracks", required=True); ap.add_argument("--heroes", required=True); ap.add_argument("--only", required=True); ap.add_argument("--jobs", type=int, default=8)
+ap = argparse.ArgumentParser(); ap.add_argument("--tracks", required=True); ap.add_argument("--heroes", required=True); ap.add_argument("--only", required=True); ap.add_argument("--jobs", type=int, default=8); ap.add_argument("--bodies", default="ab")
 ap.add_argument("--blender", default="C:/Program Files/Blender Foundation/Blender 5.3/blender.exe")
 A = ap.parse_args()
 HERE = os.path.dirname(os.path.abspath(__file__)).replace("\\", "/"); SM = os.path.dirname(HERE); ROOT = os.path.abspath(os.path.join(SM, "..", "..")).replace("\\", "/")
@@ -30,13 +30,13 @@ def track_of(c):
 jobs = []
 for kid in A.only.split(","):
     c = K[kid]; pre = c["game"]
-    for b in "ab":
+    for b in A.bodies:
         blend = "%s/game_%s_%s.blend" % (build, pre, b); curves = "%s/game_%s_%s_curves.json" % (build, pre, b)
         args = [A.blender, "-b", "%s/hero_drill_%s.blend" % (A.heroes, b), "-P", HERE + "/make_from_track.py", "--", "--track", track_of(c),
                 "--name", pre, "--t0", str(c["t0"]), "--t1", str(c["t1"]), "--floor", "1", "--hikite", "1", "--strikes", c["strikes"], "--kata", ROOT + "/" + c["kata"], "--fps", "20", "--save", blend, "--dump", curves]
         args += [x for kk in c if kk.startswith("--") for x in (kk, str(c[kk]))]
         print("\n".join(l for l in run(args).splitlines() if l.startswith(("note kata", "note feet", "made"))))
-        out = run([A.blender, "-b", blend, "-P", HERE + "/make_kata_clips.py", "--", "--anim", pre, "--curves", curves, "--kata", ROOT + "/" + c["kata"]])
+        out = run([A.blender, "-b", blend, "-P", HERE + "/make_kata_clips.py", "--", "--anim", pre, "--curves", curves, "--kata", ROOT + "/" + c["kata"]] + (["--game", ROOT + "/" + c["gamekata"]] if c.get("gamekata") else []))
         clips = [l for l in out.splitlines() if l.startswith("CLIPS ")][0][6:].split(","); print(kid, b, len(clips), "clips")
         G = 4
         for g in range(G):

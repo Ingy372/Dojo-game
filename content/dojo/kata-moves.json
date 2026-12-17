@@ -1,5 +1,5 @@
 {
-  "note": "Nov 20 (Jay): the technique buttons for kata practice. Each kata step in content/katas lists its beats (a direction, then one of these moves); a kata only shows the buttons it uses. 'icon' picks the button's code-drawn picture (its first word picks the colour family); 'anim' is the hero animation (Claude's Blender art, approved by Jay Nov 21; incoming-art/claude-kata-moves). Names follow Jay's terms (Nov 20). Nov 21 (Jay): the double knife hand pose in David and Goliath is Break the Hold, so 'Knife Hand Blocks' is gone; Break the Hold is used at steps 2 and 12, each with its own motion. Dec 3 (Make it real): role says whether a move blocks or strikes; a block brings a training partner from that direction with the attack it answers (Low Block a low kick, High Block an overhead strike, the inside blocks a hook punch, Break the Hold a reach), and strikes land on that partner.",
+  "note": "Nov 20 (Jay): the technique buttons for kata practice. Each kata step in content/katas lists its beats (a direction, then one of these moves); a kata only shows the buttons it uses. 'icon' picks the button's code-drawn picture (its first word picks the colour family); 'anim' is the hero animation (Claude's Blender art, approved by Jay Nov 21; incoming-art/claude-kata-moves). Names follow Jay's terms (Nov 20). Nov 21 (Jay): the double knife hand pose in David and Goliath is Break the Hold, so 'Knife Hand Blocks' is gone; Break the Hold is used at steps 2 and 12, each with its own motion. Dec 3 (Make it real): role says whether a move blocks or strikes; a block brings a training partner from that direction with the attack it answers (Low Block a low kick, High Block an overhead strike, the inside blocks a hook punch, Break the Hold a reach), and strikes land on that partner. Dec 17 (Claude, for Pinon 1-3 and Nahanchi, WAITING ON JAY'S CHECK): fourteen more buttons named from Toni Kennerson's sheets (Outside Block and Double Punch as the self-defense drills already say them). They have no posed art: 'anim' is a stand-in (standIn), since these katas play the motion mapped from Jay's videos.",
   "moves": [
     {
       "id": "low-block",
@@ -85,6 +85,124 @@
       "standIn": false,
       "role": "block",
       "answers": "partner_reach"
+    },
+    {
+      "id": "outside-block",
+      "name": "Outside Block",
+      "icon": "block-outside",
+      "anim": "kata_reverse_inside_block",
+      "standIn": true,
+      "role": "block",
+      "answers": "partner_hook_punch"
+    },
+    {
+      "id": "knife-hand",
+      "name": "Knife Hand Block",
+      "icon": "block-knife",
+      "anim": "kata_spear_hand",
+      "standIn": true,
+      "role": "block",
+      "answers": "partner_hook_punch"
+    },
+    {
+      "id": "reinforced-block",
+      "name": "Reinforced Block",
+      "icon": "block-outside",
+      "anim": "kata_reverse_inside_block",
+      "standIn": true,
+      "role": "block",
+      "answers": "partner_hook_punch"
+    },
+    {
+      "id": "double-block",
+      "name": "Double Block",
+      "icon": "block-strike-low",
+      "anim": "kata_inside_block",
+      "standIn": true,
+      "role": "block",
+      "answers": "partner_hook_punch"
+    },
+    {
+      "id": "wing-block",
+      "name": "Wing Block",
+      "icon": "backfist-elbow",
+      "anim": "kata_backfist",
+      "standIn": true,
+      "role": "block",
+      "answers": "partner_hook_punch"
+    },
+    {
+      "id": "ridge-hand",
+      "name": "Ridge Hand",
+      "icon": "spear-ridge",
+      "anim": "kata_spear_hand",
+      "standIn": true,
+      "role": "block",
+      "answers": "partner_hook_punch"
+    },
+    {
+      "id": "hammer-fist",
+      "name": "Hammer Fist",
+      "icon": "punch-low",
+      "anim": "kata_backfist",
+      "standIn": true,
+      "role": "strike"
+    },
+    {
+      "id": "cross-punch",
+      "name": "Cross Punch",
+      "icon": "punch-hook",
+      "anim": "kata_reverse_punch",
+      "standIn": true,
+      "role": "strike"
+    },
+    {
+      "id": "double-punch",
+      "name": "Double Punch",
+      "icon": "punch-double",
+      "anim": "kata_punch",
+      "standIn": true,
+      "role": "strike"
+    },
+    {
+      "id": "elbow-strike",
+      "name": "Elbow Strike",
+      "icon": "backfist-elbow",
+      "anim": "kata_backfist",
+      "standIn": true,
+      "role": "strike"
+    },
+    {
+      "id": "elbow-cross-punch",
+      "name": "Elbow and Cross Punch",
+      "icon": "backfist-elbow",
+      "anim": "kata_backfist",
+      "standIn": true,
+      "role": "strike"
+    },
+    {
+      "id": "low-spear-hand",
+      "name": "Low Spear Hand",
+      "icon": "spear-hand",
+      "anim": "kata_spear_hand",
+      "standIn": true,
+      "role": "strike"
+    },
+    {
+      "id": "high-spear-hand",
+      "name": "High Spear Hand",
+      "icon": "spear-chin",
+      "anim": "kata_spear_hand",
+      "standIn": true,
+      "role": "strike"
+    },
+    {
+      "id": "kick-backfist",
+      "name": "Kick and Backfist",
+      "icon": "kick",
+      "anim": "kata_rear_leg_front_kick",
+      "standIn": true,
+      "role": "strike"
     }
   ]
 }

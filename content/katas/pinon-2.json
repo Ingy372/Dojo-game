@@ -1,0 +1,235 @@
+{
+  "id": "pinon-2",
+  "name": "Pinon 2",
+  "requirement": "red-kata",
+  "stance": null,
+  "from": "Toni Kennerson's written steps (email to Jay, 'Pinan 2.docx, Nov 7 2026'), matched to Jay's video by Claude and approved as motion by Jay on Dec 17 2026; cut into taps by Claude, Dec 17 2026. WAITING ON JAY'S CHECK. Each step is the sheet's count; each beat is one tap (the way the technique goes, then the move; a 45-degree line is shown as its front or back arrow). Positions without a button (wind-ups, catches, hands to the hip, feet together, sweeps, chambers, the salutation) play as part of the next tap's motion ('motion' lists the motion steps a tap plays, in order: incoming-art/claude-smooth-motion/source/steps/pinon-2.json; make_kata_clips.py --game cuts one clip per tap from it). A step with no beats is done by the hero inside the next tap (or, at the end, the last one).",
+  "steps": [
+    {
+      "n": 1,
+      "facing": [
+        "L"
+      ],
+      "beats": [
+        {
+          "dir": "L",
+          "move": "hammer-fist",
+          "lead": "L",
+          "motion": [
+            "wind-up",
+            "wind-up",
+            "hammer-fist"
+          ]
+        },
+        {
+          "dir": "L",
+          "move": "punch",
+          "lead": "R"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "facing": [
+        "R"
+      ],
+      "beats": [
+        {
+          "dir": "R",
+          "move": "low-block",
+          "lead": "R"
+        },
+        {
+          "dir": "R",
+          "move": "hammer-fist",
+          "lead": "R",
+          "motion": [
+            "wind-up",
+            "wind-up",
+            "hammer-fist"
+          ]
+        },
+        {
+          "dir": "R",
+          "move": "punch",
+          "lead": "L"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "low-block",
+          "lead": "L",
+          "motion": [
+            "wind-up",
+            "low-block"
+          ]
+        },
+        {
+          "dir": "F",
+          "move": "high-block",
+          "lead": "R"
+        },
+        {
+          "dir": "F",
+          "move": "high-block",
+          "lead": "L"
+        },
+        {
+          "dir": "F",
+          "move": "high-block",
+          "lead": "R"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "facing": [
+        "B"
+      ],
+      "beats": [
+        {
+          "dir": "B",
+          "move": "low-block",
+          "lead": "L"
+        },
+        {
+          "dir": "B",
+          "move": "punch",
+          "lead": "R",
+          "motion": [
+            "face-punch"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "facing": [
+        "B"
+      ],
+      "beats": [
+        {
+          "dir": "B",
+          "move": "low-block",
+          "lead": "R"
+        },
+        {
+          "dir": "B",
+          "move": "punch",
+          "lead": "L",
+          "motion": [
+            "face-punch"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "facing": [
+        "B"
+      ],
+      "beats": [
+        {
+          "dir": "B",
+          "move": "low-block",
+          "lead": "L",
+          "motion": [
+            "wind-up",
+            "low-block"
+          ]
+        },
+        {
+          "dir": "B",
+          "move": "punch",
+          "lead": "R",
+          "motion": [
+            "face-punch"
+          ]
+        },
+        {
+          "dir": "B",
+          "move": "punch",
+          "lead": "L",
+          "motion": [
+            "face-punch"
+          ]
+        },
+        {
+          "dir": "B",
+          "move": "punch",
+          "lead": "R",
+          "motion": [
+            "face-punch"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "low-spear-hand",
+          "lead": "L",
+          "motion": [
+            "hands-on-hip",
+            "low-spear-hand"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "high-spear-hand",
+          "lead": "R"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "low-spear-hand",
+          "lead": "R",
+          "motion": [
+            "hands-on-hip",
+            "low-spear-hand"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "high-spear-hand",
+          "lead": "L"
+        }
+      ]
+    }
+  ]
+}

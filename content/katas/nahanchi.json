@@ -1,0 +1,271 @@
+{
+  "id": "nahanchi",
+  "name": "Nahanchi",
+  "requirement": "brown-kata",
+  "stance": null,
+  "from": "Toni Kennerson's written steps (email to Jay, 'Naihanchi.docx, Nov 25 2026'), matched to Jay's video by Claude and approved as motion by Jay on Dec 17 2026; cut into taps by Claude, Dec 17 2026. WAITING ON JAY'S CHECK. Each step is the sheet's count; each beat is one tap (the way the technique goes, then the move; a 45-degree line is shown as its front or back arrow). Positions without a button (wind-ups, catches, hands to the hip, feet together, sweeps, chambers, the salutation) play as part of the next tap's motion ('motion' lists the motion steps a tap plays, in order: incoming-art/claude-smooth-motion/source/steps/nihanchi.json; make_kata_clips.py --game cuts one clip per tap from it). A step with no beats is done by the hero inside the next tap (or, at the end, the last one).",
+  "steps": [
+    {
+      "n": 1,
+      "facing": [],
+      "beats": [],
+      "note": "Salutation"
+    },
+    {
+      "n": 2,
+      "facing": [],
+      "beats": [],
+      "note": "Hands lower together in front of the belt"
+    },
+    {
+      "n": 3,
+      "facing": [],
+      "beats": [],
+      "note": "The motion has no position numbered 3 (waiting on Jay: what count 3 is on the sheet)"
+    },
+    {
+      "n": 4,
+      "facing": [
+        "F",
+        "R",
+        "L"
+      ],
+      "beats": [
+        {
+          "dir": "R",
+          "move": "ridge-hand",
+          "lead": "R",
+          "motion": [
+            "salute",
+            "salute-low",
+            "foot-sweep",
+            "ridge-hand"
+          ]
+        },
+        {
+          "dir": "R",
+          "move": "elbow-strike",
+          "lead": "R",
+          "motion": [
+            "elbow-strike",
+            "chamber"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "facing": [
+        "L"
+      ],
+      "beats": [
+        {
+          "dir": "L",
+          "move": "low-block",
+          "lead": "R"
+        },
+        {
+          "dir": "L",
+          "move": "cross-punch",
+          "lead": "R",
+          "motion": [
+            "cross-punch",
+            "hand-on-top"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "outside-block",
+          "lead": "L",
+          "motion": [
+            "foot-sweep",
+            "body-block"
+          ]
+        },
+        {
+          "dir": "F",
+          "move": "double-block",
+          "lead": "L"
+        },
+        {
+          "dir": "F",
+          "move": "backfist",
+          "lead": "L"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "facing": [
+        "F",
+        "L"
+      ],
+      "beats": [
+        {
+          "dir": "L",
+          "move": "double-punch",
+          "lead": "L",
+          "motion": [
+            "foot-sweep",
+            "double-punch"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "facing": [
+        "F",
+        "L"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "inside-block",
+          "lead": "L",
+          "motion": [
+            "foot-sweep",
+            "inside-block"
+          ]
+        },
+        {
+          "dir": "L",
+          "move": "double-punch",
+          "lead": "L"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "facing": [
+        "L",
+        "R"
+      ],
+      "beats": [
+        {
+          "dir": "L",
+          "move": "ridge-hand",
+          "lead": "L"
+        },
+        {
+          "dir": "L",
+          "move": "elbow-strike",
+          "lead": "L",
+          "motion": [
+            "elbow-strike",
+            "chamber"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "facing": [
+        "R"
+      ],
+      "beats": [
+        {
+          "dir": "R",
+          "move": "low-block",
+          "lead": "L"
+        },
+        {
+          "dir": "R",
+          "move": "cross-punch",
+          "lead": "L",
+          "motion": [
+            "cross-punch",
+            "hand-on-top"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "outside-block",
+          "lead": "R",
+          "motion": [
+            "foot-sweep",
+            "body-block"
+          ]
+        },
+        {
+          "dir": "F",
+          "move": "double-block",
+          "lead": "R"
+        },
+        {
+          "dir": "F",
+          "move": "backfist",
+          "lead": "R"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "facing": [
+        "F",
+        "R"
+      ],
+      "beats": [
+        {
+          "dir": "R",
+          "move": "double-punch",
+          "lead": "R",
+          "motion": [
+            "foot-sweep",
+            "double-punch"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "facing": [
+        "F",
+        "R"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "inside-block",
+          "lead": "R",
+          "motion": [
+            "foot-sweep",
+            "inside-block"
+          ]
+        },
+        {
+          "dir": "R",
+          "move": "double-punch",
+          "lead": "R",
+          "motion": [
+            "double-punch",
+            "close",
+            "salute-low"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "facing": [],
+      "beats": [],
+      "note": "Close: feet together, hands meet, then lower"
+    }
+  ]
+}

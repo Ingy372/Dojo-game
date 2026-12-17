@@ -1,0 +1,89 @@
+// Dec 17 (Jay approved the motion of Pinon 1-3 and Nahanchi): the game's kata files, cut into taps from Toni
+// Kennerson's sheets. Each tap's `motion` lists the motion steps it plays; together they must be exactly the motion
+// steps file, in order, or the clip cutter (make_kata_clips.py --game) refuses.
+import { describe, expect, it } from 'vitest';
+import { parseKata } from '../src/katas';
+import { kataBeats, kataDone, kataMoveIds, newKataRun, parseKataMoves, practiceKatas, tapKataDir, tapKataMove } from '../src/kataPractice';
+import movesJson from '../../../content/dojo/kata-moves.json';
+import fixture from '../../../fixtures/1-white-belt-new.json';
+import p1Steps from '../../../incoming-art/claude-smooth-motion/source/steps/pinon-1.json';
+import p2Steps from '../../../incoming-art/claude-smooth-motion/source/steps/pinon-2.json';
+import p3Steps from '../../../incoming-art/claude-smooth-motion/source/steps/pinon-3.json';
+import nhSteps from '../../../incoming-art/claude-smooth-motion/source/steps/nihanchi.json';
+
+const files = import.meta.glob('../../../content/katas/*.json', { eager: true, import: 'default' });
+const raw = new Map(Object.values(files).map((r) => [(r as { id: string }).id, r as RawKata] as const));
+const katas = new Map(Object.values(files).map((r) => parseKata(r)).map((k) => [k.requirement, k] as const));
+const moves = parseKataMoves(movesJson);
+const beltIds = fixture.school.belts.map((b) => b.id);
+
+interface RawKata {
+  steps: { n: number; beats: { move: string; motion?: string[] }[] }[];
+}
+interface MotionSteps {
+  steps: { beats: { n: number; move: string }[] }[];
+}
+
+const NEW: [id: string, req: string, steps: number, taps: number, motion: MotionSteps][] = [
+  ['pinon-1', 'blue-kata', 24, 24, p1Steps as MotionSteps],
+  ['pinon-2', 'red-kata', 10, 21, p2Steps as MotionSteps],
+  ['pinon-3', 'red-black-kata', 15, 19, p3Steps as MotionSteps],
+  ['nahanchi', 'brown-kata', 14, 20, nhSteps as MotionSteps],
+];
+
+describe('Pinon 1-3 and Nahanchi (Dec 17)', () => {
+  it('each sits at its belt and keeps the sheet\'s counts', () => {
+    for (const [id, req, steps, taps] of NEW) {
+      const k = katas.get(req)!;
+      expect(k.id).toBe(id);
+      expect(k.steps.map((s) => s.n)).toEqual(Array.from({ length: steps }, (_, i) => i + 1));
+      expect(kataBeats(k), id).toHaveLength(taps);
+    }
+  });
+
+  it('a blue belt practises up to Pinon 1; a brown belt up to Nahanchi', () => {
+    const names = (belt: string) => practiceKatas(katas, beltIds, belt, moves).map((k) => k.name);
+    expect(names('blue')).toEqual(['Basic Form 1', 'Basic Form 2', 'Keon', 'David and Goliath', 'Pinon 1']);
+    expect(names('brown').slice(4)).toEqual(['Pinon 1', 'Pinon 2', 'Pinon 3', 'Nahanchi']);
+  });
+
+  it('the taps play every motion step once, in order, each tap in its own count', () => {
+    for (const [id, , , , motion] of NEW) {
+      const all = motion.steps.flatMap((s) => s.beats);
+      const played = raw.get(id)!.steps.flatMap((s) => s.beats.flatMap((b) => b.motion ?? [b.move]));
+      expect(played, id).toEqual(all.map((b) => b.move));
+      // Each tap plays a motion step of the count it is listed under.
+      let at = 0;
+      for (const s of raw.get(id)!.steps)
+        for (const b of s.beats) {
+          const m = b.motion ?? [b.move];
+          expect(all.slice(at, at + m.length).some((x) => x.n === s.n), `${id} count ${s.n} ${b.move}`).toBe(true);
+          at += m.length;
+        }
+    }
+  });
+
+  it('kiai where the sheet says (Pinon 1 count 11, Pinon 3 count 6)', () => {
+    const kiai = (req: string) => kataBeats(katas.get(req)!).flatMap((b) => (b.kiai ? [b.step] : []));
+    expect(kiai('blue-kata')).toEqual([11]);
+    expect(kiai('red-black-kata')).toEqual([6]);
+  });
+
+  it('the new buttons have no posed art yet (the katas play their mapped motion)', () => {
+    const old = new Set(['low-block', 'inside-block', 'reverse-inside-block', 'high-block', 'punch', 'reverse-punch', 'backfist', 'spear-hand', 'rear-leg-front-kick', 'break-hold']);
+    const used = new Set(NEW.flatMap(([, req]) => kataMoveIds(katas.get(req)!)));
+    for (const m of moves) if (used.has(m.id) && !old.has(m.id)) expect(m.standIn, m.id).toBe(true);
+  });
+
+  it('plays each to the end', () => {
+    for (const [, req] of NEW) {
+      const k = katas.get(req)!;
+      const r = newKataRun(k);
+      for (const b of kataBeats(k)) {
+        expect(tapKataDir(r, b.dir)).toBe('ok');
+        expect(tapKataMove(r, b.move)).toBe('ok');
+      }
+      expect(kataDone(r)).toBe(true);
+    }
+  });
+});

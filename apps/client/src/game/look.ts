@@ -106,6 +106,11 @@ export const MAPPED_KATAS: Record<string, string> = {
   'basic-form-2': 'mapped_bf2',
   keon: 'mapped_keon',
   'david-and-goliath': 'mapped_dg',
+  // Dec 17: one clip per tap as cut by the kata file's `motion` lists (make_kata_clips.py --game).
+  'pinon-1': 'mapped_pinon1',
+  'pinon-2': 'mapped_pinon2',
+  'pinon-3': 'mapped_pinon3',
+  nahanchi: 'mapped_nahanchi',
 };
 /** One kata's mapped clips (body, faces, the pinned hair), loaded when that kata starts. Empty if it has none. */
 export function mappedKataPacks(look: PlayerLook, kataId: string): PackName[] {

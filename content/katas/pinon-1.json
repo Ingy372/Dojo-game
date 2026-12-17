@@ -1,0 +1,341 @@
+{
+  "id": "pinon-1",
+  "name": "Pinon 1",
+  "requirement": "blue-kata",
+  "stance": null,
+  "from": "Toni Kennerson's written steps (email to Jay, Nov 7 2026, 'Pinan One.docx'), matched to Jay's video by Claude and approved as motion by Jay on Dec 17 2026; cut into taps by Claude, Dec 17 2026. WAITING ON JAY'S CHECK. Each step is the sheet's count; each beat is one tap (the way the technique goes, then the move; a 45-degree line is shown as its front or back arrow). Positions without a button (wind-ups, catches, hands to the hip, feet together, sweeps, chambers, the salutation) play as part of the next tap's motion ('motion' lists the motion steps a tap plays, in order: incoming-art/claude-smooth-motion/source/steps/pinon-1.json; make_kata_clips.py --game cuts one clip per tap from it). A step with no beats is done by the hero inside the next tap (or, at the end, the last one).",
+  "steps": [
+    {
+      "n": 1,
+      "facing": [],
+      "beats": [],
+      "note": "Starts in the inward posture"
+    },
+    {
+      "n": 2,
+      "facing": [
+        "L"
+      ],
+      "beats": [
+        {
+          "dir": "L",
+          "move": "outside-block",
+          "lead": "L",
+          "motion": [
+            "inward-posture",
+            "outside-block"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "facing": [
+        "L"
+      ],
+      "beats": [
+        {
+          "dir": "L",
+          "move": "punch",
+          "lead": "L",
+          "motion": [
+            "catch",
+            "punch"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "facing": [
+        "R"
+      ],
+      "beats": [
+        {
+          "dir": "R",
+          "move": "outside-block",
+          "lead": "R"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "facing": [
+        "R"
+      ],
+      "beats": [
+        {
+          "dir": "R",
+          "move": "punch",
+          "lead": "R",
+          "motion": [
+            "catch",
+            "punch"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "facing": [],
+      "beats": [],
+      "note": "Steps onto a 45-degree angle, feet together"
+    },
+    {
+      "n": 7,
+      "facing": [
+        "B"
+      ],
+      "beats": [
+        {
+          "dir": "B",
+          "move": "kick-backfist",
+          "lead": "R",
+          "motion": [
+            "feet-together",
+            "front-kick"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "knife-hand",
+          "lead": "L"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "knife-hand",
+          "lead": "R"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "knife-hand",
+          "lead": "L"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "spear-hand",
+          "lead": "R",
+          "kiai": true
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "facing": [
+        "R"
+      ],
+      "beats": [
+        {
+          "dir": "R",
+          "move": "knife-hand",
+          "lead": "L"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "facing": [
+        "B"
+      ],
+      "beats": [
+        {
+          "dir": "B",
+          "move": "knife-hand",
+          "lead": "R"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "facing": [
+        "L"
+      ],
+      "beats": [
+        {
+          "dir": "L",
+          "move": "knife-hand",
+          "lead": "R"
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "facing": [
+        "B"
+      ],
+      "beats": [
+        {
+          "dir": "B",
+          "move": "knife-hand",
+          "lead": "L"
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "facing": [
+        "B"
+      ],
+      "beats": [
+        {
+          "dir": "B",
+          "move": "outside-block",
+          "lead": "L",
+          "motion": [
+            "outside-block-hip"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "facing": [
+        "B"
+      ],
+      "beats": [
+        {
+          "dir": "B",
+          "move": "rear-leg-front-kick",
+          "lead": "R",
+          "anim": "kata_rear_leg_front_kick_left"
+        },
+        {
+          "dir": "B",
+          "move": "reverse-punch",
+          "lead": "R"
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "facing": [
+        "B"
+      ],
+      "beats": [
+        {
+          "dir": "B",
+          "move": "outside-block",
+          "lead": "R",
+          "motion": [
+            "outside-block-hip"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "facing": [
+        "B"
+      ],
+      "beats": [
+        {
+          "dir": "B",
+          "move": "rear-leg-front-kick",
+          "lead": "L"
+        },
+        {
+          "dir": "B",
+          "move": "reverse-punch",
+          "lead": "L"
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "facing": [
+        "B"
+      ],
+      "beats": [
+        {
+          "dir": "B",
+          "move": "reinforced-block",
+          "lead": "R"
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "low-block",
+          "lead": "L"
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "high-block",
+          "lead": "R"
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "low-block",
+          "lead": "R"
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "high-block",
+          "lead": "L"
+        }
+      ]
+    }
+  ]
+}

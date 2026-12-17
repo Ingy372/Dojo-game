@@ -1,5 +1,5 @@
 {
-  "_about": "Whole katas made from filmed takes (Dec 15 2026). Built with make_from_track.py --floor 1 --hikite 1 --kata content/katas/<id>.json, pictures by preview_stills.py (--ortho 2.4 --scale 2 --dirs S,SW --follow <curves>), videos by make_kata_video.py. Strike times are the source second each move lands, marked by eye: c = the punch starts at the hip, f = a straight punch (depth from the arm's length); LF/RF = a kick with that foot, s = drawn as chamber and thrust, >angle = the way it goes (0 = the way the student faced at the start, + = to his left), @ = how high. The videos stay on Jay's PC and are never committed.",
+  "_about": "Whole katas made from filmed takes (Dec 15 2026). Built with make_from_track.py --floor 1 --hikite 1 --kata content/katas/<id>.json, pictures by preview_stills.py (--ortho 2.4 --scale 2 --dirs S,SW --follow <curves>), videos by make_kata_video.py. Strike times are the source second each move lands, marked by eye: c = the punch starts at the hip, f = a straight punch (depth from the arm's length); LF/RF = a kick with that foot, s = drawn as chamber and thrust, >angle = the way it goes (0 = the way the student faced at the start, + = to his left), @ = how high. The videos stay on Jay's PC and are never committed. \"gamekata\" (Dec 17): the game's kata file whose taps' 'motion' lists say which marked moves each clip plays (make_kata_clips.py --game); without it, one clip per written beat.",
   "basic-form-1": {
     "video": "IMG_1121",
     "name": "smooth_kata_bf1",
@@ -63,7 +63,9 @@
     "strikes": "L:5.70,L:7.99,R:9.79,L:10.52,R:13.82,L:15.27,R:16.46,R:19.98,RF:20.88,L:22.87,R:24.91,L:27.67,R:30.20,L:33.48,R:35.37,R:38.19,L:40.30,R:42.64,RF:44.03,L:45.29,L:47.86,LF:49.33,R:50.36,R:52.71,L:55.95,R:58.05,R:60.56,L:62.39",
     "kata": "incoming-art/claude-smooth-motion/source/steps/pinon-1.json",
     "--hold": 0.35,
-    "splice": "2.5:17.11:0,81.95:88.57:180,23.39:40.83:0,105.64:118.57:180,54.59:66.5:0"
+    "splice": "2.5:17.11:0,81.95:88.57:180,23.39:40.83:0,105.64:118.57:180,54.59:66.5:0",
+    "game": "mapped_pinon1",
+    "gamekata": "content/katas/pinon-1.json"
   },
   "pinon-2": {
     "_note": "Written steps from Toni Kennerson (source/steps/pinon-2.json). Motion preview accepted by Jay, Dec 17 2026.",
@@ -76,7 +78,9 @@
     "--unswap": 1,
     "strikes": "L:7.19,L:7.39,L:7.93,R:9.61,R:12.19,R:13.70,R:14.10,R:14.76,L:16.58,L:17.96,L:18.98,R:20.82,L:22.38,R:24.30,L:27.18,R:29.22,R:31.52,L:33.37,L:35.14,L:35.84,R:37.64,L:39.37,R:40.91,R:44.12,L:44.84,R:46.98,L:50.19,R:51.26,L:54.08",
     "kata": "incoming-art/claude-smooth-motion/source/steps/pinon-2.json",
-    "--hold": 0.35
+    "--hold": 0.35,
+    "game": "mapped_pinon2",
+    "gamekata": "content/katas/pinon-2.json"
   },
   "pinon-3": {
     "_note": "Written steps from Toni Kennerson (source/steps/pinon-3.json). The video holds two runs, the second (44-85 s) facing the other way: the turn to the rear with the hand to the back and the horse-stance low block (steps 7-8), and fists on hips through the three wing blocks to the left punch (steps 10-14), where the hero's back is to the phone in the first run, come from the second (\"splice\": from:to:turn). t0, t1 and the marks are in the joined take's time. READY: Jay approved this motion on Dec 17 2026 (not yet in the game).",
@@ -91,7 +95,9 @@
     "--back-ok": 1,
     "kata": "incoming-art/claude-smooth-motion/source/steps/pinon-3.json",
     "--hold": 0.35,
-    "splice": "2.5:19.95:0,62.6:66.9:180,24.0:26.4:0,68.7:79.4:180,38.9:43.5:0"
+    "splice": "2.5:19.95:0,62.6:66.9:180,24.0:26.4:0,68.7:79.4:180,38.9:43.5:0",
+    "game": "mapped_pinon3",
+    "gamekata": "content/katas/pinon-3.json"
   },
   "nihanchi": {
     "_note": "Written steps from Toni Kennerson (source/steps/nihanchi.json).",
@@ -105,6 +111,8 @@
     "strikes": "L:4.40,L:6.68,RF:10.45,R:11.54,L:13.65,R:15.25,L:16.85,R:17.54,L:18.25,LF:20.72,R:21.82,L:23.71,R:26.04,LF:27.79,L:28.63,RF:30.34,L:31.59,L:32.88,L:34.66,R:36.80,L:38.25,R:39.80,L:40.61,R:41.53,RF:44.25,L:45.38,R:46.27,R:47.27,RF:51.17,R:52.22,LF:53.67,R:54.97,R:55.99,R:57.65,L:59.50",
     "kata": "incoming-art/claude-smooth-motion/source/steps/nihanchi.json",
     "--hold": 0.35,
-    "--center": 0
+    "--center": 0,
+    "game": "mapped_nahanchi",
+    "gamekata": "content/katas/nahanchi.json"
   }
 }

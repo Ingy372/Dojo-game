@@ -1,0 +1,265 @@
+{
+  "id": "pinon-3",
+  "name": "Pinon 3",
+  "requirement": "red-black-kata",
+  "stance": null,
+  "from": "Toni Kennerson's written steps (email to Jay, 'Pinan 3.docx, Nov 7 2026'), matched to Jay's video by Claude and approved as motion by Jay on Dec 17 2026; cut into taps by Claude, Dec 17 2026. WAITING ON JAY'S CHECK. Each step is the sheet's count; each beat is one tap (the way the technique goes, then the move; a 45-degree line is shown as its front or back arrow). Positions without a button (wind-ups, catches, hands to the hip, feet together, sweeps, chambers, the salutation) play as part of the next tap's motion ('motion' lists the motion steps a tap plays, in order: incoming-art/claude-smooth-motion/source/steps/pinon-3.json; make_kata_clips.py --game cuts one clip per tap from it). A step with no beats is done by the hero inside the next tap (or, at the end, the last one).",
+  "steps": [
+    {
+      "n": 1,
+      "facing": [
+        "L"
+      ],
+      "beats": [
+        {
+          "dir": "L",
+          "move": "outside-block",
+          "lead": "L",
+          "motion": [
+            "body-block"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "facing": [
+        "L"
+      ],
+      "beats": [
+        {
+          "dir": "L",
+          "move": "double-block",
+          "lead": "R"
+        },
+        {
+          "dir": "L",
+          "move": "double-block",
+          "lead": "R"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "facing": [
+        "R"
+      ],
+      "beats": [
+        {
+          "dir": "R",
+          "move": "outside-block",
+          "lead": "R",
+          "motion": [
+            "body-block"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "facing": [
+        "R"
+      ],
+      "beats": [
+        {
+          "dir": "R",
+          "move": "double-block",
+          "lead": "L"
+        },
+        {
+          "dir": "R",
+          "move": "double-block",
+          "lead": "L"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "outside-block",
+          "lead": "L",
+          "motion": [
+            "body-block"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "spear-hand",
+          "lead": "R",
+          "kiai": true
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "facing": [],
+      "beats": [],
+      "note": "Turns to the rear, open right hand to the small of the back"
+    },
+    {
+      "n": 8,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "low-block",
+          "lead": "L",
+          "motion": [
+            "hand-to-back",
+            "low-block"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "punch",
+          "lead": "R"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "facing": [],
+      "beats": [],
+      "note": "Turns to the rear, fists on the hips"
+    },
+    {
+      "n": 11,
+      "facing": [
+        "R",
+        "B"
+      ],
+      "beats": [
+        {
+          "dir": "B",
+          "move": "wing-block",
+          "lead": "R",
+          "motion": [
+            "fists-on-hips",
+            "crescent-kick",
+            "wing-block"
+          ]
+        },
+        {
+          "dir": "B",
+          "move": "hammer-fist",
+          "lead": "R",
+          "motion": [
+            "hammer-fist-side"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "facing": [
+        "L",
+        "B"
+      ],
+      "beats": [
+        {
+          "dir": "B",
+          "move": "wing-block",
+          "lead": "L",
+          "motion": [
+            "crescent-kick",
+            "wing-block"
+          ]
+        },
+        {
+          "dir": "B",
+          "move": "hammer-fist",
+          "lead": "L",
+          "motion": [
+            "hammer-fist-side"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "facing": [
+        "R",
+        "B"
+      ],
+      "beats": [
+        {
+          "dir": "B",
+          "move": "wing-block",
+          "lead": "R",
+          "motion": [
+            "crescent-kick",
+            "wing-block"
+          ]
+        },
+        {
+          "dir": "B",
+          "move": "hammer-fist",
+          "lead": "R",
+          "motion": [
+            "hammer-fist-side"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "facing": [
+        "B"
+      ],
+      "beats": [
+        {
+          "dir": "B",
+          "move": "punch",
+          "lead": "L"
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "facing": [
+        "F"
+      ],
+      "beats": [
+        {
+          "dir": "F",
+          "move": "elbow-cross-punch",
+          "lead": "L",
+          "motion": [
+            "elbow-and-cross-punch"
+          ]
+        },
+        {
+          "dir": "F",
+          "move": "elbow-cross-punch",
+          "lead": "L",
+          "motion": [
+            "elbow-and-cross-punch"
+          ]
+        }
+      ]
+    }
+  ]
+}
