@@ -1919,3 +1919,4 @@ Dec 13 (later): self-defense #16-30, first pass from Jay's video
 - Preview: https://claude-name-keyboard-fix-dojo-ascent.jay-lindemuth.workers.dev/
 - **Next:** Jay tries the name screen on his phone; with his OK and green checks, copy to `main`.
 - **Live (Dec 17, Jay: "Put it live"):** the fix is on `main`; GitHub's checks and Cloudflare's build were green on the branch first, and the live link serves the fixed build. Still to do: Jay tries the name screen on his iPhone.
+- **Live (Dec 17, Jay: "Words OK, go live"):** the dojo markers, the two new guide lines (approved by Jay) and the Practice Kata restyle are on `main`, merged with the name screen keyboard fix that was already there. GitHub's checks and Cloudflare's build were green; the live build contains the new lines and the marker. Still to do: Jay plays it on his phone.
