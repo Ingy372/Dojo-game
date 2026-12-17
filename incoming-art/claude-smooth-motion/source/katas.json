@@ -66,7 +66,7 @@
     "splice": "2.5:17.11:0,81.95:88.57:180,23.39:40.83:0,105.64:118.57:180,54.59:66.5:0"
   },
   "pinon-2": {
-    "_note": "Written steps from Toni Kennerson (source/steps/pinon-2.json).",
+    "_note": "Written steps from Toni Kennerson (source/steps/pinon-2.json). Motion preview accepted by Jay, Dec 17 2026.",
     "video": "IMG_1126",
     "name": "smooth_kata_pinon2",
     "title": "Pinon 2",
@@ -74,7 +74,7 @@
     "t1": 57.5,
     "--speed": 1.25,
     "--unswap": 1,
-    "strikes": "L:7.93,R:9.61,R:12.19,R:14.76,L:16.58,L:18.98,R:20.82,L:22.38,R:24.30,L:27.18,R:29.22,R:31.52,L:33.37,L:35.14,R:37.64,L:39.37,R:40.91,L:44.84,R:46.98,R:51.26,L:54.08",
+    "strikes": "L:7.19,L:7.39,L:7.93,R:9.61,R:12.19,R:13.70,R:14.10,R:14.76,L:16.58,L:17.96,L:18.98,R:20.82,L:22.38,R:24.30,L:27.18,R:29.22,R:31.52,L:33.37,L:35.14,L:35.84,R:37.64,L:39.37,R:40.91,R:44.12,L:44.84,R:46.98,L:50.19,R:51.26,L:54.08",
     "kata": "incoming-art/claude-smooth-motion/source/steps/pinon-2.json",
     "--hold": 0.35
   },

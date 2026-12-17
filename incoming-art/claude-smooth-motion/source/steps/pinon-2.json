@@ -1,7 +1,7 @@
 {
  "id": "pinon-2",
  "name": "Pinon 2",
- "from": "Toni Kennerson's written steps (email to Jay, 'Pinan 2.docx, Nov 7 2026'), matched to Jay's video IMG_1126 by Claude, Dec 17 2026. For the motion clean-up only: NOT game content and not yet checked by Jay. Each beat is one landed position: the way the body faces (F = front of the school; FL, BR... = 45 degrees), the foot in front (or the foot that stepped), the stance, the technique, 'mark' = the hand and the second of the video where it lands, and 'hands' = where each hand stops ([out to its own side, ahead, up, open]). Where the video and the written steps differ, the note says so. The four horse-stance spear hands at the end: the stance is drawn side-on to the strike, as filmed. Steps 4 and 5: the sheet says rear L then rear R; the video shows rear R then rear L (as the school map is seen from the start), drawn as filmed. Jay to confirm.",
+ "from": "Toni Kennerson's written steps (email to Jay, 'Pinan 2.docx, Nov 7 2026'), matched to Jay's video IMG_1126 by Claude, Dec 17 2026. For the motion clean-up only: NOT game content. The motion preview built from this file was ACCEPTED by Jay on Dec 17 2026 (\"everything looks good\"), including the points drawn as filmed. Each beat is one landed position: the way the body faces (F = front of the school; FL, BR... = 45 degrees), the foot in front (or the foot that stepped), the stance, the technique, 'mark' = the hand and the second of the video where it lands, and 'hands' = where each hand stops ([out to its own side, ahead, up, open]). Where the video and the written steps differ, the note says so. The four horse-stance spear hands at the end stand on the 45-degree lines the sheet names (measured from where Jay's feet stand in the video): the body is side-on and the strike goes out along the line (to the front-left for steps 7-8, the front-right for steps 9-10). Steps 4 and 5: the sheet says rear L then rear R; the video shows rear R then rear L (as the school map is seen from the start), drawn as filmed.",
  "steps": [
   {
    "n": 1,
@@ -11,9 +11,75 @@
      "dir": "L",
      "lead": "L",
      "stance": "front",
+     "move": "wind-up",
+     "mark": "L:7.19",
+     "text": "(The lasso: the L elbow comes across in front of the head with the hand below it; Jay, Dec 17)",
+     "hands": {
+      "L": [
+       -0.02,
+       0.27,
+       0.9,
+       0,
+       0.5,
+       0.2,
+       0.8
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "dir": "L",
+     "lead": "L",
+     "stance": "front",
+     "move": "wind-up",
+     "mark": "L:7.39",
+     "text": "(The lasso: clear of the head, the fist rises beside it before the strike)",
+     "hands": {
+      "L": [
+       0.03,
+       0.27,
+       1.06,
+       0,
+       0.9,
+       0.0,
+       0.4
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "dir": "L",
+     "lead": "L",
+     "stance": "front",
      "move": "hammer-fist",
      "mark": "L:7.93",
-     "text": "Step forward RF, pivot to face L in a front stance, LH downward hammer hand (lasso)"
+     "text": "Step forward RF, pivot to face L in a front stance, LH downward hammer hand (lasso)",
+     "hands": {
+      "L": [
+       0.08,
+       0.34,
+       0.78,
+       0
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
     },
     {
      "n": 1,
@@ -37,10 +103,79 @@
      "n": 2,
      "dir": "R",
      "lead": "R",
+     "stance": "cat",
+     "move": "wind-up",
+     "mark": "R:13.70",
+     "text": "(The lasso: the R elbow comes across in front of the head with the hand below it)",
+     "anchor": "L",
+     "hands": {
+      "R": [
+       -0.02,
+       0.27,
+       0.9,
+       0,
+       0.5,
+       0.2,
+       0.8
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "dir": "R",
+     "lead": "R",
+     "stance": "cat",
+     "move": "wind-up",
+     "mark": "R:14.10",
+     "text": "(Retract RF: the R fist winds up beside the head before the hammer hand)",
+     "anchor": "L",
+     "hands": {
+      "R": [
+       0.03,
+       0.27,
+       1.06,
+       0,
+       0.9,
+       0.0,
+       0.4
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "dir": "R",
+     "lead": "R",
      "stance": "front",
      "move": "hammer-fist",
      "mark": "R:14.76",
-     "text": "Retract RF and put it back, RH downward hammer hand (lasso)"
+     "text": "Retract RF and put it back, RH downward hammer hand (lasso)",
+     "hands": {
+      "R": [
+       0.08,
+       0.34,
+       0.78,
+       0
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     },
+     "anchor": "L"
     },
     {
      "n": 2,
@@ -49,7 +184,32 @@
      "stance": "front",
      "move": "punch",
      "mark": "L:16.58",
-     "text": "LF step forward, LH straight punch"
+     "text": "LF step forward, LH straight punch",
+     "hold": 0.6
+    },
+    {
+     "n": 3,
+     "dir": "F",
+     "lead": "L",
+     "stance": "cat",
+     "move": "wind-up",
+     "mark": "L:17.96",
+     "text": "(L fist to R ear, short step back into cat stance)",
+     "anchor": "R",
+     "hands": {
+      "L": [
+       -0.12,
+       0.2,
+       0.95,
+       0
+      ],
+      "R": [
+       -0.06,
+       0.24,
+       0.5,
+       0
+      ]
+     }
     },
     {
      "n": 3,
@@ -58,7 +218,8 @@
      "stance": "front",
      "move": "low-block",
      "mark": "L:18.98",
-     "text": "L fist to R ear, short step back into cat stance, LF step forward, LH downward block"
+     "text": "L fist to R ear, short step back into cat stance, LF step forward, LH downward block",
+     "anchor": "R"
     },
     {
      "n": 3,
@@ -67,7 +228,24 @@
      "stance": "front",
      "move": "high-block",
      "mark": "R:20.82",
-     "text": "RF step forward, RH overhead block"
+     "text": "RF step forward, RH overhead block",
+     "hands": {
+      "R": [
+       -0.07,
+       0.24,
+       1.05,
+       0,
+       1.0,
+       -0.1,
+       0.2
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
     },
     {
      "n": 3,
@@ -76,7 +254,24 @@
      "stance": "front",
      "move": "high-block",
      "mark": "L:22.38",
-     "text": "LF step forward, LH overhead block"
+     "text": "LF step forward, LH overhead block",
+     "hands": {
+      "L": [
+       -0.07,
+       0.24,
+       1.05,
+       0,
+       1.0,
+       -0.1,
+       0.2
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
     },
     {
      "n": 3,
@@ -85,7 +280,24 @@
      "stance": "front",
      "move": "high-block",
      "mark": "R:24.30",
-     "text": "RF step forward, RH overhead block"
+     "text": "RF step forward, RH overhead block",
+     "hands": {
+      "R": [
+       -0.07,
+       0.24,
+       1.05,
+       0,
+       1.0,
+       -0.1,
+       0.2
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.56,
+       0
+      ]
+     }
     },
     {
      "n": 4,
@@ -127,10 +339,36 @@
      "n": 6,
      "dir": "B",
      "lead": "L",
+     "stance": "cat",
+     "move": "wind-up",
+     "mark": "L:35.14",
+     "text": "(L fist to R ear, short step back into cat stance)",
+     "anchor": "R",
+     "hands": {
+      "L": [
+       -0.12,
+       0.2,
+       0.95,
+       0
+      ],
+      "R": [
+       -0.06,
+       0.24,
+       0.5,
+       0
+      ]
+     }
+    },
+    {
+     "n": 6,
+     "dir": "B",
+     "lead": "L",
      "stance": "front",
      "move": "low-block",
-     "mark": "L:35.14",
-     "text": "L fist to R ear, short step back into cat stance, LF step forward, LH downward block"
+     "mark": "L:35.84",
+     "text": "L fist to R ear, short step back into cat stance, LF step forward, LH downward block",
+     "anchor": "R",
+     "hold": 0.5
     },
     {
      "n": 6,
@@ -161,7 +399,32 @@
     },
     {
      "n": 7,
-     "dir": "F",
+     "dir": "FR",
+     "lead": "L",
+     "stance": "horse",
+     "move": "hands-on-hip",
+     "mark": "R:44.12",
+     "text": "(Hands on L hip before the spear hand; the sheet says cat stance here, the video shows the wide stance already)",
+     "anchor": "R",
+     "look": "FL",
+     "hands": {
+      "L": [
+       0.16,
+       0.02,
+       0.55,
+       1
+      ],
+      "R": [
+       -0.13,
+       0.08,
+       0.63,
+       1
+      ]
+     }
+    },
+    {
+     "n": 7,
+     "dir": "FR",
      "lead": "L",
      "stance": "horse",
      "move": "low-spear-hand",
@@ -180,11 +443,14 @@
        0.56,
        1
       ]
-     }
+     },
+     "look": "FL",
+     "anchor": "R",
+     "hold": 0.6
     },
     {
      "n": 8,
-     "dir": "L",
+     "dir": "BL",
      "lead": "R",
      "stance": "horse",
      "move": "high-spear-hand",
@@ -203,11 +469,39 @@
        0.56,
        1
       ]
-     }
+     },
+     "look": "FL",
+     "anchor": "L"
     },
     {
      "n": 9,
-     "dir": "F",
+     "dir": "FL",
+     "lead": "R",
+     "stance": "cat",
+     "move": "hands-on-hip",
+     "mark": "L:50.19",
+     "text": "(RF steps back into cat stance, hands on R hip)",
+     "anchor": "L",
+     "look": "FR",
+     "hands": {
+      "R": [
+       0.16,
+       0.02,
+       0.55,
+       1
+      ],
+      "L": [
+       -0.13,
+       0.08,
+       0.63,
+       1
+      ]
+     },
+     "hold": 0.5
+    },
+    {
+     "n": 9,
+     "dir": "FL",
      "lead": "R",
      "stance": "horse",
      "move": "low-spear-hand",
@@ -226,11 +520,13 @@
        0.56,
        1
       ]
-     }
+     },
+     "look": "FR",
+     "anchor": "L"
     },
     {
      "n": 10,
-     "dir": "R",
+     "dir": "BR",
      "lead": "L",
      "stance": "horse",
      "move": "high-spear-hand",
@@ -249,7 +545,9 @@
        0.56,
        1
       ]
-     }
+     },
+     "look": "FR",
+     "anchor": "R"
     }
    ]
   }
