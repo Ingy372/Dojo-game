@@ -7,6 +7,54 @@
    "n": 1,
    "beats": [
     {
+     "n": 1,
+     "dir": "F",
+     "lead": "L",
+     "stance": "together",
+     "move": "salute",
+     "mark": "L:4.40",
+     "hands": {
+      "R": [
+       0.0,
+       0.25,
+       0.91,
+       0
+      ],
+      "L": [
+       0.0,
+       0.29,
+       0.92,
+       1
+      ]
+     },
+     "hold": 0.5,
+     "text": "(Salutation, from the video: the L hand circles over and meets the R fist in front of the chin)"
+    },
+    {
+     "n": 2,
+     "dir": "F",
+     "lead": "L",
+     "stance": "together",
+     "move": "salute-low",
+     "mark": "L:6.68",
+     "hands": {
+      "R": [
+       0.0,
+       0.14,
+       0.5,
+       0
+      ],
+      "L": [
+       0.0,
+       0.17,
+       0.52,
+       1
+      ]
+     },
+     "hold": 0.4,
+     "text": "(From the video: the hands lower together in front of the belt and stay together through the step)"
+    },
+    {
      "n": 4,
      "dir": "F",
      "lead": "R",
@@ -14,18 +62,7 @@
      "move": "foot-sweep",
      "mark": "RF:10.45",
      "text": "(Step to the R: LF crosses over, RF sweeps up and lands in horse stance)",
-     "hands": {
-      "L": [
-       0.03,
-       0.13,
-       0.5
-      ],
-      "R": [
-       0.03,
-       0.14,
-       0.47
-      ]
-     },
+     "hands": "keep",
      "sweep": [
       8,
       16,
@@ -70,19 +107,23 @@
      "text": "L elbow up and across the body, striking the open RH",
      "hands": {
       "L": [
-       -0.12,
-       0.2,
-       0.86,
-       0
+       -0.03,
+       0.13,
+       0.7,
+       0,
+       -0.3,
+       0.9,
+       0.15
       ],
       "R": [
-       -0.06,
+       0.0,
        0.24,
-       0.86,
+       0.7,
        1
       ]
      },
-     "look": "R"
+     "look": "R",
+     "wind": 10
     },
     {
      "n": 4,
@@ -140,22 +181,46 @@
      "stance": "horse",
      "move": "cross-punch",
      "mark": "R:17.54",
-     "text": "RH cross-body punch to the L (as filmed: low, the punching fist on top of the low-block hand)",
+     "text": "RH cross-body punch to the L (as filmed: low; the low-block hand pulls back to the hip first)",
      "hands": {
-      "L": [
-       0.18,
-       0.22,
-       0.46,
-       0
-      ],
       "R": [
        -0.17,
        0.23,
-       0.53,
+       0.5,
+       0
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.55,
        0
       ]
      },
      "look": "L"
+    },
+    {
+     "n": 5,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "hand-on-top",
+     "mark": "L:18.25",
+     "look": "L",
+     "hands": {
+      "R": [
+       -0.17,
+       0.23,
+       0.5,
+       0
+      ],
+      "L": [
+       0.17,
+       0.24,
+       0.57,
+       0
+      ]
+     },
+     "text": "(Jay, Dec 17, from the video: the punch stays out and the LH, the hand that blocked, is placed on top of it)"
     },
     {
      "n": 6,
@@ -303,33 +368,6 @@
      "dir": "F",
      "lead": "L",
      "stance": "horse",
-     "move": "inside-block-chamber",
-     "mark": "L:31.22",
-     "look": "L",
-     "hands": {
-      "L": [
-       0.27,
-       0.13,
-       0.9,
-       0,
-       0.5,
-       0.1,
-       -0.85
-      ],
-      "R": [
-       0.17,
-       0.0,
-       0.55,
-       0
-      ]
-     },
-     "text": "(In the video: the L forearm comes up at the L side, ready to block)"
-    },
-    {
-     "n": 8,
-     "dir": "F",
-     "lead": "L",
-     "stance": "horse",
      "move": "inside-block",
      "mark": "L:31.59",
      "look": "F",
@@ -351,7 +389,7 @@
       ]
      },
      "text": "(Jay, Dec 17: part of the kata, not on the sheet) After the sweep an inside block with the LH across the body, RH fist on the hip, before the fists chamber",
-     "hold": 0.4
+     "wind": 16
     },
     {
      "n": 8,
@@ -411,19 +449,23 @@
      "text": "R elbow up and across the body, striking the open LH",
      "hands": {
       "R": [
-       -0.12,
-       0.2,
-       0.86,
-       0
+       -0.03,
+       0.13,
+       0.7,
+       0,
+       -0.3,
+       0.9,
+       0.15
       ],
       "L": [
-       -0.06,
+       0.0,
        0.24,
-       0.86,
+       0.7,
        1
       ]
      },
-     "look": "L"
+     "look": "L",
+     "wind": 10
     },
     {
      "n": 9,
@@ -481,22 +523,46 @@
      "stance": "horse",
      "move": "cross-punch",
      "mark": "L:40.61",
-     "text": "LH cross-body punch to the R (as filmed: low, the punching fist on top of the low-block hand)",
+     "text": "LH cross-body punch to the R (as filmed: low; the low-block hand pulls back to the hip first)",
      "hands": {
-      "R": [
-       0.18,
-       0.22,
-       0.46,
-       0
-      ],
       "L": [
        -0.17,
        0.23,
-       0.53,
+       0.5,
+       0
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.55,
        0
       ]
      },
      "look": "R"
+    },
+    {
+     "n": 10,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "hand-on-top",
+     "mark": "R:41.53",
+     "look": "R",
+     "hands": {
+      "L": [
+       -0.17,
+       0.23,
+       0.5,
+       0
+      ],
+      "R": [
+       0.17,
+       0.24,
+       0.57,
+       0
+      ]
+     },
+     "text": "(Jay, Dec 17, from the video: the punch stays out and the RH, the hand that blocked, is placed on top of it)"
     },
     {
      "n": 11,
@@ -644,33 +710,6 @@
      "dir": "F",
      "lead": "R",
      "stance": "horse",
-     "move": "inside-block-chamber",
-     "mark": "R:54.45",
-     "look": "R",
-     "hands": {
-      "R": [
-       0.27,
-       0.13,
-       0.9,
-       0,
-       0.5,
-       0.1,
-       -0.85
-      ],
-      "L": [
-       0.17,
-       0.0,
-       0.55,
-       0
-      ]
-     },
-     "text": "(In the video: the R forearm comes up at the R side, ready to block)"
-    },
-    {
-     "n": 13,
-     "dir": "F",
-     "lead": "R",
-     "stance": "horse",
      "move": "inside-block",
      "mark": "R:54.97",
      "look": "F",
@@ -692,7 +731,7 @@
       ]
      },
      "text": "(Jay, Dec 17: part of the kata, not on the sheet) After the sweep an inside block with the RH across the body, LH fist on the hip, before the fists chamber",
-     "hold": 0.4
+     "wind": 16
     },
     {
      "n": 13,

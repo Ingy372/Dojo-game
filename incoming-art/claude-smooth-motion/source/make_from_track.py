@@ -800,6 +800,10 @@ if A.kata:
         Fs = max(0, int(np.searchsorted(src, a - 1e-6)))
         if last_kick[0] is not None:                      # the move after a kick does not start before the kicking foot is down
             Fs = max(Fs, min(F - 3, last_kick[0] + 10)); last_kick[0] = None
+        if bt.get("wind"):                                # the hands set off at least this many pictures before they land (a move the video's speed reads as only a flick)
+            Fs = min(Fs, max(holds[-1]["F"] + 2 if holds else 0, F - int(bt["wind"])))
+            if holds:
+                holds[-1]["H"] = max(holds[-1]["F"] + 1, min(holds[-1]["H"], Fs))
         tgt = dict(O=O.copy(), dir=bt["dir"], F=F, H=H, Fs=Fs, hand=hs_, hp=hp3, el=hel, hxy=O + s_fw * d_, hz=H_HIP - s_drop, hy=yT - tw, ct=-0.45 * tw, ey=near(DIRS[bt["look"]], yT) if bt.get("look") else yT,
                    f={fs_: O + offs["front"], bs_: O + offs["back"]}, fy={fs_: yT + sg * math.radians(s_yf), bs_: yT - sg * math.radians(s_yb)})
         ph = {}
@@ -810,6 +814,7 @@ if A.kata:
         ph.update({k2: tuple(v2) for k2, v2 in bt.get("hands", {}).items()})
         tgt["hp2"] = {k2: (np.array([*(O + (1.0 if k2 == "L" else -1.0) * v2[0] * l_ + v2[1] * d_), v2[2]]), bool(v2[3]) if len(v2) > 3 else False) for k2, v2 in ph.items()}
         tgt["early"] = bt.get("early", "")
+        tgt["wind"] = int(bt.get("wind", 0))
         tgt["el2"] = {k2: np.array(v2[4:7], float) / np.linalg.norm(v2[4:7]) for k2, v2 in ph.items() if len(v2) >= 7}
         if tgt["hp2"]:
             tgt["hp"] = None; tgt["el"] = None
@@ -910,8 +915,14 @@ if A.kata:
         return x[i0] * (1 - f_) + x[i0 + 1] * f_
     g_W = samp_h(W2); g_el = {s_: samp_h(elbow[s_]) for s_ in ("L", "R")}
     # the working hand follows the video on its way, and is drawn onto its set stopping place as it lands
-    for h_ in holds:
+    for hi_, h_ in enumerate(holds):
         s_ = h_["hand"]; F, H, Fs = h_["F"], h_["H"], min(h_["Fs"], h_["F"] - 1)
+        if h_.get("wind") and hi_ > 0:                    # "wind": each hand glides from where the last position set it to its new place, with no jump between the two
+            for s2_, (p2_, op_) in h_.get("hp2", {}).items():
+                if s2_ in holds[hi_ - 1].get("hp2", {}):
+                    q0_ = holds[hi_ - 1]["hp2"][s2_][0]
+                    for i_ in range(Fs, F):
+                        u_ = sm_((i_ - Fs) / float(F - Fs)); k_mw[s2_][i_] = 1.0; k_mt[s2_][i_] = q0_ * (1 - u_) + p2_ * u_
         w_ = np.zeros(N); w_[Fs:F + 1] = ((np.arange(Fs, F + 1) - Fs) / max(1, F - Fs)) ** 2; w_[F:H + 1] = 1.0
         r_ = np.arange(H + 1, min(N, H + 9)); w_[r_] = 1 - sm_((r_ - H) / 9.0)
         if h_["hp"] is not None:
