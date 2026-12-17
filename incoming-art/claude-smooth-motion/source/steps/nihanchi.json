@@ -1,7 +1,7 @@
 {
  "id": "nihanchi",
  "name": "Nahanchi",
- "from": "Toni Kennerson's written steps (email to Jay, 'Naihanchi.docx, Nov 25 2026'), matched to Jay's video IMG_1128 by Claude, Dec 17 2026. For the motion clean-up only: NOT game content and not yet checked by Jay. Each beat is one landed position: the way the body faces (F = front of the school; FL, BR... = 45 degrees), the foot in front (or the foot that stepped), the stance, the technique, 'mark' = the hand and the second of the video where it lands, and 'hands' = where each hand stops ([out to its own side, ahead, up, open]). Where the video and the written steps differ, the note says so. The salutation at the start and end is left as filmed. The sheet's second double punch of each half is 'straight forward'; in the video both go to the side, drawn as filmed.",
+ "from": "Toni Kennerson's written steps (email to Jay, 'Naihanchi.docx, Nov 25 2026'), matched to Jay's video IMG_1128 by Claude, Dec 17 2026. For the motion clean-up only: NOT game content and not yet checked by Jay. Each beat is one landed position: the way the body faces (F = front of the school; FL, BR... = 45 degrees), the foot in front (or the foot that stepped), the stance, the technique, 'mark' = the hand and the second of the video where it lands, and 'hands' = where each hand stops ([out to its own side, ahead, up, open]). Where the video and the written steps differ, the note says so. The salutation at the start and end is left as filmed. The sheet's second double punch of each half is 'straight forward'; in the video both go to the side, drawn as filmed. Jay, Dec 17 2026: the motion is approved once the hands meet at the end as they do at the beginning (done in this version). Still not game content.",
  "steps": [
   {
    "n": 1,
@@ -770,19 +770,45 @@
      ],
      "hands": {
       "R": [
-       -0.05,
-       0.22,
-       0.88,
-       1
+       0.0,
+       0.25,
+       0.91,
+       0
       ],
       "L": [
-       -0.05,
-       0.24,
-       0.86,
+       0.0,
+       0.29,
+       0.92,
        1
       ]
      },
-     "text": "(Close: the feet come together on the starting spot, hands crossing for the salutation)"
+     "text": "(Close: the feet come together on the starting spot and the hands meet in front of the chest, as at the beginning)",
+     "hold": 0.6
+    },
+    {
+     "n": 14,
+     "dir": "F",
+     "lead": "R",
+     "stance": "together",
+     "move": "salute-low",
+     "mark": "L:59.50",
+     "wind": 12,
+     "hold": 0.3,
+     "hands": {
+      "R": [
+       0.0,
+       0.14,
+       0.5,
+       0
+      ],
+      "L": [
+       0.0,
+       0.17,
+       0.52,
+       1
+      ]
+     },
+     "text": "(The hands lower together in front of the belt, as at the beginning)"
     }
    ]
   }
