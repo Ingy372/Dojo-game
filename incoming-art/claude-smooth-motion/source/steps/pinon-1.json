@@ -143,7 +143,8 @@
      "stance": "cat",
      "move": "knife-hand",
      "mark": "R:24.91",
-     "text": "RF step forward, cat stance, RH knife-hand block"
+     "text": "RF step forward, cat stance, RH knife-hand block",
+     "anchor": "L"
     },
     {
      "n": 10,
@@ -152,7 +153,8 @@
      "stance": "cat",
      "move": "knife-hand",
      "mark": "L:27.67",
-     "text": "LF step forward, cat stance, LH knife-hand block"
+     "text": "LF step forward, cat stance, LH knife-hand block",
+     "anchor": "R"
     },
     {
      "n": 11,
@@ -161,7 +163,9 @@
      "stance": "front",
      "move": "spear-hand",
      "mark": "R:30.20",
-     "text": "LH parry down, RF step forward, RH nukite to the solar plexus. Kiai"
+     "text": "LH parry down, RF step forward, RH nukite to the solar plexus. Kiai",
+     "anchor": "L",
+     "early": "L"
     },
     {
      "n": 12,
@@ -216,7 +220,8 @@
      "stance": "front",
      "move": "rear-leg-front-kick",
      "mark": "RF:44.03",
-     "text": "RL straightforward kick, RF lands in front"
+     "text": "RL straightforward kick, RF lands in front",
+     "hands": "keep"
     },
     {
      "n": 17,
@@ -245,7 +250,8 @@
      "stance": "front",
      "move": "rear-leg-front-kick",
      "mark": "LF:49.33",
-     "text": "LL straightforward kick, LF lands in front"
+     "text": "LL straightforward kick, LF lands in front",
+     "hands": "keep"
     },
     {
      "n": 19,

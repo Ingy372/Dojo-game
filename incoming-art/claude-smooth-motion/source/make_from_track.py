@@ -688,6 +688,7 @@ if A.kata:
     ART.update({"knife-hand": (-35, None, None), "outside-block": (15, None, None), "outside-block-hip": (-15, None, None), "reinforced-block": (-20, None, None), "body-block": (-25, (0.10, 0.28, 0.92), None),
                 "hammer-fist": (-25, (0.10, 0.36, 0.62), None), "face-punch": (-14, (0.02, 0.42, 0.90), None), "face-punch/rear": (22, (0.02, 0.44, 0.90), None)})
     sm_ = lambda u: u * u * (3 - 2 * u)
+    last_kick = [None]
     parks = []; beat_fr = []                             # beat_fr: every marked move in order (kicks too), for the game's step cuts
     if len(KB) != len(HS):
         print("note kata: %d written moves but %d marked moves; the first %d are matched" % (len(KB), len(HS), min(len(KB), len(HS))))
@@ -720,7 +721,14 @@ if A.kata:
             f0 = holds[-1]["H"] if holds else max(0, F - 20)
             nh = next((st_ for st_ in HS[k_ + 1:] if st_[0] in ("L", "R")), None)
             f1 = int(np.searchsorted(src, nh[1] - 1e-6)) if nh else min(N - 1, F + 15)
-            if bt.get("hands"):                           # this kick has its own hands (a block thrown with the kick): they arrive as the leg goes out
+            last_kick[0] = F
+            if bt.get("hands") == "keep" and holds and holds[-1].get("hp2"):
+                # Both hands stay exactly where the last position left them until the foot is down again (Jay, Dec 17:
+                # "leave the hand that's getting ready to punch on hip until the foot hits the ground, then let it fire").
+                hl_ = holds[-1]; yq_ = hl_["hy"] + hl_["ct"]; lq_ = np.array([math.cos(yq_), -math.sin(yq_)]); fq_ = np.array([math.sin(yq_), math.cos(yq_)])
+                for k2, (p2_, _o) in hl_["hp2"].items():
+                    parks.append((k2, hl_["H"], min(N - 1, F + 10), np.array([float((p2_[:2] - hl_["hxy"]) @ lq_), float((p2_[:2] - hl_["hxy"]) @ fq_), p2_[2] - hl_["hz"]])))
+            elif isinstance(bt.get("hands"), dict):       # this kick has its own hands (a block thrown with the kick): they arrive as the leg goes out
                 for k2, v2 in bt["hands"].items():
                     parks.append((k2, max(0, F - 1), f1, np.array([(1.0 if k2 == "L" else -1.0) * v2[0], v2[1], v2[2] - H_HIP])))
             else:
@@ -779,6 +787,8 @@ if A.kata:
         hp3 = np.array([*(O + hsg * art[1][0] * l_ + art[1][1] * d_), art[1][2]]) if art[1] else None
         hel = np.array(art[2], float) / np.linalg.norm(art[2]) if art[2] else None
         Fs = max(0, int(np.searchsorted(src, a - 1e-6)))
+        if last_kick[0] is not None:                      # the move after a kick does not start before the kicking foot is down
+            Fs = max(Fs, min(F - 3, last_kick[0] + 10)); last_kick[0] = None
         tgt = dict(O=O.copy(), dir=bt["dir"], F=F, H=H, Fs=Fs, hand=hs_, hp=hp3, el=hel, hxy=O + s_fw * d_, hz=H_HIP - s_drop, hy=yT - tw, ct=-0.45 * tw, ey=near(DIRS[bt["look"]], yT) if bt.get("look") else yT,
                    f={fs_: O + offs["front"], bs_: O + offs["back"]}, fy={fs_: yT + sg * math.radians(s_yf), bs_: yT - sg * math.radians(s_yb)})
         ph = {}
@@ -788,6 +798,7 @@ if A.kata:
                 ph[side_] = POSE[base][nm_]
         ph.update({k2: tuple(v2) for k2, v2 in bt.get("hands", {}).items()})
         tgt["hp2"] = {k2: (np.array([*(O + (1.0 if k2 == "L" else -1.0) * v2[0] * l_ + v2[1] * d_), v2[2]]), bool(v2[3]) if len(v2) > 3 else False) for k2, v2 in ph.items()}
+        tgt["early"] = bt.get("early", "")
         tgt["el2"] = {k2: np.array(v2[4:7], float) / np.linalg.norm(v2[4:7]) for k2, v2 in ph.items() if len(v2) >= 7}
         if tgt["hp2"]:
             tgt["hp"] = None; tgt["el"] = None
@@ -895,7 +906,10 @@ if A.kata:
         if h_["hp"] is not None:
             better = w_ > k_mw[s_]; k_mw[s_][better] = w_[better]; k_mt[s_][better] = h_["hp"]
         for s2_, (p2_, op_) in h_.get("hp2", {}).items():
-            better = w_ > k_mw[s2_]; k_mw[s2_][better] = w_[better]; k_mt[s2_][better] = p2_
+            w2_ = w_
+            if s2_ in h_.get("early", ""):                # a hand that is in place before the strike and stays there (the parry under a spear hand)
+                w2_ = w_.copy(); w2_[Fs:F + 1] = 1.0; r_ = np.arange(max(0, Fs - 8), Fs); w2_[r_] = np.maximum(w2_[r_], sm_((r_ - (Fs - 8)) / 8.0))
+            better = w2_ > k_mw[s2_]; k_mw[s2_][better] = w2_[better]; k_mt[s2_][better] = p2_
             if op_:
                 k_op[s2_][max(0, Fs + (F - Fs) // 2):min(N, H + 5)] = True
         for s2_, e2_ in h_.get("el2", {}).items():
