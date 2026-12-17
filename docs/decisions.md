@@ -2504,3 +2504,11 @@ Dec 13: kick combos re-filmed
 - **The board guide opens each screen as it is named:** Gear (the Equipment screen), My Path, Fighting Style, the Book, then the board.
 - **The old Shop button is gone** from the My Path top bar (the Pro Shop is in town).
 - **Two short direction lines were added by Claude and not shown to Jay first:** "Walk in the door." and "Now walk back outside." (`walkIn`, `walkOut` in `content/tutorial/chapters.json`). Jay to confirm or reword.
+
+## Dec 17: Pinon 1-3 and Nahanchi in Practice Kata; one high block for every kata (Jay)
+
+- **Jay approved the motion of Pinon 1, Pinon 2, Pinon 3 and Nahanchi** (mapped from his own videos, with Toni Kennerson's written steps). They are in Practice Kata at their belts: Pinon 1 Blue, Pinon 2 Red, Pinon 3 Red/Black, Nahanchi Brown (each belt also keeps every earlier kata).
+- **High blocks are drawn with a longer arm** (1.8 times) so the forearm slants with the fist in front of the brow, one shape for every kata (Jay: "uniform across all katas"). Keon and David and Goliath were re-rendered so theirs match (Jay: "yes, re-render keon and david and goliath too").
+- **The kata import goes straight into the live game without a preview link** (Jay: "skip the preview link and throw it right into the live game").
+- **Taps (Claude, waiting on Jay's check):** each step is the sheet's count; each tap is one technique. Positions with no button (wind-ups, catches, hands to the hip, feet together, sweeps, chambers, the salutation and close) play inside the next tap's motion (Nahanchi's close inside the last). A count with no technique (Pinon 1 counts 1 and 6, Pinon 3 counts 7 and 10, Nahanchi 1-3 and 14) has no tap. A 45-degree line is tapped as its front or back arrow; where the technique goes to the side of the body (horse stance), the arrow is the way it goes (Nahanchi's `look`).
+- **Fourteen new technique buttons (Claude, from the sheets; waiting on Jay):** Outside Block, Knife Hand Block, Reinforced Block, Double Block, Wing Block, Ridge Hand, Hammer Fist, Cross Punch, Double Punch, Elbow Strike, Elbow and Cross Punch, Low Spear Hand, High Spear Hand, Kick and Backfist. Pinon 2's "punch to the face" uses the Punch button.

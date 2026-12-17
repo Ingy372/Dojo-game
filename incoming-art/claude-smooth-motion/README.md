@@ -180,3 +180,7 @@ for a stance both feet moved into (Nahanchi's cross steps). The `mark` of each b
 joined take's time; the tool prints the shift for each part. Put the joins at the end of a held position both runs share.
 Beats may also carry `"anchor": "L"|"R"` (the foot that stays put), `"twist"` (hip turn, degrees) and three more numbers
 on a hand (where its elbow points: out, ahead, up). Stance `cross` is Pinon 1's crossed-leg stance. A kick beat whose move is `crescent-kick` (Pinon 3's step into each wing block) is drawn, not traced: the foot lifts with a bent knee, swings round and comes down on its spot in the next stance, the hips go across with it and the other foot stays put. Such a beat may say how high and wide (`"lift"`, `"arc"`, metres). A hand beat with `"step": <lift>` has its moving foot drawn straight to its new spot the same way (used where the filmed legs crossed).
+
+### Pinon 1-3 and Nahanchi in the game (Dec 17 2026)
+
+Their steps files hold more positions than a student taps, so `katas.json` names the game's kata file too (`"gamekata"`): each tap there lists in `"motion"` the steps it plays, and `make_kata_clips.py --game` cuts one clip per tap from those lists (a clip runs from the hold before its first step to just after its last). `build_kata_game.py --bodies a|b|ab` builds one body or both; `merge_kata_game.py` now adds to the existing sprite list instead of replacing it.
