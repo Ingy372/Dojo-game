@@ -10,50 +10,12 @@
      "n": 1,
      "dir": "F",
      "lead": "L",
-     "stance": "together",
-     "move": "attention",
-     "mark": "L:3.30",
-     "pose": 0,
-     "hold": 0.4,
-     "text": "Feet together before the inward posture (as filmed)",
-     "anchor": "mid"
-    },
-    {
-     "n": 1,
-     "dir": "F",
-     "lead": "L",
-     "stance": "open",
-     "move": "draw-up",
-     "mark": "L:4.75",
-     "pose": 0,
-     "hold": 0.2,
-     "anchor": "mid",
-     "hands": {
-      "L": [
-       0.07,
-       0.13,
-       0.84,
-       0
-      ],
-      "R": [
-       0.07,
-       0.13,
-       0.84,
-       0
-      ]
-     },
-     "text": "Both fists draw up together to the chest as the feet go out (as filmed; Jay, Dec 17: in unison)"
-    },
-    {
-     "n": 1,
-     "dir": "F",
-     "lead": "L",
      "stance": "open",
      "move": "inward-posture",
-     "mark": "L:5.60",
+     "mark": "L:5.70",
      "pose": 0,
-     "hold": 1.5,
-     "text": "Inward posture: both feet go straight out to the sides (Jay, Dec 17: side to side, no forward or backward movement) Both fists come down together, crossed at the wrists in front of the belt, as filmed.",
+     "hold": 1.4,
+     "text": "Starts in the inward posture: open-leg stance, fists crossed in front of the belt (Jay, Dec 17: start here; the step into it is left out for now)",
      "anchor": "mid",
      "hands": {
       "L": [
@@ -399,5 +361,6 @@
     }
    ]
   }
- ]
+ ],
+ "approved": "Jay, Dec 17 2026: the motion is ready (starting from the open-leg stance). Open: the slant of the last two high blocks."
 }
