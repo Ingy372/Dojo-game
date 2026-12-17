@@ -11,6 +11,32 @@
      "dir": "F",
      "lead": "R",
      "stance": "horse",
+     "move": "foot-sweep",
+     "mark": "RF:10.45",
+     "text": "(Step to the R: LF crosses over, RF sweeps up and lands in horse stance)",
+     "hands": {
+      "L": [
+       0.03,
+       0.13,
+       0.5
+      ],
+      "R": [
+       0.03,
+       0.14,
+       0.47
+      ]
+     },
+     "sweep": [
+      8,
+      16,
+      8
+     ]
+    },
+    {
+     "n": 4,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
      "move": "ridge-hand",
      "mark": "R:11.54",
      "text": "LH fist to the hip, RH shoulder-high block with a palm-up ridge hand",
@@ -31,7 +57,7 @@
      "look": "R",
      "travel": [
       "R",
-      0.45
+      0.4
      ]
     },
     {
@@ -79,7 +105,9 @@
        0.6,
        0
       ]
-     }
+     },
+     "look": "L",
+     "hold": 0.6
     },
     {
      "n": 5,
@@ -115,19 +143,34 @@
      "text": "RH cross-body punch to the L",
      "hands": {
       "R": [
-       -0.22,
-       0.22,
-       0.68,
+       -0.16,
+       0.2,
+       0.52,
        0
       ],
       "L": [
-       0.12,
-       0.26,
-       0.72,
+       0.32,
+       0.08,
+       0.45,
        0
       ]
      },
      "look": "L"
+    },
+    {
+     "n": 6,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "foot-sweep",
+     "mark": "LF:20.72",
+     "text": "(RF steps across to the L, LF sweeps up and lands)",
+     "hands": "keep",
+     "sweep": [
+      8,
+      16,
+      8
+     ]
     },
     {
      "n": 6,
@@ -139,15 +182,18 @@
      "text": "RF steps across to the L, the other foot sweeps up and lands. RH outside block",
      "hands": {
       "R": [
-       0.08,
-       0.26,
-       0.92,
-       0
+       0.17,
+       0.24,
+       0.9,
+       0,
+       0.3,
+       0.0,
+       -0.9
       ],
       "L": [
        0.17,
        0.0,
-       0.56,
+       0.55,
        0
       ]
      },
@@ -166,10 +212,13 @@
      "text": "Double block: LH outside block and RH low block",
      "hands": {
       "L": [
-       0.08,
-       0.26,
-       0.92,
-       0
+       0.17,
+       0.24,
+       0.9,
+       0,
+       0.3,
+       0.0,
+       -0.9
       ],
       "R": [
        0.14,
@@ -189,18 +238,31 @@
      "text": "LH backfist to the face (arm upright), RH fist under the L elbow",
      "hands": {
       "L": [
-       0.02,
+       0.13,
        0.3,
-       0.98,
-       0
+       0.95,
+       0,
+       0.2,
+       0.2,
+       -0.95
       ],
       "R": [
-       -0.12,
-       0.18,
-       0.7,
+       -0.14,
+       0.2,
+       0.68,
        0
       ]
      }
+    },
+    {
+     "n": 7,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "foot-sweep",
+     "mark": "LF:27.79",
+     "text": "LF sweeps up and back",
+     "hands": "keep"
     },
     {
      "n": 7,
@@ -225,6 +287,43 @@
       ]
      },
      "look": "L"
+    },
+    {
+     "n": 8,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "foot-sweep",
+     "mark": "RF:30.34",
+     "text": "RF sweeps up and back",
+     "hands": "keep"
+    },
+    {
+     "n": 8,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "side-block",
+     "mark": "L:31.59",
+     "look": "L",
+     "hands": {
+      "L": [
+       0.27,
+       0.13,
+       0.9,
+       0,
+       0.5,
+       0.1,
+       -0.85
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.55,
+       0
+      ]
+     },
+     "text": "(Not on the sheet; in the video: after the sweep the L forearm comes up in a block to the L, R fist on the hip, before the fists chamber)"
     },
     {
      "n": 8,
@@ -319,7 +418,9 @@
        0.6,
        0
       ]
-     }
+     },
+     "look": "R",
+     "hold": 0.6
     },
     {
      "n": 10,
@@ -355,19 +456,34 @@
      "text": "LH cross-body punch to the R",
      "hands": {
       "L": [
-       -0.22,
-       0.22,
-       0.68,
+       -0.16,
+       0.2,
+       0.52,
        0
       ],
       "R": [
-       0.12,
-       0.26,
-       0.72,
+       0.32,
+       0.08,
+       0.45,
        0
       ]
      },
      "look": "R"
+    },
+    {
+     "n": 11,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "foot-sweep",
+     "mark": "RF:44.25",
+     "text": "(LF steps across to the R, RF sweeps up and lands)",
+     "hands": "keep",
+     "sweep": [
+      8,
+      16,
+      8
+     ]
     },
     {
      "n": 11,
@@ -379,15 +495,18 @@
      "text": "LF steps across to the R, the other foot sweeps up and lands. LH outside block",
      "hands": {
       "L": [
-       0.08,
-       0.26,
-       0.92,
-       0
+       0.17,
+       0.24,
+       0.9,
+       0,
+       0.3,
+       0.0,
+       -0.9
       ],
       "R": [
        0.17,
        0.0,
-       0.56,
+       0.55,
        0
       ]
      },
@@ -406,10 +525,13 @@
      "text": "Double block: RH outside block and LH low block",
      "hands": {
       "R": [
-       0.08,
-       0.26,
-       0.92,
-       0
+       0.17,
+       0.24,
+       0.9,
+       0,
+       0.3,
+       0.0,
+       -0.9
       ],
       "L": [
        0.14,
@@ -429,18 +551,31 @@
      "text": "RH backfist to the face (arm upright), LH fist under the R elbow",
      "hands": {
       "R": [
-       0.02,
+       0.13,
        0.3,
-       0.98,
-       0
+       0.95,
+       0,
+       0.2,
+       0.2,
+       -0.95
       ],
       "L": [
-       -0.12,
-       0.18,
-       0.7,
+       -0.14,
+       0.2,
+       0.68,
        0
       ]
      }
+    },
+    {
+     "n": 12,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "foot-sweep",
+     "mark": "RF:51.17",
+     "text": "RF sweeps up and back",
+     "hands": "keep"
     },
     {
      "n": 12,
@@ -471,6 +606,43 @@
      "dir": "F",
      "lead": "R",
      "stance": "horse",
+     "move": "foot-sweep",
+     "mark": "LF:53.67",
+     "text": "LF sweeps up and back",
+     "hands": "keep"
+    },
+    {
+     "n": 13,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "side-block",
+     "mark": "R:54.97",
+     "look": "R",
+     "hands": {
+      "R": [
+       0.27,
+       0.13,
+       0.9,
+       0,
+       0.5,
+       0.1,
+       -0.85
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.55,
+       0
+      ]
+     },
+     "text": "(Not on the sheet; in the video: after the sweep the R forearm comes up in a block to the R, L fist on the hip, before the fists chamber)"
+    },
+    {
+     "n": 13,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
      "move": "double-punch",
      "mark": "R:55.99",
      "text": "LF sweeps up and back, fists chamber, then the double punch again",
@@ -489,6 +661,33 @@
       ]
      },
      "look": "R"
+    },
+    {
+     "n": 14,
+     "dir": "F",
+     "lead": "R",
+     "stance": "together",
+     "move": "close",
+     "mark": "R:57.65",
+     "travel": [
+      "L",
+      0.4
+     ],
+     "hands": {
+      "R": [
+       -0.05,
+       0.22,
+       0.88,
+       1
+      ],
+      "L": [
+       -0.05,
+       0.24,
+       0.86,
+       1
+      ]
+     },
+     "text": "(Close: the feet come together on the starting spot, hands crossing for the salutation)"
     }
    ]
   }
