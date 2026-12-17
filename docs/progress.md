@@ -1910,3 +1910,12 @@ Dec 13 (later): self-defense #16-30, first pass from Jay's video
 - **Live (Dec 16, Jay: "Put it live"):** the menu look is on `main`; GitHub's checks and Cloudflare's build were green on the branch first. Still to do: Jay plays it on his phone before the beta link goes out.
 - **Practice menus restyled (later Dec 16):** `ui/kataPractice.ts` (`menuCard`, `practiceRow`) and `ui/drillPractice.ts`. Seen at phone size: Practice Kata and the Practice chooser. Not seen: the self-defense and kick lists (same card and rows; my new white-belt test player had none to list). All tests pass. On the branch; waits on Jay's OK for `main`.
 - **Dojo markers and the practice step in the guide (Dec 17):** gold "stand here" rings at every spot with a button in Action Zone (`addStandMarker` in `ui/exitCue.ts`, placed by `InsideScene.standMarkers`), and two new guide lines in `content/tutorial/chapters.json` (`practice`, `rings`; words wait on Jay's OK). Seen at phone size with no errors: the rings at the logo, Bible, bags, boards, star wall and Pro Shop, and the whole guide stop. All tests pass. Not checked: a real phone. On the branch; waits on Jay's OK for `main`.
+
+## Dec 17: name screen keyboard fix (branch `claude/name-keyboard-fix`)
+- Jay's phone (Chrome app on iPhone): on the name screen the keyboard opened and closed again at once.
+- Cause: the keyboard opening changes the screen size; the name screen redrew and replaced its two typing boxes with new ones, so the tapped box was gone. Fix in `SetupScene.showFields`: the boxes are kept while they are on screen.
+- Checked: all tests (1,941 rules, 21 game, 24 server), type checks and both builds pass. In the test browser the selected box now survives a size change (before the fix it was deleted). No automatic test was added: a test of page typing boxes needs a new tool (a pretend browser page), which needs Jay's OK.
+- Not checked: a real iPhone.
+- Preview: https://claude-name-keyboard-fix-dojo-ascent.jay-lindemuth.workers.dev/
+- **Next:** Jay tries the name screen on his phone; with his OK and green checks, copy to `main`.
+- **Live (Dec 17, Jay: "Put it live"):** the fix is on `main`; GitHub's checks and Cloudflare's build were green on the branch first, and the live link serves the fixed build. Still to do: Jay tries the name screen on his iPhone.
