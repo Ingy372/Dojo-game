@@ -2046,3 +2046,12 @@ Jay: "do another pass on refinement matching up kata description to mapping for 
 - **Next:** Jay tries the name screen on his phone; with his OK and green checks, copy to `main`.
 - **Live (Dec 17, Jay: "Put it live"):** the fix is on `main`; GitHub's checks and Cloudflare's build were green on the branch first, and the live link serves the fixed build. Still to do: Jay tries the name screen on his iPhone.
 - **Live (Dec 17, Jay: "Words OK, go live"):** the dojo markers, the two new guide lines (approved by Jay) and the Practice Kata restyle are on `main`, merged with the name screen keyboard fix that was already there. GitHub's checks and Cloudflare's build were green; the live build contains the new lines and the marker. Still to do: Jay plays it on his phone.
+
+## Dec 17 (later): Pinon 1 buttons in Jay's terms and 45-degree arrows (branch `claude/pinon1-terms`)
+- Jay played Pinon 1 live: the buttons didn't use his terms, and 45-degree lines need their own arrows. Done for **Pinon 1 only**; details in decisions.md.
+- **Arrows:** four corner arrows (front-left, front-right, back-left, back-right; keys Q, E, Z, C) in `ui/kataPractice.ts`, slightly smaller than the cross. Only a kata that uses one shows them (`kataUsesDiagonals`); every other kata keeps the four-arrow cross. The direction words for Watch and Hint are in `content/dojo/kata-voice.json`.
+- **Pinon 1:** 27 taps (the request said 28; Jay's list has 27), 13 buttons. New: High Block / Outside Block, Trap, Punch Across, Step Up; renamed: Front Kick / Outside Block (was Kick and Backfist), Push Block (was Reinforced Block). Trap and Step Up bring no training partner attack.
+- **Clips:** re-cut for both bodies, one per tap. The motion is unchanged: the 21 unchanged taps match the old clips picture for picture, and each split tap starts and ends on the same picture as before. Every join between taps is smooth. Size about the same (6.0 / 6.1 MB per body).
+- **Checked locally at phone size (844 x 390), both bodies:** tapping through all 27 taps (each plays its own clip, no misses, the hero stays on each clip's floor track) and Watch (all 27 clips in order). Keon still shows the plain cross. All tests (1,948 rules, 21 game, 24 server), type checks and both builds pass.
+- **Not checked:** a real phone; the new clips watched as video (checked as stills and by comparing pictures).
+- **Next:** Jay plays Pinon 1 on the preview link; with his OK, copy to `main`, then redo Pinon 2, Pinon 3 and Nahanchi the same way.
