@@ -2,7 +2,7 @@
 // Kennerson's sheets. Each tap's `motion` lists the motion steps it plays; together they must be exactly the motion
 // steps file, in order, or the clip cutter (make_kata_clips.py --game) refuses.
 import { describe, expect, it } from 'vitest';
-import { parseKata } from '../src/katas';
+import { kataUsesDiagonals, parseKata } from '../src/katas';
 import { kataBeats, kataDone, kataMoveIds, newKataRun, parseKataMoves, practiceKatas, tapKataDir, tapKataMove } from '../src/kataPractice';
 import movesJson from '../../../content/dojo/kata-moves.json';
 import fixture from '../../../fixtures/1-white-belt-new.json';
@@ -25,7 +25,7 @@ interface MotionSteps {
 }
 
 const NEW: [id: string, req: string, steps: number, taps: number, motion: MotionSteps][] = [
-  ['pinon-1', 'blue-kata', 24, 24, p1Steps as MotionSteps],
+  ['pinon-1', 'blue-kata', 24, 27, p1Steps as MotionSteps],
   ['pinon-2', 'red-kata', 10, 21, p2Steps as MotionSteps],
   ['pinon-3', 'red-black-kata', 15, 19, p3Steps as MotionSteps],
   ['nahanchi', 'brown-kata', 14, 20, nhSteps as MotionSteps],
@@ -73,6 +73,28 @@ describe('Pinon 1-3 and Nahanchi (Dec 17)', () => {
     const old = new Set(['low-block', 'inside-block', 'reverse-inside-block', 'high-block', 'punch', 'reverse-punch', 'backfist', 'spear-hand', 'rear-leg-front-kick', 'break-hold']);
     const used = new Set(NEW.flatMap(([, req]) => kataMoveIds(katas.get(req)!)));
     for (const m of moves) if (used.has(m.id) && !old.has(m.id)) expect(m.standIn, m.id).toBe(true);
+  });
+
+  it("Pinon 1 taps in Jay's words, with the 45-degree arrows (Dec 17)", () => {
+    const name = new Map(moves.map((m) => [m.id, m.name]));
+    const taps = kataBeats(katas.get('blue-kata')!).map((b) => `${b.dir} ${name.get(b.move)}${b.kiai ? ' (kiai)' : ''}`);
+    const KHB = 'Knife Hand Block';
+    const HOB = 'High Block / Outside Block';
+    expect(taps).toEqual([
+      `L ${HOB}`, 'L Trap', 'L Punch Across',
+      `R ${HOB}`, 'R Trap', 'R Punch Across',
+      'B Step Up', 'B Front Kick / Outside Block',
+      `F ${KHB}`, `F ${KHB}`, `F ${KHB}`, 'F Palm Down / Spear Hand (kiai)',
+      `R ${KHB}`, `BR ${KHB}`, `L ${KHB}`, `BL ${KHB}`,
+      'B Outside Block', 'B Rear Leg Front Kick', 'B Reverse Punch',
+      'B Outside Block', 'B Rear Leg Front Kick', 'B Reverse Punch',
+      'BL Push Block',
+      'FL Low Block', 'FL High Block', 'FR Low Block', 'FR High Block',
+    ]);
+    // Trap and Step Up bring no training partner attack.
+    for (const id of ['trap', 'step-up']) expect(moves.find((m) => m.id === id)!.role, id).toBe('other');
+    // Only Pinon 1 shows the corner arrows so far; every other kata keeps the four-arrow cross.
+    for (const k of katas.values()) expect(kataUsesDiagonals(k), k.id).toBe(k.id === 'pinon-1');
   });
 
   it('plays each to the end', () => {
