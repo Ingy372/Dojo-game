@@ -27,8 +27,22 @@
      "mark": "L:5.60",
      "pose": 0,
      "hold": 1.5,
-     "text": "Inward posture: both feet go straight out to the sides (Jay, Dec 17: side to side, no forward or backward movement)",
-     "anchor": "mid"
+     "text": "Inward posture: both feet go straight out to the sides (Jay, Dec 17: side to side, no forward or backward movement) Both fists come down together, crossed at the wrists in front of the belt, as filmed.",
+     "anchor": "mid",
+     "hands": {
+      "L": [
+       -0.03,
+       0.14,
+       0.54,
+       0
+      ],
+      "R": [
+       -0.03,
+       0.15,
+       0.55,
+       0
+      ]
+     }
     },
     {
      "n": 2,

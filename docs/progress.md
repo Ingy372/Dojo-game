@@ -1992,3 +1992,8 @@ Jay: "do another pass on refinement matching up kata description to mapping for 
 - **Opening (step 1):** the feet-together start and the inward posture are now two set positions, so both feet go straight out to the sides and stay planted until the pivot into the first block (before, the filmed feet showed through and wandered forward and back). New `"anchor": "mid"` = neither foot stays, both move out evenly.
 - **Reinforced block (step 20):** the blocking fist finishes further out in front (0.32 m ahead instead of 0.25), with the supporting fist moved with it.
 - Foot slide about 1.0 m per foot over the kata. Checked on stills only.
+
+### Dec 17 (seventh pass on Pinon 1; Jay: knees wobble on every kata, opening hands, high-block slant)
+- **Knees (all katas):** in kata mode a foot on the floor has its knee over its toes instead of following the tracked knee, which shook about 1 degree every picture even in a held stance (now 0.3-0.5); a lifted leg follows the video's knee, smoothed harder. Commit b326332f touches only `make_from_track.py`; the Pinon 2, Pinon 3 and Nahanchi sessions were told to cherry-pick it.
+- **Opening:** both fists come down together, crossed in front of the belt, in the inward posture (one was parked on the hip).
+- **Last two high blocks, NOT done:** Jay wants the elbow raised so the forearm slants. In a front stance the hero's shoulder is about 0.70 m up and the arm 0.36 m long, so a fist in front of the forehead is at full stretch and the elbow cannot rise; bringing the fist in to bend the arm drops it to the chin (tried, worse, taken back out). Needs a longer arm for high blocks (an art change, Jay's call) or a lower block.
