@@ -23,6 +23,32 @@
      "dir": "F",
      "lead": "L",
      "stance": "open",
+     "move": "draw-up",
+     "mark": "L:4.75",
+     "pose": 0,
+     "hold": 0.2,
+     "anchor": "mid",
+     "hands": {
+      "L": [
+       0.07,
+       0.13,
+       0.84,
+       0
+      ],
+      "R": [
+       0.07,
+       0.13,
+       0.84,
+       0
+      ]
+     },
+     "text": "Both fists draw up together to the chest as the feet go out (as filmed; Jay, Dec 17: in unison)"
+    },
+    {
+     "n": 1,
+     "dir": "F",
+     "lead": "L",
+     "stance": "open",
      "move": "inward-posture",
      "mark": "L:5.60",
      "pose": 0,
@@ -172,7 +198,8 @@
      "stance": "cat",
      "move": "knife-hand",
      "mark": "L:22.87",
-     "text": "Face forward, cat stance LF in front, LH knife-hand block"
+     "text": "Face forward, cat stance LF in front, LH knife-hand block",
+     "reach": 1
     },
     {
      "n": 9,
@@ -182,7 +209,8 @@
      "move": "knife-hand",
      "mark": "R:24.91",
      "text": "RF step forward, cat stance, RH knife-hand block",
-     "anchor": "L"
+     "anchor": "L",
+     "reach": 1
     },
     {
      "n": 10,
@@ -192,7 +220,8 @@
      "move": "knife-hand",
      "mark": "L:27.67",
      "text": "LF step forward, cat stance, LH knife-hand block",
-     "anchor": "R"
+     "anchor": "R",
+     "reach": 1
     },
     {
      "n": 11,
@@ -212,7 +241,8 @@
      "stance": "cat",
      "move": "knife-hand",
      "mark": "L:33.48",
-     "text": "Big special turn into cat stance facing R, LF forward, LH knife-hand block"
+     "text": "Big special turn into cat stance facing R, LF forward, LH knife-hand block",
+     "reach": 1
     },
     {
      "n": 13,
@@ -221,7 +251,8 @@
      "stance": "cat",
      "move": "knife-hand",
      "mark": "R:35.37",
-     "text": "RF step into cat stance on a 45-degree angle, RH knife-hand block"
+     "text": "RF step into cat stance on a 45-degree angle, RH knife-hand block",
+     "reach": 1
     },
     {
      "n": 14,
@@ -230,7 +261,8 @@
      "stance": "cat",
      "move": "knife-hand",
      "mark": "R:38.19",
-     "text": "180-degree turn leading with RF, cat stance RF in front, RH knife-hand block"
+     "text": "180-degree turn leading with RF, cat stance RF in front, RH knife-hand block",
+     "reach": 1
     },
     {
      "n": 15,
@@ -239,7 +271,8 @@
      "stance": "cat",
      "move": "knife-hand",
      "mark": "L:40.30",
-     "text": "LF step into cat stance on a 45-degree angle, LH knife-hand block"
+     "text": "LF step into cat stance on a 45-degree angle, LH knife-hand block",
+     "reach": 1
     },
     {
      "n": 16,

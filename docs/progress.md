@@ -1997,3 +1997,8 @@ Jay: "do another pass on refinement matching up kata description to mapping for 
 - **Knees (all katas):** in kata mode a foot on the floor has its knee over its toes instead of following the tracked knee, which shook about 1 degree every picture even in a held stance (now 0.3-0.5); a lifted leg follows the video's knee, smoothed harder. Commit b326332f touches only `make_from_track.py`; the Pinon 2, Pinon 3 and Nahanchi sessions were told to cherry-pick it.
 - **Opening:** both fists come down together, crossed in front of the belt, in the inward posture (one was parked on the hip).
 - **Last two high blocks, NOT done:** Jay wants the elbow raised so the forearm slants. In a front stance the hero's shoulder is about 0.70 m up and the arm 0.36 m long, so a fist in front of the forehead is at full stretch and the elbow cannot rise; bringing the fist in to bend the arm drops it to the chin (tried, worse, taken back out). Needs a longer arm for high blocks (an art change, Jay's call) or a lower block.
+
+### Dec 17 (eighth pass on Pinon 1; Jay: opening hands in unison, knife-hand free hand and reach-back)
+- **Opening:** a new position between feet-together and the inward posture: both fists draw up to the chest together, then go down together.
+- **Knife hands (steps 8-15):** new beat field `"reach": 1`. Both hands stay where the last knife hand left them (free hand at the ribs, no drop to the hip), then reach back over the other side for about a quarter second, then snap into the block.
+- Still open: the slant on the last two high blocks (needs a longer arm; waiting on Jay).

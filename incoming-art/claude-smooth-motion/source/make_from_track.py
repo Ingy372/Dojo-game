@@ -804,6 +804,17 @@ if A.kata:
         tgt["el2"] = {k2: np.array(v2[4:7], float) / np.linalg.norm(v2[4:7]) for k2, v2 in ph.items() if len(v2) >= 7}
         if tgt["hp2"]:
             tgt["hp"] = None; tgt["el"] = None
+        if bt.get("reach"):
+            # Both hands reach back over the other side before the block snaps forward (Jay, Dec 17, the knife hands:
+            # "my hands reach behind me before snapping forward"). Until then they stay where the last block left them,
+            # so the free hand does not drop to the hip between two knife hands.
+            if holds and holds[-1].get("hp2") and "knife-hand" in KB[k_ - 1]["move"]:
+                hl_ = holds[-1]; yq_ = hl_["hy"] + hl_["ct"]; lq_ = np.array([math.cos(yq_), -math.sin(yq_)]); fq_ = np.array([math.sin(yq_), math.cos(yq_)])
+                for k2, (p2_, _o) in hl_["hp2"].items():
+                    parks.append((k2, hl_["H"], max(hl_["H"] + 2, F - 24), np.array([float((p2_[:2] - hl_["hxy"]) @ lq_), float((p2_[:2] - hl_["hxy"]) @ fq_), p2_[2] - hl_["hz"]])))
+            ot_ = "R" if hs_ == "L" else "L"
+            parks.append((hs_, F - 14, F - 8, np.array([-hsg * 0.12, 0.14, 0.31])))
+            parks.append((ot_, F - 14, F - 8, np.array([-hsg * 0.27, -0.10, 0.29])))
         holds.append(tgt); beat_fr.append(tgt); prev = {s_: tgt["f"][s_].copy() for s_ in ("L", "R")}; pF = F
     if not holds:
         raise SystemExit("kata: no hand moves marked")
