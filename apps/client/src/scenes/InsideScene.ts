@@ -30,6 +30,7 @@ import {
   practiceKatas,
   recordKataRun,
   type Facing as KataFacing,
+  FACING_VEC,
   type KataDef,
   type KataMoveDef,
   type MatGate,
@@ -119,7 +120,8 @@ const KATA_SPEED = 0.09;
 /** The hero's Open Leg Stance for kata (the fight stance stands in if the kata art isn't loaded). */
 const KATA_READY_ANIM = 'kata_open_leg';
 const KATA_READY_FALLBACK = 'stance_rooted';
-const KATA_VEC: Record<KataFacing, Vec2> = { F: { x: 0, y: -1 }, B: { x: 0, y: 1 }, L: { x: -1, y: 0 }, R: { x: 1, y: 0 } };
+/** Dec 17: the diagonals too (FL is up-left on screen). */
+const KATA_VEC: Readonly<Record<KataFacing, Vec2>> = FACING_VEC;
 
 /** Playtest Nov 22: beats that waited for the special turn play this far apart, so each one shows. */
 const KATA_QUEUE_GAP_MS = 260;

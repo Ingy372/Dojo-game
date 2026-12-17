@@ -13,6 +13,7 @@ import {
   formatKataTime,
   kataHint,
   kataMoveIds,
+  kataUsesDiagonals,
   newKataRun,
   tapKataDir,
   tapKataMove,
@@ -352,15 +353,20 @@ export interface KataPadHooks {
 }
 
 const ARROW_R = 33;
-const DIRS: Facing[] = ['F', 'L', 'R', 'B'];
-const DIR_KEYS: Record<Facing, string[]> = { F: ['UP', 'W'], B: ['DOWN', 'S'], L: ['LEFT', 'A'], R: ['RIGHT', 'D'] };
-const DIR_ANGLE: Record<Facing, number> = { F: -90, B: 90, L: 180, R: 0 };
+/** Dec 17 (Jay): the 45-degree arrows sit in the corners of the cross, a little smaller so the cross stays clear. */
+const DIAG_R = 26;
+const CROSS: Facing[] = ['F', 'L', 'R', 'B'];
+const CORNERS: Facing[] = ['FL', 'FR', 'BL', 'BR'];
+const DIR_KEYS: Record<Facing, string[]> = { F: ['UP', 'W'], B: ['DOWN', 'S'], L: ['LEFT', 'A'], R: ['RIGHT', 'D'], FL: ['Q'], FR: ['E'], BL: ['Z'], BR: ['C'] };
+const DIR_ANGLE: Record<Facing, number> = { F: -90, B: 90, L: 180, R: 0, FL: -135, FR: -45, BL: 135, BR: 45 };
 
 /** Kata practice on the shared pad (ui/practicePad.ts), with the arrow pad: tap the direction, then the move. */
 export class KataPad extends PracticePad {
   private run: KataRun;
   /** In Watch first: the step being shown. */
   private demoStep = 1;
+  /** The arrows this kata shows: the cross, plus the corners when it uses a diagonal. */
+  private dirs: Facing[] = CROSS;
 
   constructor(
     scene: Phaser.Scene,
@@ -374,6 +380,8 @@ export class KataPad extends PracticePad {
     const byId = new Map(allMoves.map((m) => [m.id, m]));
     super(scene, kata.name, kataMoveIds(kata).map((id) => byId.get(id)!), timeTrial, () => hooks.quit(), watch);
     this.run = newKataRun(kata);
+    // A kata with no 45-degree line keeps the plain four-arrow cross.
+    this.dirs = kataUsesDiagonals(kata) ? [...CROSS, ...CORNERS] : CROSS;
     this.init();
   }
 
@@ -441,35 +449,38 @@ export class KataPad extends PracticePad {
     const cx = MARGIN + ARROW_R * 3 + 4;
     const cy = height - MARGIN - ARROW_R * 3 - 4;
     const off = ARROW_R * 2 + 6;
-    const at: Record<Facing, [number, number]> = { F: [cx, cy - off], B: [cx, cy + off], L: [cx - off, cy], R: [cx + off, cy] };
-    for (const d of DIRS) this.addArrow(d, at[d][0], at[d][1]);
+    const at: Record<Facing, [number, number]> = {
+      F: [cx, cy - off], B: [cx, cy + off], L: [cx - off, cy], R: [cx + off, cy],
+      FL: [cx - off, cy - off], FR: [cx + off, cy - off], BL: [cx - off, cy + off], BR: [cx + off, cy + off],
+    };
+    for (const d of this.dirs) this.addArrow(d, at[d][0], at[d][1], CORNERS.includes(d) ? DIAG_R : ARROW_R);
     this.layoutRight(cx + off + ARROW_R, width, height);
   }
 
-  private addArrow(d: Facing, x: number, y: number): void {
+  private addArrow(d: Facing, x: number, y: number, r: number): void {
     const s = this.scene;
-    const glow = s.add.graphics().fillStyle(GOLD, 0.55).fillCircle(0, 0, ARROW_R + 9).setVisible(false);
+    const glow = s.add.graphics().fillStyle(GOLD, 0.55).fillCircle(0, 0, r + 9).setVisible(false);
     const face = s.add.graphics();
     // U-KIT: a chunky round kit button (dark outline, blue face on a darker lip, a shine).
-    face.fillStyle(0x05081e, 0.5).fillCircle(0, 5, ARROW_R);
-    face.fillStyle(KIT.ink, 1).fillCircle(0, 1.5, ARROW_R + 1.5);
-    face.fillStyle(KIT_TONE.blue.lip, 1).fillCircle(0, 1.5, ARROW_R - 1);
-    face.fillStyle(KIT_TONE.blue.base, 1).fillCircle(0, -1, ARROW_R - 2);
-    face.fillStyle(KIT_TONE.blue.hi, 0.75).fillCircle(0, -ARROW_R * 0.18, ARROW_R * 0.72);
-    face.fillStyle(0xffffff, 0.3).fillEllipse(0, -ARROW_R * 0.5, ARROW_R * 1.2, ARROW_R * 0.5);
+    face.fillStyle(0x05081e, 0.5).fillCircle(0, 5, r);
+    face.fillStyle(KIT.ink, 1).fillCircle(0, 1.5, r + 1.5);
+    face.fillStyle(KIT_TONE.blue.lip, 1).fillCircle(0, 1.5, r - 1);
+    face.fillStyle(KIT_TONE.blue.base, 1).fillCircle(0, -1, r - 2);
+    face.fillStyle(KIT_TONE.blue.hi, 0.75).fillCircle(0, -r * 0.18, r * 0.72);
+    face.fillStyle(0xffffff, 0.3).fillEllipse(0, -r * 0.5, r * 1.2, r * 0.5);
     const arrow = s.add.graphics().fillStyle(0xfff6e0, 1);
-    const a = ARROW_R * 0.5;
+    const a = r * 0.5;
     arrow.fillTriangle(a, 0, -a * 0.55, -a * 0.85, -a * 0.55, a * 0.85).fillRect(-a * 1.05, -a * 0.28, a * 0.7, a * 0.56);
     arrow.setAngle(DIR_ANGLE[d]);
     const box = s.add.container(x, y, [glow, face, arrow]);
-    const zone = s.add.zone(x, y, ARROW_R * 2 + 12, ARROW_R * 2 + 12).setInteractive();
+    const zone = s.add.zone(x, y, r * 2 + (r === DIAG_R ? 8 : 12), r * 2 + (r === DIAG_R ? 8 : 12)).setInteractive();
     zone.on(Phaser.Input.Events.GAMEOBJECT_POINTER_DOWN, () => this.tapDir(d));
     this.layer.add([box, zone]);
-    this.buttons.push({ key: d, box, glow, x, y, hw: ARROW_R, hh: ARROW_R, round: true });
+    this.buttons.push({ key: d, box, glow, x, y, hw: r, hh: r, round: true });
   }
 
   protected extraKeys(on: (name: string, fn: () => void) => void): void {
-    for (const d of DIRS) for (const k of DIR_KEYS[d]) on(k, () => this.tapDir(d));
+    for (const d of this.dirs) for (const k of DIR_KEYS[d]) on(k, () => this.tapDir(d));
   }
 
   // ---- taps
@@ -538,6 +549,6 @@ export class KataPad extends PracticePad {
     if (this.watch) this.stepText.setText(`${VOICE.watchTitle}: step ${this.demoStep} of ${steps}`);
     const hint = kataHint(r);
     const glowKey = this.demoKey ?? (hint ? ('dir' in hint ? hint.dir : hint.move) : null);
-    this.applyGlow(glowKey, (key) => !this.watch && key === r.dir && DIRS.includes(key as Facing));
+    this.applyGlow(glowKey, (key) => !this.watch && key === r.dir && this.dirs.includes(key as Facing));
   }
 }

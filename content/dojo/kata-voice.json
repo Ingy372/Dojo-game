@@ -1,6 +1,6 @@
 {
   "notes": "Kata practice words for Watch first and the Hint button (Jay, Nov 24). Spoken aloud with the phone's own voice: the direction word, then the move's name from kata-moves.json. Claude's drafts, waiting on Jay's OK.",
-  "dirs": { "L": "Left", "R": "Right", "F": "Front", "B": "Back" },
+  "dirs": { "L": "Left", "R": "Right", "F": "Front", "B": "Back", "FL": "Front left", "FR": "Front right", "BL": "Back left", "BR": "Back right" },
   "kiai": "Kiai!",
   "watchButton": "Watch",
   "watchTitle": "Watch first",

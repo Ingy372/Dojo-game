@@ -2865,10 +2865,15 @@ const numW = (n: string): number => 10 + 8 * n.length;
 const KATA_ARROW_W = 16;
 const KATA_GAP = 10;
 const KATA_LINE = 22;
-const GLYPH_DIR: Record<string, 'up' | 'down' | 'left' | 'right'> = { '↑': 'up', '↓': 'down', '←': 'left', '→': 'right' };
+type ArrowDir = 'up' | 'down' | 'left' | 'right' | 'up-left' | 'up-right' | 'down-left' | 'down-right';
+const GLYPH_DIR: Record<string, ArrowDir> = { '↑': 'up', '↓': 'down', '←': 'left', '→': 'right', '↖': 'up-left', '↗': 'up-right', '↙': 'down-left', '↘': 'down-right' };
+const ARROW_VEC: Record<ArrowDir, [number, number]> = {
+  up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0],
+  'up-left': [-Math.SQRT1_2, -Math.SQRT1_2], 'up-right': [Math.SQRT1_2, -Math.SQRT1_2], 'down-left': [-Math.SQRT1_2, Math.SQRT1_2], 'down-right': [Math.SQRT1_2, Math.SQRT1_2],
+};
 interface KataCell {
   n: string;
-  arrows: Array<'up' | 'down' | 'left' | 'right'>;
+  arrows: ArrowDir[];
   x: number;
   y: number;
 }
@@ -2894,9 +2899,9 @@ function kataLines(line: string, width: number): number {
   return cells.length ? cells[cells.length - 1].y / KATA_LINE + 1 : 1;
 }
 /** A thick arrow about 14 points long centred on (cx, cy). */
-function drawArrow(g: Phaser.GameObjects.Graphics, cx: number, cy: number, d: 'up' | 'down' | 'left' | 'right', color: number = KATA_INK.onDark.arrow): void {
+function drawArrow(g: Phaser.GameObjects.Graphics, cx: number, cy: number, d: ArrowDir, color: number = KATA_INK.onDark.arrow): void {
   const r = 7;
-  const [dx, dy] = d === 'up' ? [0, -1] : d === 'down' ? [0, 1] : d === 'left' ? [-1, 0] : [1, 0];
+  const [dx, dy] = ARROW_VEC[d];
   const [px, py] = [-dy, dx];
   g.lineStyle(3, color, 1).lineBetween(cx - dx * r, cy - dy * r, cx + dx * (r - 4), cy + dy * (r - 4));
   g.fillStyle(color, 1).fillTriangle(cx + dx * r, cy + dy * r, cx + dx * (r - 6) + px * 5, cy + dy * (r - 6) + py * 5, cx + dx * (r - 6) - px * 5, cy + dy * (r - 6) - py * 5);

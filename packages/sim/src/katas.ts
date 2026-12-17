@@ -2,7 +2,8 @@
 // Nov 20 (Jay): decision D1 (names, step counts and arrows only) is lifted. Kata practice shows the
 // moves: each step lists its beats, a direction and a technique (content/dojo/kata-moves.json).
 
-export type Facing = 'F' | 'B' | 'L' | 'R';
+/** Dec 17 (Jay): the four 45-degree lines (front-left, front-right, back-left, back-right) have their own arrows. */
+export type Facing = 'F' | 'B' | 'L' | 'R' | 'FL' | 'FR' | 'BL' | 'BR';
 
 export interface KataStep {
   n: number;
@@ -14,7 +15,7 @@ export interface KataStep {
   note?: string;
 }
 
-/** One tap pair in kata practice: the way the hero faces (on screen: F up, B down, L left, R right), then the move. */
+/** One tap pair in kata practice: the way the hero faces (on screen: F up, B down, L left, R right, FL up-left …), then the move. */
 export interface KataBeat {
   dir: Facing;
   move: string;
@@ -39,7 +40,21 @@ export interface KataDef {
   steps: KataStep[];
 }
 
-const FACINGS: readonly Facing[] = ['F', 'B', 'L', 'R'];
+export const FACINGS: readonly Facing[] = ['F', 'B', 'L', 'R', 'FL', 'FR', 'BL', 'BR'];
+/** The diagonal directions: a kata that uses none shows only the four-arrow cross. */
+export const DIAGONALS: readonly Facing[] = ['FL', 'FR', 'BL', 'BR'];
+
+const D = Math.SQRT1_2;
+/** Each direction as a unit step on screen (y down): F is up. */
+export const FACING_VEC: Readonly<Record<Facing, { x: number; y: number }>> = {
+  F: { x: 0, y: -1 }, B: { x: 0, y: 1 }, L: { x: -1, y: 0 }, R: { x: 1, y: 0 },
+  FL: { x: -D, y: -D }, FR: { x: D, y: -D }, BL: { x: -D, y: D }, BR: { x: D, y: D },
+};
+
+/** True when any beat of the kata faces a diagonal. */
+export function kataUsesDiagonals(k: KataDef): boolean {
+  return k.steps.some((s) => s.facing.some((f) => DIAGONALS.includes(f)) || s.beats.some((b) => DIAGONALS.includes(b.dir)));
+}
 
 /** Checks one content/katas file. Throws with the file's id on anything malformed. */
 export function parseKata(raw: unknown): KataDef {
@@ -70,7 +85,7 @@ export function parseKata(raw: unknown): KataDef {
   return { id: d.id, name: d.name, requirement: d.requirement, stance: d.stance ?? null, steps };
 }
 
-const ARROW: Record<Facing, string> = { F: '↑', B: '↓', L: '←', R: '→' };
+const ARROW: Record<Facing, string> = { F: '↑', B: '↓', L: '←', R: '→', FL: '↖', FR: '↗', BL: '↙', BR: '↘' };
 
 /** "1 ←  2  3  4 ←  …": each step's number, with an arrow only where the direction is known. */
 export function kataArrows(k: KataDef): string {

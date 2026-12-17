@@ -7,7 +7,7 @@
 // motions stand in for the attacks and the reactions are code tweens.
 
 import Phaser from 'phaser';
-import type { BeltInfo, Facing, PartnerCue } from '@dojo/sim';
+import { FACING_VEC, type BeltInfo, type Facing, type PartnerCue } from '@dojo/sim';
 import type { LayeredSprite } from '../art/LayeredSprite';
 import { addKataMoves, makePlayerSprite } from '../art/player';
 import { reducedMotion } from '../game/motion';
@@ -23,7 +23,7 @@ const ATTACK_STAND_IN: Record<string, string> = {
   partner_overhead: 'kata_backfist',
 };
 
-const VEC: Record<Facing, { x: number; y: number }> = { F: { x: 0, y: -1 }, B: { x: 0, y: 1 }, L: { x: -1, y: 0 }, R: { x: 1, y: 0 } };
+const VEC: Readonly<Record<Facing, { x: number; y: number }>> = FACING_VEC;
 /** How far in front of the hero a partner stands (tiles): the attack stops short of the hero. */
 const GAP_TILES = 1.35;
 /** Kata attackers start a little further out: the hero steps toward them with each move. */
