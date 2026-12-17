@@ -140,18 +140,18 @@
      "stance": "horse",
      "move": "cross-punch",
      "mark": "R:17.54",
-     "text": "RH cross-body punch to the L",
+     "text": "RH cross-body punch to the L (as filmed: low, the punching fist on top of the low-block hand)",
      "hands": {
-      "R": [
-       -0.16,
-       0.2,
-       0.52,
+      "L": [
+       0.18,
+       0.22,
+       0.46,
        0
       ],
-      "L": [
-       0.32,
-       0.08,
-       0.45,
+      "R": [
+       -0.17,
+       0.23,
+       0.53,
        0
       ]
      },
@@ -303,8 +303,8 @@
      "dir": "F",
      "lead": "L",
      "stance": "horse",
-     "move": "side-block",
-     "mark": "L:31.59",
+     "move": "inside-block-chamber",
+     "mark": "L:31.22",
      "look": "L",
      "hands": {
       "L": [
@@ -323,7 +323,35 @@
        0
       ]
      },
-     "text": "(Not on the sheet; in the video: after the sweep the L forearm comes up in a block to the L, R fist on the hip, before the fists chamber)"
+     "text": "(In the video: the L forearm comes up at the L side, ready to block)"
+    },
+    {
+     "n": 8,
+     "dir": "F",
+     "lead": "L",
+     "stance": "horse",
+     "move": "inside-block",
+     "mark": "L:31.59",
+     "look": "F",
+     "hands": {
+      "L": [
+       -0.11,
+       0.21,
+       0.84,
+       0,
+       0.05,
+       0.2,
+       -0.95
+      ],
+      "R": [
+       0.17,
+       0.0,
+       0.55,
+       0
+      ]
+     },
+     "text": "(Jay, Dec 17: part of the kata, not on the sheet) After the sweep an inside block with the LH across the body, RH fist on the hip, before the fists chamber",
+     "hold": 0.4
     },
     {
      "n": 8,
@@ -453,18 +481,18 @@
      "stance": "horse",
      "move": "cross-punch",
      "mark": "L:40.61",
-     "text": "LH cross-body punch to the R",
+     "text": "LH cross-body punch to the R (as filmed: low, the punching fist on top of the low-block hand)",
      "hands": {
-      "L": [
-       -0.16,
-       0.2,
-       0.52,
+      "R": [
+       0.18,
+       0.22,
+       0.46,
        0
       ],
-      "R": [
-       0.32,
-       0.08,
-       0.45,
+      "L": [
+       -0.17,
+       0.23,
+       0.53,
        0
       ]
      },
@@ -616,8 +644,8 @@
      "dir": "F",
      "lead": "R",
      "stance": "horse",
-     "move": "side-block",
-     "mark": "R:54.97",
+     "move": "inside-block-chamber",
+     "mark": "R:54.45",
      "look": "R",
      "hands": {
       "R": [
@@ -636,7 +664,35 @@
        0
       ]
      },
-     "text": "(Not on the sheet; in the video: after the sweep the R forearm comes up in a block to the R, L fist on the hip, before the fists chamber)"
+     "text": "(In the video: the R forearm comes up at the R side, ready to block)"
+    },
+    {
+     "n": 13,
+     "dir": "F",
+     "lead": "R",
+     "stance": "horse",
+     "move": "inside-block",
+     "mark": "R:54.97",
+     "look": "F",
+     "hands": {
+      "R": [
+       -0.11,
+       0.21,
+       0.84,
+       0,
+       0.05,
+       0.2,
+       -0.95
+      ],
+      "L": [
+       0.17,
+       0.0,
+       0.55,
+       0
+      ]
+     },
+     "text": "(Jay, Dec 17: part of the kata, not on the sheet) After the sweep an inside block with the RH across the body, LH fist on the hip, before the fists chamber",
+     "hold": 0.4
     },
     {
      "n": 13,
