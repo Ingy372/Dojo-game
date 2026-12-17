@@ -751,7 +751,7 @@ if A.kata:
                 # A stepping crescent kick (Pinon 3, Dec 17: the step into each wing block). Coming at the phone it is
                 # read as a shuffle, so it is drawn: the foot leaves the last stance's spot, lifts with the knee bent,
                 # swings round in an arc and comes down on its spot in the stance that follows.
-                crescents.append((hs_[0], F, len(holds)))
+                crescents.append((hs_[0], F, len(holds), bt.get("lift", 0.26), bt.get("arc", 0.20)))   # a beat may say how high and how wide
                 g_ke[hs_[0]][max(0, F - 16):min(N, F + 18)] = 0.0; g_ks[hs_[0]][max(0, F - 16):min(N, F + 18)] = 1.0
             beat_fr.append(dict(F=F, H=min(N - 1, F + 3)))
             continue
@@ -806,6 +806,8 @@ if A.kata:
         ph.update({k2: tuple(v2) for k2, v2 in bt.get("hands", {}).items()})
         tgt["hp2"] = {k2: (np.array([*(O + (1.0 if k2 == "L" else -1.0) * v2[0] * l_ + v2[1] * d_), v2[2]]), bool(v2[3]) if len(v2) > 3 else False) for k2, v2 in ph.items()}
         tgt["early"] = bt.get("early", "")
+        if bt.get("step"):                                # "step": lift (m): the foot that moves goes straight to its new spot, drawn (the filmed legs crossed)
+            crescents.append(("R" if an == "L" else "L", F - 10, len(holds), float(bt["step"]), 0.0))
         tgt["el2"] = {k2: np.array(v2[4:7], float) / np.linalg.norm(v2[4:7]) for k2, v2 in ph.items() if len(v2) >= 7}
         if tgt["hp2"]:
             tgt["hp"] = None; tgt["el"] = None
@@ -869,7 +871,7 @@ if A.kata:
         holds, keep_ = zero, holds
         ft["p"][:, 2] = np.maximum(fit(x_up[s_], "z", pin=True), 0.0) / S_LEG + stand_ankle; ft["pitch"] = fit(ft["pitch"], "z", pin=True)
         holds = keep_
-    for sd_, Fk, kn in crescents:                        # the drawn crescent kicks (see above)
+    for sd_, Fk, kn, lift_, arc_ in crescents:                        # the drawn crescent kicks (see above)
         if 0 < kn < len(holds):
             hp_, hn_ = holds[kn - 1], holds[kn]; p0, p1 = hp_["f"][sd_], hn_["f"][sd_]; ot_ = "R" if sd_ == "L" else "L"
             f0 = max(hp_["H"], Fk - 9); f1 = max(f0 + 6, min(Fk + 9, hn_["F"] - 2))
@@ -877,11 +879,11 @@ if A.kata:
             stays = bool(np.allclose(hp_["f"][ot_], hn_["f"][ot_], atol=0.03))
             for i_ in range(hp_["H"], min(N, max(hn_["F"], f1) + 1)):
                 u_ = sm_(min(1.0, max(0.0, (i_ - f0) / (f1 - f0)))); a_ = math.sin(math.pi * u_)
-                g_feet[sd_]["p"][i_, :2] = (p0 + (p1 - p0) * u_ + o_ * 0.20 * a_) / S_LEG + ankle_mid0
-                g_feet[sd_]["p"][i_, 2] = stand_ankle + 0.26 * a_ ** 0.8 / S_LEG
+                g_feet[sd_]["p"][i_, :2] = (p0 + (p1 - p0) * u_ + o_ * arc_ * a_) / S_LEG + ankle_mid0
+                g_feet[sd_]["p"][i_, 2] = stand_ankle + lift_ * a_ ** 0.8 / S_LEG
                 # the hips go from the one stance to the next with the step, and the foot he turns on stays on its spot
                 v_ = sm_(min(1.0, max(0.0, (i_ - (f0 - 4)) / (f1 + 2 - (f0 - 4)))))
-                k_hxy[i_] = hp_["hxy"] + (hn_["hxy"] - hp_["hxy"]) * v_; k_hz[i_] = hp_["hz"] + (hn_["hz"] - hp_["hz"]) * v_ + 0.07 * a_
+                k_hxy[i_] = hp_["hxy"] + (hn_["hxy"] - hp_["hxy"]) * v_; k_hz[i_] = hp_["hz"] + (hn_["hz"] - hp_["hz"]) * v_ + 0.27 * lift_ * a_
                 g_hip[i_, 2] = (k_hz[i_] - H_ANKLE) / S_LEG + stand_ankle
                 if stays:
                     g_feet[ot_]["p"][i_, :2] = hp_["f"][ot_] / S_LEG + ankle_mid0; g_feet[ot_]["p"][i_, 2] = stand_ankle
