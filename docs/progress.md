@@ -1987,3 +1987,8 @@ Jay: "do another pass on refinement matching up kata description to mapping for 
 - The floor pattern now ends 0.77 m from its start (0.35 m before the knife-hand line was put right). Not looked into.
 - The checking scripts are in `incoming-art/claude-smooth-motion/source/check/`.
 - **Jay asked for three more sessions** (Pinon 2, Pinon 3, Nahanchi), each on its own branch cut from `claude/kata-motion` at f47b4a6c, with the Pinon 1 standards as their brief. They are told to keep changes to `make_from_track.py` small and additive and not to edit this file; their branches need merging back into `claude/kata-motion` afterwards.
+
+### Dec 17 (sixth pass on Pinon 1; Jay: the opening feet and the reinforced block)
+- **Opening (step 1):** the feet-together start and the inward posture are now two set positions, so both feet go straight out to the sides and stay planted until the pivot into the first block (before, the filmed feet showed through and wandered forward and back). New `"anchor": "mid"` = neither foot stays, both move out evenly.
+- **Reinforced block (step 20):** the blocking fist finishes further out in front (0.32 m ahead instead of 0.25), with the supporting fist moved with it.
+- Foot slide about 1.0 m per foot over the kata. Checked on stills only.

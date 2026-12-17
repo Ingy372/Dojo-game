@@ -7,6 +7,30 @@
    "n": 1,
    "beats": [
     {
+     "n": 1,
+     "dir": "F",
+     "lead": "L",
+     "stance": "together",
+     "move": "attention",
+     "mark": "L:3.30",
+     "pose": 0,
+     "hold": 0.4,
+     "text": "Feet together before the inward posture (as filmed)",
+     "anchor": "mid"
+    },
+    {
+     "n": 1,
+     "dir": "F",
+     "lead": "L",
+     "stance": "open",
+     "move": "inward-posture",
+     "mark": "L:5.60",
+     "pose": 0,
+     "hold": 1.5,
+     "text": "Inward posture: both feet go straight out to the sides (Jay, Dec 17: side to side, no forward or backward movement)",
+     "anchor": "mid"
+    },
+    {
      "n": 2,
      "dir": "L",
      "lead": "L",
@@ -271,7 +295,24 @@
      "move": "reinforced-block",
      "mark": "R:52.71",
      "text": "RF step onto 45-degree angle into slightly longer forward stance, reinforced block to the R (as filmed: RH outside block with the L fist pushed against the R elbow)",
-     "anchor": "L"
+     "anchor": "L",
+     "hands": {
+      "R": [
+       0.13,
+       0.32,
+       0.93,
+       0,
+       0.3,
+       0.0,
+       -0.9
+      ],
+      "L": [
+       -0.07,
+       0.2,
+       0.78,
+       0
+      ]
+     }
     },
     {
      "n": 21,

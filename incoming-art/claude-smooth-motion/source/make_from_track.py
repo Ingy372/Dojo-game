@@ -767,8 +767,10 @@ if A.kata:
         if seen < 0 and stn in ("front", "cat"):
             print("note kata: move %d is written %s foot forward but the video reads the other foot in front" % (k_ + 1, bt["lead"]))
         mv = {s_: float(np.linalg.norm(x_f[s_][F] - x_f[s_][pF])) for s_ in ("L", "R")}
-        an = bt.get("anchor") or ("L" if mv["L"] <= mv["R"] else "R")   # the foot that stayed where it was ("anchor" names it when the video cannot tell)
+        an = bt.get("anchor") or ("L" if mv["L"] <= mv["R"] else "R"); an_ = an; an = an if an in ("L", "R") else "L"   # the foot that stayed where it was ("anchor" names it when the video cannot tell)
         O = prev[an] - offs["front" if an == fs_ else "back"]
+        if an_ == "mid":                                  # neither foot stays: both go out evenly from the middle (the inward posture)
+            O = 0.5 * (prev["L"] + prev["R"]) - 0.5 * (offs["front"] + offs["back"])
         if bt.get("travel") and holds:                    # both feet moved (a cross step): the stance is this far on from the last one
             O = holds[-1]["O"] + bt["travel"][1] * np.array([math.sin(DIRS[bt["travel"][0]]), math.cos(DIRS[bt["travel"][0]])])
         elif bt.get("travel"):
