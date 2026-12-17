@@ -662,6 +662,7 @@ k_op = {"L": np.zeros(N, bool), "R": np.zeros(N, bool)}
 n_reach = [0]
 k_fw = {"L": np.zeros(N), "R": np.zeros(N)}; k_fq = {"L": np.zeros(N), "R": np.zeros(N)}; k_fd = {"L": np.zeros(N), "R": np.zeros(N)}   # a front kick's snap
 e_prev = {}
+drawn_legs = []                                          # (side, first frame, last frame): a leg whose step is drawn, not traced
 if A.kata:
     KB = [b_ for st_ in json.load(open(A.kata))["steps"] for b_ in st_.get("beats", []) if b_.get("lead")]   # a move with no front foot (feet together) is left as filmed
     HS = sorted(strikes, key=lambda x: x[2])
@@ -877,6 +878,7 @@ if A.kata:
             f0 = max(hp_["H"], Fk - 9); f1 = max(f0 + 6, min(Fk + 9, hn_["F"] - 2))
             m_ = (p1 - p0) / max(1e-6, float(np.linalg.norm(p1 - p0))); o_ = (1.0 if sd_ == "L" else -1.0) * np.array([m_[1], -m_[0]])
             stays = bool(np.allclose(hp_["f"][ot_], hn_["f"][ot_], atol=0.03))
+            drawn_legs.append((sd_, hp_["H"], min(N - 1, max(hn_["F"], f1))))
             for i_ in range(hp_["H"], min(N, max(hn_["F"], f1) + 1)):
                 u_ = sm_(min(1.0, max(0.0, (i_ - f0) / (f1 - f0)))); a_ = math.sin(math.pi * u_)
                 g_feet[sd_]["p"][i_, :2] = (p0 + (p1 - p0) * u_ + o_ * arc_ * a_) / S_LEG + ankle_mid0
@@ -1037,6 +1039,8 @@ if A.kata:
         g_kn[s_] = gauss(g_kn[s_], 2.5)
         cy_, sy_ = gauss(np.cos(g_feet[s_]["yaw"]), 2.0), gauss(np.sin(g_feet[s_]["yaw"]), 2.0)
         g_feet[s_]["yaw"] = np.arctan2(sy_, cy_)
+    for s_, a_, b_ in drawn_legs:                        # a drawn step's knee goes with its toes: the video's knee belongs to another foot path
+        w_ = np.zeros(N); w_[a_:b_ + 1] = 1.0; g_kl[s_] = g_kl[s_] * (1 - gauss(w_, 2.0))
 ksm_sides = [s_ for s_ in ("L", "R") if kwin[s_].max() > 0]; ksm = {}
 for PASS in (0, 1):
     e_prev = {}
