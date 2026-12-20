@@ -298,7 +298,7 @@ export class TownScene extends WalkScene {
     this.shopRect = null;
     // four kids training in the practice yard
     this.makeCrowd(4);
-    const yard = [{ x: 35.6, y: 6.2 }, { x: 37.4, y: 6.2 }, { x: 39.2, y: 6.2 }, { x: 36.5, y: 7.6 }];
+    const yard = [{ x: 35.6, y: 6.2 }, { x: 37.4, y: 6.2 }, { x: 39.2, y: 6.2 }, { x: 38, y: 7.7 }]; // Dec 20 (Jay): the fourth kid stood inside the wooden stack (x 34.5-36.5); now on open grass
     this.walkers.forEach((w, i) => {
       w.pos = { ...yard[i % yard.length] };
       w.path = [];
