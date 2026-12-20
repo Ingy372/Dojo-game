@@ -301,7 +301,8 @@ export function createRunWorld(
     // TUT-B3: the guided Counter waits for First Steps Hall's Brute (the Swarmers in the Training Hall come unguided).
     guideStep: run.tutorial && tutorialIndex(room.id) < tutorialIndex(TUTORIAL_FLOOR.guideFrom) ? GUIDE_DONE : guideStep,
     counterHint: hintRules ? counterHintFor(hintRules, run.perfects, hintOn) : null,
-    enemyScale: byTier(ENEMY_TRAINING_SCALE, run.tier),
+    // Dec 20 (Jay): the tutorial has the white belt's monsters for every belt.
+    enemyScale: byTier(ENEMY_TRAINING_SCALE, run.tutorial ? 1 : run.tier),
     // R-CHALLENGE P2: tutorial floors never get Challenge patterns.
     challengeAt: run.tutorial ? null : { belt: run.tier, room: run.depth + 1 },
     ...(run.gentleStart && run.depth === 0 && !run.tutorial ? { maxWaves: FIRST_CLIMBS.firstRoomWaves, maxAttackers: FIRST_CLIMBS.firstRoomAttackers } : {}),

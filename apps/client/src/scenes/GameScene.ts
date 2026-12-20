@@ -47,7 +47,7 @@ import {
   markGuidedOffered,
   shouldOfferGuided,
   activeStance,
-  characterSetup,
+  characterSetup, tutorialSetup,
   modsFrom,
   rarityRank,
   type GearItem,
@@ -630,6 +630,8 @@ export class GameScene extends Phaser.Scene {
     this.training = currentTraining();
     seedLoadout();
     this.setup = characterSetup(loadSave(), this.training, CONTENT.abilities);
+    // Dec 20 (Jay): the tutorial is the same for every belt (white belt numbers, only the moves it teaches).
+    if (this.run?.tutorial) this.setup = tutorialSetup(this.setup, CONTENT.abilities);
     // LP-B4b: the shop effects the student wears (looks only: the sim never sees them).
     this.shopFx = wornShop().fx;
     this.trail = this.shopFx.trail ? new TrailEmitter(this, this.shopFx.trail, this.fxPlace()) : null;
