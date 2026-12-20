@@ -6,7 +6,24 @@
 
 import { drawPanel } from './kit';
 import Phaser from 'phaser';
-import { askDrillHint, drillDone, drillHint, newDrillRun, tapDrillMove, type DrillBeat, type DrillDef, type DrillMoveDef, type DrillRun } from '@dojo/sim';
+import {
+  askDrillHint,
+  drillButtons,
+  drillDone,
+  drillHint,
+  newDrillRun,
+  setCleanCount,
+  setDone,
+  setWrong,
+  tapDrillMove,
+  tapSet,
+  type DrillBeat,
+  type DrillDef,
+  type DrillMoveDef,
+  type DrillRun,
+  type DrillSetDef,
+  type SetRun,
+} from '@dojo/sim';
 import { sfx } from '../audio/Sfx';
 import { speak } from '../audio/voice';
 import WORDS from '../../../../content/dojo/practice-words.json';
@@ -119,6 +136,8 @@ export class DrillMenu {
     private readonly onClose: () => void,
     /** Dec 3: the Make it real switch (self-defense only). */
     private readonly real?: (d: DrillDef) => RowReal | undefined,
+    /** Dec 20 (Jay): the full sets (a belt's techniques in a row), shown as the top row of their belt. */
+    private readonly sets?: { list: readonly DrillSetDef[]; clean: (s: DrillSetDef) => number; onPick: (s: DrillSetDef, watch: boolean) => void },
   ) {
     this.layer = scene.add.container(0, 0).setDepth(110);
     this.close = closeX(scene, () => this.finish(null));
@@ -142,7 +161,10 @@ export class DrillMenu {
     const n = shown.length;
     const cw = Math.min(width - 2 * MARGIN, 640);
     const cols = n > 3 && cw > 440 ? 2 : 1;
-    const rows = Math.ceil(n / cols);
+    // The full set of the belt on show: one wide row above its techniques.
+    const set = shown.length > 0 && shown.every((d) => d.belt === shown[0].belt) ? this.sets?.list.find((x) => x.belt === shown[0].belt) : undefined;
+    const top = set ? 1 : 0;
+    const rows = Math.ceil(n / cols) + top;
     const HEAD = 86;
     const TABS = tabs ? 40 : 0;
     const FOOT = 18;
@@ -155,6 +177,22 @@ export class DrillMenu {
     menuCard(s, this.layer, width, x0, y0, cw, ch, HEAD, kick ? WORDS.kickTitle : WORDS.defenseTitle, WORDS.drillLine);
     if (tabs) this.drawTabs(beltIds, x0 + 18, y0 + HEAD - 2, cw - 36);
     const bw = (cw - 36 - (cols - 1) * GAP) / cols;
+    if (set && this.sets) {
+      const c = this.sets.clean(set);
+      const range = fill(WORDS.setInfo, { from: set.drills[0].number, to: set.drills[set.drills.length - 1].number });
+      practiceRow(s, this.layer, {
+        x: x0 + 18,
+        y: y0 + HEAD + TABS,
+        w: cw - 36,
+        h: rh,
+        belt: this.belts.get(set.belt),
+        name: WORDS.setName,
+        info: c > 0 ? `${range}  ·  ${fill(WORDS.cleanShort, { n: c })}` : range,
+        star: c > 0,
+        onPick: () => this.finishSet(set),
+        onWatch: () => this.finishSet(set, true),
+      });
+    }
     shown.forEach((d, i) => {
       const steps = d.beats.length === 1 ? WORDS.oneStep : fill(WORDS.steps, { n: d.beats.length });
       const c = this.clean(d);
@@ -163,7 +201,7 @@ export class DrillMenu {
       const info = r ? steps : [steps, c > 0 ? fill(WORDS.cleanShort, { n: c }) : WORDS.notTried].join('  ·  ');
       practiceRow(s, this.layer, {
         x: x0 + 18 + (i % cols) * (bw + GAP),
-        y: y0 + HEAD + TABS + Math.floor(i / cols) * (rh + GAP),
+        y: y0 + HEAD + TABS + (top + Math.floor(i / cols)) * (rh + GAP),
         w: bw,
         h: rh,
         belt: this.belts.get(d.belt),
@@ -223,6 +261,14 @@ export class DrillMenu {
     if (d) this.onPick(d, watch);
     else this.onClose();
   }
+
+  private finishSet(set: DrillSetDef, watch = false): void {
+    if (this.done) return;
+    this.done = true;
+    this.close.destroy();
+    this.layer.destroy();
+    this.sets?.onPick(set, watch);
+  }
 }
 
 // ---------------------------------------------------------------- the drill pad
@@ -241,7 +287,7 @@ export interface DrillPadHooks {
 /** Drill practice on the shared pad: no arrows, the step buttons split on both sides of the hero. */
 export class DrillPad extends PracticePad {
   protected run: DrillRun;
-  private demoIndex = 0;
+  protected demoIndex = 0;
 
   constructor(
     scene: Phaser.Scene,
@@ -375,3 +421,153 @@ export class DrillPad extends PracticePad {
   }
 }
 
+
+// ---------------------------------------------------------------- a full set (Jay, Dec 20)
+
+export interface SetPadHooks {
+  /** A step was played right: the hero does it. */
+  beat(beat: DrillBeat, move: DrillMoveDef, index: number): void;
+  /** The next technique is up (the hero goes back to the ready stance). */
+  next?(d: DrillDef): void;
+  /** The last technique was finished. The scene bows out, then calls `showSetResult`. */
+  done(run: SetRun): void;
+  quit(): void;
+  /** Watch first finished: the scene bows out, then calls `showWatchEnd`. */
+  watched?(): void;
+}
+
+/**
+ * A belt's full set on the drill pad: its techniques in number order, one after another. The number of the technique
+ * being played is shown and said; its own buttons come up with it. A wrong tap counts and the set keeps going.
+ */
+export class SetPad extends DrillPad {
+  private readonly numberText: Phaser.GameObjects.Text;
+
+  constructor(
+    scene: Phaser.Scene,
+    private readonly setRun: SetRun,
+    private readonly allMoves: readonly DrillMoveDef[],
+    private readonly setHooks: SetPadHooks,
+    watch = false,
+  ) {
+    super(scene, setRun.drills[0], drillButtons(setRun.drills[0], allMoves), { beat: setHooks.beat, done: () => setHooks.done(setRun), quit: setHooks.quit, watched: setHooks.watched }, watch, WORDS.setName);
+    this.run = setRun.run;
+    const { width } = view(scene);
+    this.numberText = text(scene, width / 2, 66, '', 26, '#ffd166').setOrigin(0.5);
+    this.hud.add(this.numberText);
+    this.missText.setY(4).setFontSize(16);
+    this.refresh();
+  }
+
+  start(): void {
+    super.start();
+    this.announce();
+  }
+
+  /** "#2", shown; "Number 2!", said. */
+  private announce(): void {
+    const d = this.setRun.drills[Math.min(this.setRun.index, this.setRun.drills.length - 1)];
+    this.numberText.setText(fill(WORDS.defenseShort, { n: d.number }));
+    speak(fill(WORDS.callNumber, { n: d.number }), { rate: 0.9 });
+    if (!reducedMotion()) this.scene.tweens.add({ targets: this.numberText, scale: { from: 1.5, to: 1 }, duration: 260, ease: 'Back.Out' });
+    this.setHooks.next?.(d);
+  }
+
+  /** The next technique's run and buttons. */
+  private swap(): void {
+    this.run = this.setRun.run;
+    this.drill = this.setRun.drills[this.setRun.index];
+    this.clearMoves();
+    this.moves = drillButtons(this.drill, this.allMoves);
+    const { width, height } = view(this.scene);
+    this.layoutSides(width, height);
+    this.demoKey = null;
+    this.refresh();
+    this.announce();
+  }
+
+  /** Watch first: every technique of the set in turn, each step lit, said and shown. */
+  protected demoBeat(): void {
+    const s = this.setRun;
+    if (setDone(s)) {
+      this.demoKey = null;
+      this.refresh();
+      this.demoTimer = this.scene.time.delayedCall(700, () => this.setHooks.watched?.());
+      return;
+    }
+    const index = s.run.index;
+    const beat = s.run.beats[index];
+    const move = this.move(beat.move);
+    this.demoKey = beat.move;
+    this.demoIndex = index;
+    const r = tapSet(s, beat.move);
+    this.press(beat.move);
+    sfx.kataRight(index, false);
+    speak(move.name);
+    this.setHooks.beat(beat, move, index);
+    this.refresh();
+    if (r === 'next')
+      this.demoTimer = this.scene.time.delayedCall(1700, () => {
+        this.swap();
+        this.demoTimer = this.scene.time.delayedCall(1500, () => this.demoBeat());
+      });
+    else this.demoTimer = this.scene.time.delayedCall(1700, () => this.demoBeat());
+  }
+
+  protected get wrongCount(): number {
+    return setWrong(this.setRun);
+  }
+
+  protected tapMove(id: string): void {
+    if (!this.active) return;
+    sfx.unlock();
+    const index = this.setRun.run.index;
+    const beat = this.setRun.run.beats[index];
+    const r = tapSet(this.setRun, id);
+    if (r === 'wrong') this.miss(id);
+    else {
+      this.press(id);
+      sfx.kataRight(index, false);
+      this.setHooks.beat(beat, this.move(id), index);
+      if (r === 'next') {
+        // A short pause while the last step plays, then the next technique with its own buttons.
+        this.active = false;
+        this.scene.time.delayedCall(1100, () => {
+          if (!this.layer.active) return;
+          this.swap();
+          this.active = true;
+        });
+      } else if (r === 'done') this.finish();
+    }
+    this.refresh();
+  }
+
+  protected refresh(): void {
+    if (!this.setRun) return;
+    const s = this.setRun;
+    const total = s.drills.length;
+    // The run on the pad (during the pause before the next technique, still the one just finished).
+    const r = this.run;
+    const of = fill(WORDS.setOf, { i: Math.min(r === s.run ? s.index + 1 : s.index, total), total });
+    const n = r.beats.length;
+    const step = this.watch ? fill(WORDS.stepOf, { i: Math.min(this.demoIndex + 1, n), total: n }) : fill(WORDS.stepOf, { i: Math.min(r.index + 1, n), total: n });
+    this.stepText.setText(`${of}  ·  ${step}`);
+    this.missText.setText(fill(WORDS.misses, { n: setWrong(s) }));
+    const hint = r === s.run ? drillHint(r) : null;
+    this.applyGlow(this.demoKey ?? (hint ? hint.move : null));
+  }
+
+  /** The set's card: how many techniques were clean, the misses, and the coins. */
+  showSetResult(o: { coins: number; allClean: boolean; wrong: number; again: () => void; done: () => void }): void {
+    const total = this.setRun.drills.length;
+    const lines = [{ text: o.allClean ? WORDS.setPerfect : fill(WORDS.setClean, { n: setCleanCount(this.setRun), total }), size: 17 }];
+    if (o.wrong > 0) lines.push({ text: fill(WORDS.misses, { n: o.wrong }), size: 13 });
+    this.resultCard({
+      title: WORDS.setDone,
+      lines,
+      coinsLine: o.coins > 0 ? fill(o.coins === 1 ? WORDS.oneCoin : WORDS.coins, { coins: o.coins }) : WORDS.noCoinsToday,
+      again: o.again,
+      done: o.done,
+    });
+  }
+}

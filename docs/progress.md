@@ -2077,3 +2077,9 @@ Jay: "do another pass on refinement matching up kata description to mapping for 
 - **Checked:** all tests (1,952 rules, 21 game, 24 server), type checks and both builds pass.
 - **Not checked:** a real phone; the whole tutorial in one unbroken run (the Shadows room was reached with the test jump); Nahanchi's taps 6 to 20 by hand (the automatic test taps all 20); Nahanchi on the girl's body; Watch mode.
 - **Waiting on Jay:** play the preview link; OK on two draft lines ("Oops! Keep moving. Try again." and "Now walk close. You strike by yourself!"); confirm Claude's readings of the Nahanchi list (decisions.md, Dec 20); then the go-ahead for `main`.
+## Dec 20: full self-defense sets (branch `claude/self-defense-sets-d1fc70`)
+- Jay: self-defense should play as the belt's full set of five, with a way to practise just one. Plan and words OK'd by Jay; a mistake keeps going. Details in decisions.md.
+- **Built:** the rules (`packages/sim/src/drillSets.ts`, 12 tests), the Full Set row on each belt's tab, the set pad (`SetPad` in `apps/client/src/ui/drillPractice.ts`) and the hook-up in the Action Zone room. Single techniques, kick combos, Sensei Calls and kata are unchanged.
+- **Checked locally at phone size (844 x 390):** the Full Set row on the White, Yellow and Orange tabs; White's set played through (#1 to #5, each with its own buttons, a miss counted and the set carried on, finish card "Set complete! Every one clean! +300 coins"); the stars and clean counts on the set and on each technique afterwards; Watch stepping through all five. All tests (1,961 rules, 21 game, 24 server) and type checks pass.
+- **Not checked:** a real phone; the Yellow to Red sets played to the end (same code, different data); the spoken number ("Number 2!") by ear.
+- **On `main` (Jay, Dec 20: "Copy to main"):** GitHub checks and the Cloudflare build were green; `main` had not moved, so it was a straight copy.
