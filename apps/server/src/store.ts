@@ -208,6 +208,33 @@ export const EXTRA_SQL: Array<{ title: string; note: string; head: string[]; sql
     head: ['Part', 'Times', 'Testers'],
     sql: `SELECT ${j('name')}, COUNT(*), COUNT(DISTINCT tester) FROM events WHERE event = 'view' GROUP BY 1 ORDER BY 3 DESC, 2 DESC LIMIT 60`,
   },
+  // Dec 20: the notes added before the first beta link went out.
+  {
+    title: 'Cut scenes: watched or skipped',
+    note: 'How often each story scene was watched to the end or skipped, and the usual seconds in before Skip was tapped.',
+    head: ['Scene', 'Watched', 'Skipped', 'Testers', 'Seconds before Skip'],
+    sql: `SELECT ${j('name')}, SUM(${j('skipped')} = 0), SUM(${j('skipped')} = 1), COUNT(DISTINCT tester), ROUND(AVG(CASE WHEN ${j('skipped')} = 1 THEN ${j('secs')} END))
+          FROM events WHERE event = 'cutscene' GROUP BY 1 ORDER BY 1 LIMIT 60`,
+  },
+  {
+    title: 'Settings changed',
+    note: 'A change of difficulty from steady to guided is the clearest sign the game felt too hard. Music and sound are steps 0 to 5.',
+    head: ['Setting', 'From', 'To', 'Times', 'Testers'],
+    sql: `SELECT ${j('name')}, ${j('from')}, ${j('to')}, COUNT(*), COUNT(DISTINCT tester) FROM events WHERE event = 'setting' GROUP BY 1, 2, 3 ORDER BY 1, 5 DESC LIMIT 100`,
+  },
+  {
+    title: 'Full self-defense sets',
+    note: 'A belt\'s whole set played in a row. "Clean" is the usual number of techniques done with no miss.',
+    head: ['Belt', 'Finished', 'Testers', 'Misses', 'Clean', 'Techniques', 'Watched first'],
+    sql: `SELECT ${j('belt')}, COUNT(*), COUNT(DISTINCT tester), ROUND(AVG(${j('wrong')}), 1), ROUND(AVG(${j('clean')}), 1), MAX(${j('of')}), SUM(${j('watch')} = 1)
+          FROM events WHERE event = 'set_done' GROUP BY 1 ORDER BY 2 DESC LIMIT 40`,
+  },
+  {
+    title: 'Where the feedback box was opened',
+    note: 'Opened is not the same as sent: what was sent is at the top of this page.',
+    head: ['From', 'Times', 'Testers'],
+    sql: `SELECT ${j('from')}, COUNT(*), COUNT(DISTINCT tester) FROM events WHERE event = 'feedback_open' GROUP BY 1 ORDER BY 2 DESC LIMIT 20`,
+  },
 ];
 
 /** Runs the extra questions. One that fails (an old database, say) just shows as empty. */

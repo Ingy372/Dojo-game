@@ -171,6 +171,23 @@ export function inputCounts(): TrackData {
   return out;
 }
 
+/**
+ * Dec 20: the short tester number as the report shows it ("T-k3v9x0"), for the Settings screen, so a parent can
+ * tell Jay which tester is theirs. Empty when storage is off. Never the player's name.
+ */
+export function testerLabel(): string {
+  try {
+    return `T-${tester().slice(0, 6)}`;
+  } catch {
+    return '';
+  }
+}
+
+/** Dec 20: a setting was changed (difficulty, less motion, music, sound). `to` and `from` are short words or numbers. */
+export function trackSetting(name: string, to: string | number | boolean, from?: string | number | boolean): void {
+  track('setting', from === undefined ? { name, to, scene: lastScene } : { name, to, from, scene: lastScene });
+}
+
 /** Extra facts for the session_end note: where the player was (set by trackRun.ts). */
 let whereNow: () => TrackData = () => ({});
 export function trackWhere(fn: () => TrackData): void {

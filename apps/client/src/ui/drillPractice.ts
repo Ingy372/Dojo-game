@@ -514,6 +514,12 @@ export class SetPad extends DrillPad {
     else this.demoTimer = this.scene.time.delayedCall(1700, () => this.demoBeat());
   }
 
+  /** Dec 20: a full set is noted as a set (it was counted as its last technique). */
+  protected finished(wrong: number): void {
+    track('set_done', { belt: this.setRun.drills[0].belt, wrong, clean: setCleanCount(this.setRun), of: this.setRun.drills.length, watch: this.watch });
+    this.hooks.done(wrong);
+  }
+
   protected get wrongCount(): number {
     return setWrong(this.setRun);
   }

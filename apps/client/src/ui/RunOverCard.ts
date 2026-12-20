@@ -3,10 +3,10 @@ import { sfx } from '../audio/Sfx';
 import { FONT, crisp, view } from './theme';
 import { KO, keptText } from '../game/knockout';
 import { reducedMotion } from '../game/motion';
-import { GREEN } from './tokens';
+import { GREEN, MIN_TAP } from './tokens';
 import { addUiIcon, playUiIcon } from '../art/uiIcons';
 import { KIT_COLOR, TITLE_FONT, kitCard } from './kit';
-import { buttonFace } from './button';
+import { button, buttonFace } from './button';
 
 /**
  * Q-PREM-F11 fix: every tap on Screen 2 (the shade and Head home) is ignored for 500 ms after it
@@ -26,6 +26,7 @@ export function keptCard(
   finds: readonly string[],
   resting: boolean,
   onHome: () => void,
+  feedback?: { label: string; open: () => void },
 ): Phaser.GameObjects.Container {
   const words = keptText(finds, resting);
   const shown = words.finds.slice(0, 3);
@@ -101,6 +102,13 @@ export function keptCard(
     door = g;
   }
   container.add([face, bg, label, door]);
+  // Beta (Dec 20): "Send feedback" in the top corner, right when a tester has something to say. It never goes home.
+  if (feedback) {
+    const fw = 150;
+    button(scene, { x: width - 12 - fw, y: 12, w: fw, h: MIN_TAP, label: feedback.label, color: 0x3a3a4a, size: 14, onTap: () => {
+      if (!gone && performance.now() - opened >= ARM_MS) feedback.open();
+    } }, container);
+  }
   bg.on(Phaser.Input.Events.GAMEOBJECT_POINTER_DOWN, go);
   shade.on(Phaser.Input.Events.GAMEOBJECT_POINTER_DOWN, go);
   container.setAlpha(0);

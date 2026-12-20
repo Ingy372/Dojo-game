@@ -2072,3 +2072,10 @@ Jay: "do another pass on refinement matching up kata description to mapping for 
 - **Checked locally at phone size (844 x 390):** the Full Set row on the White, Yellow and Orange tabs; White's set played through (#1 to #5, each with its own buttons, a miss counted and the set carried on, finish card "Set complete! Every one clean! +300 coins"); the stars and clean counts on the set and on each technique afterwards; Watch stepping through all five. All tests (1,961 rules, 21 game, 24 server) and type checks pass.
 - **Not checked:** a real phone; the Yellow to Red sets played to the end (same code, different data); the spoken number ("Number 2!") by ear.
 - **On `main` (Jay, Dec 20: "Copy to main"):** GitHub checks and the Cloudflare build were green; `main` had not moved, so it was a straight copy.
+
+## Dec 20: beta tracking gaps (branch `claude/beta-tracking-gaps`, cut from `main`; not on main)
+- **Checked first:** tracking on the live link works end to end (the database answers, the report code is set).
+- **Built:** the tester number in Settings; Send feedback on the Home Dojo screen and on the knocked-out / rest card; notes for cut scenes (watched or skipped), settings changes, full self-defense sets and where the feedback box is opened; four new report tables. Details in decisions.md and docs/beta-tracking.md.
+- **Checked in the test browser at phone size (844 x 390):** the Home Dojo button opens the box and Cancel comes back; Settings shows "Tester T-..."; changing music, reduced motion and difficulty each write a note; the knocked-out card's button opens the box, Cancel returns to the card and does not go home (the card was put up by hand in a practice room, not by a real knock-out).
+- **Not checked:** a real phone; the cut scene note and the full set note in play (type-checked only; the report tables for them are tested with sample notes); the Home Dojo button at a smaller phone size.
+- **Next:** Jay's OK, then copy to `main` so the notes are being gathered before testers start. Notes only reach the database from the live link.

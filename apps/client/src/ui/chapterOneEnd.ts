@@ -40,7 +40,7 @@ export function playChapterOneEnd(h: ChapterOneEndHost): void {
       for (const b of bits) b.destroy();
       h.done();
     },
-    { fadeOut: false },
+    { fadeOut: false, name: 'ch1-end' },
   );
   h.addScreen(f.ui);
 

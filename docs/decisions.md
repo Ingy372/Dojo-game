@@ -2558,3 +2558,11 @@ Jay's playthrough: the Training Board (violet glass), Practice Kata (purple with
 - **Which techniques make a set comes from the data** (the belt each technique is learned at), not a fixed 5. A belt gets a set only when every one of its techniques is ready to play (white to red today; brown has none yet).
 - **Words OK'd by Jay with the plan:** "Full Set", "#1–5 · all in a row", "Technique 2 of 5", "Set complete!", "4 of 5 clean", "Every one clean!" (`content/dojo/practice-words.json`).
 - Not decided: whether clean full sets should switch on the Polished and Mastered looks of the self-defense powers (TP-2).
+
+## Dec 20: beta tracking gaps closed before the first beta link (branch `claude/beta-tracking-gaps`)
+- Jay asked Claude to check the trackers before sending the link to 5-7 testers, then said "Add the gaps". Five additions; none collects a name or anything new about the player.
+- **Tester number shown in Settings** ("Tester T-xxxxxx", the same short number as the report), so a parent can tell Jay which tester is theirs. The match between a number and a child lives only with Jay, never in the game or the database.
+- **Send feedback** also on the Home Dojo screen and on the knocked-out / rest card (it was only inside Settings).
+- **New notes:** `cutscene` (watched or skipped), `setting` (difficulty, less motion, music, sound), `set_done` (a full self-defense set, which used to be counted as its last technique), `feedback_open` (where the box was opened).
+- **New word, waits on Jay's OK:** the label "Tester" (`content/settings/feedback.json`). The buttons reuse the approved "Send feedback".
+- Not added on purpose: which tester is which child (Jay keeps that list himself), and anything typed outside the feedback box.
