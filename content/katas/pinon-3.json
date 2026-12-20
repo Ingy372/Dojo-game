@@ -3,7 +3,7 @@
   "name": "Pinon 3",
   "requirement": "red-black-kata",
   "stance": null,
-  "from": "Toni Kennerson's written steps (email to Jay, 'Pinan 3.docx, Nov 7 2026'), matched to Jay's video by Claude and approved as motion by Jay on Dec 17 2026; cut into taps by Claude, Dec 17 2026. WAITING ON JAY'S CHECK. Each step is the sheet's count; each beat is one tap (the way the technique goes, then the move; a 45-degree line is shown as its front or back arrow). Positions without a button (wind-ups, catches, hands to the hip, feet together, sweeps, chambers, the salutation) play as part of the next tap's motion ('motion' lists the motion steps a tap plays, in order: incoming-art/claude-smooth-motion/source/steps/pinon-3.json; make_kata_clips.py --game cuts one clip per tap from it). A step with no beats is done by the hero inside the next tap (or, at the end, the last one).",
+  "from": "Toni Kennerson's written steps (email to Jay, 'Pinan 3.docx, Nov 7 2026'), matched to Jay's video by Claude and approved as motion by Jay on Dec 17 2026; cut into taps by Claude, Dec 17 2026, and redone in Jay's terms on Dec 19 2026 (Jay: 'do pinon 2, pinon 3 and nahanchi the same way' as Pinon 1). Each step is the sheet's count; each beat is one tap (the way the technique goes, then the move; a 45-degree line has its own corner arrow, FL, FR, BL or BR; in a horse stance the arrow is the way the technique goes). Positions without a button (wind-ups, catches, hands to the hip, feet together, sweeps, chambers, the salutation) play as part of the next tap's motion ('motion' lists the motion steps a tap plays, in order: incoming-art/claude-smooth-motion/source/steps/pinon-3.json; make_kata_clips.py --game cuts one clip per tap from it). A step with no beats is done by the hero inside the next tap (or, at the end, the last one).",
   "steps": [
     {
       "n": 1,
@@ -105,9 +105,19 @@
     },
     {
       "n": 7,
-      "facing": [],
-      "beats": [],
-      "note": "Turns to the rear, open right hand to the small of the back"
+      "facing": [
+        "B"
+      ],
+      "beats": [
+        {
+          "dir": "B",
+          "move": "hand-to-back",
+          "lead": "L",
+          "motion": [
+            "hand-to-back"
+          ]
+        }
+      ]
     },
     {
       "n": 8,
@@ -118,11 +128,7 @@
         {
           "dir": "F",
           "move": "low-block",
-          "lead": "L",
-          "motion": [
-            "hand-to-back",
-            "low-block"
-          ]
+          "lead": "L"
         }
       ]
     },
@@ -141,9 +147,19 @@
     },
     {
       "n": 10,
-      "facing": [],
-      "beats": [],
-      "note": "Turns to the rear, fists on the hips"
+      "facing": [
+        "B"
+      ],
+      "beats": [
+        {
+          "dir": "B",
+          "move": "fists-on-hips",
+          "lead": "R",
+          "motion": [
+            "fists-on-hips"
+          ]
+        }
+      ]
     },
     {
       "n": 11,
@@ -157,7 +173,6 @@
           "move": "wing-block",
           "lead": "R",
           "motion": [
-            "fists-on-hips",
             "crescent-kick",
             "wing-block"
           ]

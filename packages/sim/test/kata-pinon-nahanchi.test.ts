@@ -27,7 +27,7 @@ interface MotionSteps {
 const NEW: [id: string, req: string, steps: number, taps: number, motion: MotionSteps][] = [
   ['pinon-1', 'blue-kata', 24, 27, p1Steps as MotionSteps],
   ['pinon-2', 'red-kata', 10, 21, p2Steps as MotionSteps],
-  ['pinon-3', 'red-black-kata', 15, 19, p3Steps as MotionSteps],
+  ['pinon-3', 'red-black-kata', 15, 21, p3Steps as MotionSteps],
   ['nahanchi', 'brown-kata', 14, 20, nhSteps as MotionSteps],
 ];
 
@@ -93,8 +93,39 @@ describe('Pinon 1-3 and Nahanchi (Dec 17)', () => {
     ]);
     // Trap and Step Up bring no training partner attack.
     for (const id of ['trap', 'step-up']) expect(moves.find((m) => m.id === id)!.role, id).toBe('other');
-    // Only Pinon 1 shows the corner arrows so far; every other kata keeps the four-arrow cross.
-    for (const k of katas.values()) expect(kataUsesDiagonals(k), k.id).toBe(k.id === 'pinon-1');
+    // Only Pinon 1 and Pinon 2 have 45-degree lines; every other kata keeps the four-arrow cross.
+    for (const k of katas.values()) expect(kataUsesDiagonals(k), k.id).toBe(k.id === 'pinon-1' || k.id === 'pinon-2');
+  });
+
+  it("Pinon 2, Pinon 3 and Nahanchi in Jay's words, the same way (Dec 19)", () => {
+    const name = new Map(moves.map((m) => [m.id, m.name]));
+    const taps = (req: string) =>
+      kataBeats(katas.get(req)!).map((b) => `${b.dir} ${name.get(b.move)}${b.kiai ? ' (kiai)' : ''}`);
+    expect(taps('red-kata')).toEqual([
+      'L Hammer Fist', 'L Punch', 'R Low Block', 'R Hammer Fist', 'R Punch',
+      'F Low Block', 'F High Block', 'F High Block', 'F High Block',
+      'BR Low Block', 'BR Punch', 'BL Low Block', 'BL Punch',
+      'B Low Block', 'B Punch', 'B Punch', 'B Punch',
+      'FL Low Spear Hand', 'FL High Spear Hand', 'FR Low Spear Hand', 'FR High Spear Hand',
+    ]);
+    const OLB = 'Outside Block / Low Block';
+    expect(taps('red-black-kata')).toEqual([
+      'L Outside Block', `L ${OLB}`, `L ${OLB}`,
+      'R Outside Block', `R ${OLB}`, `R ${OLB}`,
+      'F Outside Block', 'F Palm Down / Spear Hand (kiai)',
+      'B Hand to Back', 'F Low Block', 'F Punch',
+      'B Fists on Hips',
+      'B Wing Block', 'B Hammer Fist', 'B Wing Block', 'B Hammer Fist', 'B Wing Block', 'B Hammer Fist',
+      'B Punch', 'F Elbow / Punch Across', 'F Elbow / Punch Across',
+    ]);
+    expect(taps('brown-kata')).toEqual([
+      'R Ridge Hand', 'R Elbow Strike', 'L Low Block', 'L Punch Across',
+      'F Outside Block', `F ${OLB}`, 'F Backfist', 'L Double Punch', 'F Inside Block', 'L Double Punch',
+      'L Ridge Hand', 'L Elbow Strike', 'R Low Block', 'R Punch Across',
+      'F Outside Block', `F ${OLB}`, 'F Backfist', 'R Double Punch', 'F Inside Block', 'R Double Punch',
+    ]);
+    for (const id of ['hand-to-back', 'fists-on-hips']) expect(moves.find((m) => m.id === id)!.role, id).toBe('other');
+    expect(moves.some((m) => m.id === 'cross-punch')).toBe(false);
   });
 
   it('plays each to the end', () => {
