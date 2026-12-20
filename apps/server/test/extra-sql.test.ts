@@ -24,6 +24,11 @@ function sampleDb(): Db {
   note('aaaa1111aaaa1111', 'phone', 'run_end', { result: 'lost', tier: 1, diff: 'standard', tutorial: false, rooms: 1, secs: 40, touch: 80, mouse: 0, keys: 0 });
   note('aaaa1111aaaa1111', 'phone', 'ss_pick', { id: 'lesson-1', q: 'q1', pick: 1, stars: 0, first: true });
   note('aaaa1111aaaa1111', 'phone', 'view', { name: 'board-style', scene: 'Home' });
+  note('aaaa1111aaaa1111', 'phone', 'cutscene', { name: 'intro', skipped: true, secs: 6 });
+  note('bbbb2222bbbb2222', 'computer', 'cutscene', { name: 'intro', skipped: false, secs: 28 });
+  note('aaaa1111aaaa1111', 'phone', 'setting', { name: 'difficulty', from: 'standard', to: 'guided', scene: 'Dojo' });
+  note('aaaa1111aaaa1111', 'phone', 'set_done', { belt: 'white', wrong: 2, clean: 4, of: 5, watch: false });
+  note('aaaa1111aaaa1111', 'phone', 'feedback_open', { from: 'knocked-out' });
   note('aaaa1111aaaa1111', 'phone', 'session_end', { secs: 90, scene: 'Game', room: 'w-shield-wall' });
   note('bbbb2222bbbb2222', 'computer', 'room', { i: 0, room: 'w-lantern-room', kind: 'battle', secs: 12, dmg: 10, perfects: 6, taps: 7, blocks: 0, hits: 1, strikes: 3, dashes: 0, low: 80, fps: 60, fpsLow: 59 });
   note('bbbb2222bbbb2222', 'computer', 'run_end', { result: 'won', tier: 1, diff: 'standard', tutorial: false, rooms: 8, secs: 130, touch: 0, mouse: 12, keys: 240 });
@@ -49,6 +54,13 @@ describe('the report\'s extra tables', () => {
     const r = rows('Every room: how hard it is');
     expect(r[0].slice(0, 5)).toEqual(['w-shield-wall', null, 'phone', 0, 1]);
     expect(r.filter((x) => x[0] === 'w-lantern-room').map((x) => [x[2], x[3], x[5], x[14]])).toEqual(expect.arrayContaining([['phone', 1, 30, 58], ['computer', 1, 10, 60]]));
+  });
+
+  it('shows the Dec 20 notes: cut scenes, settings, full sets and where feedback was opened', () => {
+    expect(rows('Cut scenes: watched or skipped')).toEqual([['intro', 1, 1, 2, 6]]);
+    expect(rows('Settings changed')).toEqual([['difficulty', 'standard', 'guided', 1, 1]]);
+    expect(rows('Full self-defense sets')).toEqual([['white', 1, 1, 2, 4, 5, 0]]);
+    expect(rows('Where the feedback box was opened')).toEqual([['knocked-out', 1, 1]]);
   });
 
   it('says what knocked the player out', () => {

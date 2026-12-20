@@ -5,7 +5,7 @@
 import Phaser from 'phaser';
 import WORDS from '../../../../content/settings/feedback.json';
 import { sfx } from '../audio/Sfx';
-import { sendFeedback } from '../game/track';
+import { sendFeedback, track } from '../game/track';
 import { button } from './button';
 import { FONT, UI_SCALE, crisp, view } from './theme';
 import { GREEN, MIN_TAP } from './tokens';
@@ -34,8 +34,10 @@ export function feedbackLayout(width: number, height: number, tagCount: number):
  * Opens the feedback box over `scene`. `onClose` runs when it goes away (sent, saved or cancelled).
  * The typing box is a real page text box placed over the game, so the phone keyboard works.
  */
-export function openFeedback(scene: Phaser.Scene, onClose: () => void, depth = 90): void {
+export function openFeedback(scene: Phaser.Scene, onClose: () => void, depth = 90, from = 'settings'): Phaser.GameObjects.Container {
   const t = WORDS;
+  // Dec 20: where the box was opened from (settings, home, knocked-out), so we see which button gets used.
+  track('feedback_open', { from });
   const { width, height } = view(scene);
   const L = feedbackLayout(width, height, t.tags.length);
   const box = scene.add.container(0, 0).setDepth(depth);
@@ -131,4 +133,5 @@ export function openFeedback(scene: Phaser.Scene, onClose: () => void, depth = 9
       scene.time.delayedCall(1600, close);
     });
   } }, box);
+  return box;
 }

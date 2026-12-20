@@ -51,7 +51,7 @@ export function playIntro(h: IntroHost): void {
   const f = cutsceneFrame(s, () => {
     if (cm && fx) (fx as unknown as { clear(): void }).clear?.();
     h.done();
-  }, { skipLabel: WORDS.skip });
+  }, { skipLabel: WORDS.skip, name: 'intro' });
   const at = f.at;
   const timers = { push: (t: Phaser.Time.TimerEvent) => f.keep(t) };
   const say = f.say;

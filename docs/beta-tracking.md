@@ -69,6 +69,23 @@ The report page has new tables for these: every room (cleared, knock-outs, healt
 
 Claude can also read the notes without the report code, from the database's Console page in Jay's Cloudflare dashboard (Jay signed in, in the app's browser panel).
 
+### Added Dec 20 (Jay: "Add the gaps", before the first beta link went out)
+
+| Note | When | Fields |
+| --- | --- | --- |
+| `cutscene` | A story cut scene ends | `name` (intro, ch1-end, ch2-shades), `skipped` yes/no, `secs` how long it was on screen |
+| `setting` | A setting is changed in Settings | `name` (difficulty, less-motion, music, sound), `to`, and for difficulty `from`; `scene` |
+| `set_done` | A belt's full self-defense set is finished | `belt`, `wrong` misses, `clean` techniques with no miss, `of` techniques in the set, `watch`. (Before this a set was counted as a `drill_done` of its last technique.) |
+| `feedback_open` | The feedback box is opened | `from` (settings, home, knocked-out, rested) |
+| `storage` | The game opens (not in Firefox) | `kept` yes/no: did the browser agree to keep the save and not clear it by itself |
+
+Also new:
+
+- **The tester number is shown in Settings**, next to Send feedback, as "Tester T-k3v9x0": the same short number the report shows. A parent can read it to Jay, so Jay knows which tester is which child. It is still random and still not a name; the game never asks who it belongs to.
+- **Send feedback is in two more places:** on the Home Dojo screen (left side, second row) and on the card shown after a knock-out or a rest ("You kept everything you found!").
+- **Where progress is saved:** in the browser on that device, with no account. The game now asks the browser to keep the save (a request the browser may refuse). A save is still lost by clearing the browser's data, playing in a private tab, or opening the link in another browser or device; each of those also makes a new tester number. Testers should add the game to their Home Screen and always play from that icon.
+- The report page has four new tables: cut scenes watched or skipped, settings changed, full self-defense sets, and where the feedback box was opened.
+
 ### Feedback
 
 A feedback note carries: the tester number, the screen the player was on, the quick buttons tapped, the words they wrote (1,000 characters at most), the game version, the rough device kind and the server's clock time.

@@ -59,7 +59,7 @@ import { track } from '../game/track';
 import { FEEDBACK_TEXT, openFeedback } from '../ui/feedback';
 import { TOUR, senseiBubble, tourGlow, tourLine } from '../ui/homeTour';
 import STORY from '../../../../content/tutorial/chapters.json';
-import { trackTutorial, trackView } from '../game/track';
+import { testerLabel, trackSetting, trackTutorial, trackView } from '../game/track';
 import { showChapterCard } from '../ui/chapterCard';
 import { cutsceneFrame } from '../ui/cutscene';
 import { addLittleShade } from '../ui/maskedShade';
@@ -962,7 +962,7 @@ export class DojoScene extends Phaser.Scene {
         this.mode = 'play';
         this.chapterTwo();
       },
-      { fadeOut: false },
+      { fadeOut: false, name: 'ch2-shades' },
     );
     f.at(200, () => f.say(STORY.ch2.mess1));
     f.at(1600, () => shades.forEach((sh, i) => this.tweens.add({ targets: sh, alpha: 1, duration: 300, delay: i * 150 })));
@@ -1463,6 +1463,15 @@ export class DojoScene extends Phaser.Scene {
       const street = streetSmartsOpen(this.training.tier, streetUi.unlockTier) && isOpen(this.profile, this.training, 'street-smarts');
       if (street) this.button(width - pad - 130, ROW2_Y, 130, MIN_TAP, streetUi.button, GREEN, 14, () => this.leaveTo('StreetSmarts', { id: 'store-separated' }));
       // L10-B: the Monster Journal and Sensei's Scroll moved into the Book (Home's Path screen).
+      // Beta (Dec 20): "Send feedback" one tap away, on the left of the second row (it was only inside Settings).
+      this.button(pad, ROW2_Y, 130, MIN_TAP, FEEDBACK_TEXT.button, 0x3a3a4a, 14, () => {
+        this.mode = 'menu';
+        this.controls.reset();
+        openFeedback(this, () => {
+          this.mode = 'play';
+          this.renderUi();
+        }, 90, 'home');
+      });
     }
   }
 
@@ -1534,6 +1543,9 @@ export class DojoScene extends Phaser.Scene {
         this.renderUi();
       });
     } }, box);
+    // Beta (Dec 20): this device's random tester number, as the report shows it, so a parent can tell Jay which tester is theirs.
+    const tester = testerLabel();
+    if (tester) box.add(this.add.text(12 + 140 + 10, 12 + MIN_TAP / 2, `${FEEDBACK_TEXT.tester} ${tester}`, { fontFamily: FONT, fontSize: '13px', color: '#a9b8ee' }).setOrigin(0, 0.5).setResolution(crisp()));
     box.add(this.add.text(width / 2, height * 0.1, t.title, { fontFamily: 'Georgia, serif', fontStyle: 'bold', fontSize: '20px', color: '#ffd166' }).setOrigin(0.5, 0).setResolution(crisp()));
     const gap = 12;
     const n = t.choices.length;
@@ -1558,6 +1570,7 @@ export class DojoScene extends Phaser.Scene {
           return;
         }
         sfx.place(true);
+        if (c.id !== current) trackSetting('difficulty', c.id, current);
         chooseDifficulty(this.profile, c.id);
         writeSave(this.profile);
         close();
@@ -1583,6 +1596,7 @@ export class DojoScene extends Phaser.Scene {
     const mx = 12;
     const motion = roundButton(this, { x: mx, y: gy, w: mw, h: gh, label: motionLabel(), color: 0x2a3780, size: 14, onTap: () => {
       setReducedMotion(!reducedMotion());
+      trackSetting('less-motion', reducedMotion());
       (motion.visual.getAt(2) as Phaser.GameObjects.Text).setText(motionLabel());
     } }, box);
     const motionHint = this.add.text(mx, gy - 6, MOTION_TEXT.hint, { fontFamily: FONT, fontSize: '13px', color: '#a9b8ee', wordWrap: { width: Math.max(mw, 160) } }).setOrigin(0, 1).setResolution(crisp());
@@ -1590,10 +1604,14 @@ export class DojoScene extends Phaser.Scene {
     // Music and Sound (M7-P8): big − and + buttons, 0 to 5, saved on this device. Outside the grown-up gate.
     const vx = mx + mw + 12;
     const vw = gx - 12 - vx;
-    addVolumeRow(this, box, 'music', vx, gy - gh - 8, vw, gh, (step) => music.setVolume(step));
+    addVolumeRow(this, box, 'music', vx, gy - gh - 8, vw, gh, (step) => {
+      music.setVolume(step);
+      trackSetting('music', step);
+    });
     addVolumeRow(this, box, 'sound', vx, gy, vw, gh, (step) => {
       sfx.setVolume(step);
       sfx.place(true);
+      trackSetting('sound', step);
     });
   }
 

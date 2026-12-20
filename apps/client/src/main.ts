@@ -21,7 +21,7 @@ import { setSharpArt } from './art/art';
 import { WipeScene } from './fx/wipe';
 import { currentTraining, seedLoadout } from './game/student';
 import { loadSave } from './game/save';
-import { startTracking, trackScene } from './game/track';
+import { startTracking, track, trackScene } from './game/track';
 
 declare const __BUILD_TIME__: string;
 import { installKitText } from './ui/kit';
@@ -49,6 +49,20 @@ if (trackSend || trackDebug) {
     },
   });
 }
+
+// Dec 20 (Jay: "Add it"): the save lives in the browser, and a browser may clear it by itself (an iPhone after about
+// a week away, any phone when it runs low on space). This asks the browser to keep it. Only a request: the browser
+// may say no, and it never waits or stops the game. Firefox would show the player a permission question, so it is
+// not asked there. One note says what the browser answered, so the report shows whose save is protected.
+void (async () => {
+  try {
+    if (Capacitor.isNativePlatform() || !navigator.storage?.persist || /firefox|fxios/i.test(navigator.userAgent)) return;
+    const kept = (await navigator.storage.persisted()) || (await navigator.storage.persist());
+    track('storage', { kept });
+  } catch {
+    // An old browser: nothing to ask.
+  }
+})();
 
 /** The game area's size in screen points (the #game box fills the safe area). */
 function screenSize(): { width: number; height: number } {

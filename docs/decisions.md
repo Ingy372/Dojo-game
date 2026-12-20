@@ -2567,6 +2567,14 @@ Jay's playthrough: the Training Board (violet glass), Practice Kata (purple with
 - **Words OK'd by Jay with the plan:** "Full Set", "#1–5 · all in a row", "Technique 2 of 5", "Set complete!", "4 of 5 clean", "Every one clean!" (`content/dojo/practice-words.json`).
 - Not decided: whether clean full sets should switch on the Polished and Mastered looks of the self-defense powers (TP-2).
 
+## Dec 20: beta tracking gaps closed before the first beta link (branch `claude/beta-tracking-gaps`)
+- Jay asked Claude to check the trackers before sending the link to 5-7 testers, then said "Add the gaps". Five additions; none collects a name or anything new about the player.
+- **Tester number shown in Settings** ("Tester T-xxxxxx", the same short number as the report), so a parent can tell Jay which tester is theirs. The match between a number and a child lives only with Jay, never in the game or the database.
+- **Send feedback** also on the Home Dojo screen and on the knocked-out / rest card (it was only inside Settings).
+- **New notes:** `cutscene` (watched or skipped), `setting` (difficulty, less motion, music, sound), `set_done` (a full self-defense set, which used to be counted as its last technique), `feedback_open` (where the box was opened).
+- **New word, waits on Jay's OK:** the label "Tester" (`content/settings/feedback.json`). The buttons reuse the approved "Send feedback".
+- Not added on purpose: which tester is which child (Jay keeps that list himself), and anything typed outside the feedback box.
+- **Saves during the beta (Jay asked how testers keep progress; then "Add it"):** progress stays in the browser on the device, no accounts. The game now asks the browser to keep the save (`navigator.storage.persist`, in `main.ts`; skipped in Firefox, which would show a permission question, and in the phone apps). Jay's note to parents says: add the game to the Home Screen and always play from that icon. Saves that follow the child to any device need accounts and Nic's feed; not for this beta.
 ## Dec 20 (later): Nahanchi's opening, corrected by Jay
 
 - **The salutation is the ready position, not a tap** (Jay: "I messed up on wording"). The hands meeting plays by itself after the bow, then the pad shows. In the kata file this is `ready` (the motion steps of the ready position); its clip is numbered 0.

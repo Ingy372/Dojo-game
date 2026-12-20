@@ -155,6 +155,7 @@ import { bankRun, saveRunInProgress } from '../game/runSave';
 import { FONT, GRADE_COLOR, RARITY_COLOR, rarityName, clock, crisp, css, view, DPR, hiDpi } from '../ui/theme';
 import { ActionButtons } from '../input/ActionButtons';
 import { buttonSetup, powerStyle } from '../game/powerButtons';
+import { FEEDBACK_TEXT, openFeedback } from '../ui/feedback';
 import { playPowerFx, POWER_FX_PACK } from '../fx/powerFx';
 import { TouchControls } from '../input/TouchControls';
 import { twistBanner, twistIcon } from '../ui/twist';
@@ -2806,7 +2807,7 @@ export class GameScene extends Phaser.Scene {
             home();
           });
           this.cameras.main.ignore(ask);
-        });
+        }, { label: FEEDBACK_TEXT.button, open: () => this.cameras.main.ignore(openFeedback(this, () => {}, 120, resting ? 'rested' : 'knocked-out')) });
         this.cameras.main.ignore(card);
       };
       if (status === 'rested') {

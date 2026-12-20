@@ -2,6 +2,7 @@
 // opening cut scene and the chapter cut scenes. Each cut scene is a short timeline of `at(ms, fn)` calls; Skip
 // (or the timeline's own end) calls `finish`, which clears every timer and runs `done` once.
 import Phaser from 'phaser';
+import { track } from '../game/track';
 import { sfx } from '../audio/Sfx';
 import { reducedMotion } from '../game/motion';
 import { FONT, crisp, view } from './theme';
@@ -22,11 +23,14 @@ export interface CutsceneFrame {
   onLayout(fn: (width: number, height: number) => void): void;
 }
 
-export function cutsceneFrame(s: Phaser.Scene, done: () => void, opts: { skipLabel?: string; fadeOut?: boolean } = {}): CutsceneFrame {
+export function cutsceneFrame(s: Phaser.Scene, done: () => void, opts: { skipLabel?: string; fadeOut?: boolean; name?: string } = {}): CutsceneFrame {
   const still = reducedMotion();
   const timers: Phaser.Time.TimerEvent[] = [];
   const layouts: Array<(w: number, h: number) => void> = [];
   let over = false;
+  // Beta tracking (Dec 20): was the cut scene watched to the end, or skipped (and how far in)?
+  let skipped = false;
+  const began = Date.now();
 
   const ui = s.add.container(0, 0).setDepth(90);
   const bars = s.add.graphics();
@@ -71,6 +75,7 @@ export function cutsceneFrame(s: Phaser.Scene, done: () => void, opts: { skipLab
     finish: () => {
       if (over) return;
       over = true;
+      if (opts.name) track('cutscene', { name: opts.name, skipped, secs: Math.round((Date.now() - began) / 1000) });
       for (const t of timers) t.remove();
       s.scale.off(Phaser.Scale.Events.RESIZE, layout);
       const end = () => {
@@ -91,6 +96,7 @@ export function cutsceneFrame(s: Phaser.Scene, done: () => void, opts: { skipLab
   };
   skip.on('pointerup', () => {
     sfx.tap();
+    skipped = true;
     frame.finish();
   });
   return frame;
