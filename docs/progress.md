@@ -2056,3 +2056,12 @@ Jay: "do another pass on refinement matching up kata description to mapping for 
 - **Not checked:** a real phone; the new clips watched as video (checked as stills and by comparing pictures).
 - **Next:** Jay plays Pinon 1 on the preview link; with his OK, copy to `main`, then redo Pinon 2, Pinon 3 and Nahanchi the same way.
 - **Dec 19 (Jay played the preview):** Step Up's arrow changed from back to back-right; everything else approved ("right and good to go"). Only the arrow changed; the clips are the same.
+
+## Dec 19: Pinon 2, Pinon 3 and Nahanchi in Jay's terms (branch `claude/kata-terms-p2-p3-nahanchi`)
+- Jay: "do pinon 2, pinon 3 and nahanchi the same way" (as Pinon 1). Three choices asked and answered first; details in decisions.md.
+- **Pinon 2:** the 45-degree lines use the corner arrows (counts 4-5 back-right / back-left, spear hands front-left then front-right). Taps and clips unchanged.
+- **Pinon 3:** 21 taps (was 19): the two turns to the rear are taps, Hand to Back and Fists on Hips. Clips re-cut for both bodies; the motion is unchanged (17 unchanged taps match picture for picture; each split tap starts and ends on the same picture as before; every join smooth).
+- **Buttons:** Outside Block / Low Block (was Double Block), Punch Across in Nahanchi (Cross Punch removed), Elbow / Punch Across (was Elbow and Cross Punch).
+- **Checked locally:** tapping through all three katas (21, 21, 20 taps; each plays its own clip, no misses), Pinon 3 on both bodies; at phone size (844 x 390) Pinon 2 shows the eight arrows and Pinon 3's longer button names fit. All tests (1,949 rules, 21 game, 24 server), type checks and both builds pass.
+- **Not checked:** a real phone; Watch mode for these three.
+- **Next:** Jay plays the three on the preview link; with his OK, copy to `main`.

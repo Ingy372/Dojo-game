@@ -2521,6 +2521,14 @@ Dec 13: kick combos re-filmed
 - **The motion did not change;** only where the taps fall. Trap and Step Up are now taps with their own clips.
 - **Pinon 2, Pinon 3 and Nahanchi** get the same treatment (his terms, diagonal arrows) after Jay approves this pattern.
 - **Dec 19 (Jay, after the preview):** Step Up (count 6) goes back-right (the 45-degree arrow), not straight back. Otherwise Jay: "it was right and good to go".
+
+## Dec 19: Pinon 2, Pinon 3 and Nahanchi in Jay's terms, the same way as Pinon 1 (Jay)
+
+- **Jay: "do pinon 2, pinon 3 and nahanchi the same way."** Asked first where Pinon 1 gave no answer; Jay's choices: Pinon 3's turns are taps of their own, the double block names both hands, the cross-body punch is Punch Across.
+- **Pinon 2's 45-degree lines get the corner arrows:** low block and face punch back-right (count 4), then back-left (count 5); the spear hands front-left (counts 7-8), then front-right (counts 9-10). In a horse stance the arrow is the way the spear hand goes (the side of the body), as Nahanchi's arrows already are. Taps and clips unchanged (21 taps).
+- **Pinon 3 (21 taps, was 19):** count 7, the turn to the rear with the open right hand to the small of the back, is a tap, Hand to Back (back arrow); count 10, the turn to the rear with fists on the hips, is a tap, Fists on Hips (back arrow). Like Step Up, neither blocks nor strikes, so no training partner attack comes with them. Its clips are re-cut for both bodies; the motion is unchanged.
+- **Buttons:** Double Block is now **Outside Block / Low Block** (Pinon 3 and Nahanchi); Nahanchi's cross-body punch uses **Punch Across** (the Cross Punch button is gone); Elbow and Cross Punch is now **Elbow / Punch Across** (Pinon 3).
+- **Nahanchi:** only the two button names changed; no 45-degree lines, taps and clips unchanged (20 taps).
 ## U-KIT: one look for every menu (2026-11-23, Jay: "inconsistent artwork through menus... get this on one unified art scheme")
 Jay's playthrough: the Training Board (violet glass), Practice Kata (purple with a gold frame) and the Shop (royal blue) looked like three games. References: the pictures in `Art Samples/` (Archero 2, Survivor.io, Brawl Stars, Monster Legends); "premium, sharp, and visually appealing". Jay approved the mockup with no changes, OK'd the two fonts, and asked for **all** menus.
 - **One style kit, `apps/client/src/ui/kit.ts`.** Every menu takes its backdrop, panels, ribbon titles, tabs, tiles, chips, medals, bars, pedestals and close buttons from here. Change the look there, never screen by screen.
