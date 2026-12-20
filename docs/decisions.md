@@ -2573,3 +2573,4 @@ Jay's playthrough: the Training Board (violet glass), Practice Kata (purple with
 - **Then three taps, all with the right arrow:** Check the Kick as the hero steps right (the hands push down and the left foot crosses over), Ridge Hand (the leg hikes into it), Elbow / Trap. The Ridge Hand / Trap button is gone. Nahanchi is now 21 taps.
 - This replaces two of Claude's earlier readings: the first half's Ridge Hand and Elbow / Trap are two taps, the same as the second half; and the cross-over step belongs to Check the Kick (`into` on that tap).
 - Still Claude's readings, for Jay to confirm: the forward arrow where he gave none (Outside Block / Low Block, Backfist / Trap); Double Strike is a new name on the same hand motion.
+- **Approved by Jay (Dec 20):** the two tutorial lines ("Oops! Keep moving. Try again." and "Now walk close. You strike by yourself!") and the copy to `main`.
