@@ -2092,3 +2092,4 @@ Jay: "do another pass on refinement matching up kata description to mapping for 
 - **Checked:** all tests, type checks and both builds pass. In the test browser the Red Belt list shows the new step counts, #29 shows no Hands Up button and was tapped through twice with no misses. The joined pictures were looked at as contact sheets (#29 step 1, #27 step 5): one continuous motion.
 - **Not checked:** the hero on screen during these techniques (the test jump leaves the hero behind the bleachers), #27 and #30 tapped by hand, the Red Belt Full Set, the girl's body, a real phone.
 - **Waiting on Jay:** play the preview; OK on the name "Leg Sweep / Slam"; then the go-ahead for `main`.
+- **On `main` (Jay's OK, Dec 20):** the #27, #29 and #30 changes. Still not tried on a real phone by Claude.

@@ -2581,3 +2581,4 @@ Jay's playthrough: the Training Board (violet glass), Practice Kata (purple with
 - **#29 and #30: no Hands Up step.** It is implied at this level and would throw mature students off. Its motion still plays, as the start of the first tapped step (Chin and Head; Palms to the Head). Both are now 2 steps. The Hands Up button is gone.
 - **#27: Leg Sweep and Slam are one step**, the button "Leg Sweep / Slam" (Claude's name, following Jay's "/" pattern; waiting on his OK). #27 is now 5 steps. The separate Slam button is gone; #22's wrong-answer button that was Slam is now Leg Sweep / Slam.
 - The pictures were joined side by side, not drawn again (`join_steps.py`): the motion is the same one Jay approved.
+- **Approved by Jay (Dec 20):** the name "Leg Sweep / Slam" and the copy to `main`.
