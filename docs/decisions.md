@@ -2566,3 +2566,10 @@ Jay's playthrough: the Training Board (violet glass), Practice Kata (purple with
 - **Which techniques make a set comes from the data** (the belt each technique is learned at), not a fixed 5. A belt gets a set only when every one of its techniques is ready to play (white to red today; brown has none yet).
 - **Words OK'd by Jay with the plan:** "Full Set", "#1–5 · all in a row", "Technique 2 of 5", "Set complete!", "4 of 5 clean", "Every one clean!" (`content/dojo/practice-words.json`).
 - Not decided: whether clean full sets should switch on the Polished and Mastered looks of the self-defense powers (TP-2).
+
+## Dec 20 (later): Nahanchi's opening, corrected by Jay
+
+- **The salutation is the ready position, not a tap** (Jay: "I messed up on wording"). The hands meeting plays by itself after the bow, then the pad shows. In the kata file this is `ready` (the motion steps of the ready position); its clip is numbered 0.
+- **Then three taps, all with the right arrow:** Check the Kick as the hero steps right (the hands push down and the left foot crosses over), Ridge Hand (the leg hikes into it), Elbow / Trap. The Ridge Hand / Trap button is gone. Nahanchi is now 21 taps.
+- This replaces two of Claude's earlier readings: the first half's Ridge Hand and Elbow / Trap are two taps, the same as the second half; and the cross-over step belongs to Check the Kick (`into` on that tap).
+- Still Claude's readings, for Jay to confirm: the forward arrow where he gave none (Outside Block / Low Block, Backfist / Trap); Double Strike is a new name on the same hand motion.

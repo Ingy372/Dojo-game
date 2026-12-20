@@ -22109,34 +22109,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s1": {
-      "frames": 54,
+    "mapped_nahanchi_s0": {
+      "frames": 30,
       "fps": 20,
-      "durationSec": 2.7,
+      "durationSec": 1.5,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s1.png",
-        "skin": "player-b_skin_mapped_nahanchi_s1.png",
-        "gi": "player-b_gi_mapped_nahanchi_s1.png",
-        "belt": "player-b_belt_mapped_nahanchi_s1.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s1.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s1.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s1.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s1.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s1.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s1.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s1.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s1.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s1.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s1.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s1.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s1.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s1.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s1.png"
+        "body": "player-b_body_mapped_nahanchi_s0.png",
+        "skin": "player-b_skin_mapped_nahanchi_s0.png",
+        "gi": "player-b_gi_mapped_nahanchi_s0.png",
+        "belt": "player-b_belt_mapped_nahanchi_s0.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s0.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s0.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s0.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s0.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s0.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s0.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s0.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s0.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s0.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s0.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s0.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s0.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s0.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s0.png"
       },
       "holdLastFrame": true,
-      "note": "Move 1 of mapped_nahanchi, from Jay's video",
+      "note": "Move 0 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           0.0,
@@ -22241,102 +22241,6 @@
         [
           0.0252,
           0.0108
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
-        ],
-        [
-          0.0195,
-          0.0151
         ],
         [
           0.0195,
@@ -22566,105 +22470,170 @@
             0.0,
             59.998,
             8.0
-          ],
-          [
-            95.99,
-            109.77,
-            0.0,
-            59.999,
-            8.0
-          ],
-          [
-            96.0,
-            109.75,
-            0.0,
-            60.0,
-            8.0
-          ],
-          [
-            96.0,
-            109.74,
-            -0.0,
-            60.0,
-            8.0
-          ],
-          [
-            96.0,
-            109.74,
-            -0.0,
-            60.0,
-            8.0
-          ],
-          [
-            96.0,
-            109.74,
-            -0.0,
-            60.0,
-            8.0
-          ],
-          [
-            96.0,
-            109.74,
-            -0.0,
-            60.0,
-            8.0
-          ],
-          [
-            96.0,
-            109.74,
-            -0.0,
-            60.0,
-            8.0
-          ],
-          [
-            96.0,
-            109.74,
-            -0.0,
-            60.0,
-            8.0
-          ],
-          [
-            96.0,
-            109.74,
-            -0.0,
-            60.0,
-            8.0
-          ],
-          [
-            96.0,
-            109.75,
-            0.0,
-            60.0,
-            8.0
-          ],
-          [
-            95.99,
-            109.77,
-            0.0,
-            59.999,
-            8.0
-          ],
-          [
-            95.96,
-            109.81,
-            0.0,
-            59.998,
-            8.0
-          ],
-          [
-            95.9,
-            109.93,
-            0.0,
-            59.995,
-            8.0
-          ],
-          [
-            95.79,
-            110.14,
-            0.01,
-            59.991,
-            8.0
-          ],
+          ]
+        ]
+      ]
+    },
+    "mapped_nahanchi_s1": {
+      "frames": 32,
+      "fps": 20,
+      "durationSec": 1.6,
+      "loop": false,
+      "tags": {},
+      "sheets": {
+        "body": "player-b_body_mapped_nahanchi_s1.png",
+        "skin": "player-b_skin_mapped_nahanchi_s1.png",
+        "gi": "player-b_gi_mapped_nahanchi_s1.png",
+        "belt": "player-b_belt_mapped_nahanchi_s1.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s1.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s1.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s1.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s1.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s1.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s1.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s1.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s1.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s1.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s1.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s1.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s1.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s1.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s1.png"
+      },
+      "holdLastFrame": true,
+      "note": "Move 1 of mapped_nahanchi, from Jay's video",
+      "rootTrack": [
+        [
+          0.0195,
+          0.0151
+        ],
+        [
+          0.0195,
+          0.0151
+        ],
+        [
+          0.0195,
+          0.0151
+        ],
+        [
+          0.0195,
+          0.0151
+        ],
+        [
+          0.0195,
+          0.0151
+        ],
+        [
+          0.0195,
+          0.0151
+        ],
+        [
+          0.0195,
+          0.0151
+        ],
+        [
+          0.0195,
+          0.0151
+        ],
+        [
+          0.0195,
+          0.0151
+        ],
+        [
+          0.0195,
+          0.0151
+        ],
+        [
+          0.0195,
+          0.0151
+        ],
+        [
+          0.0195,
+          0.0151
+        ],
+        [
+          0.0195,
+          0.0151
+        ],
+        [
+          0.0195,
+          0.0151
+        ],
+        [
+          0.0195,
+          0.0151
+        ],
+        [
+          0.0195,
+          0.0151
+        ],
+        [
+          0.0195,
+          0.0151
+        ],
+        [
+          0.0196,
+          0.0151
+        ],
+        [
+          0.0198,
+          0.0151
+        ],
+        [
+          0.0204,
+          0.0151
+        ],
+        [
+          0.0217,
+          0.0151
+        ],
+        [
+          0.026,
+          0.0119
+        ],
+        [
+          0.0337,
+          0.0067
+        ],
+        [
+          0.0449,
+          -0.0018
+        ],
+        [
+          0.058,
+          -0.0135
+        ],
+        [
+          0.0702,
+          -0.0271
+        ],
+        [
+          0.0793,
+          -0.0407
+        ],
+        [
+          0.0848,
+          -0.0533
+        ],
+        [
+          0.0872,
+          -0.0636
+        ],
+        [
+          0.0877,
+          -0.0711
+        ],
+        [
+          0.0875,
+          -0.0754
+        ],
+        [
+          0.0873,
+          -0.0767
+        ]
+      ],
+      "headTrack": [
+        [
           [
             95.65,
             110.45,
@@ -22734,14 +22703,168 @@
             0.0,
             59.999,
             8.0
+          ],
+          [
+            96.0,
+            109.76,
+            0.0,
+            60.0,
+            8.0
+          ],
+          [
+            96.0,
+            109.75,
+            0.0,
+            60.0,
+            8.0
+          ],
+          [
+            96.0,
+            109.74,
+            -0.0,
+            60.0,
+            8.0
+          ],
+          [
+            96.0,
+            109.74,
+            -0.0,
+            60.0,
+            8.0
+          ],
+          [
+            96.0,
+            109.74,
+            -0.0,
+            60.0,
+            8.0
+          ],
+          [
+            96.0,
+            109.75,
+            0.0,
+            60.0,
+            8.0
+          ],
+          [
+            96.0,
+            109.76,
+            0.0,
+            60.0,
+            8.0
+          ],
+          [
+            95.99,
+            109.78,
+            0.0,
+            60.0,
+            8.0
+          ],
+          [
+            95.98,
+            109.84,
+            0.0,
+            59.999,
+            8.0
+          ],
+          [
+            95.95,
+            109.94,
+            0.0,
+            59.998,
+            8.0
+          ],
+          [
+            95.9,
+            110.09,
+            0.0,
+            59.996,
+            8.0
+          ],
+          [
+            95.84,
+            110.38,
+            0.01,
+            59.959,
+            8.0
+          ],
+          [
+            95.76,
+            110.67,
+            0.02,
+            59.898,
+            8.001
+          ],
+          [
+            95.68,
+            110.94,
+            0.06,
+            59.81,
+            8.002
+          ],
+          [
+            95.59,
+            111.16,
+            0.14,
+            59.69,
+            8.003
+          ],
+          [
+            95.5,
+            111.38,
+            0.27,
+            59.53,
+            8.002
+          ],
+          [
+            95.41,
+            111.61,
+            0.47,
+            59.328,
+            8.0
+          ],
+          [
+            95.31,
+            111.89,
+            0.73,
+            59.08,
+            7.995
+          ],
+          [
+            95.21,
+            112.24,
+            1.04,
+            58.787,
+            7.987
+          ],
+          [
+            95.13,
+            112.68,
+            1.4,
+            58.456,
+            7.979
+          ],
+          [
+            95.06,
+            113.18,
+            1.77,
+            58.094,
+            7.971
+          ],
+          [
+            95.02,
+            113.75,
+            2.13,
+            57.713,
+            7.964
           ]
         ]
       ]
     },
     "mapped_nahanchi_s2": {
-      "frames": 104,
+      "frames": 46,
       "fps": 20,
-      "durationSec": 5.2,
+      "durationSec": 2.3,
       "loop": false,
       "tags": {},
       "sheets": {
@@ -22767,50 +22890,6 @@
       "holdLastFrame": true,
       "note": "Move 2 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
-        [
-          0.0217,
-          0.0151
-        ],
-        [
-          0.026,
-          0.0119
-        ],
-        [
-          0.0337,
-          0.0067
-        ],
-        [
-          0.0449,
-          -0.0018
-        ],
-        [
-          0.058,
-          -0.0135
-        ],
-        [
-          0.0702,
-          -0.0271
-        ],
-        [
-          0.0793,
-          -0.0407
-        ],
-        [
-          0.0848,
-          -0.0533
-        ],
-        [
-          0.0872,
-          -0.0636
-        ],
-        [
-          0.0877,
-          -0.0711
-        ],
-        [
-          0.0875,
-          -0.0754
-        ],
         [
           0.0873,
           -0.0767
@@ -22994,275 +23073,10 @@
         [
           0.4195,
           0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
-        ],
-        [
-          0.4195,
-          0.0151
         ]
       ],
       "headTrack": [
         [
-          [
-            95.9,
-            110.09,
-            0.0,
-            59.996,
-            8.0
-          ],
-          [
-            95.84,
-            110.38,
-            0.01,
-            59.959,
-            8.0
-          ],
-          [
-            95.76,
-            110.67,
-            0.02,
-            59.898,
-            8.001
-          ],
-          [
-            95.68,
-            110.94,
-            0.06,
-            59.81,
-            8.002
-          ],
-          [
-            95.59,
-            111.16,
-            0.14,
-            59.69,
-            8.003
-          ],
-          [
-            95.5,
-            111.38,
-            0.27,
-            59.53,
-            8.002
-          ],
-          [
-            95.41,
-            111.61,
-            0.47,
-            59.328,
-            8.0
-          ],
-          [
-            95.31,
-            111.89,
-            0.73,
-            59.08,
-            7.995
-          ],
-          [
-            95.21,
-            112.24,
-            1.04,
-            58.787,
-            7.987
-          ],
-          [
-            95.13,
-            112.68,
-            1.4,
-            58.456,
-            7.979
-          ],
-          [
-            95.06,
-            113.18,
-            1.77,
-            58.094,
-            7.971
-          ],
           [
             95.02,
             113.75,
@@ -23584,91 +23398,182 @@
             19.34,
             31.858,
             4.555
-          ],
-          [
-            95.99,
-            124.5,
-            19.42,
-            31.853,
-            4.539
-          ],
-          [
-            96.0,
-            124.49,
-            19.44,
-            31.851,
-            4.534
-          ],
-          [
-            96.0,
-            124.49,
-            19.45,
-            31.851,
-            4.532
-          ],
-          [
-            96.0,
-            124.49,
-            19.45,
-            31.851,
-            4.532
-          ],
-          [
-            96.0,
-            124.49,
-            19.45,
-            31.851,
-            4.532
-          ],
-          [
-            96.0,
-            124.49,
-            19.45,
-            31.851,
-            4.532
-          ],
-          [
-            96.0,
-            124.49,
-            19.45,
-            31.851,
-            4.532
-          ],
-          [
-            96.0,
-            124.49,
-            19.44,
-            31.851,
-            4.534
-          ],
-          [
-            96.0,
-            124.5,
-            19.42,
-            31.853,
-            4.538
-          ],
-          [
-            96.02,
-            124.53,
-            19.35,
-            31.859,
-            4.553
-          ],
-          [
-            96.05,
-            124.6,
-            19.19,
-            31.874,
-            4.589
-          ],
-          [
-            96.1,
-            124.74,
-            18.87,
-            31.902,
-            4.659
-          ],
+          ]
+        ]
+      ]
+    },
+    "mapped_nahanchi_s3": {
+      "frames": 35,
+      "fps": 20,
+      "durationSec": 1.75,
+      "loop": false,
+      "tags": {},
+      "sheets": {
+        "body": "player-b_body_mapped_nahanchi_s3.png",
+        "skin": "player-b_skin_mapped_nahanchi_s3.png",
+        "gi": "player-b_gi_mapped_nahanchi_s3.png",
+        "belt": "player-b_belt_mapped_nahanchi_s3.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s3.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s3.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s3.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s3.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s3.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s3.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s3.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s3.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s3.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s3.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s3.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s3.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s3.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s3.png"
+      },
+      "holdLastFrame": true,
+      "note": "Move 3 of mapped_nahanchi, from Jay's video",
+      "rootTrack": [
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ],
+        [
+          0.4195,
+          0.0151
+        ]
+      ],
+      "headTrack": [
+        [
           [
             96.18,
             124.95,
@@ -23917,34 +23822,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s3": {
+    "mapped_nahanchi_s4": {
       "frames": 21,
       "fps": 20,
       "durationSec": 1.05,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s3.png",
-        "skin": "player-b_skin_mapped_nahanchi_s3.png",
-        "gi": "player-b_gi_mapped_nahanchi_s3.png",
-        "belt": "player-b_belt_mapped_nahanchi_s3.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s3.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s3.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s3.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s3.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s3.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s3.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s3.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s3.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s3.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s3.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s3.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s3.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s3.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s3.png"
+        "body": "player-b_body_mapped_nahanchi_s4.png",
+        "skin": "player-b_skin_mapped_nahanchi_s4.png",
+        "gi": "player-b_gi_mapped_nahanchi_s4.png",
+        "belt": "player-b_belt_mapped_nahanchi_s4.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s4.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s4.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s4.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s4.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s4.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s4.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s4.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s4.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s4.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s4.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s4.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s4.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s4.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s4.png"
       },
       "holdLastFrame": true,
-      "note": "Move 3 of mapped_nahanchi, from Jay's video",
+      "note": "Move 4 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           0.4195,
@@ -24183,34 +24088,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s4": {
+    "mapped_nahanchi_s5": {
       "frames": 20,
       "fps": 20,
       "durationSec": 1.0,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s4.png",
-        "skin": "player-b_skin_mapped_nahanchi_s4.png",
-        "gi": "player-b_gi_mapped_nahanchi_s4.png",
-        "belt": "player-b_belt_mapped_nahanchi_s4.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s4.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s4.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s4.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s4.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s4.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s4.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s4.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s4.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s4.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s4.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s4.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s4.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s4.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s4.png"
+        "body": "player-b_body_mapped_nahanchi_s5.png",
+        "skin": "player-b_skin_mapped_nahanchi_s5.png",
+        "gi": "player-b_gi_mapped_nahanchi_s5.png",
+        "belt": "player-b_belt_mapped_nahanchi_s5.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s5.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s5.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s5.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s5.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s5.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s5.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s5.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s5.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s5.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s5.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s5.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s5.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s5.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s5.png"
       },
       "holdLastFrame": true,
-      "note": "Move 4 of mapped_nahanchi, from Jay's video",
+      "note": "Move 5 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           0.4195,
@@ -24438,34 +24343,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s5": {
+    "mapped_nahanchi_s6": {
       "frames": 45,
       "fps": 20,
       "durationSec": 2.25,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s5.png",
-        "skin": "player-b_skin_mapped_nahanchi_s5.png",
-        "gi": "player-b_gi_mapped_nahanchi_s5.png",
-        "belt": "player-b_belt_mapped_nahanchi_s5.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s5.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s5.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s5.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s5.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s5.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s5.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s5.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s5.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s5.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s5.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s5.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s5.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s5.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s5.png"
+        "body": "player-b_body_mapped_nahanchi_s6.png",
+        "skin": "player-b_skin_mapped_nahanchi_s6.png",
+        "gi": "player-b_gi_mapped_nahanchi_s6.png",
+        "belt": "player-b_belt_mapped_nahanchi_s6.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s6.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s6.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s6.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s6.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s6.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s6.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s6.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s6.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s6.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s6.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s6.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s6.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s6.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s6.png"
       },
       "holdLastFrame": true,
-      "note": "Move 5 of mapped_nahanchi, from Jay's video",
+      "note": "Move 6 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           0.4195,
@@ -24968,34 +24873,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s6": {
+    "mapped_nahanchi_s7": {
       "frames": 10,
       "fps": 20,
       "durationSec": 0.5,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s6.png",
-        "skin": "player-b_skin_mapped_nahanchi_s6.png",
-        "gi": "player-b_gi_mapped_nahanchi_s6.png",
-        "belt": "player-b_belt_mapped_nahanchi_s6.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s6.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s6.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s6.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s6.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s6.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s6.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s6.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s6.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s6.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s6.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s6.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s6.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s6.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s6.png"
+        "body": "player-b_body_mapped_nahanchi_s7.png",
+        "skin": "player-b_skin_mapped_nahanchi_s7.png",
+        "gi": "player-b_gi_mapped_nahanchi_s7.png",
+        "belt": "player-b_belt_mapped_nahanchi_s7.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s7.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s7.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s7.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s7.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s7.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s7.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s7.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s7.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s7.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s7.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s7.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s7.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s7.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s7.png"
       },
       "holdLastFrame": true,
-      "note": "Move 6 of mapped_nahanchi, from Jay's video",
+      "note": "Move 7 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           -0.1605,
@@ -25113,34 +25018,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s7": {
+    "mapped_nahanchi_s8": {
       "frames": 10,
       "fps": 20,
       "durationSec": 0.5,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s7.png",
-        "skin": "player-b_skin_mapped_nahanchi_s7.png",
-        "gi": "player-b_gi_mapped_nahanchi_s7.png",
-        "belt": "player-b_belt_mapped_nahanchi_s7.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s7.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s7.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s7.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s7.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s7.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s7.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s7.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s7.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s7.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s7.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s7.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s7.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s7.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s7.png"
+        "body": "player-b_body_mapped_nahanchi_s8.png",
+        "skin": "player-b_skin_mapped_nahanchi_s8.png",
+        "gi": "player-b_gi_mapped_nahanchi_s8.png",
+        "belt": "player-b_belt_mapped_nahanchi_s8.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s8.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s8.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s8.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s8.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s8.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s8.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s8.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s8.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s8.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s8.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s8.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s8.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s8.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s8.png"
       },
       "holdLastFrame": true,
-      "note": "Move 7 of mapped_nahanchi, from Jay's video",
+      "note": "Move 8 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           -0.1605,
@@ -25258,34 +25163,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s8": {
+    "mapped_nahanchi_s9": {
       "frames": 27,
       "fps": 20,
       "durationSec": 1.35,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s8.png",
-        "skin": "player-b_skin_mapped_nahanchi_s8.png",
-        "gi": "player-b_gi_mapped_nahanchi_s8.png",
-        "belt": "player-b_belt_mapped_nahanchi_s8.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s8.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s8.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s8.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s8.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s8.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s8.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s8.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s8.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s8.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s8.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s8.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s8.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s8.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s8.png"
+        "body": "player-b_body_mapped_nahanchi_s9.png",
+        "skin": "player-b_skin_mapped_nahanchi_s9.png",
+        "gi": "player-b_gi_mapped_nahanchi_s9.png",
+        "belt": "player-b_belt_mapped_nahanchi_s9.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s9.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s9.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s9.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s9.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s9.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s9.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s9.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s9.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s9.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s9.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s9.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s9.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s9.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s9.png"
       },
       "holdLastFrame": true,
-      "note": "Move 8 of mapped_nahanchi, from Jay's video",
+      "note": "Move 9 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           -0.1605,
@@ -25590,34 +25495,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s9": {
+    "mapped_nahanchi_s10": {
       "frames": 30,
       "fps": 20,
       "durationSec": 1.5,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s9.png",
-        "skin": "player-b_skin_mapped_nahanchi_s9.png",
-        "gi": "player-b_gi_mapped_nahanchi_s9.png",
-        "belt": "player-b_belt_mapped_nahanchi_s9.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s9.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s9.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s9.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s9.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s9.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s9.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s9.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s9.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s9.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s9.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s9.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s9.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s9.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s9.png"
+        "body": "player-b_body_mapped_nahanchi_s10.png",
+        "skin": "player-b_skin_mapped_nahanchi_s10.png",
+        "gi": "player-b_gi_mapped_nahanchi_s10.png",
+        "belt": "player-b_belt_mapped_nahanchi_s10.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s10.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s10.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s10.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s10.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s10.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s10.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s10.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s10.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s10.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s10.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s10.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s10.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s10.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s10.png"
       },
       "holdLastFrame": true,
-      "note": "Move 9 of mapped_nahanchi, from Jay's video",
+      "note": "Move 10 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           -0.1605,
@@ -25955,34 +25860,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s10": {
+    "mapped_nahanchi_s11": {
       "frames": 12,
       "fps": 20,
       "durationSec": 0.6,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s10.png",
-        "skin": "player-b_skin_mapped_nahanchi_s10.png",
-        "gi": "player-b_gi_mapped_nahanchi_s10.png",
-        "belt": "player-b_belt_mapped_nahanchi_s10.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s10.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s10.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s10.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s10.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s10.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s10.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s10.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s10.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s10.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s10.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s10.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s10.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s10.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s10.png"
+        "body": "player-b_body_mapped_nahanchi_s11.png",
+        "skin": "player-b_skin_mapped_nahanchi_s11.png",
+        "gi": "player-b_gi_mapped_nahanchi_s11.png",
+        "belt": "player-b_belt_mapped_nahanchi_s11.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s11.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s11.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s11.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s11.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s11.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s11.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s11.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s11.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s11.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s11.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s11.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s11.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s11.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s11.png"
       },
       "holdLastFrame": true,
-      "note": "Move 10 of mapped_nahanchi, from Jay's video",
+      "note": "Move 11 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           -0.1605,
@@ -26122,34 +26027,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s11": {
+    "mapped_nahanchi_s12": {
       "frames": 10,
       "fps": 20,
       "durationSec": 0.5,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s11.png",
-        "skin": "player-b_skin_mapped_nahanchi_s11.png",
-        "gi": "player-b_gi_mapped_nahanchi_s11.png",
-        "belt": "player-b_belt_mapped_nahanchi_s11.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s11.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s11.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s11.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s11.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s11.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s11.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s11.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s11.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s11.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s11.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s11.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s11.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s11.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s11.png"
+        "body": "player-b_body_mapped_nahanchi_s12.png",
+        "skin": "player-b_skin_mapped_nahanchi_s12.png",
+        "gi": "player-b_gi_mapped_nahanchi_s12.png",
+        "belt": "player-b_belt_mapped_nahanchi_s12.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s12.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s12.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s12.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s12.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s12.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s12.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s12.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s12.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s12.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s12.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s12.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s12.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s12.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s12.png"
       },
       "holdLastFrame": true,
-      "note": "Move 11 of mapped_nahanchi, from Jay's video",
+      "note": "Move 12 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           -0.1605,
@@ -26267,34 +26172,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s12": {
+    "mapped_nahanchi_s13": {
       "frames": 35,
       "fps": 20,
       "durationSec": 1.75,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s12.png",
-        "skin": "player-b_skin_mapped_nahanchi_s12.png",
-        "gi": "player-b_gi_mapped_nahanchi_s12.png",
-        "belt": "player-b_belt_mapped_nahanchi_s12.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s12.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s12.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s12.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s12.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s12.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s12.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s12.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s12.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s12.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s12.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s12.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s12.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s12.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s12.png"
+        "body": "player-b_body_mapped_nahanchi_s13.png",
+        "skin": "player-b_skin_mapped_nahanchi_s13.png",
+        "gi": "player-b_gi_mapped_nahanchi_s13.png",
+        "belt": "player-b_belt_mapped_nahanchi_s13.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s13.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s13.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s13.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s13.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s13.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s13.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s13.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s13.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s13.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s13.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s13.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s13.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s13.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s13.png"
       },
       "holdLastFrame": true,
-      "note": "Move 12 of mapped_nahanchi, from Jay's video",
+      "note": "Move 13 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           -0.1605,
@@ -26687,34 +26592,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s13": {
+    "mapped_nahanchi_s14": {
       "frames": 10,
       "fps": 20,
       "durationSec": 0.5,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s13.png",
-        "skin": "player-b_skin_mapped_nahanchi_s13.png",
-        "gi": "player-b_gi_mapped_nahanchi_s13.png",
-        "belt": "player-b_belt_mapped_nahanchi_s13.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s13.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s13.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s13.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s13.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s13.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s13.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s13.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s13.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s13.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s13.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s13.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s13.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s13.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s13.png"
+        "body": "player-b_body_mapped_nahanchi_s14.png",
+        "skin": "player-b_skin_mapped_nahanchi_s14.png",
+        "gi": "player-b_gi_mapped_nahanchi_s14.png",
+        "belt": "player-b_belt_mapped_nahanchi_s14.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s14.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s14.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s14.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s14.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s14.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s14.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s14.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s14.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s14.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s14.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s14.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s14.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s14.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s14.png"
       },
       "holdLastFrame": true,
-      "note": "Move 13 of mapped_nahanchi, from Jay's video",
+      "note": "Move 14 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           -0.1605,
@@ -26832,34 +26737,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s14": {
+    "mapped_nahanchi_s15": {
       "frames": 25,
       "fps": 20,
       "durationSec": 1.25,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s14.png",
-        "skin": "player-b_skin_mapped_nahanchi_s14.png",
-        "gi": "player-b_gi_mapped_nahanchi_s14.png",
-        "belt": "player-b_belt_mapped_nahanchi_s14.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s14.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s14.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s14.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s14.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s14.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s14.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s14.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s14.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s14.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s14.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s14.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s14.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s14.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s14.png"
+        "body": "player-b_body_mapped_nahanchi_s15.png",
+        "skin": "player-b_skin_mapped_nahanchi_s15.png",
+        "gi": "player-b_gi_mapped_nahanchi_s15.png",
+        "belt": "player-b_belt_mapped_nahanchi_s15.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s15.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s15.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s15.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s15.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s15.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s15.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s15.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s15.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s15.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s15.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s15.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s15.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s15.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s15.png"
       },
       "holdLastFrame": true,
-      "note": "Move 14 of mapped_nahanchi, from Jay's video",
+      "note": "Move 15 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           -0.1605,
@@ -27142,34 +27047,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s15": {
+    "mapped_nahanchi_s16": {
       "frames": 57,
       "fps": 20,
       "durationSec": 2.85,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s15.png",
-        "skin": "player-b_skin_mapped_nahanchi_s15.png",
-        "gi": "player-b_gi_mapped_nahanchi_s15.png",
-        "belt": "player-b_belt_mapped_nahanchi_s15.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s15.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s15.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s15.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s15.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s15.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s15.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s15.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s15.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s15.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s15.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s15.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s15.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s15.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s15.png"
+        "body": "player-b_body_mapped_nahanchi_s16.png",
+        "skin": "player-b_skin_mapped_nahanchi_s16.png",
+        "gi": "player-b_gi_mapped_nahanchi_s16.png",
+        "belt": "player-b_belt_mapped_nahanchi_s16.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s16.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s16.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s16.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s16.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s16.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s16.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s16.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s16.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s16.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s16.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s16.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s16.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s16.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s16.png"
       },
       "holdLastFrame": true,
-      "note": "Move 15 of mapped_nahanchi, from Jay's video",
+      "note": "Move 16 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           -0.1605,
@@ -27804,34 +27709,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s16": {
+    "mapped_nahanchi_s17": {
       "frames": 10,
       "fps": 20,
       "durationSec": 0.5,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s16.png",
-        "skin": "player-b_skin_mapped_nahanchi_s16.png",
-        "gi": "player-b_gi_mapped_nahanchi_s16.png",
-        "belt": "player-b_belt_mapped_nahanchi_s16.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s16.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s16.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s16.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s16.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s16.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s16.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s16.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s16.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s16.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s16.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s16.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s16.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s16.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s16.png"
+        "body": "player-b_body_mapped_nahanchi_s17.png",
+        "skin": "player-b_skin_mapped_nahanchi_s17.png",
+        "gi": "player-b_gi_mapped_nahanchi_s17.png",
+        "belt": "player-b_belt_mapped_nahanchi_s17.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s17.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s17.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s17.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s17.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s17.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s17.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s17.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s17.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s17.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s17.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s17.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s17.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s17.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s17.png"
       },
       "holdLastFrame": true,
-      "note": "Move 16 of mapped_nahanchi, from Jay's video",
+      "note": "Move 17 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           0.4195,
@@ -27949,34 +27854,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s17": {
+    "mapped_nahanchi_s18": {
       "frames": 14,
       "fps": 20,
       "durationSec": 0.7,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s17.png",
-        "skin": "player-b_skin_mapped_nahanchi_s17.png",
-        "gi": "player-b_gi_mapped_nahanchi_s17.png",
-        "belt": "player-b_belt_mapped_nahanchi_s17.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s17.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s17.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s17.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s17.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s17.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s17.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s17.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s17.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s17.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s17.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s17.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s17.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s17.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s17.png"
+        "body": "player-b_body_mapped_nahanchi_s18.png",
+        "skin": "player-b_skin_mapped_nahanchi_s18.png",
+        "gi": "player-b_gi_mapped_nahanchi_s18.png",
+        "belt": "player-b_belt_mapped_nahanchi_s18.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s18.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s18.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s18.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s18.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s18.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s18.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s18.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s18.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s18.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s18.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s18.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s18.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s18.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s18.png"
       },
       "holdLastFrame": true,
-      "note": "Move 17 of mapped_nahanchi, from Jay's video",
+      "note": "Move 18 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           0.4195,
@@ -28138,34 +28043,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s18": {
+    "mapped_nahanchi_s19": {
       "frames": 61,
       "fps": 20,
       "durationSec": 3.05,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s18.png",
-        "skin": "player-b_skin_mapped_nahanchi_s18.png",
-        "gi": "player-b_gi_mapped_nahanchi_s18.png",
-        "belt": "player-b_belt_mapped_nahanchi_s18.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s18.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s18.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s18.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s18.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s18.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s18.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s18.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s18.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s18.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s18.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s18.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s18.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s18.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s18.png"
+        "body": "player-b_body_mapped_nahanchi_s19.png",
+        "skin": "player-b_skin_mapped_nahanchi_s19.png",
+        "gi": "player-b_gi_mapped_nahanchi_s19.png",
+        "belt": "player-b_belt_mapped_nahanchi_s19.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s19.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s19.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s19.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s19.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s19.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s19.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s19.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s19.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s19.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s19.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s19.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s19.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s19.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s19.png"
       },
       "holdLastFrame": true,
-      "note": "Move 18 of mapped_nahanchi, from Jay's video",
+      "note": "Move 19 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           0.4195,
@@ -28844,34 +28749,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s19": {
+    "mapped_nahanchi_s20": {
       "frames": 32,
       "fps": 20,
       "durationSec": 1.6,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s19.png",
-        "skin": "player-b_skin_mapped_nahanchi_s19.png",
-        "gi": "player-b_gi_mapped_nahanchi_s19.png",
-        "belt": "player-b_belt_mapped_nahanchi_s19.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s19.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s19.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s19.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s19.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s19.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s19.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s19.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s19.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s19.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s19.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s19.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s19.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s19.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s19.png"
+        "body": "player-b_body_mapped_nahanchi_s20.png",
+        "skin": "player-b_skin_mapped_nahanchi_s20.png",
+        "gi": "player-b_gi_mapped_nahanchi_s20.png",
+        "belt": "player-b_belt_mapped_nahanchi_s20.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s20.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s20.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s20.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s20.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s20.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s20.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s20.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s20.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s20.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s20.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s20.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s20.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s20.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s20.png"
       },
       "holdLastFrame": true,
-      "note": "Move 19 of mapped_nahanchi, from Jay's video",
+      "note": "Move 20 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           0.4195,
@@ -29231,34 +29136,34 @@
         ]
       ]
     },
-    "mapped_nahanchi_s20": {
+    "mapped_nahanchi_s21": {
       "frames": 62,
       "fps": 20,
       "durationSec": 3.1,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-b_body_mapped_nahanchi_s20.png",
-        "skin": "player-b_skin_mapped_nahanchi_s20.png",
-        "gi": "player-b_gi_mapped_nahanchi_s20.png",
-        "belt": "player-b_belt_mapped_nahanchi_s20.png",
-        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s20.png",
-        "belt-center": "player-b_belt-center_mapped_nahanchi_s20.png",
-        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s20.png",
-        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s20.png",
-        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s20.png",
-        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s20.png",
-        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s20.png",
-        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s20.png",
-        "face-01": "player-b_face-01_mapped_nahanchi_s20.png",
-        "face-02": "player-b_face-02_mapped_nahanchi_s20.png",
-        "face-03": "player-b_face-03_mapped_nahanchi_s20.png",
-        "face-04": "player-b_face-04_mapped_nahanchi_s20.png",
-        "face-05": "player-b_face-05_mapped_nahanchi_s20.png",
-        "face-06": "player-b_face-06_mapped_nahanchi_s20.png"
+        "body": "player-b_body_mapped_nahanchi_s21.png",
+        "skin": "player-b_skin_mapped_nahanchi_s21.png",
+        "gi": "player-b_gi_mapped_nahanchi_s21.png",
+        "belt": "player-b_belt_mapped_nahanchi_s21.png",
+        "belt-sheen": "player-b_belt-sheen_mapped_nahanchi_s21.png",
+        "belt-center": "player-b_belt-center_mapped_nahanchi_s21.png",
+        "belt-center-edge": "player-b_belt-center-edge_mapped_nahanchi_s21.png",
+        "belt-rim": "player-b_belt-rim_mapped_nahanchi_s21.png",
+        "belt-tape1-edge": "player-b_belt-tape1-edge_mapped_nahanchi_s21.png",
+        "belt-tape1": "player-b_belt-tape1_mapped_nahanchi_s21.png",
+        "belt-tape2-edge": "player-b_belt-tape2-edge_mapped_nahanchi_s21.png",
+        "belt-tape2": "player-b_belt-tape2_mapped_nahanchi_s21.png",
+        "face-01": "player-b_face-01_mapped_nahanchi_s21.png",
+        "face-02": "player-b_face-02_mapped_nahanchi_s21.png",
+        "face-03": "player-b_face-03_mapped_nahanchi_s21.png",
+        "face-04": "player-b_face-04_mapped_nahanchi_s21.png",
+        "face-05": "player-b_face-05_mapped_nahanchi_s21.png",
+        "face-06": "player-b_face-06_mapped_nahanchi_s21.png"
       },
       "holdLastFrame": true,
-      "note": "Move 20 of mapped_nahanchi, from Jay's video",
+      "note": "Move 21 of mapped_nahanchi, from Jay's video",
       "rootTrack": [
         [
           0.4195,

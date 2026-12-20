@@ -7385,6 +7385,7 @@
             "belt-tape2"
           ],
           "animations": [
+            "mapped_nahanchi_s0",
             "mapped_nahanchi_s1",
             "mapped_nahanchi_s2",
             "mapped_nahanchi_s3",
@@ -7404,7 +7405,8 @@
             "mapped_nahanchi_s17",
             "mapped_nahanchi_s18",
             "mapped_nahanchi_s19",
-            "mapped_nahanchi_s20"
+            "mapped_nahanchi_s20",
+            "mapped_nahanchi_s21"
           ]
         }
       ],
@@ -7426,6 +7428,7 @@
             "face-06"
           ],
           "animations": [
+            "mapped_nahanchi_s0",
             "mapped_nahanchi_s1",
             "mapped_nahanchi_s2",
             "mapped_nahanchi_s3",
@@ -7445,7 +7448,8 @@
             "mapped_nahanchi_s17",
             "mapped_nahanchi_s18",
             "mapped_nahanchi_s19",
-            "mapped_nahanchi_s20"
+            "mapped_nahanchi_s20",
+            "mapped_nahanchi_s21"
           ]
         }
       ],
@@ -7472,6 +7476,7 @@
             "belt-tape2"
           ],
           "animations": [
+            "mapped_nahanchi_s0",
             "mapped_nahanchi_s1",
             "mapped_nahanchi_s2",
             "mapped_nahanchi_s3",
@@ -7491,7 +7496,8 @@
             "mapped_nahanchi_s17",
             "mapped_nahanchi_s18",
             "mapped_nahanchi_s19",
-            "mapped_nahanchi_s20"
+            "mapped_nahanchi_s20",
+            "mapped_nahanchi_s21"
           ]
         }
       ],
@@ -7513,6 +7519,7 @@
             "face-06"
           ],
           "animations": [
+            "mapped_nahanchi_s0",
             "mapped_nahanchi_s1",
             "mapped_nahanchi_s2",
             "mapped_nahanchi_s3",
@@ -7532,7 +7539,8 @@
             "mapped_nahanchi_s17",
             "mapped_nahanchi_s18",
             "mapped_nahanchi_s19",
-            "mapped_nahanchi_s20"
+            "mapped_nahanchi_s20",
+            "mapped_nahanchi_s21"
           ]
         }
       ],

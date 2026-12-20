@@ -21,6 +21,11 @@ last still picture before the hero first moves.
 A kata walks over the floor and a sprite frame is small, so the hero is drawn with its hips kept over the frame's feet
 point (kata_follow.py) and each step carries "rootTrack": per picture, how far (frame pixels: right, down) the game
 must shift the sprite so the hero is where it really is on the floor, measured from the kata's first picture.
+
+Dec 20 (Nahanchi, Jay): the game file's "ready" lists the marked moves of the kata's ready position (the salutation).
+They are no tap: they become clip 0 (<anim>_s0), which the game plays by itself before the pad shows. A tap with
+"into": true runs on into the first part of the next marked move, cut at the stillest picture (Check the Kick carries
+the step to the right), and the next tap starts there.
 """
 import bpy, sys, json, math, argparse
 ap = argparse.ArgumentParser(); ap.add_argument("--anim", required=True); ap.add_argument("--curves", required=True); ap.add_argument("--kata", required=True); ap.add_argument("--dir", default="N")
@@ -42,18 +47,26 @@ def still(a, b):                                         # the stillest picture 
 def first_move():                                       # the last still picture before the hero first moves
     sp = lambda f: sum(math.dist(FR[f - 1][k][:3], FR[f - 2][k][:3]) for k in ("hips", "handL", "handR"))
     return next((f - 1 for f in range(2, marks[0][0] + 1) if sp(f) > 0.004), 1)
-cuts = []; prev = 1; m = 0
+cuts = []; prev = 1; m = 0; FIRST = 1
 if A.game:
-    names = [b["move"] for b in written]; at = 0; taps = []
-    for st in json.load(open(A.game, encoding="utf-8"))["steps"]:
+    names = [b["move"] for b in written]; at = 0; taps = []; G = json.load(open(A.game, encoding="utf-8"))
+    ready = G.get("ready") or []
+    if ready:
+        assert names[:len(ready)] == ready, "the ready position %s does not match the marked moves %s" % (ready, names[:len(ready)])
+        at = len(ready); cuts.append((first_move(), min(marks[at - 1][0] + 3, marks[at - 1][1]))); FIRST = 0
+    for st in G["steps"]:
         for b in st.get("beats", []):
             want = b.get("motion") or [b["move"]]
             assert names[at:at + len(want)] == want, "tap %d (count %d): %s does not match the marked moves %s" % (len(taps) + 1, st["n"], want, names[at:at + len(want)])
-            taps.append((at, at + len(want) - 1)); at += len(want)
+            taps.append((at, at + len(want) - 1, bool(b.get("into")))); at += len(want)
     assert at == len(names), "the taps play %d of the %d marked moves" % (at, len(names))
-    for i, j in taps:
-        a = marks[i - 1][1] if i else first_move()
-        cuts.append((a, min(marks[j][0] + 3, marks[j][1])))
+    carry = None
+    for i, j, into in taps:
+        a = carry if carry is not None else (marks[i - 1][1] if i else first_move()); carry = None
+        if into:                                         # runs on into the first part of the next marked move
+            carry = still(marks[j][1], marks[j + 1][0]); cuts.append((a, carry))
+        else:
+            cuts.append((a, min(marks[j][0] + 3, marks[j][1])))
 for b in ([] if A.game else written):
     if b.get("lead"):
         F, H = marks[m]; m += 1; cuts.append((prev, min(F + 3, H))); prev = H
@@ -62,7 +75,7 @@ for b in ([] if A.game else written):
     else:
         cuts.append((prev, total)); prev = total
 src = bpy.data.actions[A.anim]; out = []
-for i, (a, b) in enumerate(cuts, 1):
+for i, (a, b) in enumerate(cuts, FIRST):
     b = max(b, a + 1); name = "%s_s%d" % (A.anim, i)
     if name in bpy.data.actions:
         bpy.data.actions.remove(bpy.data.actions[name])

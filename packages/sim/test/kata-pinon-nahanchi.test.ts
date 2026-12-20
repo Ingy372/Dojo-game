@@ -18,6 +18,7 @@ const moves = parseKataMoves(movesJson);
 const beltIds = fixture.school.belts.map((b) => b.id);
 
 interface RawKata {
+  ready?: string[];
   steps: { n: number; beats: { move: string; motion?: string[] }[] }[];
 }
 interface MotionSteps {
@@ -28,7 +29,7 @@ const NEW: [id: string, req: string, steps: number, taps: number, motion: Motion
   ['pinon-1', 'blue-kata', 24, 27, p1Steps as MotionSteps],
   ['pinon-2', 'red-kata', 10, 21, p2Steps as MotionSteps],
   ['pinon-3', 'red-black-kata', 15, 21, p3Steps as MotionSteps],
-  ['nahanchi', 'brown-kata', 14, 20, nhSteps as MotionSteps],
+  ['nahanchi', 'brown-kata', 14, 21, nhSteps as MotionSteps],
 ];
 
 describe('Pinon 1-3 and Nahanchi (Dec 17)', () => {
@@ -50,10 +51,11 @@ describe('Pinon 1-3 and Nahanchi (Dec 17)', () => {
   it('the taps play every motion step once, in order, each tap in its own count', () => {
     for (const [id, , , , motion] of NEW) {
       const all = motion.steps.flatMap((s) => s.beats);
-      const played = raw.get(id)!.steps.flatMap((s) => s.beats.flatMap((b) => b.motion ?? [b.move]));
+      // Dec 20: a kata's `ready` lists the motion steps of its ready position (Nahanchi's salutation), played before the first tap.
+      const played = [...(raw.get(id)!.ready ?? []), ...raw.get(id)!.steps.flatMap((s) => s.beats.flatMap((b) => b.motion ?? [b.move]))];
       expect(played, id).toEqual(all.map((b) => b.move));
       // Each tap plays a motion step of the count it is listed under.
-      let at = 0;
+      let at = raw.get(id)!.ready?.length ?? 0;
       for (const s of raw.get(id)!.steps)
         for (const b of s.beats) {
           const m = b.motion ?? [b.move];
@@ -118,9 +120,9 @@ describe('Pinon 1-3 and Nahanchi (Dec 17)', () => {
       'B Wing Block', 'B Hammer Fist', 'B Wing Block', 'B Hammer Fist', 'B Wing Block', 'B Hammer Fist',
       'B Punch', 'F Elbow / Punch Across', 'F Elbow / Punch Across',
     ]);
-    // Dec 20 (Jay): Nahanchi's 20 taps in his words.
+    // Dec 20 (Jay): Nahanchi's 21 taps in his words; the salutation is the ready position, not a tap.
     expect(taps('brown-kata')).toEqual([
-      'R Check the Kick', 'R Ridge Hand / Trap', 'L Low Block', 'L Punch Across',
+      'R Check the Kick', 'R Ridge Hand', 'R Elbow / Trap', 'L Low Block', 'L Punch Across',
       'L Outside Block', `F ${OLB}`, 'F Backfist / Trap', 'L Double Strike', 'R Inside Block', 'L Double Strike',
       'L Ridge Hand', 'L Elbow / Trap', 'R Low Block', 'R Punch Across',
       'R Outside Block', `F ${OLB}`, 'F Backfist / Trap', 'R Double Strike', 'L Inside Block', 'R Double Strike',

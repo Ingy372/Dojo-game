@@ -166,14 +166,6 @@
       "answers": "partner_low_kick"
     },
     {
-      "id": "ridge-hand-trap",
-      "name": "Ridge Hand / Trap",
-      "icon": "spear-ridge",
-      "anim": "kata_spear_hand",
-      "standIn": true,
-      "role": "strike"
-    },
-    {
       "id": "backfist-trap",
       "name": "Backfist / Trap",
       "icon": "backfist",
