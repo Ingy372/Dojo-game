@@ -3,7 +3,7 @@
   "name": "Nahanchi",
   "requirement": "brown-kata",
   "stance": null,
-  "from": "Toni Kennerson's written steps (email to Jay, 'Naihanchi.docx, Nov 25 2026'), matched to Jay's video by Claude and approved as motion by Jay on Dec 17 2026; cut into taps by Claude, Dec 17 2026, and redone in Jay's terms on Dec 19 2026 (Jay: 'do pinon 2, pinon 3 and nahanchi the same way' as Pinon 1). Each step is the sheet's count; each beat is one tap (the way the technique goes, then the move; a 45-degree line has its own corner arrow, FL, FR, BL or BR; in a horse stance the arrow is the way the technique goes). Positions without a button (wind-ups, catches, hands to the hip, feet together, sweeps, chambers, the salutation) play as part of the next tap's motion ('motion' lists the motion steps a tap plays, in order: incoming-art/claude-smooth-motion/source/steps/nihanchi.json; make_kata_clips.py --game cuts one clip per tap from it). A step with no beats is done by the hero inside the next tap (or, at the end, the last one).",
+  "from": "Toni Kennerson's written steps (email to Jay, 'Naihanchi.docx, Nov 25 2026'), matched to Jay's video by Claude and approved as motion by Jay on Dec 17 2026; cut into taps by Claude, Dec 17 2026, and redone in Jay's terms on Dec 19 2026 (Jay: 'do pinon 2, pinon 3 and nahanchi the same way' as Pinon 1). Each step is the sheet's count; each beat is one tap (the way the technique goes, then the move; a 45-degree line has its own corner arrow, FL, FR, BL or BR; in a horse stance the arrow is the way the technique goes). Positions without a button (wind-ups, catches, hands to the hip, feet together, sweeps, chambers, the salutation) play as part of the next tap's motion ('motion' lists the motion steps a tap plays, in order: incoming-art/claude-smooth-motion/source/steps/nihanchi.json; make_kata_clips.py --game cuts one clip per tap from it). A step with no beats is done by the hero inside the next tap (or, at the end, the last one). Dec 20 2026 (Jay): the 20 taps in his words. Check the Kick is the first tap (step right, both hands pushed down); the first Ridge Hand goes into its Trap in one tap; Backfist / Trap, Elbow / Trap; Double Strike (not a double punch); the step-and-hike taps and the Inside Blocks take the arrows Jay gave (tap right, tap left). The motion is unchanged; only the first two clips are cut differently.",
   "steps": [
     {
       "n": 1,
@@ -13,9 +13,21 @@
     },
     {
       "n": 2,
-      "facing": [],
-      "beats": [],
-      "note": "Hands lower together in front of the belt"
+      "facing": [
+        "R"
+      ],
+      "beats": [
+        {
+          "dir": "R",
+          "move": "check-the-kick",
+          "lead": "R",
+          "motion": [
+            "salute",
+            "salute-low"
+          ]
+        }
+      ],
+      "note": "Hands lower together in front of the belt: Check the Kick (Jay, Dec 20)"
     },
     {
       "n": 3,
@@ -26,27 +38,16 @@
     {
       "n": 4,
       "facing": [
-        "F",
-        "R",
-        "L"
+        "R"
       ],
       "beats": [
         {
           "dir": "R",
-          "move": "ridge-hand",
+          "move": "ridge-hand-trap",
           "lead": "R",
           "motion": [
-            "salute",
-            "salute-low",
             "foot-sweep",
-            "ridge-hand"
-          ]
-        },
-        {
-          "dir": "R",
-          "move": "elbow-strike",
-          "lead": "R",
-          "motion": [
+            "ridge-hand",
             "elbow-strike",
             "chamber"
           ]
@@ -78,11 +79,12 @@
     {
       "n": 6,
       "facing": [
-        "F"
+        "F",
+        "L"
       ],
       "beats": [
         {
-          "dir": "F",
+          "dir": "L",
           "move": "outside-block",
           "lead": "L",
           "motion": [
@@ -97,21 +99,23 @@
         },
         {
           "dir": "F",
-          "move": "backfist",
-          "lead": "L"
+          "move": "backfist-trap",
+          "lead": "L",
+          "motion": [
+            "backfist"
+          ]
         }
       ]
     },
     {
       "n": 7,
       "facing": [
-        "F",
         "L"
       ],
       "beats": [
         {
           "dir": "L",
-          "move": "double-punch",
+          "move": "double-strike",
           "lead": "L",
           "motion": [
             "foot-sweep",
@@ -123,12 +127,12 @@
     {
       "n": 8,
       "facing": [
-        "F",
+        "R",
         "L"
       ],
       "beats": [
         {
-          "dir": "F",
+          "dir": "R",
           "move": "inside-block",
           "lead": "L",
           "motion": [
@@ -138,16 +142,18 @@
         },
         {
           "dir": "L",
-          "move": "double-punch",
-          "lead": "L"
+          "move": "double-strike",
+          "lead": "L",
+          "motion": [
+            "double-punch"
+          ]
         }
       ]
     },
     {
       "n": 9,
       "facing": [
-        "L",
-        "R"
+        "L"
       ],
       "beats": [
         {
@@ -157,7 +163,7 @@
         },
         {
           "dir": "L",
-          "move": "elbow-strike",
+          "move": "elbow-trap",
           "lead": "L",
           "motion": [
             "elbow-strike",
@@ -191,11 +197,12 @@
     {
       "n": 11,
       "facing": [
-        "F"
+        "F",
+        "R"
       ],
       "beats": [
         {
-          "dir": "F",
+          "dir": "R",
           "move": "outside-block",
           "lead": "R",
           "motion": [
@@ -210,21 +217,23 @@
         },
         {
           "dir": "F",
-          "move": "backfist",
-          "lead": "R"
+          "move": "backfist-trap",
+          "lead": "R",
+          "motion": [
+            "backfist"
+          ]
         }
       ]
     },
     {
       "n": 12,
       "facing": [
-        "F",
         "R"
       ],
       "beats": [
         {
           "dir": "R",
-          "move": "double-punch",
+          "move": "double-strike",
           "lead": "R",
           "motion": [
             "foot-sweep",
@@ -236,12 +245,12 @@
     {
       "n": 13,
       "facing": [
-        "F",
-        "R"
+        "R",
+        "L"
       ],
       "beats": [
         {
-          "dir": "F",
+          "dir": "L",
           "move": "inside-block",
           "lead": "R",
           "motion": [
@@ -251,7 +260,7 @@
         },
         {
           "dir": "R",
-          "move": "double-punch",
+          "move": "double-strike",
           "lead": "R",
           "motion": [
             "double-punch",

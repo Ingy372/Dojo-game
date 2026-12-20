@@ -118,11 +118,12 @@ describe('Pinon 1-3 and Nahanchi (Dec 17)', () => {
       'B Wing Block', 'B Hammer Fist', 'B Wing Block', 'B Hammer Fist', 'B Wing Block', 'B Hammer Fist',
       'B Punch', 'F Elbow / Punch Across', 'F Elbow / Punch Across',
     ]);
+    // Dec 20 (Jay): Nahanchi's 20 taps in his words.
     expect(taps('brown-kata')).toEqual([
-      'R Ridge Hand', 'R Elbow Strike', 'L Low Block', 'L Punch Across',
-      'F Outside Block', `F ${OLB}`, 'F Backfist', 'L Double Punch', 'F Inside Block', 'L Double Punch',
-      'L Ridge Hand', 'L Elbow Strike', 'R Low Block', 'R Punch Across',
-      'F Outside Block', `F ${OLB}`, 'F Backfist', 'R Double Punch', 'F Inside Block', 'R Double Punch',
+      'R Check the Kick', 'R Ridge Hand / Trap', 'L Low Block', 'L Punch Across',
+      'L Outside Block', `F ${OLB}`, 'F Backfist / Trap', 'L Double Strike', 'R Inside Block', 'L Double Strike',
+      'L Ridge Hand', 'L Elbow / Trap', 'R Low Block', 'R Punch Across',
+      'R Outside Block', `F ${OLB}`, 'F Backfist / Trap', 'R Double Strike', 'L Inside Block', 'R Double Strike',
     ]);
     for (const id of ['hand-to-back', 'fists-on-hips']) expect(moves.find((m) => m.id === id)!.role, id).toBe('other');
     expect(moves.some((m) => m.id === 'cross-punch')).toBe(false);
