@@ -330,14 +330,6 @@
       "standIn": true
     },
     {
-      "id": "hands-up",
-      "name": "Hands Up",
-      "icon": "block-hands-up",
-      "anim": "kata_high_block",
-      "art": "drill_hands_up",
-      "standIn": true
-    },
-    {
       "id": "spin",
       "name": "Spin",
       "icon": "step-spin",
@@ -482,8 +474,8 @@
       "standIn": true
     },
     {
-      "id": "leg-sweep",
-      "name": "Leg Sweep",
+      "id": "leg-sweep-slam",
+      "name": "Leg Sweep / Slam",
       "icon": "kick-sweep",
       "anim": "kata_low_block",
       "art": "drill_leg_sweep",
@@ -495,14 +487,6 @@
       "icon": "break-throw-back",
       "anim": "kata_low_block",
       "art": "drill_throw",
-      "standIn": true
-    },
-    {
-      "id": "slam",
-      "name": "Slam",
-      "icon": "break-slam",
-      "anim": "kata_low_block",
-      "art": "drill_slam",
       "standIn": true
     },
     {

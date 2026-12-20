@@ -16052,9 +16052,9 @@
       "startsFrom": "the end of smooth_defense_27_s3"
     },
     "smooth_defense_27_s5": {
-      "frames": 16,
+      "frames": 27,
       "fps": 20,
-      "durationSec": 0.8,
+      "durationSec": 1.35,
       "loop": false,
       "tags": {},
       "sheets": {
@@ -16078,7 +16078,7 @@
         "face-06": "player-a_face-06_smooth_defense_27_s5.png"
       },
       "holdLastFrame": true,
-      "note": "Step 5 of smooth_defense_27, from Jay's video",
+      "note": "Step 5 of smooth_defense_27, from Jay's video (joined with the step after it, Dec 20)",
       "headTrack": [
         [
           [
@@ -16192,47 +16192,6 @@
             -2.93,
             118.439,
             2.301
-          ]
-        ]
-      ],
-      "startsFrom": "the end of smooth_defense_27_s4"
-    },
-    "smooth_defense_27_s6": {
-      "frames": 12,
-      "fps": 20,
-      "durationSec": 0.6,
-      "loop": false,
-      "tags": {},
-      "sheets": {
-        "body": "player-a_body_smooth_defense_27_s6.png",
-        "skin": "player-a_skin_smooth_defense_27_s6.png",
-        "gi": "player-a_gi_smooth_defense_27_s6.png",
-        "belt": "player-a_belt_smooth_defense_27_s6.png",
-        "belt-sheen": "player-a_belt-sheen_smooth_defense_27_s6.png",
-        "belt-center": "player-a_belt-center_smooth_defense_27_s6.png",
-        "belt-center-edge": "player-a_belt-center-edge_smooth_defense_27_s6.png",
-        "belt-rim": "player-a_belt-rim_smooth_defense_27_s6.png",
-        "belt-tape1-edge": "player-a_belt-tape1-edge_smooth_defense_27_s6.png",
-        "belt-tape1": "player-a_belt-tape1_smooth_defense_27_s6.png",
-        "belt-tape2-edge": "player-a_belt-tape2-edge_smooth_defense_27_s6.png",
-        "belt-tape2": "player-a_belt-tape2_smooth_defense_27_s6.png",
-        "face-01": "player-a_face-01_smooth_defense_27_s6.png",
-        "face-02": "player-a_face-02_smooth_defense_27_s6.png",
-        "face-03": "player-a_face-03_smooth_defense_27_s6.png",
-        "face-04": "player-a_face-04_smooth_defense_27_s6.png",
-        "face-05": "player-a_face-05_smooth_defense_27_s6.png",
-        "face-06": "player-a_face-06_smooth_defense_27_s6.png"
-      },
-      "holdLastFrame": true,
-      "note": "Step 6 of smooth_defense_27, from Jay's video",
-      "headTrack": [
-        [
-          [
-            95.27,
-            114.4,
-            -2.93,
-            118.439,
-            2.301
           ],
           [
             92.85,
@@ -16313,7 +16272,7 @@
           ]
         ]
       ],
-      "startsFrom": "the end of smooth_defense_27_s5"
+      "startsFrom": "the end of smooth_defense_27_s4"
     },
     "smooth_defense_28_s1": {
       "frames": 14,
@@ -16704,9 +16663,9 @@
       "startsFrom": "the end of smooth_defense_28_s2"
     },
     "smooth_defense_29_s1": {
-      "frames": 6,
+      "frames": 14,
       "fps": 20,
-      "durationSec": 0.3,
+      "durationSec": 0.7,
       "loop": false,
       "tags": {},
       "sheets": {
@@ -16730,7 +16689,7 @@
         "face-06": "player-a_face-06_smooth_defense_29_s1.png"
       },
       "holdLastFrame": true,
-      "note": "Step 1 of smooth_defense_29, from Jay's video",
+      "note": "Step 1 of smooth_defense_29, from Jay's video (joined with the step after it, Dec 20)",
       "headTrack": [
         [
           [
@@ -16768,46 +16727,6 @@
             118.779,
             2.47
           ],
-          [
-            91.26,
-            123.02,
-            -2.0,
-            118.903,
-            2.464
-          ]
-        ]
-      ]
-    },
-    "smooth_defense_29_s2": {
-      "frames": 9,
-      "fps": 20,
-      "durationSec": 0.45,
-      "loop": false,
-      "tags": {},
-      "sheets": {
-        "body": "player-a_body_smooth_defense_29_s2.png",
-        "skin": "player-a_skin_smooth_defense_29_s2.png",
-        "gi": "player-a_gi_smooth_defense_29_s2.png",
-        "belt": "player-a_belt_smooth_defense_29_s2.png",
-        "belt-sheen": "player-a_belt-sheen_smooth_defense_29_s2.png",
-        "belt-center": "player-a_belt-center_smooth_defense_29_s2.png",
-        "belt-center-edge": "player-a_belt-center-edge_smooth_defense_29_s2.png",
-        "belt-rim": "player-a_belt-rim_smooth_defense_29_s2.png",
-        "belt-tape1-edge": "player-a_belt-tape1-edge_smooth_defense_29_s2.png",
-        "belt-tape1": "player-a_belt-tape1_smooth_defense_29_s2.png",
-        "belt-tape2-edge": "player-a_belt-tape2-edge_smooth_defense_29_s2.png",
-        "belt-tape2": "player-a_belt-tape2_smooth_defense_29_s2.png",
-        "face-01": "player-a_face-01_smooth_defense_29_s2.png",
-        "face-02": "player-a_face-02_smooth_defense_29_s2.png",
-        "face-03": "player-a_face-03_smooth_defense_29_s2.png",
-        "face-04": "player-a_face-04_smooth_defense_29_s2.png",
-        "face-05": "player-a_face-05_smooth_defense_29_s2.png",
-        "face-06": "player-a_face-06_smooth_defense_29_s2.png"
-      },
-      "holdLastFrame": true,
-      "note": "Step 2 of smooth_defense_29, from Jay's video",
-      "headTrack": [
-        [
           [
             91.26,
             123.02,
@@ -16872,34 +16791,33 @@
             2.922
           ]
         ]
-      ],
-      "startsFrom": "the end of smooth_defense_29_s1"
+      ]
     },
-    "smooth_defense_29_s3": {
+    "smooth_defense_29_s2": {
       "frames": 19,
       "fps": 20,
       "durationSec": 0.95,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-a_body_smooth_defense_29_s3.png",
-        "skin": "player-a_skin_smooth_defense_29_s3.png",
-        "gi": "player-a_gi_smooth_defense_29_s3.png",
-        "belt": "player-a_belt_smooth_defense_29_s3.png",
-        "belt-sheen": "player-a_belt-sheen_smooth_defense_29_s3.png",
-        "belt-center": "player-a_belt-center_smooth_defense_29_s3.png",
-        "belt-center-edge": "player-a_belt-center-edge_smooth_defense_29_s3.png",
-        "belt-rim": "player-a_belt-rim_smooth_defense_29_s3.png",
-        "belt-tape1-edge": "player-a_belt-tape1-edge_smooth_defense_29_s3.png",
-        "belt-tape1": "player-a_belt-tape1_smooth_defense_29_s3.png",
-        "belt-tape2-edge": "player-a_belt-tape2-edge_smooth_defense_29_s3.png",
-        "belt-tape2": "player-a_belt-tape2_smooth_defense_29_s3.png",
-        "face-01": "player-a_face-01_smooth_defense_29_s3.png",
-        "face-02": "player-a_face-02_smooth_defense_29_s3.png",
-        "face-03": "player-a_face-03_smooth_defense_29_s3.png",
-        "face-04": "player-a_face-04_smooth_defense_29_s3.png",
-        "face-05": "player-a_face-05_smooth_defense_29_s3.png",
-        "face-06": "player-a_face-06_smooth_defense_29_s3.png"
+        "body": "player-a_body_smooth_defense_29_s2.png",
+        "skin": "player-a_skin_smooth_defense_29_s2.png",
+        "gi": "player-a_gi_smooth_defense_29_s2.png",
+        "belt": "player-a_belt_smooth_defense_29_s2.png",
+        "belt-sheen": "player-a_belt-sheen_smooth_defense_29_s2.png",
+        "belt-center": "player-a_belt-center_smooth_defense_29_s2.png",
+        "belt-center-edge": "player-a_belt-center-edge_smooth_defense_29_s2.png",
+        "belt-rim": "player-a_belt-rim_smooth_defense_29_s2.png",
+        "belt-tape1-edge": "player-a_belt-tape1-edge_smooth_defense_29_s2.png",
+        "belt-tape1": "player-a_belt-tape1_smooth_defense_29_s2.png",
+        "belt-tape2-edge": "player-a_belt-tape2-edge_smooth_defense_29_s2.png",
+        "belt-tape2": "player-a_belt-tape2_smooth_defense_29_s2.png",
+        "face-01": "player-a_face-01_smooth_defense_29_s2.png",
+        "face-02": "player-a_face-02_smooth_defense_29_s2.png",
+        "face-03": "player-a_face-03_smooth_defense_29_s2.png",
+        "face-04": "player-a_face-04_smooth_defense_29_s2.png",
+        "face-05": "player-a_face-05_smooth_defense_29_s2.png",
+        "face-06": "player-a_face-06_smooth_defense_29_s2.png"
       },
       "holdLastFrame": true,
       "note": "Step 3 of smooth_defense_29, from Jay's video",
@@ -17040,12 +16958,12 @@
           ]
         ]
       ],
-      "startsFrom": "the end of smooth_defense_29_s2"
+      "startsFrom": "the end of smooth_defense_29_s1"
     },
     "smooth_defense_30_s1": {
-      "frames": 12,
+      "frames": 24,
       "fps": 20,
-      "durationSec": 0.6,
+      "durationSec": 1.2,
       "loop": false,
       "tags": {},
       "sheets": {
@@ -17069,7 +16987,7 @@
         "face-06": "player-a_face-06_smooth_defense_30_s1.png"
       },
       "holdLastFrame": true,
-      "note": "Step 1 of smooth_defense_30, from Jay's video",
+      "note": "Step 1 of smooth_defense_30, from Jay's video (joined with the step after it, Dec 20)",
       "headTrack": [
         [
           [
@@ -17149,46 +17067,6 @@
             0.27,
             2.491
           ],
-          [
-            102.64,
-            131.89,
-            -0.79,
-            0.381,
-            2.49
-          ]
-        ]
-      ]
-    },
-    "smooth_defense_30_s2": {
-      "frames": 13,
-      "fps": 20,
-      "durationSec": 0.65,
-      "loop": false,
-      "tags": {},
-      "sheets": {
-        "body": "player-a_body_smooth_defense_30_s2.png",
-        "skin": "player-a_skin_smooth_defense_30_s2.png",
-        "gi": "player-a_gi_smooth_defense_30_s2.png",
-        "belt": "player-a_belt_smooth_defense_30_s2.png",
-        "belt-sheen": "player-a_belt-sheen_smooth_defense_30_s2.png",
-        "belt-center": "player-a_belt-center_smooth_defense_30_s2.png",
-        "belt-center-edge": "player-a_belt-center-edge_smooth_defense_30_s2.png",
-        "belt-rim": "player-a_belt-rim_smooth_defense_30_s2.png",
-        "belt-tape1-edge": "player-a_belt-tape1-edge_smooth_defense_30_s2.png",
-        "belt-tape1": "player-a_belt-tape1_smooth_defense_30_s2.png",
-        "belt-tape2-edge": "player-a_belt-tape2-edge_smooth_defense_30_s2.png",
-        "belt-tape2": "player-a_belt-tape2_smooth_defense_30_s2.png",
-        "face-01": "player-a_face-01_smooth_defense_30_s2.png",
-        "face-02": "player-a_face-02_smooth_defense_30_s2.png",
-        "face-03": "player-a_face-03_smooth_defense_30_s2.png",
-        "face-04": "player-a_face-04_smooth_defense_30_s2.png",
-        "face-05": "player-a_face-05_smooth_defense_30_s2.png",
-        "face-06": "player-a_face-06_smooth_defense_30_s2.png"
-      },
-      "holdLastFrame": true,
-      "note": "Step 2 of smooth_defense_30, from Jay's video",
-      "headTrack": [
-        [
           [
             102.64,
             131.89,
@@ -17281,34 +17159,33 @@
             2.538
           ]
         ]
-      ],
-      "startsFrom": "the end of smooth_defense_30_s1"
+      ]
     },
-    "smooth_defense_30_s3": {
+    "smooth_defense_30_s2": {
       "frames": 14,
       "fps": 20,
       "durationSec": 0.7,
       "loop": false,
       "tags": {},
       "sheets": {
-        "body": "player-a_body_smooth_defense_30_s3.png",
-        "skin": "player-a_skin_smooth_defense_30_s3.png",
-        "gi": "player-a_gi_smooth_defense_30_s3.png",
-        "belt": "player-a_belt_smooth_defense_30_s3.png",
-        "belt-sheen": "player-a_belt-sheen_smooth_defense_30_s3.png",
-        "belt-center": "player-a_belt-center_smooth_defense_30_s3.png",
-        "belt-center-edge": "player-a_belt-center-edge_smooth_defense_30_s3.png",
-        "belt-rim": "player-a_belt-rim_smooth_defense_30_s3.png",
-        "belt-tape1-edge": "player-a_belt-tape1-edge_smooth_defense_30_s3.png",
-        "belt-tape1": "player-a_belt-tape1_smooth_defense_30_s3.png",
-        "belt-tape2-edge": "player-a_belt-tape2-edge_smooth_defense_30_s3.png",
-        "belt-tape2": "player-a_belt-tape2_smooth_defense_30_s3.png",
-        "face-01": "player-a_face-01_smooth_defense_30_s3.png",
-        "face-02": "player-a_face-02_smooth_defense_30_s3.png",
-        "face-03": "player-a_face-03_smooth_defense_30_s3.png",
-        "face-04": "player-a_face-04_smooth_defense_30_s3.png",
-        "face-05": "player-a_face-05_smooth_defense_30_s3.png",
-        "face-06": "player-a_face-06_smooth_defense_30_s3.png"
+        "body": "player-a_body_smooth_defense_30_s2.png",
+        "skin": "player-a_skin_smooth_defense_30_s2.png",
+        "gi": "player-a_gi_smooth_defense_30_s2.png",
+        "belt": "player-a_belt_smooth_defense_30_s2.png",
+        "belt-sheen": "player-a_belt-sheen_smooth_defense_30_s2.png",
+        "belt-center": "player-a_belt-center_smooth_defense_30_s2.png",
+        "belt-center-edge": "player-a_belt-center-edge_smooth_defense_30_s2.png",
+        "belt-rim": "player-a_belt-rim_smooth_defense_30_s2.png",
+        "belt-tape1-edge": "player-a_belt-tape1-edge_smooth_defense_30_s2.png",
+        "belt-tape1": "player-a_belt-tape1_smooth_defense_30_s2.png",
+        "belt-tape2-edge": "player-a_belt-tape2-edge_smooth_defense_30_s2.png",
+        "belt-tape2": "player-a_belt-tape2_smooth_defense_30_s2.png",
+        "face-01": "player-a_face-01_smooth_defense_30_s2.png",
+        "face-02": "player-a_face-02_smooth_defense_30_s2.png",
+        "face-03": "player-a_face-03_smooth_defense_30_s2.png",
+        "face-04": "player-a_face-04_smooth_defense_30_s2.png",
+        "face-05": "player-a_face-05_smooth_defense_30_s2.png",
+        "face-06": "player-a_face-06_smooth_defense_30_s2.png"
       },
       "holdLastFrame": true,
       "note": "Step 3 of smooth_defense_30, from Jay's video",
@@ -17414,7 +17291,7 @@
           ]
         ]
       ],
-      "startsFrom": "the end of smooth_defense_30_s2"
+      "startsFrom": "the end of smooth_defense_30_s1"
     }
   },
   "tintGuidance": {

@@ -1,5 +1,5 @@
 {
-  "note": "Dec 3: self-defense #1-15 as tap-the-steps drills, Claude's reading of docs/self-defense.md (drafts waiting on Jay). Steps that happen by themselves (stepping across the center line, stepping out) are not tapped. #1 and #2: the block is an outside block (Jay, Dec 3). #2 is #1 to the other side (mirror). react is how the training partner answers each step in Make it real (none = the attack is turned aside, or the partner stays down after a throw). #13 and #14 use a padded training stick. Dec 13: #16 is the first technique played from Jay's own video (the smooth motion he approved Dec 13): each step has `art`, its span of the filmed technique, and the side step is part of the first step. Its step names are Claude's draft from docs/self-defense.md, waiting on Jay. Dec 14: all of #1-30 now play Jay's own motion (he approved the motion for 1-30 on Dec 13 and the pinned hair on Dec 14); every step has `art`. The step split and the new step names for #17-30 are Claude's drafts from docs/self-defense.md, waiting on Jay. #10's side step is part of its first step, as in #16. Jay, Dec 14: #18's strike is named Ridge Hand to Throat and #30 ends with Thumbs to Eyes (real names stay at this level). attack is null where there is no partner motion for that attack yet (knife, choke, hands on hips); Make it real is off for filmed techniques until the partner is filmed too.",
+  "note": "Dec 3: self-defense #1-15 as tap-the-steps drills, Claude's reading of docs/self-defense.md (drafts waiting on Jay). Steps that happen by themselves (stepping across the center line, stepping out) are not tapped. #1 and #2: the block is an outside block (Jay, Dec 3). #2 is #1 to the other side (mirror). react is how the training partner answers each step in Make it real (none = the attack is turned aside, or the partner stays down after a throw). #13 and #14 use a padded training stick. Dec 13: #16 is the first technique played from Jay's own video (the smooth motion he approved Dec 13): each step has `art`, its span of the filmed technique, and the side step is part of the first step. Its step names are Claude's draft from docs/self-defense.md, waiting on Jay. Dec 14: all of #1-30 now play Jay's own motion (he approved the motion for 1-30 on Dec 13 and the pinned hair on Dec 14); every step has `art`. The step split and the new step names for #17-30 are Claude's drafts from docs/self-defense.md, waiting on Jay. #10's side step is part of its first step, as in #16. Jay, Dec 14: #18's strike is named Ridge Hand to Throat and #30 ends with Thumbs to Eyes (real names stay at this level). attack is null where there is no partner motion for that attack yet (knife, choke, hands on hips); Make it real is off for filmed techniques until the partner is filmed too. Jay, Dec 20: Hands Up is no longer a tapped step in #29 and #30 (it is implied at this level; its motion plays as the start of the next step), and #27's Leg Sweep and Slam are one step, Leg Sweep / Slam. The pictures were joined, not drawn again (join_steps.py).",
   "drills": [
     {
       "id": "defense-1",
@@ -649,7 +649,7 @@
       ],
       "decoys": [
         "arm-bar",
-        "slam"
+        "leg-sweep-slam"
       ]
     },
     {
@@ -783,13 +783,9 @@
           "art": "smooth_defense_27_s4"
         },
         {
-          "move": "leg-sweep",
-          "art": "smooth_defense_27_s5"
-        },
-        {
-          "move": "slam",
+          "move": "leg-sweep-slam",
           "react": "fall",
-          "art": "smooth_defense_27_s6"
+          "art": "smooth_defense_27_s5"
         }
       ],
       "decoys": [
@@ -832,22 +828,18 @@
       "attack": null,
       "beats": [
         {
-          "move": "hands-up",
-          "art": "smooth_defense_29_s1"
-        },
-        {
           "move": "chin-and-head",
-          "art": "smooth_defense_29_s2"
+          "art": "smooth_defense_29_s1"
         },
         {
           "move": "throw",
           "react": "fall",
-          "art": "smooth_defense_29_s3"
+          "art": "smooth_defense_29_s2"
         }
       ],
       "decoys": [
         "palms-head",
-        "slam"
+        "leg-sweep-slam"
       ]
     },
     {
@@ -859,16 +851,12 @@
       "attack": null,
       "beats": [
         {
-          "move": "hands-up",
+          "move": "palms-head",
           "art": "smooth_defense_30_s1"
         },
         {
-          "move": "palms-head",
-          "art": "smooth_defense_30_s2"
-        },
-        {
           "move": "thumbs-eyes",
-          "art": "smooth_defense_30_s3"
+          "art": "smooth_defense_30_s2"
         }
       ],
       "decoys": [

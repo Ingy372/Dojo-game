@@ -2574,3 +2574,10 @@ Jay's playthrough: the Training Board (violet glass), Practice Kata (purple with
 - This replaces two of Claude's earlier readings: the first half's Ridge Hand and Elbow / Trap are two taps, the same as the second half; and the cross-over step belongs to Check the Kick (`into` on that tap).
 - Still Claude's readings, for Jay to confirm: the forward arrow where he gave none (Outside Block / Low Block, Backfist / Trap); Double Strike is a new name on the same hand motion.
 - **Approved by Jay (Dec 20):** the two tutorial lines ("Oops! Keep moving. Try again." and "Now walk close. You strike by yourself!") and the copy to `main`.
+
+## Dec 20 (evening): self-defense #27, #29, #30 (Jay)
+
+- **Jay confirmed** Nahanchi's forward arrows (Outside Block / Low Block, Backfist / Trap) and the Double Strike name.
+- **#29 and #30: no Hands Up step.** It is implied at this level and would throw mature students off. Its motion still plays, as the start of the first tapped step (Chin and Head; Palms to the Head). Both are now 2 steps. The Hands Up button is gone.
+- **#27: Leg Sweep and Slam are one step**, the button "Leg Sweep / Slam" (Claude's name, following Jay's "/" pattern; waiting on his OK). #27 is now 5 steps. The separate Slam button is gone; #22's wrong-answer button that was Slam is now Leg Sweep / Slam.
+- The pictures were joined side by side, not drawn again (`join_steps.py`): the motion is the same one Jay approved.
