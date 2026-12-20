@@ -1,5 +1,5 @@
 {
-  "notes": "Dec 3 (Action Zone practice): every new word for self-defense and kick-combo practice, Sensei Calls and Make it real. Claude's drafts, waiting on Jay's OK. {n}, {name}, {coins} are filled in by the game.",
+  "notes": "Dec 3 (Action Zone practice): every new word for self-defense and kick-combo practice, Sensei Calls and Make it real. Claude's drafts, waiting on Jay's OK. {n}, {name}, {coins} are filled in by the game. Dec 20: the Full Set words (setName to setPerfect), OK'd by Jay with the plan.",
   "walkUp": "Practice",
   "menuTitle": "Practice",
   "menuLine": "What will you practice today?",
@@ -48,5 +48,11 @@
   "cleanShort": "{n} clean",
   "gettingReady": "Getting ready...",
   "stepOf": "Step {i} of {total}",
-  "watchStepOf": "Watch first: step {i} of {total}"
+  "watchStepOf": "Watch first: step {i} of {total}",
+  "setName": "Full Set",
+  "setInfo": "#{from}–{to} · all in a row",
+  "setOf": "Technique {i} of {total}",
+  "setDone": "Set complete!",
+  "setClean": "{n} of {total} clean",
+  "setPerfect": "Every one clean!"
 }

@@ -19,6 +19,13 @@ import {
   recordCallRound,
   type CallRound,
   drillCleanKey,
+  defenseSets,
+  newSetRun,
+  recordSetRun,
+  setCleanKey,
+  setWrong,
+  type DrillSetDef,
+  type SetRun,
   drillCoins,
   kataCoins,
   practiceDrills,
@@ -60,7 +67,7 @@ import { sfx } from '../audio/Sfx';
 import { ActionButtons } from '../input/ActionButtons';
 import { closeX, openBoardReader } from '../ui/boardReader';
 import { KataMenu, KataPad } from '../ui/kataPractice';
-import { DrillMenu, DrillPad, PracticeMenu, type PracticeKind } from '../ui/drillPractice';
+import { DrillMenu, DrillPad, PracticeMenu, SetPad, type PracticeKind } from '../ui/drillPractice';
 import { CallPad } from '../ui/senseiCalls';
 import { PracticePartner } from '../ui/practicePartner';
 import type { RowReal } from '../ui/kataPractice';
@@ -768,6 +775,14 @@ export class InsideScene extends WalkScene {
       // Make it real is for self-defense (and kata), not kick combos. Dec 14: not for a technique played from Jay's
       // video either, until the partner's side is filmed too (the partner art stands side on, the filmed hero does not).
       kind === 'defense' ? (d) => (drillFilmed(d) ? undefined : this.realRow(drillCleanKey(d))) : undefined,
+      // Dec 20 (Jay): each belt's full set, played in a row.
+      kind === 'defense'
+        ? {
+            list: defenseSets(this.drillsFor('defense', training), DRILLS, DRILL_MOVES, this.drillsTesting()),
+            clean: (s) => profile.practiceClean[setCleanKey(s)] ?? 0,
+            onPick: (s, watch) => this.startSet(s, watch),
+          }
+        : undefined,
     );
   }
 
@@ -1011,6 +1026,60 @@ export class InsideScene extends WalkScene {
         again: () => {
           this.stopKata();
           this.startDrill(drill);
+        },
+        done: () => this.stopKata(),
+      });
+    });
+  }
+
+  // ---------- a belt's full self-defense set (Jay, Dec 20) ----------
+
+  /** Every technique of one belt in a row on the drill pad (Watch first plays them all). */
+  private startSet(set: DrillSetDef, watch = false): void {
+    const run = newSetRun(set);
+    const pad: SetPad = new SetPad(
+      this,
+      run,
+      DRILL_MOVES,
+      {
+        beat: (beat, move, index) => this.drillBeat(beat, move, index),
+        next: () => {
+          this.heroAction = null;
+        },
+        done: () => this.finishSet(set, run),
+        quit: () => this.stopKata(),
+        watched: () =>
+          this.bowOutKata(() =>
+            pad.showWatchEnd({
+              tryIt: () => {
+                this.stopKata();
+                this.startSet(set);
+              },
+              done: () => this.stopKata(),
+            }),
+          ),
+      },
+      watch,
+    );
+    this.beginDrillPad(pad, null, set.drills.every(drillFilmed) ? InsideScene.FILMED_FACE : InsideScene.DRILL_FACE);
+  }
+
+  /** Coins and clean-run counts for each technique (as if done alone), then the bow out and the set's card. */
+  private finishSet(set: DrillSetDef, run: SetRun): void {
+    const pad = this.kataPad as SetPad | null;
+    if (!pad) return;
+    const profile = loadSave();
+    const res = recordSetRun(profile, set, run, localDay());
+    writeSave(profile);
+    this.bowOutKata(() => {
+      sfx.kataDone();
+      pad.showSetResult({
+        coins: res.coins,
+        allClean: res.allClean,
+        wrong: setWrong(run),
+        again: () => {
+          this.stopKata();
+          this.startSet(set);
         },
         done: () => this.stopKata(),
       });
