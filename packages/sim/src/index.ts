@@ -12,6 +12,7 @@ export * from './effects';
 export * from './katas';
 export * from './kataPractice';
 export * from './drills';
+export * from './drillSets';
 export * from './senseiCalls';
 export * from './makeItReal';
 export * from './insight';
