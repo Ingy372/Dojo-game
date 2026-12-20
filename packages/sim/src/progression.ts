@@ -2,7 +2,7 @@
 // training plus play produces: stats, Stances, Strike upgrades, Technique Seals and a Virtue.
 
 import type { AbilityContent, KataSignatureDef } from './abilities';
-import { BLESSING, PROGRESSION, TICKS_PER_SECOND, VIRTUE_RANK_BONUS } from './config';
+import { BLESSING, COMBAT, PROGRESSION, TICKS_PER_SECOND, VIRTUE_RANK_BONUS } from './config';
 import type { Effect } from './effects';
 import type { FeedBelt } from './feed';
 import { playerStats, type Loadout, type Profile } from './profile';
@@ -164,6 +164,27 @@ export function characterSetup(profile: Profile, training: TrainingState, abilit
     // PB-03: the Strike is the one in the Strike slot (Spin Kick when empty). The old always-on Strike upgrades are retired.
     strike: equippedStrikeSetup(abilities.strikeDefs, loadout?.strike ?? null),
     ...loadoutAbilities(profile.loadout, training, abilities, profile.grandfatheredStances),
+  };
+}
+
+/**
+ * Dec 20 (Jay): the tutorial plays the same for every belt. The hero has a brand-new white belt's numbers and
+ * only what the tutorial teaches: the Beginner's Stance and Spin Kick. No kata power, self-defense power, Virtue,
+ * gear or Charm effects (a student starting at black belt has not been shown those yet). The level is kept for
+ * the screen; it adds nothing here. The real setup is back in the first real climb.
+ */
+export function tutorialSetup(real: CharacterSetup, abilities: AbilityContent): CharacterSetup {
+  return {
+    level: real.level,
+    maxHealth: COMBAT.player.maxHealth,
+    power: COMBAT.player.power,
+    guard: COMBAT.player.guard,
+    effects: [],
+    stances: [],
+    virtue: null,
+    kataMove: null,
+    defense: null,
+    strike: equippedStrikeSetup(abilities.strikeDefs, null),
   };
 }
 

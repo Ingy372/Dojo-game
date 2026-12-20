@@ -149,16 +149,33 @@
       "role": "strike"
     },
     {
-      "id": "double-punch",
-      "name": "Double Punch",
+      "id": "double-strike",
+      "name": "Double Strike",
       "icon": "punch-double",
       "anim": "kata_punch",
       "standIn": true,
       "role": "strike"
     },
     {
-      "id": "elbow-strike",
-      "name": "Elbow Strike",
+      "id": "check-the-kick",
+      "name": "Check the Kick",
+      "icon": "block-strike-low",
+      "anim": "kata_low_block",
+      "standIn": true,
+      "role": "block",
+      "answers": "partner_low_kick"
+    },
+    {
+      "id": "backfist-trap",
+      "name": "Backfist / Trap",
+      "icon": "backfist",
+      "anim": "kata_backfist",
+      "standIn": true,
+      "role": "strike"
+    },
+    {
+      "id": "elbow-trap",
+      "name": "Elbow / Trap",
       "icon": "backfist-elbow",
       "anim": "kata_backfist",
       "standIn": true,

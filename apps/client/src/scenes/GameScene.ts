@@ -47,7 +47,7 @@ import {
   markGuidedOffered,
   shouldOfferGuided,
   activeStance,
-  characterSetup,
+  characterSetup, tutorialSetup,
   modsFrom,
   rarityRank,
   type GearItem,
@@ -108,10 +108,14 @@ import { forceAttack, withForced } from '../game/forceAttack';
 /** The tutorial floor's lines (M7-P2). */
 const TUTORIAL = loadTutorialLines(tutorialData);
 TUTORIAL['tutorial-door'].success = STORY.close;
+/** Dec 20 (Jay): the keep-moving step is done after this many Shadow swings miss the hero. */
+const CIRCLE_MISSES = 3;
+/** The retry line shows at most this often. */
+const CIRCLE_RETRY_QUIET_MS = 4000;
 /** TUT-B3: where the tutorial flow starts in each room, and the last step a room's clear may skip to. */
 const TUTORIAL_ROOM_STEPS: Record<string, { from: TutorialStep; until?: TutorialStep }> = {
   'tutorial-path': { from: 'tutorial-path', until: 'tutorial-bow' },
-  'training-hall': { from: 'tutorial-shadows', until: 'tutorial-brute' },
+  'training-hall': { from: 'tutorial-circle', until: 'tutorial-brute' },
   'tutorial-hall': { from: 'tutorial-brute', until: 'tutorial-insight' },
   'tutorial-vault': { from: 'tutorial-chest' },
   'tutorial-keep': { from: 'tutorial-boss' },
@@ -581,6 +585,9 @@ export class GameScene extends Phaser.Scene {
   private bowAsked = false;
   /** TUT-B3: the big dummy has been let in (the STRIKE step), the falling stones' look, and the stumble stars. */
   private strikeWave = false;
+  /** Dec 20 (Jay): Shadow swings that missed the moving hero in the tutorial's keep-moving step. */
+  private circleMisses = 0;
+  private circleRetryAt = 0;
   /** Treasure cards waiting their turn, whether one is open, and what waits for them all to close. */
   private reveals: { item: GearItem; at: Vec2 }[] = [];
   private revealOpen = false;
@@ -631,6 +638,8 @@ export class GameScene extends Phaser.Scene {
     this.training = currentTraining();
     seedLoadout();
     this.setup = characterSetup(loadSave(), this.training, CONTENT.abilities);
+    // Dec 20 (Jay): the tutorial is the same for every belt (white belt numbers, only the moves it teaches).
+    if (this.run?.tutorial) this.setup = tutorialSetup(this.setup, CONTENT.abilities);
     // LP-B4b: the shop effects the student wears (looks only: the sim never sees them).
     this.shopFx = wornShop().fx;
     this.trail = this.shopFx.trail ? new TrailEmitter(this, this.shopFx.trail, this.fxPlace()) : null;
@@ -723,6 +732,8 @@ export class GameScene extends Phaser.Scene {
 
     this.chestOpenAt = null;
     this.strikeWave = false;
+    this.circleMisses = 0;
+    this.circleRetryAt = 0;
     this.reveals = [];
     this.revealOpen = false;
     this.afterReveals = [];
@@ -2004,6 +2015,7 @@ export class GameScene extends Phaser.Scene {
   // ---------------------------------------------------------------- effects and sounds
 
   private playEvents(events: CombatEvent[]): void {
+    this.countCircleMisses(events);
     const countered = new Set<string>();
     for (const ev of events) {
       if (ev.kind === 'perfectCounter' || ev.kind === 'block' || ev.kind === 'hit') countered.add(ev.enemyId);
@@ -3161,9 +3173,14 @@ export class GameScene extends Phaser.Scene {
     if (!id || (next && f.index >= TUTORIAL_STEPS.indexOf(next.from))) return;
     const live = this.world.enemies.some((e) => e.mode !== 'defeated');
     switch (id) {
+      case 'tutorial-shadows':
+        // Dec 20: the Shadows may already be down (the hero strikes by itself while it circles); then there is nothing to walk up to.
+        if (live) this.tutorialTip(id);
+        else skipStep(f, id);
+        break;
       case 'tutorial-path':
       case 'tutorial-stones':
-      case 'tutorial-shadows':
+      case 'tutorial-circle':
       case 'tutorial-chest':
       case 'tutorial-boss':
         this.tutorialTip(id);
@@ -3226,12 +3243,42 @@ export class GameScene extends Phaser.Scene {
       }
       return;
     }
-    if (id === 'tutorial-shadows' && !alive()) this.tutorialDid('defeatShadows');
+    if (id === 'tutorial-circle' && !alive()) {
+      // The hero struck them all down while circling: that is the lesson done too, if any swing missed.
+      if (this.circleMisses > 0) this.tutorialDid('dodgeShadows');
+      else skipStep(f, id);
+    } else if (id === 'tutorial-shadows' && !alive()) this.tutorialDid('defeatShadows');
     else if ((id === 'tutorial-strike' || id === 'tutorial-dash') && !alive()) {
       this.buttons.pulseStrike(false);
       this.buttons.pulseDash(false);
       skipStep(f, id);
     }
+  }
+
+  /**
+   * Dec 20 (Jay): the tutorial's keep-moving step. A Shadow's swing that lands on nobody is a miss; CIRCLE_MISSES of
+   * them finish the step. A swing that lands shows the kind retry line (the count is kept: nothing is taken away).
+   */
+  private countCircleMisses(events: CombatEvent[]): void {
+    const f = this.tflow;
+    if (!f || f.phase !== 'trying' || currentStep(f) !== 'tutorial-circle') return;
+    const landed = new Set<string>();
+    for (const ev of events) if (ev.kind === 'hit' || ev.kind === 'block' || ev.kind === 'perfectCounter') landed.add(ev.enemyId);
+    for (const ev of events) {
+      if (ev.kind !== 'enemySwing') continue;
+      const e = this.enemy(ev.enemyId);
+      if (landed.has(ev.enemyId)) {
+        const retry = TUTORIAL['tutorial-circle'].retry;
+        if (retry && this.time.now >= this.circleRetryAt && !this.gotItBtn) {
+          this.circleRetryAt = this.time.now + CIRCLE_RETRY_QUIET_MS;
+          this.senseiSay([retry]);
+        }
+        continue;
+      }
+      this.circleMisses++;
+      if (e) this.floatText(e.attackCenter ?? e.pos, `${Math.min(this.circleMisses, CIRCLE_MISSES)} / ${CIRCLE_MISSES}`, '#ffd166', 24);
+    }
+    if (this.circleMisses >= CIRCLE_MISSES) this.tutorialDid('dodgeShadows');
   }
 
   /** Something the tutorial may be waiting for happened. Its success line leads the next tip. */
@@ -3340,7 +3387,7 @@ export class GameScene extends Phaser.Scene {
   /** After Got it on a move step: let in what the player is to try against. */
   private startTutorialTry(id: TutorialStep): void {
     if (id === 'tutorial-dash') this.letInWave();
-    if (id === 'tutorial-shadows' || id === 'tutorial-brute') this.world.enemyHold = false;
+    if (id === 'tutorial-circle' || id === 'tutorial-shadows' || id === 'tutorial-brute') this.world.enemyHold = false;
     if (id === 'tutorial-dash') this.buttons.pulseDash(true);
   }
 

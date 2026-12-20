@@ -27,7 +27,7 @@ const hallRun = (seed: number) => ({ ...startRun(content, { seed, dryRuns: 0, tu
 describe('tutorial step flow (K24a)', () => {
   it('has the 11 tutorial steps (Dec 14: no dummy or separate Swarmer step), each tap step with no event and each move step with one', () => {
     expect(Object.keys(LINES).sort()).toEqual([...TUTORIAL_STEPS].sort());
-    expect(TUTORIAL_STEPS).toHaveLength(11);
+    expect(TUTORIAL_STEPS).toHaveLength(12);
     for (const id of TUTORIAL_STEPS) expect(LINES[id].advance === 'tap' ? LINES[id].waitFor === null : !!LINES[id].waitFor).toBe(true);
   });
 

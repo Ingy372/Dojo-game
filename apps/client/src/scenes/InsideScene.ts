@@ -1266,10 +1266,29 @@ export class InsideScene extends WalkScene {
         () => {
           if (this.kataPad !== pad) return;
           this.heroAction = null;
-          this.kataReady = true;
-          this.say('Open Leg Stance');
-          pad.start();
-          this.partner?.begin();
+          const begin = (): void => {
+            this.kataReady = true;
+            pad.start();
+            this.partner?.begin();
+          };
+          // Jay, Dec 20: a kata's ready position that is no tap (Nahanchi's salutation: the hands meet) is the mapped
+          // clip numbered 0. It plays by itself after the bow, then the pad shows.
+          const ready = mapped ? `${mapped}_s0` : null;
+          const clip = ready && this.hero.has(ready) ? this.hero.art.animations[ready] : undefined;
+          if (!ready || !clip) {
+            this.say('Open Leg Stance');
+            return begin();
+          }
+          me.facing = { ...KATA_VEC.F };
+          this.hero.face(me.facing.x, me.facing.y);
+          this.hero.setMirrored(false);
+          this.kataMappedFrom ??= { ...k.center };
+          this.kataTarget = null;
+          this.heroDo(ready);
+          this.kataTick();
+          this.time.delayedCall((clip.frames / clip.fps) * 1000, () => {
+            if (this.kataPad === pad) begin();
+          });
         },
         this.hero,
       );

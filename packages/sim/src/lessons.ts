@@ -65,11 +65,12 @@ export function loadLessons(data: unknown): Record<string, SenseiLesson> {
   return out;
 }
 
-/** The tutorial floor's steps (content/tutorial/tutorial-floor.json), in order: TUT-P1 beats 1-11. */
+/** The tutorial floor's steps (content/tutorial/tutorial-floor.json), in order: TUT-P1 beats 1-11, plus the keep-moving step (Jay, Dec 20). */
 export const TUTORIAL_STEPS = [
   'tutorial-path',
   'tutorial-stones',
   'tutorial-bow',
+  'tutorial-circle',
   'tutorial-shadows',
   'tutorial-strike',
   'tutorial-brute',
@@ -82,7 +83,7 @@ export const TUTORIAL_STEPS = [
 export type TutorialStep = (typeof TUTORIAL_STEPS)[number];
 
 /** What the game waits for after a 'move' step's tip (K24a, TUT-B3). */
-export const TUTORIAL_EVENTS = ['reachPathEnd', 'dodgeStones', 'bow', 'defeatShadows', 'strike', 'counter', 'dash', 'openChest', 'defeatBoss'] as const;
+export const TUTORIAL_EVENTS = ['reachPathEnd', 'dodgeStones', 'bow', 'dodgeShadows', 'defeatShadows', 'strike', 'counter', 'dash', 'openChest', 'defeatBoss'] as const;
 export type TutorialEvent = (typeof TUTORIAL_EVENTS)[number];
 
 /** Taught on the tutorial floor's second group of Shadows (Dec 14: no practice dummies); kept as a lesson so the Lesson Scroll lists it. */
