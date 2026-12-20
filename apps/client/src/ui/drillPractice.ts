@@ -546,9 +546,9 @@ export class SetPad extends DrillPad {
     if (!this.setRun) return;
     const s = this.setRun;
     const total = s.drills.length;
-    const of = fill(WORDS.setOf, { i: Math.min(s.index + 1, total), total });
     // The run on the pad (during the pause before the next technique, still the one just finished).
     const r = this.run;
+    const of = fill(WORDS.setOf, { i: Math.min(r === s.run ? s.index + 1 : s.index, total), total });
     const n = r.beats.length;
     const step = this.watch ? fill(WORDS.stepOf, { i: Math.min(this.demoIndex + 1, n), total: n }) : fill(WORDS.stepOf, { i: Math.min(r.index + 1, n), total: n });
     this.stepText.setText(`${of}  ·  ${step}`);
