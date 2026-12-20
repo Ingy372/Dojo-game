@@ -83,7 +83,7 @@ describe('Pinon 1-3 and Nahanchi (Dec 17)', () => {
     expect(taps).toEqual([
       `L ${HOB}`, 'L Trap', 'L Punch Across',
       `R ${HOB}`, 'R Trap', 'R Punch Across',
-      'B Step Up', 'B Front Kick / Outside Block',
+      'BR Step Up', 'B Front Kick / Outside Block',
       `F ${KHB}`, `F ${KHB}`, `F ${KHB}`, 'F Palm Down / Spear Hand (kiai)',
       `R ${KHB}`, `BR ${KHB}`, `L ${KHB}`, `BL ${KHB}`,
       'B Outside Block', 'B Rear Leg Front Kick', 'B Reverse Punch',

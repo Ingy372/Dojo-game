@@ -2520,6 +2520,7 @@ Dec 13: kick combos re-filmed
 - **Buttons:** new High Block / Outside Block, Trap, Punch Across and Step Up; Kick and Backfist is now Front Kick / Outside Block; Reinforced Block is now Push Block. Trap and Step Up neither block nor strike, so no training partner attack comes with them.
 - **The motion did not change;** only where the taps fall. Trap and Step Up are now taps with their own clips.
 - **Pinon 2, Pinon 3 and Nahanchi** get the same treatment (his terms, diagonal arrows) after Jay approves this pattern.
+- **Dec 19 (Jay, after the preview):** Step Up (count 6) goes back-right (the 45-degree arrow), not straight back. Otherwise Jay: "it was right and good to go".
 ## U-KIT: one look for every menu (2026-11-23, Jay: "inconsistent artwork through menus... get this on one unified art scheme")
 Jay's playthrough: the Training Board (violet glass), Practice Kata (purple with a gold frame) and the Shop (royal blue) looked like three games. References: the pictures in `Art Samples/` (Archero 2, Survivor.io, Brawl Stars, Monster Legends); "premium, sharp, and visually appealing". Jay approved the mockup with no changes, OK'd the two fonts, and asked for **all** menus.
 - **One style kit, `apps/client/src/ui/kit.ts`.** Every menu takes its backdrop, panels, ribbon titles, tabs, tiles, chips, medals, bars, pedestals and close buttons from here. Change the look there, never screen by screen.

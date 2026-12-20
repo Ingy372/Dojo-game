@@ -2055,3 +2055,4 @@ Jay: "do another pass on refinement matching up kata description to mapping for 
 - **Checked locally at phone size (844 x 390), both bodies:** tapping through all 27 taps (each plays its own clip, no misses, the hero stays on each clip's floor track) and Watch (all 27 clips in order). Keon still shows the plain cross. All tests (1,948 rules, 21 game, 24 server), type checks and both builds pass.
 - **Not checked:** a real phone; the new clips watched as video (checked as stills and by comparing pictures).
 - **Next:** Jay plays Pinon 1 on the preview link; with his OK, copy to `main`, then redo Pinon 2, Pinon 3 and Nahanchi the same way.
+- **Dec 19 (Jay played the preview):** Step Up's arrow changed from back to back-right; everything else approved ("right and good to go"). Only the arrow changed; the clips are the same.

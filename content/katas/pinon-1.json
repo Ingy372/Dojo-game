@@ -95,11 +95,11 @@
     {
       "n": 6,
       "facing": [
-        "B"
+        "BR"
       ],
       "beats": [
         {
-          "dir": "B",
+          "dir": "BR",
           "move": "step-up",
           "lead": "R",
           "motion": [
