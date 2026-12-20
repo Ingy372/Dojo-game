@@ -140,7 +140,7 @@ Order to be agreed with Jay after CW-3. Candidates:
 |---|---|---|
 | TP-1 | Project 1: three pressed power buttons (kick, kata, self-defense), Lightning Slip / Iron Grip / Thunder Throw, Kick Rush, Breaker Punch, practice looks, cards, Tool Belt removed | Built on `claude/three-powers-5f961e`; waits on Jay's OK of the draft words and looks, then a preview link |
 | TP-2 | Project 2: Action Zone practice for self-defense and kick combos (switches on the self-defense and kick power looks) | Needs its own design with Jay |
-| SD-SET | Full self-defense sets: each belt's techniques in a row, single techniques still pickable (Jay, Dec 20) | Built on `claude/self-defense-sets-d1fc70`; waits on Jay's play of the preview link, then his OK to copy to `main` |
+| SD-SET | Full self-defense sets: each belt's techniques in a row, single techniques still pickable (Jay, Dec 20) | Done: on `main` Dec 20 (Jay's OK) |
 | TP-3 | Powers for green belt and up (self-defense #16+, David and Goliath and later katas, kick combos 4+), same pattern | After TP-1 is OK'd; content draft for Jay first |
 | TP-4 | Hero animations for the powers (they use jab, counter and strike as stand-ins) | Waits on Jay (art) |
 
